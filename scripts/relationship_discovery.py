@@ -99,6 +99,120 @@ def reviewed_references(graph, companies, today):
                 yield key, edge["sourceUrl"], edge["disclosedOn"]
 
 
+def reviewable(row):
+    """An offline replay cannot lift a source hold or change a claim's tier."""
+    return (isinstance(row, dict) and not any(row.get(k) for k in (
+        "restricted", "private", "revoked", "blocked", "ambiguous", "duplicateOf",
+        "withheld", "reviewRequired", "held", "reviewOnly", "candidate"))
+        and row.get("status") not in ("restricted", "blocked", "held", "revoked", "withheld")
+        and "rights" not in row
+        and all(row.get(k, True) is True for k in ("eligible", "permitted", "allowed")))
+
+
+def supplemental_items(root, primary, now, days=90):
+    """Reuse already published metadata only. Never write to the issuer archive."""
+    from datetime import timedelta
+    from news_quality import has_phrase, norm
+    from unlisted_news_n41 import news_identity, search_alias
+
+    def read(filename):
+        path = root / "data" / filename
+        if not path.exists():
+            return {}
+        doc = json.loads(path.read_text(encoding="utf8"))
+        return doc if reviewable(doc) else {}
+
+    def recent(row, field, window):
+        if not reviewable(row) or not isinstance(row.get("id"), str) or not row["id"]:
+            return False
+        try:
+            stamp = datetime.fromisoformat(row[field].replace("Z", "+00:00"))
+            return stamp.tzinfo and now - timedelta(days=window) <= stamp <= now
+        except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+            return False
+
+    def source(url):
+        return url.partition("#")[0] if isinstance(url, str) else ""
+
+    # A held copy or two conflicting attributions veto the entire
+    # supplemental source, independent of month or traversal order.
+    blocked = {source(s.get("url")) for s in primary if isinstance(s, dict)}
+    pending, identities = {}, {}
+
+    def possible(row, field, window):
+        if not isinstance(row, dict):
+            return False
+        key = source(row.get("url"))
+        if not key or key in blocked:
+            return False
+        claim = (row.get("ticker"), row.get("name"), row.get("company"),
+                 row.get("headline") or row.get("title"), row.get(field), row.get("identityTier"))
+        if not recent(row, field, window) or identities.setdefault(key, claim) != claim:
+            blocked.add(key)
+            return False
+        return True
+
+    names = {}
+    for filename in ("listing-coverage-v1.json", "grid-listing-expansion-v1.json"):
+        for listing in read(filename).get("records", []):
+            if reviewable(listing) and listing.get("name") and listing.get("id"):
+                names.setdefault(listing["id"], set()).add(norm(listing["name"]))
+    first = (now - timedelta(days=days)).strftime("%Y-%m")
+    for part in read("news-universe/index.json").get("months", []):
+        if not reviewable(part):
+            continue
+        month = part.get("month", "")
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}", month) or not first <= month <= now.strftime("%Y-%m"):
+            continue
+        for row in read(f"news-universe/{month}.json").get("items", []):
+            if not possible(row, "published", days) or row.get("routine"):
+                continue
+            url, title = row.get("url"), row.get("headline")
+            ticker, name = row.get("ticker"), row.get("name")
+            if (not isinstance(title, str) or not title.strip() or not isinstance(url, str)
+                    or not safe_url(url) or re.search(r"[\s\\]", url)
+                    or not isinstance(ticker, str) or not isinstance(name, str)
+                    or names.get(ticker) != {norm(name)}):
+                continue
+            feed = row.get("sourceFeed")
+            official = (row.get("identityTier") == "issuer_verified" and row.get("relevance") == "strong"
+                        and row.get("type") == "disclosure" and row.get("match") == "source_issuer_name" and not row.get("sourceIssuer")
+                        and ((feed == "newsweb" and re.fullmatch(r"https://newsweb\.oslobors\.no/message/[0-9]+", url))
+                             or (feed == "mfn" and url.startswith("https://mfn.se/a/"))))
+            named = (feed == "google_news_rss" and url.startswith("https://news.google.com/rss/articles/")
+                     and row.get("match") == "headline_search" and row.get("identityTier") == "named_reference"
+                     and row.get("relevance") == "mentioned" and discovery_event(title))
+            if official or named:
+                pending.setdefault(source(url), dict(row, english=None, supplemental=True))
+
+    latest = read("unlisted-news-latest-n41.json")
+    companies = {c["id"]: c for c in read("unlisted-news-reviewed-n41.json").get("companies", [])
+                 if reviewable(c) and c.get("aliases")}
+    for row in latest.get("items", []):
+        if not possible(row, "date", min(days, 30)) or row.get("tier") != "named reference":
+            continue
+        url, title = row.get("url"), row.get("title")
+        company = companies.get(row.get("company"))
+        coverage = latest.get("coverage", {}).get(row.get("company"), {})
+        if (not company or not reviewable(coverage) or coverage.get("identity") != news_identity(company)
+                or not isinstance(title, str) or not has_phrase(title, search_alias(company))
+                or not isinstance(url, str) or not re.fullmatch(r"https://news\.google\.com/rss/articles/[^\s\\]+", url)
+                or not discovery_event(title)):
+            continue
+        pending.setdefault(source(url), dict(
+            id=row["id"], headline=title, published=row["date"], url=url,
+            name=company.get("name") or search_alias(company), identityTier="named_reference", supplemental=True))
+    for key, row in pending.items():
+        if key not in blocked:
+            yield row
+
+
+def discovery_event(headline):
+    return EVENT_WORDS.search(headline) or re.search(
+        r"\b(?:acquire|acquired|takeover|call option|awarded|cooperation|underwriting|facility|supplies|supplied)\b",
+        headline, re.I)
+
+
 def discover(graph,items):
     entities=validate(graph)
     aliases={}
@@ -108,15 +222,16 @@ def discover(graph,items):
             aliases.setdefault(key,set()).add(e["id"])
     patterns=[(re.compile(r"(?<!\w)"+re.escape(a)+r"(?!\w)"),next(iter(ids))) for a,ids in aliases.items() if len(a)>=4 and len(ids)==1]
     candidates={}
+    cutoff = datetime.now(timezone.utc)
     for s in items:
-        if not isinstance(s,dict) or s.get("duplicateOf") or not safe_url(s.get("url")) or not s.get("id") or not isinstance(s.get("published"),str):
+        if not reviewable(s) or not safe_url(s.get("url")) or not s.get("id") or not isinstance(s.get("published"),str):
             continue
         try:
             stamp=datetime.fromisoformat(s["published"].replace("Z","+00:00"))
-            if stamp.tzinfo is None:continue
+            if stamp.tzinfo is None or stamp > cutoff:continue
         except ValueError:continue
         h=textnorm(s.get("english") or s.get("headline"))
-        if not EVENT_WORDS.search(h):continue
+        if not discovery_event(h):continue
         matched=sorted({eid for p,eid in patterns if p.search(h)})
         # Also queue issuer-linked event disclosures for counterparty discovery.
         # An unknown counterparty is not silently added to the graph.
@@ -996,7 +1111,8 @@ def holding_review_report(companies, notices, funds, evidence, as_of, *, listing
 def run(root=ROOT):
     graph=json.loads((root/REL).read_text(encoding="utf8"))
     items=list(archived_items(root))
-    candidates=discover(graph,items)
+    extra = list(supplemental_items(root, items, datetime.now(timezone.utc)))
+    candidates=discover(graph,items + extra)
     # A reviewed disclosure can establish a related, narrower fact than the
     # headline. Link the fact, but do not mark the headline as verified.
     reviewed={}
@@ -1009,6 +1125,7 @@ def run(root=ROOT):
             row["status"]="related_evidence_recorded"
             row["relatedRelationshipIds"]=sorted(linked)
     out={"schemaVersion":1,"generated":datetime.now(timezone.utc).isoformat(),"newsRecordsScanned":len(items),"notice":"Metadata-only leads, not evidence-backed relationships. Source review required; no headlines or article text copied.","candidates":candidates,"relatedEvidenceLeadCount":sum(r["status"]=="related_evidence_recorded" for r in candidates)}
+    out["supplementalRecordsScanned"] = len(extra)
     p=root/OUT;tmp=p.with_suffix(".tmp");tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf8");tmp.replace(p)
     print(json.dumps({"newsRecordsScanned":len(items),"verifiedSeedRelationships":len(graph["relationships"]),"reviewCandidates":len(candidates)}))
     return out

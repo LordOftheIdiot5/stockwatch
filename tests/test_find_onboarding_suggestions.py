@@ -44,6 +44,49 @@ def lei(lei_id, name, country, reg=None, isins=()):
             "legalAddress": {"country": country}, "registeredAs": reg}}}, "isins": list(isins)}
 
 
+class SupplementalDiscovery(unittest.TestCase):
+    def test_exchange_brand_is_review_only_and_cannot_duplicate_existing(self):
+        idx = dict(IDX, issuer_names={"REF:XOSL:NKR": {"NEKKAR"}})
+        notice = dict(item("Nekkar ASA: Nekkar exercises FiiZK call option", "ref:XOSL:NKR",
+                           "Nekkar", "https://newsweb.oslobors.no/message/12345", tier="issuer_verified"),
+                      type="disclosure", sourceFeed="newsweb", match="source_issuer_name",
+                      relevance="strong", supplemental=True)
+        net = FakeNet({})
+        def run(row, index=idx):
+            return f.build([row, row], index, {}, net, 90, 25, today=date(2026, 12, 30))["items"]
+        lead, = run(notice)
+        self.assertEqual((lead["key"], lead["resolution"]["status"], lead["articles"]), ("FIIZK", "needs_human", 1))
+        self.assertFalse(run(notice, dict(idx, keys={"FIIZK"})))
+        for change in (dict(sourceIssuer="WRONG"), dict(restricted=True), dict(identityTier="named_reference"),
+                       dict(url="https://example.org/12345"), dict(published="2027-01-01"), dict(name="Other")):
+            self.assertFalse(run(dict(notice, **change)))
+        self.assertFalse(net.calls)
+
+    def test_recovery_search_respects_cooldown_and_keeps_the_queue(self):
+        from datetime import datetime, timezone, timedelta
+        from urllib.error import HTTPError
+        from unlisted_news_n41 import collect
+        now = datetime(2026, 12, 30, tzinfo=timezone.utc)
+        companies = [{"id": "a", "aliases": ["FiiZK"]},
+                     {"id": "b", "aliases": ["BYD Energy Storage Co.,"], "onboarding": "entity:CN:1"}]
+        calls = []
+        def fetch(name, **options):
+            calls.append(name)
+            if name == "FiiZK":
+                raise HTTPError("https://news.google.com", 429, "busy", {"Retry-After": "1800"}, None)
+            return [dict(title="BYD Energy Storage signs agreement", url="https://news.google.com/rss/articles/a",
+                         publisher="Example", published="Wed, 30 Dec 2026 00:00:00 GMT")]
+        registry = {"companies": companies}
+        first = collect(registry, {}, fetch, now)
+        paused = collect(registry, first, fetch, now + timedelta(minutes=20))
+        self.assertEqual(paused["rotation"], ["b", "a"])
+        self.assertEqual(paused["coverage"]["b"]["freshNamedReferences"], 0)
+        self.assertEqual(calls, ["FiiZK"])
+        next_run = collect(registry, paused, fetch, now + timedelta(minutes=31), plan={"seen": [], "share": 1})
+        self.assertEqual(calls, ["FiiZK", "BYD Energy Storage"])
+        self.assertEqual(next_run["coverage"]["b"]["freshNamedReferences"], 1)
+
+
 class IssuerBrands(unittest.TestCase):
     def setUp(self):
         self.idx = dict(IDX, keys=IDX["keys"] | {"NEKKAR"}, firsts=IDX["firsts"] | {"NEKKAR"},

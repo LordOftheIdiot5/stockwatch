@@ -20,6 +20,16 @@ LIMIT = 15
 DAYS = 30
 
 
+def search_alias(company):
+    """Drop trailing company-form punctuation left by onboarding, never the distinctive name."""
+    import re
+    alias = company["aliases"][0]
+    if not company.get("onboarding"):
+        return alias
+    clean = re.sub(r"(?:\s+Co\.)?,$", "", alias, flags=re.I).strip()
+    return clean if len(clean) >= 5 and len(clean.split()) >= 2 else alias
+
+
 def candidate(company, raw, now):
     title = raw.get("title")
     url = raw.get("url")
@@ -28,7 +38,7 @@ def candidate(company, raw, now):
         return None
     if raw.get("junk") or len(title)>500 or len(url)>4096 or len(publisher)>150:
         return None
-    if not any(has_phrase(title, alias) for alias in company["aliases"]):
+    if not any(has_phrase(title, alias) for alias in [*company["aliases"], search_alias(company)]):
         return None
     try:
         u = urlsplit(url)
@@ -94,7 +104,7 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
             state, error = "provider_skipped_after_error", unavailable
         elif yield_turn or attempted >= limit:
             state = "queued"
-        elif plan and (key := rss_key(company["aliases"][0], "en")) in plan["seen"]:
+        elif plan and (key := rss_key(search_alias(company), "en")) in plan["seen"]:
             if key not in reserved:
                 plan["collision"] = "unlisted"
             state = "queued"
@@ -105,7 +115,7 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
             submitted.append(ident)
             attempted += 1
             try:
-                raw = fetch(company["aliases"][0], count=LIMIT, locale="en")
+                raw = fetch(search_alias(company), count=LIMIT, locale="en")
                 if not isinstance(raw, list) or not all(isinstance(item, dict) for item in raw):
                     raise ValueError("Invalid results")
                 rows = [x for item in raw[:LIMIT] if (x:=candidate(company,item,now))]
