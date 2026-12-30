@@ -68,6 +68,25 @@ else (async()=>{
    return route.fulfill({status:404,body:""});
  });
  const visit=async url=>page.goto(origin+url,{waitUntil:"networkidle"});
+ for(const width of [320,390,1440]){
+   await page.setViewportSize({width,height:840});
+   for(const id of ["unlisted:china-merchants-heavy-industry-jiangsu","NVDA"]){
+     const company=dir.companies.find(c=>c.id===id);
+     await visit("company-preview.html?id="+encodeURIComponent(id));
+     const news=page.locator(".cp-news .sw2-head .sw2-more");
+     await news.waitFor();
+     assert.equal(await news.textContent(),"All news for "+company.name+" →");
+     const href=id.startsWith("unlisted:")?"unlisted-v2.html?company="+id.slice(9):"news-preview.html?company="+id;
+     assert.equal(await news.getAttribute("href"),href);
+     await news.focus();
+     assert.ok(await news.evaluate(a=>{
+       const box=a.getBoundingClientRect();
+       return document.activeElement===a && box.width>0 && box.left>=0 && box.right<=innerWidth+1
+         && a.scrollWidth<=a.clientWidth+1 && a.scrollHeight<=a.clientHeight+1
+         && document.documentElement.scrollWidth<=innerWidth+1;
+     }),id+" news link at "+width);
+   }
+ }
  for(const width of [320,1440]){
    await page.setViewportSize({width,height:840});
    await visit("company-preview.html?id=NVDA");

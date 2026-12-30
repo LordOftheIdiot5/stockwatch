@@ -712,10 +712,23 @@ test('only two verified, matched share-capital receipts can produce a change on 
     {nodes:graph(links).nodes,edges:graph(links).edges})),/cp-position-history/);
 });
 
-test('graph, loader and renderer share the data24 version and old graphs cannot claim full coverage',()=>{
+test('graph, loader and renderer use one explicit cache version',()=>{
   const asset=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-  assert.match(asset('company-preview.html'),/company-network-v84\.js\?v=data24".*sw2\/company-v2\.js\?v=data24"/s);
-  assert.match(asset('sw2/company-v2.js'),/company-intelligence\.js\?v=data24"/);
+  const html=asset('company-preview.html'),loader=asset('sw2/company-v2.js');
+  function shared(page,js){
+    const tags=page.match(/<script\b[^>]*\bsrc="(?:company-network-v84|sw2\/company-v2)\.js[^"]*"[^>]*>/g)||[];
+    const graph=tags[0]?.match(/src="company-network-v84\.js\?v=(data\d+)"/)?.[1];
+    const entry=tags[1]?.match(/src="sw2\/company-v2\.js\?v=(data\d+)"/)?.[1];
+    const renderer=js.match(/from "\.\/company-intelligence\.js\?v=(data\d+)"/)?.[1];
+    return tags.length===2 && !!graph && graph===entry && graph===renderer;
+  }
+  assert.ok(shared(html,loader));
+  assert.equal(shared(html.replace(/company-network-v84\.js\?v=data\d+/,'company-network-v84.js'),loader),false);
+  assert.equal(shared(html.replace(/company-v2\.js\?v=data\d+/,'company-v2.js?v=data000'),loader),false);
+  assert.equal(shared(html,loader.replace(/company-intelligence\.js\?v=data\d+/,'company-intelligence.js?v=data000')),false);
+});
+
+test('old graphs cannot claim full coverage',()=>{
   const {nodes,edges}=graph(links),stale={nodes,edges};
   assert.equal(maps.ownershipSourcesReady(inputs,stale,companies),false);
   const network=maps.connectionIndex(companies,inputs,stale);
