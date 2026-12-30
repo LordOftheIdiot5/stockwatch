@@ -40,4 +40,87 @@ class Test(unittest.TestCase):
  def test_bad_source(self):
     x=fact("Revenues",100);x["sourceUrl"]="https://example.com"
     with self.assertRaises(ValueError):run([x])
+
+
+class AnnualBalanceReviewTests(unittest.TestCase):
+    def setUp(self):
+        from financial_history import review_annual_balance
+        self.review = review_annual_balance
+        self.identity = dict(listingId="ref:XOSL:TEST", isin="NO0010063308", mic="XOSL",
+                             lei="549300IM1QSBY4SLPM26", scope="consolidated", sha256="a"*64)
+        self.doc = dict(self.identity, verified=True, url="https://issuer.invalid/report.pdf",
+                        kind="annual_report", published="2026-03-01", observed="2026-12-30",
+                        currency="NOK", periodStart="2025-01-01", periodEnd="2025-12-31")
+        self.rows = [dict(self.identity, metric=metric, amount=amount, unit="NOK", scale=0,
+                          start="2025-01-01" if metric == "netIncome" else None,
+                          end="2025-12-31", locator="page 60, "+metric, decimals=-3)
+                     for metric, amount in zip(("assets", "equity", "liabilities", "netIncome"),
+                                               ("100000", "40000", "60000", "0"))]
+
+    def assess(self, rows=None, **doc):
+        return self.review(as_of="2026-12-30", document=dict(self.doc, **doc),
+                           facts=self.rows if rows is None else rows)
+
+    def test_five_nonzero_differences_are_held_without_plugging(self):
+        for asset, precision, expected, difference in [
+                ("101000", -3, "possible_rounding", "1000"),
+                ("99000", -3, "possible_rounding", "-1000"),
+                ("102000", -3, "unresolved", "2000"),
+                ("99000", "INF", "unresolved", "-1000"),
+                ("100000.01", 2, "possible_rounding", "0.01")]:
+            with self.subTest(asset=asset, precision=precision):
+                rows = [dict(r, decimals=precision) for r in self.rows]
+                rows[0]["amount"] = asset
+                out = self.assess(rows)
+                self.assertEqual((out["balanceStatus"], out["difference"]), (expected, difference))
+                self.assertEqual(out["holds"], [expected])
+                self.assertEqual(out["metrics"]["assets"], asset)
+                self.assertEqual(out["observations"], rows)
+
+    def test_exact_and_zero_with_explicit_precision(self):
+        out = self.assess()
+        self.assertEqual(out["balanceStatus"], "exact")
+        self.assertEqual(out["roundingBound"], "1500")
+        self.assertEqual(out["metrics"]["netIncome"], "0")
+        self.assertTrue(out["reviewRequired"])
+        self.assertFalse(out["publicPublication"])
+        self.assertEqual(out["holds"], [])
+        self.assertEqual(out["document"], self.doc)
+        rows = [dict(r, decimals="INF") for r in self.rows]
+        rows[0]["amount"] = "999999999999999999.000000000001"
+        rows[1]["amount"] = "999999999999939999"
+        self.assertEqual(self.assess(rows)["difference"], "0.000000000001")
+
+    def test_partial_conflict_and_parent_are_distinct(self):
+        self.assertEqual(self.assess([])["holds"], ["incomplete"])
+        self.assertEqual(self.assess(self.rows[:2])["balanceStatus"], "unavailable")
+        parent = dict(self.rows[3], metric="parentNetIncome")
+        self.assertEqual(self.assess(self.rows[:3]+[parent])["missing"], ["netIncome"])
+        self.assertEqual(self.assess([dict(r, scope="parent_only") for r in self.rows],
+                                     scope="parent_only")["holds"], ["parent_only"])
+        for change in (dict(amount="41000"), dict(decimals=0)):
+            out = self.assess(self.rows+[dict(self.rows[1], **change)])
+            self.assertEqual(out["conflicts"], ["equity"])
+            self.assertNotIn("equity", out["metrics"])
+            self.assertIsNone(out["difference"])
+            self.assertEqual(len(out["observations"]), 5)
+        self.assertEqual(self.assess(self.rows+[self.rows[1]])["balanceStatus"], "exact")
+
+    def test_refuse_mixed_facts_unproved_precision_and_identity(self):
+        for field, value in [("scope", "parent_only"), ("isin", "NO0010263023"), ("mic", "XSTO"),
+                             ("listingId", "OTHER"), ("sha256", "b"*64), ("lei", "other"),
+                             ("unit", "EUR"), ("scale", 3), ("scale", False), ("locator", ""),
+                             ("amount", 0.0), ("amount", "1e3"), ("amount", "1.05"),
+                             ("decimals", True), ("decimals", None), ("decimals", -12),
+                             ("start", None), ("end", "2025-12-30"), ("held", True)]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.assess(self.rows[:3]+[dict(self.rows[3], **{field:value})])
+        for field, value in [("verified", False), ("revoked", True), ("kind", "quarterly"),
+                             ("scope", "unknown"), ("published", "2025-01-01"), ("observed", "2027-01-01"),
+                             ("periodStart", "2025-10-01"), ("url", "https://name@issuer.invalid/"),
+                             ("sha256", "broken")]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.assess([], **{field:value})
+
+
 if __name__=="__main__":unittest.main()
