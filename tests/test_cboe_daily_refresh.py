@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import sys
 import unittest
 from datetime import datetime, timezone
@@ -41,13 +43,25 @@ class DatedRefresh(unittest.TestCase):
     def test_whitelist_and_outage(self):
         legacy = {KEY:LID, ('legacy','EUR'):'original'}
         with patch.object(c,'dated_dxe',return_value={REF:1}) as dxe, patch.object(c,'oslo_reference',return_value=[ROW]) as oslo:
-            refresh = lambda: c.refresh_targets(KNOWN,legacy,[],[],URL,NOW)
-            self.assertEqual(refresh(),legacy)
+            # Exercise real GitHub annotations without sending mock outages to the runner.
+            def check_refresh(expected, count, *warnings):
+                log = StringIO()
+                with redirect_stdout(log):
+                    result = c.refresh_targets(KNOWN, legacy, [], [], URL, NOW)
+                self.assertEqual(result, expected)
+                self.assertEqual(log.getvalue().splitlines(), [
+                    *('::warning::' + warning for warning in warnings),
+                    f'CBOE_DXE_CHECK 2026-12-15 {count} of 29',
+                ])
+
+            missing = 'Some approved CEUX identities could not be verified for this date'
+            retained = {('legacy', 'EUR'): 'original'}
+            check_refresh(legacy, 1, missing)
             dxe.assert_called_once_with(NOW.date()-c.timedelta(days=1))
             oslo.side_effect = ValueError()
-            self.assertEqual(refresh(),{('legacy','EUR'):'original'})
+            check_refresh(retained, 0, 'Oslo receipt unavailable, retaining dated closes ValueError', missing)
             dxe.side_effect = OSError()
-            self.assertEqual(refresh(),{('legacy','EUR'):'original'})
+            check_refresh(retained, 0, 'Daily DXE validation unavailable, retaining dated closes OSError', missing)
             with self.assertRaises(ValueError):
                 c.refresh_targets(KNOWN,legacy,[],[],URL.replace('1215','1216'),NOW)
 
