@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T09:06:21+00:00",
+  "generated": "2026-12-30T10:07:17+00:00",
   "comparisonDate": "2026-12-29",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -19,7 +19,7 @@
     "listings": 500,
     "datedPrice": 152,
     "missingPrice": 348,
-    "targetDatedPrice": 4,
+    "targetDatedPrice": 3,
     "olderDatedPrice": 1,
     "monitored": 139,
     "monitoredComparableHeuristic": 136,
@@ -110,7 +110,7 @@
       "target": 16,
       "registry": 37,
       "datedPrice": 44,
-      "targetDatedPrice": 1,
+      "targetDatedPrice": 0,
       "olderDatedPrice": 0,
       "missingPrice": 53,
       "pairOnly": 0,
@@ -371,7 +371,7 @@
   "notice": "A dated price is not proof of an exchange-certified daily close or rights to archive/re-distribute quotes. A/B pair references are not full historical series. Counts here do not alter the existing heatmap, fast price scanner, prices or charts.",
   "directory": {
     "generation": 52,
-    "scannedAt": "2026-12-30T09:06:21+00:00",
+    "scannedAt": "2026-12-30T10:07:17+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 39,
@@ -385,7 +385,7 @@
     "dated": 548,
     "missing": 12,
     "retained": 44,
-    "intradaySelected": 153,
+    "intradaySelected": 154,
     "scanMissing": 5,
     "scanSelected": 173,
     "scanRetained": 1,
@@ -405,8 +405,8 @@
       "EODHD": 13
     },
     "dates": {
-      "2026-12-30": 168,
-      "2026-12-29": 344,
+      "2026-12-30": 169,
+      "2026-12-29": 343,
       "2026-11-19": 1,
       "2026-12-23": 4,
       "2026-12-28": 30,
@@ -414,8 +414,8 @@
     },
     "sourceDates": {
       "Scan": {
-        "2026-12-30": 160,
-        "2026-12-29": 12,
+        "2026-12-30": 161,
+        "2026-12-29": 11,
         "2026-11-19": 1
       },
       "TMX Money": {
