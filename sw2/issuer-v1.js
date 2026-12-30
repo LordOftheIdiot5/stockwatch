@@ -39,6 +39,31 @@ function annualSource(kind,doc,r){
   return true;
 }
 
+// Only the v1 ESEF projection guarantees one period and currency and agreement
+// across filing versions. New unit, scope or conflict metadata needs review.
+function annualRatios(doc,row){
+  const known=(obj,keys)=>Object.keys(obj).every(key=>keys.includes(key));
+  if(doc.source!=="https://filings.xbrl.org/"||
+     !known(doc,["schemaVersion","dataset","asOf","generated","source","sourceTerms","notice","companies","coverage"])||
+     !known(row,["listingIds","issuerLei","periodStart","periodEnd","currency","metrics","filings","consolidationVerified","identityMatch"])||
+     !row.filings.every(f=>known(f,["url","published","available"]))||
+     !["EUR","DKK","SEK","NOK","USD","CAD"].includes(row.currency))return [];
+  const m=row.metrics, ratios=[];
+  if(!known(m,["assets","cash","equity","parentEquity","liabilities","operatingCashFlow","ppePurchases",
+      "netIncome","parentNetIncome","operatingIncome","revenue","revenueFromContracts","insuranceRevenue"]))return [];
+  function add(label,numerator,denominator){
+    if(numerator===undefined||!(Number(denominator)>0))return;
+    const percent=Number(numerator)/Number(denominator)*100;
+    if(Number.isFinite(percent))ratios.push({label,percent});
+  }
+  add("Total equity / assets",m.equity,m.assets);
+  add("Cash / assets",m.cash,m.assets);
+  // Neither contract nor insurance revenue is a substitute for total revenue.
+  if(m.revenueFromContracts===undefined&&m.insuranceRevenue===undefined)
+    add("Operating profit / revenue",m.operatingIncome,m.revenue);
+  return ratios;
+}
+
 // Count all claims before validation so a conflicting record cannot be silently overwritten.
 export function annualReports(d){
   const directory=companyIndex(d), out=new Map();
@@ -61,7 +86,8 @@ export function annualReports(d){
   }
   for(const {kind,doc,row,identity,issuer} of records){
     if(claims.get(issuer)!==1||identities.get(identity)!==1||!annualSource(kind,doc,row))continue;
-    for(const id of row.listingIds)out.set(id,{...row,kind});
+    const ratios=kind==="esef"?annualRatios(doc,row):[];
+    for(const id of row.listingIds)out.set(id,{...row,kind,ratios});
   }
   return out;
 }

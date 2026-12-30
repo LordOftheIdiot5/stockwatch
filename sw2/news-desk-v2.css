@@ -36,3 +36,8 @@
  .nd-actions input,.nd-actions select{width:100%}
  .nd-story>div:first-child{display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap}
 }
+
+.nd-market{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;
+  border-inline-start:2px solid var(--nk-accent);padding-inline-start:10px;
+  font:500 13px/1.55 var(--nk-body-font);color:var(--nk-body);overflow-wrap:anywhere}
+.nd-market a{font-weight:600;text-decoration:underline;text-underline-offset:3px}

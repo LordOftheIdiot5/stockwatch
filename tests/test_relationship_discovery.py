@@ -668,6 +668,69 @@ class DatedHoldingTests(unittest.TestCase):
         self.assertFalse(self.check(fi,dict(fi,published="2025-05-03"),funds=[fund]))
         self.assertEqual(len(self.check(fi,fi,funds=[fund])),1)
 
+    def report(self, *rows, funds=(), notices=None):
+        other = dict(id="Z", kind="unlisted", listingIds=[])
+        return d.holding_review_report([self.company, other], [self.notice] if notices is None else notices,
+                                       funds, rows, "2025-06-30")
+
+    def test_private_fund_receipt_and_empty_issuer(self):
+        fund = dict(period="2025-03-31", isin=self.company["isin"], fundId="12", managerId="345", fundName="Example")
+        claim = {k:v for k,v in self.claim.items() if k not in ("sourceUrl","percent","denominator")}
+        claim.update(source="FI", role="fund", holderId="12", managerId="345", published="2025-05-02",
+                     observedOn=fund["period"], basis="reported_position")
+        report = self.report(claim, claim, funds=[fund])
+        record, = report["records"]
+        self.assertEqual((record["holderId"], record["managerId"], record["source"]), ("12","345","FI"))
+        self.assertNotIn("percent", record)
+        self.assertEqual(report["issuers"]["Z"]["gaps"], ["no_leads"])
+        self.assertNotIn("managerId", self.check(claim,funds=[fund])[0])
+        for bad in (dict(claim,managerId="777"),dict(claim,rights="revoked"),dict(claim,published="2025-06-01")):
+            for rows in ((bad,claim),(claim,bad)):
+                self.assertFalse(self.report(*rows,funds=[fund])["records"])
+        self.assertFalse(self.report(claim,funds=[dict(fund,revoked=True)])["records"])
+        self.assertFalse(self.report(claim,funds=[dict(fund,rights="denied")])["records"])
+        stale = dict(claim,observedOn="2024-09-30")
+        report = self.report(stale,funds=[dict(fund,period=stale["observedOn"])])
+        self.assertFalse(report["records"])
+        self.assertIn("stale_position",report["issuers"]["A"]["gaps"])
+
+    def test_private_conflict_reasons_and_no_leak(self):
+        for delta,reason in ((dict(role="nominee"),"role_conflict"),(dict(percent=14),"amount_conflict"),
+                             (dict(revoked=True),"review_or_rights"),(dict(rights="denied"),"review_or_rights")):
+            rows = [self.claim,dict(self.claim,**delta)]
+            value = self.report(*rows)
+            self.assertEqual(value,self.report(*reversed(rows)))
+            self.assertEqual(value["records"],[])
+            self.assertIn(reason,value["issuers"]["A"]["gaps"])
+            self.assertNotIn("h:8",str(value))
+        self.assertEqual(self.report(dict(self.claim,issuerId="foreign"),None)["unassigned"],2)
+
+    def test_partial_review_counts_distinct_sources_and_respects_denials(self):
+        other = dict(self.notice, url="https://example.org/2")
+        mention = dict(self.notice, url="https://example.org/3",identityTier="named_reference",match="headline_search")
+        votes = dict(self.claim,basis="voting_rights",denominator="class_voting_rights",percent=0)
+        report = self.report(self.claim,votes,notices=[self.notice, other, mention])
+        row = report["issuers"]["A"]
+        self.assertEqual((row["reviewedLeads"],row["outstanding"],row["mentions"]),(1,1,1))
+        self.assertEqual(row["gaps"],["mention_only","no_reviewed_extract"])
+        self.assertFalse(self.report(self.claim,notices=[self.notice,dict(self.notice,rights="revoked")])["records"])
+        revoked = dict(self.notice,revoked=True)
+        for pair in ([revoked,self.notice],[self.notice,revoked]):
+            self.assertFalse(self.report(self.claim,notices=pair)["records"])
+
+    def test_private_disclosure_scope(self):
+        for delta,reason in ((dict(isin="bad"),"security"),(dict(published="2026-01-01"),"date_or_holder"),
+                             (dict(sourceUrl="https://example.org/2"),"notice_or_basis"),
+                             (dict(percent=False),"role_or_amount")):
+            report = self.report(dict(self.claim,**delta))
+            self.assertFalse(report["records"])
+            self.assertIn(reason,report["issuers"]["A"]["gaps"])
+        votes=dict(self.claim,basis="voting_rights",denominator="class_voting_rights",percent=0)
+        r=self.report(self.claim,votes)
+        self.assertEqual(r["issuers"]["A"]["matched"],2)
+        self.assertEqual(r["issuers"]["A"]["gaps"],[])
+        self.assertIn("no_reviewed_extract",self.report()["issuers"]["A"]["gaps"])
+
     def test_cross_document_disagreement(self):
         other = dict(self.notice, url="https://example.org/3", published="2025-04-01T12:30:00Z")
         conflict = dict(self.claim, sourceUrl=other["url"], published="2025-04-01", percent=50)

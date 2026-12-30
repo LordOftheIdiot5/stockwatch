@@ -419,6 +419,65 @@ class DiscoveryTests(unittest.TestCase):
             self.assertIn("listing-identity/discovery/", put.call_args.args[2])
             self.assertEqual(put.call_args.args[3]["publicpublication"], "false")
 
+    def test_pair_review_private_replay(self):
+        import hashlib
+        directory = {"companies":[dict(id=k, kind="listed", listingIds=[k]) for k in ("A","B","C")]}
+        graph = dict(schemaVersion=1,compiledOn="2026-12-15",relationships=[],entities=[
+            dict(id=k.lower(),name=k,aliases=[k],listingId=k) for k in ("A","B","C")])
+        stamp = "2026-12-16T12:00:00Z"
+        def lead(i, pair):
+            url = "https://example.org/doc/" + str(i)
+            identity = "|".join((url,"co_mention",*pair,"None"))
+            return dict(id=hashlib.sha256(identity.encode()).hexdigest(),newsId=str(i),entityIds=pair,
+                        issuerTicker=None,candidateType="co_mention",published=stamp,sourceUrl=url,
+                        status="review_required",relationshipVerified=False,amount=None)
+        a,b,c=lead(1,["a","b"]),lead(2,["a","b"]),lead(3,["a","c"])
+        review = dict(schemaVersion=1,generated=stamp,candidates=[c,b,a,a])
+        with tempfile.TemporaryDirectory() as temp:
+            data=pathlib.Path(temp)
+            def run(day="2026-12-17"):
+                return archive.pair_snapshot(directory,data,day)
+            with self.assertRaises(FileNotFoundError):
+                run()
+            def write():
+                for name,value in (("company-relationships",graph),("relationship-review",review)):
+                    (data/(name+".json")).write_text(json.dumps(value),encoding="utf8")
+            write()
+            counts,pairs=run()
+            self.assertEqual([x["sourceCount"] for x in pairs["unresolvedPairs"]],[2,1])
+            self.assertEqual(pairs["unresolvedPairs"][0]["issuerIds"],["A","B"])
+            self.assertFalse(pairs["existingPairs"])
+            self.assertNotIn("https:",str(pairs))
+            review["candidates"].reverse()
+            write()
+            self.assertEqual((counts,pairs),run())
+            for day in ("2026-12-15","2026-12-18"):
+                with self.assertRaises(ValueError):
+                    run(day)
+            review["candidates"].append(dict(a,revoked=True))
+            write()
+            self.assertEqual(run()[1]["unresolvedPairs"][0]["sourceCount"],1)
+            directory["companies"][1]["listingIds"] = ["ref:XOSL:B"]
+            graph["entities"][1]["listingId"] = "grid:XOSL:B"
+            write()
+            self.assertEqual(run()[0]["unmatchedPairs"],1)
+            directory["companies"][1]["listingIds"] = ["B"]
+            graph["entities"][1]["listingId"] = "B"
+            graph["entities"].append(dict(graph["entities"][1],id="alias",held=True))
+            write()
+            self.assertEqual(run()[0]["unmatchedPairs"],1)
+            graph["entities"].pop()
+            write()
+            for flag in (dict(denied=True),dict(rights="revoked"),dict(eligible=False)):
+                directory["companies"][1] = dict(id="B",kind="listed",listingIds=["B"],**flag)
+                self.assertEqual(run()[0]["unmatchedPairs"],1)
+            directory["companies"][1] = dict(id="B",kind="listed",listingIds=["B"])
+            directory["companies"].append(dict(id="D",kind="listed",listingIds=["B"]))
+            self.assertEqual(run()[0]["unmatchedPairs"],1)
+            graph["entities"][0]["blocked"]=True
+            write()
+            self.assertFalse(run()[1]["unresolvedPairs"])
+
     def test_complete_replay_and_partial_reporting(self):
         import listing_identity_r2
         directory, _, _ = listing_identity_r2.private_inputs(archive.ROOT)
@@ -445,6 +504,11 @@ class DiscoveryTests(unittest.TestCase):
             self.assertTrue(all(x["reviewRequired"] for x in obj["issuers"].values()))
             self.assertEqual(obj["sources"]["annualHistory"]["status"], "ok")
             self.assertEqual(obj["sources"]["commercial"]["status"], "ok")
+            self.assertEqual(obj["sources"]["pairs"]["status"], "ok")
+            self.assertEqual(set(obj["pairReview"]), {"existingPairs", "unresolvedPairs"})
+            for group, rows in obj["pairReview"].items():
+                self.assertEqual(len(rows), obj["sources"]["pairs"][group])
+                self.assertTrue(all(r["reviewRequired"] and not r["relationshipVerified"] for r in rows))
             self.assertTrue(all(isinstance(x["commercialReview"],list) for x in obj["issuers"].values()))
             self.assertFalse(obj["publicPublication"])
             self.assertEqual(set(obj["issuers"]), {c["id"] for c in directory["companies"]})
@@ -452,7 +516,8 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(archive.payload(obj),archive.payload(save.call_args.args[1]))
             self.assertEqual(archive.discover_private(None,archive.ROOT,dt.date(2026,12,22),fetch), "partial")
             earlier=save.call_args.args[1]["sources"]
-            for key in ("annualHistory","commercial"):
+            self.assertNotIn("pairReview",save.call_args.args[1])
+            for key in ("annualHistory","commercial","pairs"):
                 self.assertEqual(earlier[key], {"status":"unavailable"})
             save.side_effect=ValueError("not verified")
             with self.assertRaisesRegex(ValueError,"not verified"):

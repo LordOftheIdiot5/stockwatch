@@ -42,6 +42,56 @@ class TestDailyPriceCoverageV105(unittest.TestCase):
             self.assertEqual(a["sources"]["Share class"], 8)
             self.assertEqual((a["missingInScannerAfterFallback"], a["missingOutsideScanner"]), (3, 9))
 
+    def test_directory_recovery_uses_exact_listing_gaps_not_baseline_or_sibling_prices(self):
+        import daily_price_coverage_v105 as audit
+        score, queue = build(self.coverage, self.signals, self.health, self.rights,
+                             grid=read("data/grid-listing-expansion-v1.json"))
+        legacy = copy.deepcopy(queue)
+        audit.attach_directory(score, queue)
+        rec = queue.pop("directoryRecovery")
+        self.assertEqual(queue, legacy)
+        a = score["directory"]
+        self.assertEqual(rec["status"], "reconciled")
+        for key in ("generation", "scannedAt", "dated", "listings"):
+            self.assertEqual(rec[key], a[key])
+        self.assertNotIn("recovery", a)
+        gaps = rec["missing"] + rec["excluded"]
+        self.assertEqual(len(gaps), a["missing"])
+        self.assertEqual(len(rec["retained"]), a["retained"])
+        self.assertEqual(len(rec["scannerFallbacks"]), a["filledElsewhere"])
+        self.assertEqual(sum(r["scanned"] for r in gaps), a["missingInScannerAfterFallback"])
+        history = rec["history"]
+        self.assertEqual(len(history["connected"]), score["summary"]["licensedHistory"])
+        self.assertEqual(len(history["unknown"]), a["listings"]-a["baseline"])
+        if a["scannedAt"] == "2026-12-29T23:59:44+00:00":
+            self.assertEqual((legacy["unpricedQueue"], len(rec["missing"]), len(rec["excluded"])), (348,11,1))
+            retired, = rec["excluded"]
+            self.assertEqual((retired["id"],retired["reason"]), ("registry:XOSL:BBG000QBN055","delisted"))
+            sibling, = [r for r in gaps if r["otherClassPriced"]]
+            self.assertEqual(sibling["id"], "registry:XSTO:BBG000BC0YZ7")
+            self.assertEqual(sibling["next"], "verify_listing_identity")
+            self.assertEqual({r["mic"] for r in gaps if r.get("next")=="review_venue_source"},
+                             {"NOTC","XWAR","XNGM","XIST"})
+            self.assertIn("ELT.XWAR", history["unknown"])
+            self.assertEqual(len(history["missing"]), 500)
+
+    def test_recovery_rejects_mixed_claims_and_clears_stale_result(self):
+        import daily_price_coverage_v105 as audit
+        from unittest.mock import patch
+        score, queue = build(self.coverage, self.signals, self.health, self.rights,
+                             grid=read("data/grid-listing-expansion-v1.json"))
+        for change in ("d.listing.records[1].id=d.listing.records[0].id",
+                       "d.issuersV1.companies.find(r=>r.kind==='listed').mic='XZZZ'",
+                       "d.issuersV1.companies.find(r=>r.kind==='listed').listingIds.pop()"):
+            altered = audit._DIRECTORY_JS.replace("const a = priceScope(d);",change+"; const a = priceScope(d);")
+            with self.subTest(change=change), patch.object(audit,"_DIRECTORY_JS",altered):
+                with self.assertRaises(ValueError):
+                    audit.directory_audit(score,queue)
+        queue.update(generated="2020-01-01T00:00:00Z",directoryRecovery={"missing":[]})
+        audit.attach_directory(score,queue)
+        self.assertEqual(queue["directoryRecovery"],{"status":"unavailable"})
+        self.assertEqual(score["directory"]["status"], "unavailable")
+
     def test_mixed_nordic_dates_keep_selected_observation_day(self):
         import daily_price_coverage_v105 as audit
         from unittest.mock import patch

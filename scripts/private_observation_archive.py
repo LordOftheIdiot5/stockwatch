@@ -402,6 +402,86 @@ def _indexed_notices(folder, as_of):
                                      archiveSha256=digest.hexdigest())
 
 
+def pair_snapshot(directory, data, as_of):
+    """Undirected review pointers only. Co-mentions never create map edges."""
+    from collections import Counter, defaultdict
+    from datetime import date
+    from company_history import _excluded
+    from relationship_discovery import private_pair_review
+
+    graph = json.loads((data / "company-relationships.json").read_bytes())
+    review = json.loads((data / "relationship-review.json").read_bytes())
+    generated = _evidence_time(review["generated"])
+    # Daily discovery can straddle midnight. Never reuse older queues as fresh.
+    if not 0 <= (date.fromisoformat(as_of) - generated.date()).days <= 1:
+        raise ValueError("Outdated relationship review")
+    groups = private_pair_review(graph, review, generated.isoformat())
+
+    def blocked(row):
+        return (_excluded(row) or "rights" in row or
+                any(row.get(k, False) is not False for k in ("denied","withheld","ambiguous","held","revoked")) or
+                any(row.get(k, True) is not True for k in ("eligible","permitted","allowed")))
+
+    if blocked(directory) or blocked(review) or blocked(graph):
+        raise ValueError("Unavailable pair inputs")
+
+    def aliases(key):
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError("Invalid company identifier")
+        yield key
+        if re.fullmatch(r"(?:grid|ref|listing):[A-Z0-9]{4}:[^:]+", key):
+            yield key.split(":", 1)[1]
+
+    routes = defaultdict(set)
+    companies = {}
+    for company in directory["companies"]:
+        issuer = company["id"]
+        if issuer in companies:
+            raise ValueError("Duplicate directory issuer")
+        companies[issuer] = company
+        for key in [issuer, *company.get("listingIds", []), *company.get("members", [])]:
+            for alias in aliases(key):
+                routes[alias].add(issuer)
+
+    def resolve(node):
+        keys = [node[k] for k in ("listingId", "memberId", "profileId") if node.get(k) is not None]
+        if not keys:
+            return None
+        hits = [routes.get(alias, set()) for key in keys for alias in aliases(key)]
+        if any(len(h) != 1 for h in hits) or len(set.union(*hits)) != 1:
+            return None
+        issuer = next(iter(hits[0]))
+        row = companies[issuer]
+        if (blocked(row) or
+                node.get("memberId") and node["memberId"] not in row.get("members", []) or
+                any(k in node and node[k] != row.get(k) for k in ("isin","mic"))):
+            return None
+        return issuer
+
+    resolved = {node["id"]: resolve(node) for node in graph["entities"]}
+    # A second graph node for the same issuer can disguise a known pair
+    # as a new one. Count held aliases too, before withholding them.
+    counts = Counter(resolved.values())
+    for node in graph["entities"]:
+        key = node["id"]
+        if blocked(node) or counts[resolved[key]] != 1:
+            resolved[key] = None
+    pointers = {}
+    receipt = dict(status="ok", generated=generated.isoformat(), compiledOn=graph["compiledOn"],
+                   unmatchedPairs=0)
+    for group, pairs in groups.items():
+        matched = []
+        for pair in pairs:
+            refs = [resolved[k] for k in pair["entityIds"]]
+            if None in refs or len(set(refs)) != 2:
+                receipt["unmatchedPairs"] += 1
+                continue
+            matched.append(dict(pair, issuerIds=refs, reviewRequired=True, relationshipVerified=False))
+        pointers[group] = sorted(matched, key=lambda r: (-r["sourceCount"], r["entityIds"]))
+        receipt[group] = len(matched)
+    return receipt, pointers
+
+
 def commercial_snapshot(directory, listings, data, as_of):
     from relationship_discovery import commercial_review
 
@@ -632,6 +712,10 @@ def discover_private(client, root, today, fetch=discovery_fetch):
     snapshot = dict(schema=1, asOf=as_of, generation=directory["generation"],
                     payloadHash=directory["payloadHash"], publicPublication=False,
                     sources=sources, issuers=results)
+    try:
+        sources["pairs"], snapshot["pairReview"] = pair_snapshot(directory, data, as_of)
+    except (ValueError, KeyError, TypeError, OSError, AttributeError, OverflowError):
+        sources["pairs"] = {"status":"unavailable"}
     store_discovery(client, snapshot, as_of)
     complete = all(x["status"]=="ok" for x in sources.values())
     return "verified" if complete else "partial"

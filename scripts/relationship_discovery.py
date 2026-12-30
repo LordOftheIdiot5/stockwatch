@@ -386,6 +386,13 @@ def ownership_review(companies, notices, funds, as_of, *, listings=(), reviewed_
         out[key] = []
     symbols, securities = ownership_index(companies, listings, reviewed_classes)
     by_url, rejected = defaultdict(set), set()
+
+    def held(source):
+        if "rights" in source and source["rights"] != "private_review":
+            return True
+        return _excluded(source) or any(source.get(flag, False) is not False
+                                        for flag in ("revoked", "denied", "withheld", "held"))
+
     for row in notices:
         if not isinstance(row, dict):
             continue
@@ -394,7 +401,7 @@ def ownership_review(companies, notices, funds, as_of, *, listings=(), reviewed_
                 or re.search(r"[\s\\\x00-\x1f]", url) or "@" in urlsplit(url).netloc):
             continue
         url = url.split("#")[0]
-        if _excluded(row):
+        if held(row):
             rejected.add(url)
             continue
         if row.get("duplicateOf") or row.get("duplicate") or row.get("routine"):
@@ -445,7 +452,7 @@ def ownership_review(companies, notices, funds, as_of, *, listings=(), reviewed_
         positions[period, fund, isin].append(row)
     for (period, fund, isin), hits in sorted(positions.items()):
         r = hits[0]
-        if (len(hits) != 1 or _excluded(r) or not isinstance(r.get("managerId"), str)
+        if (len(hits) != 1 or held(r) or not isinstance(r.get("managerId"), str)
                 or not re.fullmatch("[0-9]+", r["managerId"])
                 or not isinstance(r.get("fundName"), str) or not r["fundName"].strip()):
             continue
@@ -848,6 +855,13 @@ def register_review(entities, matches, relationships, events, *, as_of):
 
 
 def corroborate_holdings(companies, notices, funds, evidence, as_of, *, listings=(), reviewed_classes=()):
+    """Compatibility projection: a manager must never appear as a holder."""
+    review = holding_review_report(companies, notices, funds, evidence, as_of, listings=listings,
+                                   reviewed_classes=reviewed_classes)
+    return [{k:v for k,v in row.items() if k != "managerId"} for row in review["records"]]
+
+
+def holding_review_report(companies, notices, funds, evidence, as_of, *, listings=(), reviewed_classes=()):
     """Reconcile independently reviewed, normalized extracts with private discovery leads.
 
     The caller supplies the review and rights decisions. A matching notice anchors
@@ -876,11 +890,17 @@ def corroborate_holdings(companies, notices, funds, evidence, as_of, *, listings
     denominators = {"share_capital": "class_outstanding_shares", "voting_rights": "class_voting_rights"}
     roles, amounts, records = defaultdict(set), defaultdict(set), {}
     contested, fund_dates = set(), defaultdict(set)
+    managers = defaultdict(set)
+    gaps = {key:set() for key in leads}
+    unassigned = 0
     for row in evidence:
-        if not isinstance(row, dict):
+        if not isinstance(row, dict) or not isinstance(row.get("issuerId"), str) or row["issuerId"] not in gaps:
+            unassigned += 1
             continue
+        issues = gaps[row["issuerId"]]
         fields = ("issuerId", "listingId", "isin", "holderId", "observedOn", "basis")
         if not all(isinstance(row.get(k), str) for k in fields):
+            issues.add("identity")
             continue
         issuer, lid, isin, holder, on, basis = (row[k] for k in fields)
         identity = issuer, lid, isin, holder, on
@@ -890,39 +910,87 @@ def corroborate_holdings(companies, notices, funds, evidence, as_of, *, listings
                 or row["rights"] != "private_review"
                 or any(not isinstance(row[k], str) for k in row if k not in ("reviewed", "percent"))):
             contested.add(claim)
+            issues.add("review_or_rights")
             continue
         published, role = row["published"], row["role"]
-        if (securities.get(isin) != (issuer, lid) or not day(on) or not day(published)
+        if securities.get(isin) != (issuer, lid):
+            issues.add("security")
+            continue
+        if (not day(on) or not day(published)
                 or not on <= published <= as_of or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9:._-]{0,127}", holder)):
+            issues.add("date_or_holder")
             continue
         result = dict(issuerId=issuer, listingId=lid, isin=isin, holderId=holder, role=role,
                       observedOn=on, published=published, basis=basis, reviewRequired=True)
         if "managerId" in row:
             manager = row["managerId"]
+            managers[claim].add(manager)
+            if (date.fromisoformat(as_of) - date.fromisoformat(on)).days > 200:
+                issues.add("stale_position")
+                continue
             if (row["source"] != "FI" or basis != "reported_position" or role != "fund"
                     or holder == manager or (issuer, lid, isin, on, holder, manager) not in positions):
+                issues.add("fund_or_manager")
+                contested.add(claim)
                 continue
             fund_dates[claim].add(published)
-            result["source"] = "FI"
+            result.update(source="FI", managerId=manager)
         else:
             url = row["sourceUrl"]
             scope = disclosures.get((issuer, lid, url, published))
             if basis not in denominators or scope not in (basis, "votes_and_capital"):
+                issues.add("notice_or_basis")
                 continue
             # Conflicting capacity for the same dated holder must not promote a nominee.
             roles[identity].add(role)
             percent = row["percent"]
             if (role not in ("registered", "nominee") or row["denominator"] != denominators[basis]
                     or type(percent) not in (int, float) or not 0 <= percent <= 100):
+                issues.add("role_or_amount")
+                contested.add(claim)
                 continue
             amounts[claim].add(percent)
             result.update(sourceUrl=url, percent=percent, denominator=row["denominator"])
         key = claim, published, result.get("sourceUrl", "")
         records[key] = result
 
-    return [row for (claim, _, _), row in sorted(records.items())
-            if claim not in contested and len(fund_dates[claim]) <= 1
-            and len(amounts[claim]) <= 1 and (row["role"] == "fund" or len(roles[claim[0]]) == 1)]
+    accepted = []
+    counts = dict.fromkeys(leads, 0)
+    covered = defaultdict(set)
+    for (claim, _, _), row in sorted(records.items()):
+        key = row["issuerId"]
+        conflicts = set()
+        if len(managers[claim]) > 1:
+            conflicts.add("manager_conflict")
+        if len(fund_dates[claim]) > 1:
+            conflicts.add("publication_conflict")
+        if len(amounts[claim]) > 1:
+            conflicts.add("amount_conflict")
+        if row["role"] != "fund" and len(roles[claim[0]]) > 1:
+            conflicts.add("role_conflict")
+        if conflicts or claim in contested:
+            gaps[key].update(conflicts)
+            continue
+        accepted.append(row)
+        counts[key] += 1
+        if row["role"] == "fund":
+            covered[key].add((key, row["listingId"], row["isin"], row["observedOn"],
+                              row["holderId"], row["managerId"]))
+        else:
+            covered[key].add((key, row["listingId"], row["sourceUrl"], row["published"]))
+    summary = {}
+    for key in sorted(leads):
+        mentions = sum(r.get("attribution") == "mention" for r in leads[key])
+        outstanding = len(leads[key]) - mentions - len(covered[key])
+        if not leads[key]:
+            gaps[key].add("no_leads")
+        if mentions:
+            gaps[key].add("mention_only")
+        if outstanding:
+            gaps[key].add("no_reviewed_extract")
+        summary[key] = dict(leads=len(leads[key]), matched=counts[key], reviewedLeads=len(covered[key]),
+                            outstanding=outstanding, mentions=mentions, gaps=sorted(gaps[key]))
+    return dict(asOf=as_of, publicPublication=False, records=accepted, issuers=summary, unassigned=unassigned)
 
 
 def run(root=ROOT):

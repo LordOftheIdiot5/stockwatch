@@ -1,4 +1,4 @@
-import {companyIndex, companyUrl, drawer} from "./common-v2.js";
+import {closePair, validSession, companyIndex, companyUrl, drawer} from "./common-v2.js";
 // Preserve classic research desk behavior with stricter issuer-evidence labels.
 // The original research.js and its classic route remain unchanged.
 const $=id=>document.getElementById(id);
@@ -101,7 +101,7 @@ async function start(){
  const app=$("app"),latest=$("newsGroups")?.closest(".panel"),cloud=$("d1Results")?.closest(".panel");if(latest&&cloud)cloud.before(latest);
  for(const id of ["newsGroups","archivedResults","d1Results"]){const el=$(id);if(el){el.setAttribute("role","region");el.setAttribute("aria-label",id==="newsGroups"?"Filtered news":id==="d1Results"?"Persistent archive query results":"Monthly archive results");}}
 }
-start().catch(()=>{$("nd-status").textContent="News desk sources unavailable; specialist source sections remain separate.";});
+const deskReady = start().catch(()=>{$("nd-status").textContent="News desk sources unavailable; specialist source sections remain separate.";});
 
 // Seven-day public references. Resolve only the source file and zero-based row
 // selected by scripts/company_history.py. The regular news desk is independent.
@@ -196,7 +196,107 @@ async function verifyStory(index, pointer, row) {
   if ((await digest(new TextEncoder().encode(key))).slice(0,32) !== pointer.id) return null;
   const title = listed ? row.headline : row.title;
   if (typeof title !== "string" || !title.trim()) return null;
-  return {id:pointer.id, company, kind, published, title, source:link.href, publisher:row.publisher || link.hostname};
+  const exact = listed && kind === "issuer_disclosure" && eligible(company) && eligible(row) && eligible(pointer) &&
+    row.match === "issuer_code" && row.relevance === "strong" && row.name && exactSource(row,link) &&
+    (!row.listingId || row.listingId === raw) && (!row.companyId || row.companyId === company.id);
+  return {id:pointer.id, company, kind, published, title, source:link.href, publisher:row.publisher || link.hostname,
+    listing:exact ? raw : null, name:row.name, feed:row.sourceFeed, timed:listed && row.published.length > 10};
+}
+
+
+// Only the registered listing carried by the source row can supply a
+// comparison. The issuer's primary share may be a different security.
+function eligible(row) {
+  return allowed(row) && !row.duplicateOf &&
+    ["duplicate","held","rejected","requiresVerification","stale","retained"].every(k => !(k in row) || row[k] === false);
+}
+
+function exactSource(row,link) {
+  if (row.sourceDomain !== link.hostname) return false;
+  if (row.sourceFeed === "newsweb") {
+    return link.hostname === "newsweb.oslobors.no" && /^\/message\/\d+$/.test(link.pathname) &&
+      row.publisher === "Oslo NewsWeb" && row.ticker === row.sourceIssuer + ".OL";
+  }
+  if (row.sourceFeed === "sec_edgar" && link.hostname === "www.sec.gov" && row.publisher === "SEC EDGAR") {
+    const path = link.pathname.match(/^\/Archives\/edgar\/data\/(\d+)\//);
+    return path && /^\d{10}$/.test(row.sourceIssuer) && path[1].padStart(10,"0") === row.sourceIssuer;
+  }
+  return false;
+}
+
+function marketContext(story, signals) {
+  if (story.company.kind === "unlisted") return "Unlisted company · no exchange price";
+  if (!story.listing) return "";
+  const unavailable = "No verified close for this listing and publication date";
+  if (!eligible(signals) || !Array.isArray(signals.companies)) return unavailable;
+  const matches = signals.companies.filter(r => r?.ticker === story.listing);
+  const r = matches[0];
+  if (matches.length !== 1 || !eligible(r) || !eligible(r.previous) || !closePair(r) ||
+      typeof r.changePct !== "number" || ("comparisonEligible" in r && r.comparisonEligible !== true) ||
+      r.name !== story.name || (r.listingId && r.listingId !== story.listing) ||
+      [r,r.previous].some(x => "volume" in x && !(Number.isFinite(x.volume) && x.volume > 0))) return unavailable;
+
+  // The verified filing feeds cover Oslo NewsWeb and US EDGAR. Use the
+  // venue clock, never the reader's timezone or a different day's close.
+  const oslo = r.exchange === "Oslo" && story.listing.endsWith(".OL") && r.currency === "NOK";
+  const us = ["NYSE","NasdaqGS","NasdaqGM","NasdaqCM"].includes(r.exchange) && r.currency === "USD";
+  if (!(oslo || us) || !story.timed || (oslo ? story.feed !== "newsweb" : story.feed !== "sec_edgar")) return unavailable;
+  const clock = new Intl.DateTimeFormat("sv-SE", {timeZone:oslo ? "Europe/Oslo" : "America/New_York",
+    year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  const local = clock.format(story.published);
+  const observed = instant(r.priceObservedAt), scan = instant(signals.generated);
+  if (local.slice(0,10) !== r.date || ![observed,scan].every(Number.isFinite) ||
+      !(r.priceObservedAt.length > 10 && signals.generated.length > 10) ||
+      scan > Date.now() || observed > scan || scan - observed > dayMs ||
+      Date.now() - observed > 2*dayMs || Date.now() - instant(r.date) > 3*dayMs ||
+      instant(r.date) - instant(r.previous.date) > 7*dayMs ||
+      ![1,2,3,4,5].includes(new Date(r.date).getUTCDay())) return unavailable;
+  // Conservative publication cutoff for possible short sessions. Labels give
+  // a comparison window rather than claiming an official exchange timetable.
+  const short = us ? /-(?:07-0[123]|11-(?:2[3-9]|30)|12-24)$/.test(r.date) :
+    /-(?:03|04|12-(?:24|25|26|31))/.test(r.date);
+  const cutoff = short ? "12:00" : oslo ? "16:25" : "16:00";
+  if (local.slice(-5) >= cutoff || story.published > observed)
+    return "Published after the comparison window · earlier move withheld";
+  if (clock.format(observed) < r.date + " " + (oslo ? "16:25" : "16:00")) return unavailable;
+  return r.ticker + " · " + date(r.date) + " close " + pct(r.changePct) + " vs " + date(r.previous.date) +
+    " · published " + local.slice(-5) + " " + (oslo ? "Oslo" : "New York") + " time";
+}
+
+function relationshipLink(story, graph) {
+  if (!story.listing || !eligible(graph) || graph.schemaVersion !== 1 || !Array.isArray(graph.entities) ||
+      !Array.isArray(graph.relationships) || !validSession(graph.compiledOn)) return "";
+  const entities = graph.entities.filter(e => e?.listingId === story.listing);
+  if (entities.length !== 1 || !eligible(entities[0])) return "";
+  const id = entities[0].id;
+  const unique = key => {
+    const rows = graph.entities.filter(e => e?.id === key);
+    return rows.length === 1 && eligible(rows[0]) && /^[a-z0-9-]+$/.test(key);
+  };
+  if (!unique(id) || !entities[0].name || ["profileId", "memberId"].some(k => entities[0][k] && entities[0][k] !== story.listing)) return "";
+  const matches = graph.relationships.filter(r => {
+    if (!r || (r.from !== id && r.to !== id) || r.from === r.to) return false;
+    const {status, ...permissions} = r; // transaction status is distinct from publication clearance
+    return eligible(permissions) && /^(reported_(supplier|contract|investment|financing|order|ownership|partner|role|acquisition|repayment|cooperation|joint_ownership|completed_issuance|signed_facility)|announced_(investment|collaboration|extension)|historical_(reported_order|holding|formation)|signed_(syndicate|pending_close|at_announcement)|completed|completed_at_disclosure|award_announced|project_supply_award|conditional_commitment|alliance_member)$/.test(status) &&
+      ["service_contract","supplies","supply_contract","partnership","acquisition","asset_transfer",
+       "equity_investment","financing","debt_repayment","arrangement"].includes(r.type) &&
+      typeof r.subject === "string" && r.subject.trim() && r.evidenceStatus === "issuer_disclosed" && r.actualCashFlow === false &&
+      unique(r.from === id ? r.to : r.from) && typeof r.id === "string" && /^[-A-Za-z0-9._:]{1,140}$/.test(r.id) &&
+      graph.relationships.filter(e => e?.id === r.id).length === 1 && validLink(r.sourceUrl) && r.sourceLocator &&
+      validSession(r.disclosedOn) && validSession(r.reviewedOn) && r.disclosedOn <= r.reviewedOn &&
+      r.reviewedOn <= graph.compiledOn && instant(r.reviewedOn) <= story.published;
+  }).sort((a,b) => b.disclosedOn.localeCompare(a.disclosedOn));
+  const link = matches[0];
+  if (!link) return "";
+  const params = new URLSearchParams({company:story.listing, disclosure:link.id});
+  return '<a href="intelligence-map/?' + esc(params) + '">Company relationship · disclosed ' + date(link.disclosedOn) + '</a>';
+}
+
+function storyContext(x, graph) {
+  const market = marketContext(x, state.signals), network = relationshipLink(x, graph);
+  if (!market && !network) return "";
+  return '<aside class="nd-market" aria-label="Company context">' +
+    (market ? '<span>' + esc(market) + '</span>' : '') + network + '</aside>';
 }
 
 // This separate link is editorial navigation, never attribution for the headline.
@@ -228,7 +328,7 @@ async function startBrief() {
   ]);
   const stories = new Map(), periods = [...new Set([feed.fromDate.slice(0,7), feed.throughDate.slice(0,7)])];
   const status = $("briefStatus"), query = $("briefQuery"), kind = $("briefKind"), more = $("briefMore");
-  let shown = 4;
+  let shown = 4, graph, graphRequest;
   function draw() {
     const filter = query.value.trim().toLowerCase();
     const rows = [...stories.values()].filter(x => (!kind.value || x.kind === kind.value) &&
@@ -239,7 +339,7 @@ async function startBrief() {
     $("briefResults").innerHTML = rows.slice(0,shown).map(x =>
       `<article class="nd-story" data-kind="${x.kind}"><div><a href="${companyUrl(x.company.id)}">${esc(x.company.name)}</a>` +
       `<small>${esc(date(x.published))} · UTC</small></div><div><h3><a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a></h3>` +
-      `<small>${x.kind === "issuer_disclosure" ? "Issuer disclosure" : "Reported mention"} · ${esc(x.publisher)}</small></div>${sectorContext(context,x.company.sector)}</article>`).join("");
+      `<small>${x.kind === "issuer_disclosure" ? "Issuer disclosure" : "Reported mention"} · ${esc(x.publisher)}</small></div>${storyContext(x,graph)}${sectorContext(context,x.company.sector)}</article>`).join("");
     more.hidden = shown >= rows.length;
   }
   $("briefDates").textContent = feed.fromDate + " to " + feed.throughDate + " UTC";
@@ -273,12 +373,18 @@ async function startBrief() {
             if (!Number.isSafeInteger(p.row) || p.row < 0) { failed = true; continue; }
             const result = await verifyStory(index, p, doc.items[p.row]);
             if (result) {
-              if (!stories.has(result.id)) stories.set(result.id, result);
+              const prior = stories.get(result.id);
+              if (!prior) stories.set(result.id, result);
+              else if (prior.listing !== result.listing || prior.published !== result.published || prior.name !== result.name || prior.title !== result.title) prior.listing = null;
               verified.add(result.id);
             }
             else failed = true;
           }
         } catch { failed = true; }
+      }
+      if ([...stories.values()].some(s => s.listing)) {
+        graphRequest ??= publicData("company-relationships.json").catch(() => null);
+        [graph] = await Promise.all([graphRequest, deskReady]);
       }
       if (failed) failures.add(label);
       else failures.delete(label);

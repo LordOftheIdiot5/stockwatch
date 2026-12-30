@@ -276,6 +276,7 @@ def build(coverage, signals, health, entitlements, *, grid=None):
 _DIRECTORY_JS = """
 import {readFileSync} from 'node:fs';
 import {universe} from './sw2/common-v2.js';
+import sourceQueue from './scripts/price_source_queue.cjs';
 import {priceFiles,priceScope} from './sw2/stockwatch-v2.js';
 const d = Object.fromEntries(Object.entries(priceFiles).map(([k,path]) =>
     [k, JSON.parse(readFileSync(path, 'utf8'))]));
@@ -284,17 +285,53 @@ if (!a || d.context.generated !== a.scannedAt) throw Error('Inconsistent directo
 // A successful retrieval can mix several trade dates. Use the selected
 // observation's date, never the file generation, receipt or batch session.
 const sourceDates = {};
+// Use the same retirement and venue policy as the legacy queue, without
+// treating its missing-price population as the full post-fallback gap.
+const policy=sourceQueue.build(d.listing);
+const excluded=new Map(policy.excludedListings.map(x=>[x.id,x]));
+const gaps=new Set(a.missing.map(x=>x.id));
+const withoutClass=new Set(a.noPricedClass);
+const baseline=new Map(d.listing.records.map(x=>[x.id,x]));
+const inputs=new Map([...d.listing.records,...d.grid.records].map(x=>[x.id,x]));
+const watch=new Map(d.watch.tickers.map(x=>[x.ticker,x]));
+const scan=new Map(d.signals.companies.map(x=>[x.ticker,x]));
+const recovery={missing:[],excluded:[],retained:[],scannerFallbacks:[],
+    history:{connected:[],missing:[],unknown:[]}};
 let intradaySelected = 0;
 for (const row of universe(d)) {
     const quote = row.c || row.ms;
-    if (!quote) continue;
+    const id=row.id, issuer=row.issuer.id, mic=row.mic, scanned=scan.has(id);
+    if(typeof id!=='string'||!id.trim()||typeof issuer!=='string'||!issuer.trim()||
+        typeof mic!=='string'||!/^[A-Z0-9]{4}$/.test(mic))throw Error('Missing listing identity');
+    for(const field of ['mic','isin']){
+        const values=[row,inputs.get(id),watch.get(id),scan.get(id)].map(r=>r?.[field]).filter(Boolean);
+        if(new Set(values).size>1)throw Error('Conflicting listing identity');
+    }
+    const history=baseline.get(id)?.licensedHistory;
+    recovery.history[history===true?'connected':history===false?'missing':'unknown'].push(id);
+    if(excluded.has(id)&&!gaps.has(id))throw Error('Retired listing has a current price');
+    if(gaps.has(id)){
+        const gap={id,issuer,mic,scanned,otherClassPriced:!withoutClass.has(issuer)};
+        if(excluded.has(id)){
+            recovery.excluded.push({...gap,...excluded.get(id)});
+        }else{
+            const group=Object.values(policy.queues).find(q=>q.venues.includes(row.venue))||policy.queues.other;
+            const next=!sourceQueue.validISIN(row.isin)?'verify_listing_identity':
+                group===policy.queues.other?'review_venue_source':'review_mapping_and_rights';
+            recovery.missing.push({...gap,venueStatus:group.status,next});
+        }
+        continue;
+    }
     if (row.c && row.c.sessionComplete === false) intradaySelected++;
     const source = row.c ? 'Scan' : quote.src || 'Other end-of-day';
+    const observation={id,issuer,date:quote.date,source};
+    if(quote.priceStatus==='retained')recovery.retained.push(observation);
+    if(scanned&&!row.c)recovery.scannerFallbacks.push(observation);
     const counts = sourceDates[source] ??= {};
     counts[quote.date] = (counts[quote.date] || 0) + 1;
 }
 console.log(JSON.stringify({
-    generation:a.generation, scannedAt:a.scannedAt, baseline:a.baseline,
+    recovery, generation:a.generation, scannedAt:a.scannedAt, baseline:a.baseline,
     gridAdded:a.gridAdded, onboarded:a.onboarded, scanned:a.scanned,
     companies:a.companies, listed:a.listed, unlisted:a.unlisted,
     pricedCompanies:a.pricedCompanies, noPricedClass:a.noPricedClass.length,
@@ -306,7 +343,7 @@ console.log(JSON.stringify({
 """
 
 
-def directory_audit(score):
+def directory_audit(score, queue=None):
     """Separate display coverage from the reviewed baseline and strict daily quality."""
     try:
         raw = subprocess.run(["node", "--input-type=module", "-e", _DIRECTORY_JS],
@@ -337,6 +374,25 @@ def directory_audit(score):
             or by_day != a["dates"]
             or {s: sum(v.values()) for s, v in a["sourceDates"].items()} != a["sources"]):
         raise ValueError("Unreconciled price directory")
+    if queue is not None and (queue.get("generated") != score["generated"]
+                              or queue.get("totalListings") != a["baseline"]):
+        raise ValueError("Recovery queue belongs to another snapshot")
+    recovery = a.pop("recovery")
+    history = recovery["history"]
+    universe = distinct(history["connected"] + history["missing"] + history["unknown"])
+    gaps = recovery["missing"] + recovery["excluded"]
+    missing = distinct([r["id"] for r in gaps])
+    if (len(universe) != a["listings"] or not missing <= universe or len(missing) != a["missing"]
+            or len(history["connected"]) != score["summary"]["licensedHistory"]
+            or len({r["issuer"] for r in gaps if not r["otherClassPriced"]}) != a["noPricedClass"]
+            or sum(r["scanned"] for r in gaps) != a["scanMissing"] - a["filledElsewhere"]):
+        raise ValueError("Directory recovery populations disagree")
+    for key, count in (("retained", "retained"), ("scannerFallbacks", "filledElsewhere")):
+        rows = recovery[key]
+        if (len(rows) != a[count] or not distinct([r["id"] for r in rows]) <= universe - missing
+                or any(not date_value(r["date"]) or r["date"] > a["scannedAt"][:10]
+                       or r["date"] not in a["sourceDates"].get(r["source"], {}) for r in rows)):
+            raise ValueError("Invalid selected observation")
     a["status"] = "reconciled"
     a["missingInScannerAfterFallback"] = a["scanMissing"] - a["filledElsewhere"]
     a["missingOutsideScanner"] = a["missing"] - a["missingInScannerAfterFallback"]
@@ -345,15 +401,21 @@ def directory_audit(score):
     a["notice"] = ("Listed companies count once if any class has a dated price. "
                    "Unlisted companies are excluded. Retained, intraday and share-class readings can "
                    "be stale. These counts do not certify a daily close.")
+    if queue is not None:
+        queue["directoryRecovery"] = dict(recovery, status="reconciled", generation=a["generation"],
+            scannedAt=a["scannedAt"], listings=a["listings"], dated=a["dated"],
+            notice="Listing gaps after fallback. Exclusions are retired. History reflects the baseline inventory only. No collection or display rights granted.")
     return a
 
 
-def attach_directory(score):
+def attach_directory(score, queue=None):
     try:
-        score["directory"] = directory_audit(score)
+        score["directory"] = directory_audit(score, queue)
     except ValueError:
         # Never present incomplete evidence as zero or erase the original V105 audit.
         score["directory"] = {"status": "unavailable", "notice": "Could not reconcile all directory inputs."}
+        if queue is not None:
+            queue["directoryRecovery"] = {"status": "unavailable"}
         print("V105 directory audit unavailable. Check the signed directory and price snapshots.", file=sys.stderr)
 
 
@@ -371,7 +433,7 @@ def main():
         read("scripts/source_entitlements_v102.json"),
         grid=read("data/grid-listing-expansion-v1.json") if (ROOT/"data/grid-listing-expansion-v1.json").is_file() else None
     )
-    attach_directory(summary)
+    attach_directory(summary, queue)
     for path, obj in ((args.out, summary), (args.queue, queue)):
         path.parent.mkdir(parents=True, exist_ok=True)
         temp = path.with_suffix(".tmp")
