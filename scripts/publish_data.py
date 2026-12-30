@@ -109,7 +109,7 @@ def guarded_signals(incoming, previous, watchlist):
 
 def merge_unlisted_news(incoming, previous, registry):
     """Replay bounded eligible news against latest main, not the job's stale checkout."""
-    from unlisted_news_n41 import candidate, DAYS, LIMIT
+    from unlisted_news_n41 import candidate, DAYS, LIMIT, news_identity
     from news_quality import norm
     from email.utils import format_datetime
     new=json.loads(incoming)
@@ -129,8 +129,18 @@ def merge_unlisted_news(incoming, previous, registry):
     items=[]
     coverage={}
     for ident,company in companies.items():
-        eligible=[]
+        identity = news_identity(company)
+        c = dict(latest.get("coverage", {}).get(ident, {}))
+        if c.get("identity") != identity:
+            # Never carry attempts, successes or HTTP errors between owners of an ID.
+            c = {"identity": identity, "status": "queued", "freshNamedReferences": 0}
+        eligible = []
+        current_ids = set()
         for doc in (latest,new if older else old):
+            receipt = doc.get("coverage", {}).get(ident, {})
+            if "identity" in receipt or company.get("onboarding"):
+                if receipt.get("identity") != identity:
+                    continue
             for item in doc.get("items",[]):
                 if item.get("company")!=ident or item.get("tier")!="named reference":
                     continue
@@ -140,17 +150,43 @@ def merge_unlisted_news(incoming, previous, registry):
                     raw={"title":item["title"],"url":item["url"],"publisher":item["publisher"],
                          "published":format_datetime(date)}
                     verified=candidate(company,raw,now)
-                    if verified:eligible.append(verified)
+                    if verified:
+                        current = doc is latest and item.get("id") == verified["id"]
+                        eligible.append((verified, current))
+                        if current:
+                            current_ids.add(verified["id"])
                 except (KeyError,ValueError,TypeError,OverflowError):
                     continue
         seen_titles=set()
         seen_ids=set()
-        for row in sorted(eligible,key=lambda x:x["date"],reverse=True):
+        survivors = []
+        for row, current in sorted(eligible, key=lambda pair: pair[0]["date"], reverse=True):
             k=norm(row["title"])
             if not k or k in seen_titles or row["id"] in seen_ids:continue
             seen_titles.add(k);seen_ids.add(row["id"]);items.append(row)
+            if current:
+                survivors.append(row["id"])
             if len(seen_ids)>=LIMIT:break
-        c=dict(latest.get("coverage",{}).get(ident,{"status":"unconfirmed","freshNamedReferences":0}))
+        # A retained row from another runner never proves a current match,
+        # even when it has the same article URL as a displaced new version.
+        success = (c.get("status") == "named_references_observed"
+                   and c.get("lastSuccess") == c.get("lastAttempt") == latest["attemptedAt"])
+        claimed = c.get("freshNamedReferences")
+        count = 0
+        if success and type(claimed) is int and 0 < claimed <= LIMIT:
+            if "freshReferenceIds" in c:
+                ids = c["freshReferenceIds"]
+                if (isinstance(ids, list) and len(ids) == claimed and all(isinstance(x, str) for x in ids)
+                        and len(set(ids)) == claimed):
+                    fresh = [key for key in survivors if key in ids]
+                    c["freshReferenceIds"] = fresh
+                    count = len(fresh)
+            elif claimed <= len(survivors) == len(current_ids) == c.get("retainedReferences"):
+                # Legacy counts are usable only when every original row survived.
+                count = claimed
+        if not count:
+            c["freshReferenceIds"] = []
+        c["freshNamedReferences"] = count
         c["retainedReferences"]=len(seen_ids)
         coverage[ident]=c
     result={**latest,"items":items,"coverage":coverage}

@@ -14,6 +14,37 @@ def raw(title="Swedish Implant Technology reports funding",url="https://news.goo
     return {"title":title,"url":url,"publisher":"Fixture publisher","published":published}
 
 class UnlistedNewsTests(unittest.TestCase):
+    def test_only_selected_current_rows_prove_freshness(self):
+        seed = {"companies":[COMP]}
+        old = n.collect(seed, {}, lambda *a,**kw:[raw()], NOW)
+        self.assertEqual(old["coverage"]["sit"]["freshReferenceIds"],[old["items"][0]["id"]])
+        # A different, older version of the same URL loses to the retained one.
+        earlier = raw(published="Tue, 24 Nov 2026 12:00:00 GMT")
+        for doc in (n.collect(seed, old, lambda *a,**kw:[earlier], NOW+timedelta(hours=1)),
+                    n.collect(seed, old, self.fail, NOW+timedelta(hours=1),yield_turn=True)):
+            self.assertEqual(doc["coverage"]["sit"]["freshReferenceIds"],[])
+            self.assertEqual(doc["coverage"]["sit"]["freshNamedReferences"],0)
+            self.assertEqual(doc["items"],old["items"])
+
+    def test_first_onboarded_search_without_prior_coverage(self):
+        seed = {"companies":[dict(COMP,onboarding={"identity":"new"})]}
+        current = n.collect(seed, {}, lambda *a, **kw:[raw()], NOW)
+        self.assertEqual(current["coverage"]["sit"]["freshNamedReferences"],1)
+        self.assertEqual(current["rotation"],["sit"])
+        legacy = {"items":current["items"]}
+        queued = n.collect(seed, legacy, self.fail, NOW, yield_turn=True)
+        self.assertEqual(queued["items"],[])
+        self.assertNotIn("lastSuccess",queued["coverage"]["sit"])
+
+    def test_onboarding_change_discards_previous_identity_when_paused(self):
+        old = n.collect({"companies":[COMP]}, {}, lambda *a,**kw:[raw()], NOW)
+        seed = {"companies":[dict(COMP,onboarding={"identity":"changed"})]}
+        doc = n.collect(seed, old, self.fail, NOW+timedelta(hours=1), shared_pause=NOW+timedelta(hours=2))
+        self.assertEqual(doc["items"], [])
+        self.assertNotIn("lastSuccess",doc["coverage"]["sit"])
+        self.assertEqual(doc["coverage"]["sit"]["freshReferenceIds"],[])
+        self.assertEqual(doc["provider"]["resumeAfter"],(NOW+timedelta(hours=2)).isoformat())
+
     def test_rotating_turn_retains_unlisted_evidence_and_queue(self):
         reg={"companies":[COMP]}
         prior=n.collect(reg,{},lambda *a,**kw:[raw()],NOW)
