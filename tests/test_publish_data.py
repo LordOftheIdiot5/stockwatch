@@ -221,5 +221,203 @@ class UnlistedPublicationTests(unittest.TestCase):
         self.assertEqual(len({x["id"] for x in r["items"]}),15)
         self.assertTrue(all(x["company"]=="neura" and x["date"].startswith("2026-11-25") for x in r["items"]))
 
+class PairedNewsHandoff(unittest.TestCase):
+    """A queued, stale checkout and the prior completed job's fetched tree."""
+    def setUp(self):
+        import os
+        from tempfile import TemporaryDirectory
+        from datetime import datetime, timezone, timedelta
+        from unittest.mock import patch
+        from unlisted_news_n41 import news_identity
+        from sources import _primary_roster
+
+        self.p = p = publish_data
+        self.root = self.enterContext(TemporaryDirectory())
+        self.root = Path(self.root).resolve()
+        self.enterContext(patch.object(p, "ROOT", self.root))
+        self.enterContext(patch.dict(os.environ, dict(
+            GITHUB_ACTIONS="true", GITHUB_JOB="scan", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="2",
+            GITHUB_REPOSITORY="LordOftheIdiot5/stockwatch", GITHUB_REF="refs/heads/main",
+            GITHUB_WORKFLOW_REF="LordOftheIdiot5/stockwatch/.github/workflows/scan.yml@refs/heads/main",
+            RUNNER_TEMP=str(self.root), RUNNER_ENVIRONMENT="github-hosted")))
+        self.origin = b"https://github.com/LordOftheIdiot5/stockwatch.git"
+        self.enterContext(patch.object(p,"git",side_effect=self.git))
+        self.fetches = 0
+        self.now = datetime.now(timezone.utc).replace(microsecond=0)
+        earlier = self.now - timedelta(hours=2)
+        later = self.now - timedelta(hours=1)
+        self.pause = (self.now + timedelta(hours=1)).isoformat()
+        company = dict(id="first", aliases=["First"])
+        second = dict(id="second", aliases=["Second"])
+        watch = dict(tickers=[dict(ticker="ONE.ST", name="One")])
+        registry = dict(signed=True,generation=1,payloadHash="hash")
+        _, jobs = _primary_roster(watch["tickers"], [], "", registry)
+        self.items = {"watchlist.json": watch, p.SEED:dict(companies=[company,second]),
+                      "data/onboarding-registry.json":registry,"data/company-directory-v1.json":{},
+                      p.COVERAGE:dict(records=[]),"data/grid-listing-expansion-v1.json":dict(records=[])}
+        def state(when, order, count):
+            stamp = when.isoformat()
+            primary = dict(at=stamp,rotation=jobs["ONE.ST"],attempted=0,deferred=len(jobs["ONE.ST"]),succeeded=0)
+            provider = dict(attempted=0,deferred=2,succeeded=0,failures=count)
+            coverage = {c["id"]:dict(identity=news_identity(c)) for c in (company, second)}
+            return {**self.items, p.SEEN:[], p.N41:dict(schema=1,items=[],coverage=coverage,rotation=order,
+                    attemptedAt=when.replace(microsecond=950000).isoformat(),provider=provider),
+                    p.INDEX:dict(generated=stamp,listings=0,rotation=[],queries={},primarySearch=primary,
+                                 nextSearchQueue="unlisted",total=0,months=[]),
+                    p.LATEST:dict(generated=stamp,days=7,total=0,items=[]),
+                    p.STORE:dict(generated=stamp,total=0,months=[]), p.ARCHIVE:dict(generated=stamp,items=[])}
+        self.local = state(earlier,["first","second"],1)
+        from copy import deepcopy
+        self.remote = deepcopy(state(later,["second","first"],2))
+        self.local[p.N41]["provider"]["resumeAfter"] = self.pause
+        self.write(self.local)
+
+    def write(self, docs):
+        for name, doc in docs.items():
+            path = self.root/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text(json.dumps(doc), encoding="utf-8")
+
+    def git(self,*args,**kwargs):
+        from types import SimpleNamespace
+        from hashlib import sha1
+        result = b""
+        if args[0] == "remote":
+            result = self.origin
+        elif args[0] == "fetch":
+            self.assertEqual(args[1:],("--no-tags","origin","main"))
+            self.fetches += 1
+        elif args[0] == "ls-tree":
+            docs = self.local if args[2]=="HEAD" else self.remote
+            self.blobs = {}
+            for name, obj in docs.items():
+                raw = json.dumps(obj).encode()
+                oid = sha1(raw).hexdigest()
+                self.blobs[oid] = raw
+                result += f"100644 blob {oid}\t{name}\0".encode()
+        elif args[0] == "cat-file":
+            raw = self.blobs[args[2]]
+            result = str(len(raw)).encode() if args[1]=="-s" else raw
+        else:
+            self.assertEqual(args[0], "diff")
+        return SimpleNamespace(stdout=result)
+
+    def test_refresh_rotations_and_preserve_later_pause(self):
+        import news_universe as n
+        p = self.p
+        self.remote[p.INDEX]["webResumeAfter"] = self.now.isoformat()
+        self.remote[p.COVERAGE]["generated"] = "updated price only"
+        p.refresh_scan_news()
+        self.assertEqual(self.fetches,1)
+        self.assertEqual(p._local(p.N41)["rotation"],["second","first"])
+        self.assertTrue(n.repeated_backpressure(self.root))
+        self.assertEqual(n.shared_news_pause(self.root,self.now).isoformat(),self.pause)
+        self.assertEqual(p._local(p.COVERAGE),self.local[p.COVERAGE])
+        self.assertTrue(p._scan_receipt().is_file())
+
+    def test_same_data_needs_no_rewrite(self):
+        p = self.p
+        self.remote = self.local
+        stamp = (self.root/p.N41).stat().st_mtime_ns
+        p.refresh_scan_news()
+        self.assertEqual((self.root/p.N41).stat().st_mtime_ns,stamp)
+
+    def test_reject_partial_pair_foreign_alias_and_bad_scope_before_write(self):
+        from unittest.mock import patch
+        p = self.p
+        for target, change in ((self.remote,{p.N41:self.local[p.N41]}),
+                               (self.remote[p.SEED],dict(companies=[])),
+                               (self.remote,{p.SEEN:["reused","reused"]}),
+                               (self.remote,{p.SEEN:[None]}),
+                               (self.remote,{p.SEEN:[str(i) for i in range(4001)]}),
+                               (self.remote[p.N41],dict(rotation=["first","first"])),
+                               (self.remote[p.N41]["coverage"]["first"],dict(identity="different")),
+                               (self.remote[p.INDEX],dict(webResumeAfter="bad")),
+                               (self.remote[p.STORE],dict(months=[dict(month="../watchlist",count=1)])),
+                               (self.remote[p.LATEST],dict(items=[{"id":"missing"}])),
+                               (self.remote[p.COVERAGE],dict(records=[dict(id="replacement")]))):
+            with self.subTest(change=change), patch.dict(target,change):
+                with self.assertRaises(ValueError):
+                    p.refresh_scan_news()
+                self.assertEqual(p._local(p.N41), self.local[p.N41])
+        self.origin = b"https://example.org/stockwatch"
+        with self.assertRaises(ValueError):
+            p.refresh_scan_news()
+
+    def test_month_and_rolling_history_cannot_be_lost(self):
+        p = self.p
+        path = "data/news-store/2026-01.json"
+        self.local[path] = dict(month="2026-01",items=[dict(id="existing",published="2026-01-01")])
+        self.local[p.STORE].update(total=1,months=[dict(month="2026-01",count=1)])
+        self.write(self.local)
+        self.remote[p.STORE].update(total=1,months=[dict(month="2026-01",count=1)])
+        self.remote[path] = dict(month="2026-01",items=[dict(id="different",published="2026-01-01")])
+        with self.assertRaisesRegex(ValueError,"Lost monthly"):
+            p.refresh_scan_news()
+        self.remote[path] = self.local[path]
+        self.remote[p.ARCHIVE]["items"] = [dict(id="missing")]
+        with self.assertRaisesRegex(ValueError,"archive"):
+            p.refresh_scan_news()
+
+    def test_retry_rechecks_base_and_stops_if_remote_progressed(self):
+        p = self.p
+        p.refresh_scan_news()
+        guard = (p._fingerprint(p._manifest("FETCH_HEAD")), {})
+        p._guard_retry(guard)
+        self.remote[p.N41]["provider"]["failures"] += 1
+        with self.assertRaisesRegex(ValueError,"during scan"):
+            p._guard_retry(guard)
+
+    def test_normal_cooldown_can_publish_both_fresh_receipts(self):
+        from datetime import datetime, timezone
+        p = self.p
+        p.refresh_scan_news()
+        current = datetime.now(timezone.utc)
+        docs = json.loads(json.dumps(self.remote))
+        docs[p.N41]["provider"].update(status="cooldown", resumeAfter=self.pause)
+        docs[p.N41]["attemptedAt"] = current.isoformat()
+        docs[p.INDEX]["primarySearch"].update(status="cooldown", at=current.isoformat())
+        docs[p.INDEX]["webResumeAfter"] = self.pause
+        for path in (p.INDEX,p.LATEST,p.ARCHIVE,p.STORE):
+            docs[path]["generated"] = current.replace(microsecond=0).isoformat()
+        self.write(docs)
+        p._guard_retry(p._publication_guard("scan", list(p.STATE)))
+        for missing in (p.N41,p.INDEX,p.LATEST):
+            with self.assertRaises(ValueError):
+                p._publication_guard("scan", [k for k in p.STATE if k!=missing])
+        del docs[p.N41]["provider"]["resumeAfter"]
+        del docs[p.INDEX]["webResumeAfter"]
+        self.write(docs)
+        with self.assertRaisesRegex(ValueError,"deadline"):
+            p._publication_guard("scan",list(p.STATE))
+
+    def test_month_rollover_matches_write_latest(self):
+        from news_universe import write_latest
+        p = self.p
+        stamp = p._time("2027-01-02T12:00:00Z")
+        folder = self.root/"data"/"news-universe"
+        months = ["2027-01", "2026-12", "2026-11"]
+        doc = self.remote
+        for path in (p.INDEX,p.STORE,p.ARCHIVE):
+            doc[path]["generated"] = stamp.isoformat()
+        doc[p.INDEX].update(months=[dict(month=m,count=1) for m in months],total=3)
+        for m in months:
+            row = dict(id="id-"+m,published=m+"-01T12:00:00Z")
+            if m=="2026-12":
+                row["published"]="2026-12-31T12:00:00Z"
+            doc["data/news-universe/"+m+".json"] = dict(month=m,items=[row])
+        self.write(doc)
+        write_latest(folder,stamp)
+        self.assertEqual(p._local(p.LATEST)["total"],2)
+        self.assertEqual(len(p._archives(p._local,doc,stamp,stamp)),3)
+
+    def test_reject_missing_optional_step_even_after_checkout_refresh(self):
+        p = self.p
+        p.refresh_scan_news()
+        with self.assertRaisesRegex(ValueError,"handoff"):
+            p._publication_guard("scan",list(p.STATE))
+        self.assertIsNone(p._publication_guard("official",list(p.STATE)))
+
+
 if __name__=="__main__":
     unittest.main()

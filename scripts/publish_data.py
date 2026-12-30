@@ -7,6 +7,9 @@ No API keys, personal records or credentials are stored here.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import os
+import re
 import json
 import subprocess
 import sys
@@ -40,6 +43,265 @@ CATALOG = "data/dataset-catalog.json"
 def git(*args, check=True):
     return subprocess.run(["git", *args], cwd=ROOT, check=check,
                           capture_output=True, text=False)
+
+
+# Only generated news data can cross from a later main into a queued scan.
+N41 = "data/unlisted-news-latest-n41.json"
+SEED = "data/unlisted-news-reviewed-n41.json"
+INDEX = "data/news-universe/index.json"
+LATEST = "data/news-universe/latest.json"
+STORE = "data/news-store/index.json"
+ARCHIVE = "data/news-archive.json"
+SEEN = "data/seen.json"
+COVERAGE = "data/listing-coverage-v1.json"
+IDENTITIES = ("watchlist.json", SEED, "data/onboarding-registry.json",
+              "data/company-directory-v1.json", "data/grid-listing-expansion-v1.json")
+STATE = (N41, INDEX, LATEST, STORE, ARCHIVE, SEEN)
+SHARD = re.compile(r"data/news-(?:universe|store)/20[0-9]{2}-(?:0[1-9]|1[0-2])[.]json")
+
+
+def _scan_receipt():
+    """Only the disposable hosted main scan shares this handoff across steps."""
+    repo = "LordOftheIdiot5/stockwatch"
+    if (os.getenv("GITHUB_ACTIONS") != "true" or os.getenv("GITHUB_JOB") != "scan"
+            or os.getenv("GITHUB_REPOSITORY", "").lower() != repo.lower()
+            or os.getenv("GITHUB_REF") != "refs/heads/main"
+            or os.getenv("GITHUB_WORKFLOW_REF", "").lower() !=
+                repo.lower() + "/.github/workflows/scan.yml@refs/heads/main"):
+        return None
+    run = os.environ["GITHUB_RUN_ID"]
+    attempt = os.environ["GITHUB_RUN_ATTEMPT"]
+    if (os.getenv("RUNNER_ENVIRONMENT") != "github-hosted" or not os.getenv("RUNNER_TEMP")
+            or not re.fullmatch("[0-9]+", run) or not re.fullmatch("[0-9]+", attempt)
+            or git("remote", "get-url", "origin").stdout.decode().strip().removesuffix(".git").lower()
+                != "https://github.com/" + repo.lower()):
+        raise ValueError("Untrusted scan checkout")
+    return Path(os.environ["RUNNER_TEMP"]) / f"scan-news-{run}-{attempt}.json"
+
+
+def _manifest(ref):
+    paths = (*IDENTITIES, COVERAGE, *STATE, "data/news-store", "data/news-universe")
+    raw = git("ls-tree", "-rz", ref, "--", *paths).stdout
+    result = {}
+    for line in raw.split(b"\0"):
+        if not line:
+            continue
+        meta, name = line.decode().split("\t", 1)
+        mode, kind, oid = meta.split()
+        if (name not in paths and not SHARD.fullmatch(name) or mode != "100644" or kind != "blob"
+                or name in result or not re.fullmatch("[0-9a-f]{40}", oid)):
+            raise ValueError("Invalid news blob")
+        result[name] = oid
+    if not set((*STATE, *IDENTITIES, COVERAGE)) <= result.keys():
+        raise ValueError("Missing news state")
+    return result
+
+
+def _document(raw):
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate news field")
+        return obj
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def _time(raw):
+    stamp = datetime.fromisoformat(raw)
+    if stamp.tzinfo is None:
+        raise ValueError("Undated news receipt")
+    return stamp.astimezone(timezone.utc)
+
+
+def _pair(read, now, *, allow_additions=False):
+    from news_universe import universe
+    from unlisted_news_n41 import news_identity
+    from sources import _primary_roster
+
+    n41, index = read(N41), read(INDEX)
+    primary = index["primarySearch"]
+    start, attempted, stamp = map(_time, (primary["at"], n41["attemptedAt"], index["generated"]))
+    if (not start <= attempted <= now or not stamp <= now
+            or attempted.replace(microsecond=0) > stamp
+            or index["nextSearchQueue"] not in ("primary", "rotating", "unlisted")):
+        raise ValueError("Inconsistent news receipts")
+    watch = read("watchlist.json")
+    scope, jobs = _primary_roster(watch["tickers"], watch.get("extraLocales", []), "",
+                                  read("data/onboarding-registry.json"))
+    seed = read(SEED)["companies"]
+    aliases = {c["id"]: news_identity(c) for c in seed}
+    rotating = {c["id"]: hashlib.sha256(json.dumps([c["name"], c["venue"]]).encode()).hexdigest()
+                for c in universe(ROOT)}
+    if (not scope or n41["schema"] != 1 or len(aliases) != len(seed)
+            or not set(n41["coverage"]) <= set(aliases) or not isinstance(n41["items"], list)
+            or any(r["identity"] != aliases[k] for k, r in n41["coverage"].items())
+            or any(r["identity"] != rotating[k] for k, r in index["queries"].items())
+            or index["listings"] != len(index["rotation"])):
+        raise ValueError("Changed queue identity")
+    for doc, ids in ((n41, set(aliases)), (index, set(rotating)),
+                     (primary, {k for keys in jobs.values() for k in keys})):
+        order = doc["rotation"]
+        if (not isinstance(order, list) or len(order) != len(set(order)) or not set(order) <= ids
+                or not allow_additions and set(order) != ids):
+            raise ValueError("Invalid rotation")
+    if set(n41["coverage"]) != set(n41["rotation"]):
+        raise ValueError("Invalid unlisted coverage")
+    provider = n41["provider"]
+    for summary, size in ((provider, len(n41["rotation"])), (primary, len(primary["rotation"]))):
+        if (any(type(summary[k]) is not int or summary[k] < 0 for k in ("attempted","deferred","succeeded"))
+                or summary["succeeded"] > summary["attempted"] or summary["attempted"]+summary["deferred"] != size):
+            raise ValueError("Invalid queue progress")
+    failures = provider.get("failures", 0)
+    if type(failures) is not int or not 0 <= failures <= 6:
+        raise ValueError("Invalid throttle count")
+    pause = max((_time(v) for v in (provider.get("resumeAfter"), index.get("webResumeAfter"))
+                 if v is not None), default=None)
+    return start, attempted, stamp, pause
+
+
+def _archives(read, names, stamp, now):
+    """Tie both archives to their indexes. An ID can legitimately recur across months."""
+    from news_universe import LATEST_CAP, LATEST_DAYS
+    latest, rolling = read(LATEST), read(ARCHIVE)
+    if not stamp == _time(latest["generated"]) <= _time(rolling["generated"]) <= _time(read(STORE)["generated"]) <= now:
+        raise ValueError("Archive generation mismatch")
+    expected, ids, recent, stored = set(), {}, [], set()
+    cutoff = (stamp - timedelta(days=LATEST_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    active_months = {stamp.strftime("%Y-%m"), cutoff[:7]}
+    for path in (INDEX, STORE):
+        index = read(path)
+        total = 0
+        for part in sorted(index["months"], key=lambda part: part["month"]):
+            name = path.removesuffix("index.json") + part["month"] + ".json"
+            if not SHARD.fullmatch(name) or name not in names or name in expected:
+                raise ValueError("Missing or invalid news month")
+            expected.add(name)
+            shard = read(name)
+            rows = shard["items"]
+            keys = {r["id"] for r in rows}
+            if (shard["month"] != part["month"] or len(keys) != len(rows) or len(rows) != part["count"]
+                    or any(not r["id"] or r["published"][:7] != part["month"] for r in rows)):
+                raise ValueError("Incomplete news month")
+            total += len(rows)
+            ids[name] = keys
+            if path == INDEX:
+                if part["month"] in active_months:
+                    recent.extend(r for r in rows if r["published"] >= cutoff)
+            else:
+                stored.update(keys)
+        if total != index["total"]:
+            raise ValueError("News archive total mismatch")
+    recent.sort(key=lambda r:r["published"], reverse=True)
+    if (expected != {n for n in names if SHARD.fullmatch(n)}
+            or not {r["id"] for r in rolling["items"]} <= stored
+            or latest["total"] != len(recent) or latest["days"] != LATEST_DAYS
+            or [r["id"] for r in latest["items"]] != [r["id"] for r in recent[:LATEST_CAP]]):
+        raise ValueError("Inconsistent news archive")
+    return ids
+
+
+def _local(path):
+    return _document((ROOT / path).read_bytes())
+
+
+def _continuity(previous, incoming):
+    if any(not keys <= incoming.get(name, set()) for name, keys in previous.items()):
+        raise ValueError("Lost monthly news history")
+
+
+def _fingerprint(manifest):
+    return hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+
+
+def refresh_scan_news():
+    """Adopt newer data only, before any providers. Never check out another revision."""
+    receipt = _scan_receipt()
+    if receipt is None:
+        return
+    from news_universe import _runner_pause_path
+    base = _manifest("HEAD")
+    git("diff", "--quiet", "HEAD", "--", *base)
+    git("fetch", "--no-tags", "origin", "main")
+    remote = _manifest("FETCH_HEAD")
+    if any(base[p] != remote[p] for p in IDENTITIES) or base.keys() - remote.keys():
+        raise ValueError("Scan inputs changed on main")
+    now = datetime.now(timezone.utc)
+    before = _pair(_local, now, allow_additions=True)
+    changed = {}
+    for path, oid in remote.items():
+        if oid == base.get(path):
+            continue
+        dest = ROOT / path
+        if (dest.is_symlink() or dest.resolve() != dest or path not in base and dest.exists()
+                or int(git("cat-file", "-s", oid).stdout) > 96 * 1024 * 1024):
+            raise ValueError("Unsafe scan data path or size")
+        changed[path] = git("cat-file", "blob", oid).stdout
+
+    def incoming(path):
+        return _document(changed[path]) if path in changed else _local(path)
+
+    if COVERAGE in changed:
+        # Price observations and health counters change independently of names.
+        def subjects(doc):
+            return sorted((r["id"], r.get("name"), r.get("venue"), r.get("group"),
+                           r.get("mic"), r.get("isin"), r.get("figi")) for r in doc["records"])
+        if subjects(incoming(COVERAGE)) != subjects(_local(COVERAGE)):
+            raise ValueError("Changed listing identity")
+        del changed[COVERAGE]
+    current = before
+    if changed:
+        current = _pair(incoming, now)
+        if (not {N41, INDEX, LATEST, STORE, ARCHIVE} <= changed.keys()
+                or not all(a > b for a, b in zip(current[:3], before[:3]))):
+            raise ValueError("Partial or older news state")
+        _continuity(_archives(_local, base, before[2], now), _archives(incoming, remote, current[2], now))
+        seen = incoming(SEEN)
+        if (not isinstance(seen, list) or len(seen) > 4000
+                or not all(isinstance(key, str) and key.strip() for key in seen)
+                or len(set(seen)) != len(seen)):
+            raise ValueError("Invalid news history")
+        for path, content in changed.items():
+            (ROOT / path).write_bytes(content)
+    # An earlier snapshot may have a longer Retry-After. The three existing
+    # search stages all consult this same per-job deadline.
+    marker = _runner_pause_path()
+    prior = _time(_document(marker.read_bytes())["until"]) if marker.exists() else None
+    pause = max((p for p in (prior, before[3], current[3]) if p and p > now), default=None)
+    if pause:
+        marker.write_text(json.dumps({"until": pause.isoformat()}), encoding="utf-8")
+    receipt.write_text(json.dumps({"base": _fingerprint(remote), "start": now.isoformat(),
+                                   "pause": pause.isoformat() if pause else None}), encoding="utf-8")
+
+
+def _publication_guard(mode, changed):
+    """Both optional queue steps must have completed during this scan."""
+    receipt = _scan_receipt() if mode == "scan" else None
+    if receipt is None:
+        return None
+    handoff = _document(receipt.read_bytes())
+    now = datetime.now(timezone.utc)
+    start, attempted, stamp, pause = _pair(_local, now)
+    if (start < _time(handoff["start"]) or not {N41, INDEX, LATEST, STORE, ARCHIVE} <= set(changed)
+            or handoff["pause"] and _time(handoff["pause"]) > attempted
+               and (pause is None or pause < _time(handoff["pause"]))):
+        raise ValueError("Incomplete news handoff or lost provider deadline")
+    names = {p.relative_to(ROOT).as_posix() for folder in ("news-store","news-universe")
+             for p in (ROOT / "data" / folder).glob("*.json")}
+    return handoff["base"], _archives(_local, names, stamp, now)
+
+
+def _guard_retry(guard):
+    if guard is None:
+        return
+    fingerprint, ids = guard
+    remote = _manifest("FETCH_HEAD")
+    if _fingerprint(remote) != fingerprint:
+        raise ValueError("News or identity changed on main during scan")
+    for name, oid in remote.items():
+        if SHARD.fullmatch(name):
+            rows = _document(git("cat-file", "blob", oid).stdout)["items"]
+            if not {r["id"] for r in rows} <= ids.get(name, set()):
+                raise ValueError("Lost remote news history")
 
 
 def read_catalog(raw):
@@ -199,6 +461,7 @@ def publish(mode, retries=5):
     git("add", "-A", "--", "data/")
     staged = git("diff", "--cached", "--name-only", "-z", "--", "data/").stdout
     changed = [x.decode("utf-8") for x in staged.split(b"\0") if x]
+    guard = _publication_guard(mode, changed)
     if not changed:
         print("No generated data changes to publish.")
         return
@@ -209,6 +472,7 @@ def publish(mode, retries=5):
     previous_catalog = snapshots.get(CATALOG)
     for attempt in range(retries):
         git("fetch", "--no-tags", "origin", "main")
+        _guard_retry(guard)
         # This is an ephemeral Actions checkout; snapshots above preserve only
         # files produced by this job while remote main is updated safely.
         git("reset", "--hard", "FETCH_HEAD")
