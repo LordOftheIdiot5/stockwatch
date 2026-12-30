@@ -4,7 +4,7 @@
  "source": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
  "sourceTerms": "SEC EDGAR data is US public-sector information; SEC fair-access limits apply to collection.",
  "notice": "Annual figures as reported in each company's 10-K (or 20-F/40-F) under US GAAP, from SEC EDGAR company facts. Net income and equity are the amounts attributable to the parent company's shareholders. Not investment advice.",
- "generated": "2026-12-29T22:49:02Z",
+ "generated": "2026-12-30T00:01:36Z",
  "companies": [
   {
    "listingIds": [
@@ -125,6 +125,34 @@
   },
   {
    "listingIds": [
+    "grid:XNYS:GEV"
+   ],
+   "issuerCik": "0001996810",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "USD",
+   "metrics": {
+    "revenueFromContracts": "38068000000",
+    "operatingIncome": "1388000000",
+    "parentNetIncome": "4884000000",
+    "operatingCashFlow": "4987000000",
+    "assets": "63016000000",
+    "liabilities": "50720000000",
+    "parentEquity": "11178000000"
+   },
+   "filings": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm",
+     "published": "2026-01-29",
+     "accession": "0001996810-26-000015"
+    }
+   ],
+   "source": "SEC EDGAR company facts (US GAAP)",
+   "consolidationVerified": true,
+   "identityMatch": "sec_issuer_listing"
+  },
+  {
+   "listingIds": [
     "grid:XNYS:HUBB"
    ],
    "issuerCik": "0000048898",
@@ -214,7 +242,7 @@
   }
  ],
  "coverage": {
-  "companies": 7,
-  "listings": 7
+  "companies": 8,
+  "listings": 8
  }
 }
