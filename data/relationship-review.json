@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T20:51:56.819388+00:00",
+  "generated": "2026-12-30T22:27:31.822082+00:00",
   "newsRecordsScanned": 7429,
   "notice": "Metadata-only leads, not evidence-backed relationships. Source review required; no headlines or article text copied.",
   "candidates": [
@@ -8959,6 +8959,24 @@
       "amount": null
     },
     {
+      "id": "fb23c0bbb9b8b31ea84e9753259e8316b068fd45721677d9aca1a1519a6f4781",
+      "newsId": "u:3c2b6eaf9074aae53b7563911a91c74f",
+      "entityIds": [
+        "endur",
+        "notech"
+      ],
+      "issuerTicker": null,
+      "candidateType": "co_mention",
+      "published": "2026-12-10T11:53:57Z",
+      "sourceUrl": "https://newsweb.oslobors.no/message/688568",
+      "status": "related_evidence_recorded",
+      "relationshipVerified": false,
+      "amount": null,
+      "relatedRelationshipIds": [
+        "endur-group-notech"
+      ]
+    },
+    {
       "id": "96c874557f223b6e47c1ef3d467ab6dec7418ae0cfc0dea76afe4f912f699a39",
       "newsId": "SIE.DE:6b2acde8a7b906dd026a9f12a39bbd740687e95c49c3f8047eb2005bc6ab4436",
       "entityIds": [
@@ -10405,6 +10423,26 @@
       "status": "review_required",
       "relationshipVerified": false,
       "amount": null
+    },
+    {
+      "id": "2303275f62b82f470f5de41ae13938aabe3fc6c6e50db100c31d3fb75babb6bd",
+      "newsId": "u:780d63a40fab6d3fdad1edf8653b9151",
+      "entityIds": [
+        "endur",
+        "f15-anlaggning",
+        "f15-bergteknik"
+      ],
+      "issuerTicker": null,
+      "candidateType": "co_mention",
+      "published": "2026-12-15T08:48:10Z",
+      "sourceUrl": "https://newsweb.oslobors.no/message/688979",
+      "status": "related_evidence_recorded",
+      "relationshipVerified": false,
+      "amount": null,
+      "relatedRelationshipIds": [
+        "endur-group-f15-anlaggning",
+        "endur-group-f15-bergteknik"
+      ]
     },
     {
       "id": "2723c8ebc9916a0910385ff1d556d73c579734f7508d55bd37650f3c389108bc",
@@ -12572,6 +12610,24 @@
       "amount": null
     },
     {
+      "id": "5224bc95591a7256b694b453e9cb901207ad81309e227b94bbb072ad736b629b",
+      "newsId": "u:d04f6f92ae96d316fd604a646feea807",
+      "entityIds": [
+        "backstrom-anlaggning",
+        "endur"
+      ],
+      "issuerTicker": null,
+      "candidateType": "co_mention",
+      "published": "2026-12-18T06:00:00Z",
+      "sourceUrl": "https://newsweb.oslobors.no/message/689356",
+      "status": "related_evidence_recorded",
+      "relationshipVerified": false,
+      "amount": null,
+      "relatedRelationshipIds": [
+        "endur-backstrom-agreement"
+      ]
+    },
+    {
       "id": "2b8dc59c028dbd272d58efd11512cf291160d95c201fdbfeb53889a852d2bfa7",
       "newsId": "NDX1.DE:3da078f1ea81fb3a8aaf40c2d2c5d517cfc224dc864ce0fad373e0112f6d4e38",
       "entityIds": [
@@ -14281,6 +14337,36 @@
       "amount": null
     },
     {
+      "id": "2919928118410bfee728a909ca02e5487430c84663ca2263d1feb7c1a91dd40f",
+      "newsId": "u:f4a689d8f8c4c4e59855a4a33b1a7124",
+      "entityIds": [
+        "endur",
+        "notech"
+      ],
+      "issuerTicker": null,
+      "candidateType": "co_mention",
+      "published": "2026-12-23T11:02:18Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNWVljbExRNXJXNzhiVEQ4R3dHSl8tS3ZJQ1d1WW1SLUtuOVEyTkNUbHpKYzBtVE1xbmZteEZGalZvMUhmVmdqQ1drdnVXUl9McmJnLWxJZmZwZ2JVcExkR01Va3JSSDdTLTdDZUkyejRqSkZ2dkdEWFF0NmtVUkpFYzRuVUxDVE1ha2JDN2lCeFFjcVJ2cUdfNTFWMS1vbkI3UWN5eVl0Zkc0Z21HX25jTERCa1dZQ3RGUkhSUkFYcWxveHkta2tGSzR5OEpVbHZSelg2MldyODBDQkloelVCN2w1RmVtbFpqZkZVUkloUVRObnBVSGR0X0NBTDhzT3pwSFFkdWJLTm9wY2xK?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "74ada4121f1ae9f5f88d4c9da9fa01beeadc07337e017b8e470c60d5c0f29f17",
+      "newsId": "u:b2cde79cb32fd4056593710b0b981bdd",
+      "entityIds": [
+        "endur",
+        "notech"
+      ],
+      "issuerTicker": null,
+      "candidateType": "co_mention",
+      "published": "2026-12-23T11:02:18Z",
+      "sourceUrl": "https://newsweb.oslobors.no/message/689731",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
       "id": "aa3bc47b0200ccda1178bf6fc44d2c62165a653ae490c391f4abbc91a71da599",
       "newsId": "FCT.MI:80efb12be828ed1cc518642808aeb8f016641f1306101d393085edc94cfa3922",
       "entityIds": [],
@@ -15138,6 +15224,6 @@
       "amount": null
     }
   ],
-  "relatedEvidenceLeadCount": 8,
+  "relatedEvidenceLeadCount": 11,
   "supplementalRecordsScanned": 1498
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T20:50:49+00:00",
+  "generated": "2026-12-30T22:26:34+00:00",
   "comparisonDate": "2026-12-30",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -10,7 +10,7 @@
     "scanner": 183,
     "scannerInBaseline": 139,
     "onboardingExcluded": 44,
-    "scannerRetained": 9,
+    "scannerRetained": 4,
     "scannerUnavailable": 6,
     "gridAdditions": 21,
     "expandedDirectory": 565
@@ -71,10 +71,10 @@
       "missingPrice": 89,
       "pairOnly": 0,
       "licensedEod": 0,
-      "monitoredComparable": 1,
+      "monitoredComparable": 0,
       "monitoredOlder": 0,
       "monitoredNo_volume": 0,
-      "monitoredUnconfirmed": 0,
+      "monitoredUnconfirmed": 1,
       "monitoredUnavailable": 0,
       "exactIdentity": 75,
       "identityNeedsReview": 15,
@@ -269,10 +269,10 @@
       "missingPrice": 0,
       "pairOnly": 0,
       "licensedEod": 0,
-      "monitoredComparable": 0,
+      "monitoredComparable": 1,
       "monitoredOlder": 0,
       "monitoredNo_volume": 0,
-      "monitoredUnconfirmed": 1,
+      "monitoredUnconfirmed": 0,
       "monitoredUnavailable": 0,
       "exactIdentity": 0,
       "identityNeedsReview": 1,
@@ -383,7 +383,7 @@
       }
     },
     "generation": 70,
-    "scannedAt": "2026-12-30T20:50:49+00:00",
+    "scannedAt": "2026-12-30T22:26:34+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 44,
@@ -396,11 +396,11 @@
     "listings": 565,
     "dated": 552,
     "missing": 13,
-    "retained": 25,
-    "intradaySelected": 9,
+    "retained": 20,
+    "intradaySelected": 0,
     "scanMissing": 6,
     "scanSelected": 177,
-    "scanRetained": 9,
+    "scanRetained": 4,
     "otherSelected": 375,
     "otherRetained": 16,
     "filledElsewhere": 2,
@@ -417,9 +417,9 @@
       "EODHD": 19
     },
     "dates": {
-      "2026-12-30": 203,
-      "2026-12-29": 332,
+      "2026-12-30": 206,
       "2026-11-19": 1,
+      "2026-12-29": 329,
       "2026-12-23": 3,
       "2026-12-28": 12,
       "2026-12-22": 1
@@ -431,7 +431,7 @@
         "2026-12-29": 3
       },
       "TMX Money": {
-        "2026-12-29": 3
+        "2026-12-30": 3
       },
       "Cboe Europe": {
         "2026-12-29": 309,
