@@ -198,6 +198,83 @@ def build(rows: list[dict], previous: dict | None, now: datetime, resolver=resol
             "records": records}
 
 
+def review_registry_lead(lead, inventory, registry, as_of):
+    """Compare one private ISIN hypothesis to stored listing and reverse-mapping evidence.
+
+    This offline path deliberately avoids isin_map(), which indexes by listing ID
+    and would collapse duplicates. Never add a hypothesis to the inventory.
+    """
+    from datetime import date
+    from research_coverage import valid_figi
+
+    if type(as_of) is not date or not isinstance(lead, dict):
+        raise ValueError("Expected a listing lead and a review day")
+    lid, mic, figi, isin = (lead.get(k) for k in ("listingId", "mic", "figi", "isin"))
+    if (not valid_figi(figi) or not valid_isin(isin) or not isinstance(mic, str)
+            or not re.fullmatch("[A-Z0-9]{4}", mic) or lid != f"registry:{mic}:{figi}"):
+        return "invalid_lead"
+
+    def snapshot(doc):
+        if not isinstance(doc, dict) or doc.get("schemaVersion") != 1:
+            return None
+        try:
+            stamp = datetime.fromisoformat(doc.get("generated"))
+        except (TypeError, ValueError):
+            return None
+        if stamp.tzinfo is None or stamp.astimezone(timezone.utc).date() > as_of:
+            return None
+        rows = doc.get("records")
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            return None
+        return stamp.astimezone(timezone.utc).date()
+
+    listed, mapped = snapshot(inventory), snapshot(registry)
+    if not listed or not mapped:
+        return "missing_snapshot"
+    if "verified" in registry or "unresolved" in registry:
+        total = [registry.get(k) for k in ("verified", "unresolved")]
+        if any(type(n) is not int or n < 0 for n in total) or sum(total) != len(registry["records"]):
+            return "incomplete_registry"
+    pair = []
+    for doc, key, venue in ((inventory, "id", "mic"), (registry, "listingId", "registryMic")):
+        # Check both directions, including another listing claiming this ISIN on this MIC.
+        found = [r for r in doc["records"] if r.get(key) == lid or r.get("figi") == figi
+                 or (r.get(venue) == mic and r.get("isin") == isin)]
+        if not found:
+            return "missing_listing"
+        if len(found) != 1:
+            return "ambiguous_listing"
+        row = found[0]
+        if (row.get(key) != lid or row.get(venue) != mic or row.get("figi") != figi
+                or row.get("mic", mic) != mic or row.get("registryMic", mic) != mic
+                or row.get("isin") not in (None, isin)
+                or row.get("currency") not in (None, lead.get("currency"))):
+            return "identity_conflict"
+        pair.append(row)
+    listing, ref = pair
+    try:
+        checked = date.fromisoformat(ref.get("checkedAt"))
+    except (ValueError, TypeError):
+        return "undated_mapping"
+    if checked.isoformat() != ref["checkedAt"] or checked > min(listed, mapped):
+        return "undated_mapping"
+
+    # A class label can contradict a match, but cannot establish one.
+    labels = [r.get("shareClass") for r in pair if r.get("shareClass") is not None]
+    for name in (listing.get("name"), ref.get("registryName")):
+        tail = re.search(r"-([AB])$", name) if isinstance(name, str) else None
+        if tail:
+            labels.append(tail[1])
+    if any(label != lead.get("shareClass") for label in labels):
+        return "class_conflict"
+    if lead.get("shareClass") is not None and not labels:
+        return "class_unverified"
+    if (ref.get("status") != "verified" or ref.get("isin") != isin or listing.get("isin") != isin
+            or listing.get("identityStatus") != "isin_and_mic" or not ref.get("currency")):
+        return "unverified_mapping"
+    return "identity_matched"
+
+
 def isin_map(root: Path = ROOT) -> dict[str, dict]:
     """listingId -> verified record, for inventory and price-source joins."""
     try:

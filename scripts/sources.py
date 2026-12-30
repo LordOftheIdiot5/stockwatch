@@ -660,7 +660,8 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
     """Run monitored searches while respecting the shared RSS backoff."""
     from concurrent.futures import ThreadPoolExecutor
     from news_universe import (NewsGate, ROOT, shared_news_pause, _runner_pause_path,
-                               first_queue, load, primary_receipt_path, rotate_ids, repeated_backpressure)
+                               first_queue, load, primary_receipt_path, rotate_ids, repeated_backpressure,
+                               recovery_scan, RECOVERY_PRIMARY)
 
     now = datetime.now(timezone.utc)
     gate = NewsGate(now, lambda: datetime.now(timezone.utc))
@@ -702,8 +703,12 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
             record["lastSuccess"] = now.isoformat()
         elif prior.get("lastSuccess"):
             record["lastSuccess"] = prior["lastSuccess"]
+        if recovering:
+            record["limitRecovery"] = True
         path.write_text(json.dumps(record), encoding="utf-8")
 
+    probing = path and repeated_backpressure(ROOT)
+    recovering = path and (recovery_scan(previous, ROOT) or probing)
     if shared_news_pause(ROOT, now):
         report('cooldown')
         print("News searches deferred during the provider cooldown")
@@ -729,14 +734,11 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
     # Keep a rolling window on scheduled scans. Do not retry a throttled feed
     # or rotate work that never reached the provider.
     # No catalogue ceiling. Restrict only recovery runs after a provider pause.
-    recovering = path and (previous.get('webResumeAfter') or prior.get("status") in
-                            ("cooldown", "queued", "unavailable") or prior.get("throttled"))
     # Keep a single primary probe ahead of the unlisted queue when
     # repeated failures have persisted across scheduled scans.
-    probing = path and repeated_backpressure(ROOT)
-    selected = order[:1] if probing else order[:80] if recovering else order
+    selected = order[:1] if probing else order[:RECOVERY_PRIMARY] if recovering else order
     # Avoid a second in-flight request when a recovery probe is refused.
-    with ThreadPoolExecutor(max_workers=1 if recovering or probing else min(workers, 2)) as pool:
+    with ThreadPoolExecutor(max_workers=1 if recovering else min(workers, 2)) as pool:
         for key, items in zip(selected, pool.map(one, selected)):
             if items is None:
                 continue

@@ -390,5 +390,62 @@ class Revalidation(unittest.TestCase):
                     self.assertEqual(json.loads(out.write_text.call_args.args[0])["rows"], [])
 
 
+class PrivateSymbolReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.lead = dict(listingId="registry:XHEL:BBG02101XZH0", figi="BBG02101XZH0",
+                         mic="XHEL", isin="FI4000586409", currency="EUR")
+        self.entry = dict(mic="XHEL", isin=self.lead["isin"], currency="EUR",
+                          matched=TODAY.isoformat(), code="EXAMPLE.HE")
+        self.cache = dict(schemaVersion=1, source="EODHD exchange symbol lists, matched by ISIN",
+                          exchanges={"HE": TODAY.isoformat()},
+                          symbols={self.lead["listingId"]: self.entry})
+
+    def test_no_replacement_from_a_reference_or_reused_provider_symbol(self):
+        review = N._review_cached_symbol
+        self.assertEqual(review(self.lead, self.cache, TODAY), "symbol_matched")
+        self.assertEqual(review(self.lead | {"symbol": "OTHER.HE"}, self.cache, TODAY), "symbol_conflict")
+        for change in (dict(code="EXAMPLE.ST"), dict(unconfirmed=True), dict(mic="FNFI"),
+                       dict(currency="SEK"), dict(matched="2026-12-20"), dict(figi="BBG000BC0YZ7"),
+                       dict(shareClass="B"), dict(isin="SE0016589170")):
+            self.cache["symbols"][self.lead["listingId"]] = self.entry | change
+            self.assertEqual(review(self.lead, self.cache, TODAY), "symbol_conflict", change)
+        self.cache["symbols"][self.lead["listingId"]] = self.entry
+        for change in (dict(code="OTHER.HE"), dict(isin="SE0016589170")):
+            self.cache["symbols"]["other"] = self.entry | change
+            self.assertEqual(review(self.lead, self.cache, TODAY), "ambiguous_symbol")
+
+    def test_no_symbol_or_outdated_list(self):
+        self.cache["symbols"].clear()
+        self.assertEqual(N._review_cached_symbol(self.lead, self.cache, TODAY), "no_confirmed_symbol")
+        for stamp in (None, "2026-12-22", "2026-12-14"):
+            self.cache["exchanges"]["HE"] = stamp
+            self.assertEqual(N._review_cached_symbol(self.lead, self.cache, TODAY), "list_review_due")
+
+    def test_missing_or_ambiguous_evidence_is_not_a_match(self):
+        for text in ('{"records":[],"records":[]}', '{', '{}'):
+            with mock.patch.object(Path, "read_text", return_value=text):
+                row, = N.review_symbol_leads([self.lead], TODAY)
+                self.assertEqual(row["identity"], "missing_snapshot")
+                self.assertEqual(row["symbol"], "identity_required")
+        with mock.patch.object(Path, "read_text", side_effect=FileNotFoundError):
+            row, = N.review_symbol_leads([self.lead], TODAY)
+            self.assertEqual(row["identity"], "missing_snapshot")
+        self.cache["source"] = "reference ticker"
+        self.assertEqual(N._review_cached_symbol(self.lead, self.cache, TODAY), "missing_snapshot")
+
+    def test_private_diagnostic_has_no_network_or_grants(self):
+        from unittest.mock import patch
+        lumi = dict(listingId="registry:XOSL:BBG00Z5NB325", figi="BBG00Z5NB325",
+                    mic="XOSL", isin="NO0010927288", currency="NOK")
+        with patch("urllib.request.urlopen", side_effect=AssertionError), patch.object(Path, "write_text", self.fail):
+            rows = N.review_symbol_leads([lumi, self.lead, self.lead], date(2099, 1, 1))
+            wrong = N.review_symbol_leads([self.lead | dict(currency="SEK")], date(2099, 1, 1))
+        self.assertEqual([r["identity"] for r in rows], ["unsupported_venue", "ambiguous_leads", "ambiguous_leads"])
+        self.assertEqual(wrong[0]["identity"], "currency_conflict")
+        for row in rows + wrong:
+            self.assertEqual(row["symbol"], "identity_required")
+            self.assertFalse(row["collectionAllowed"] or row["pricePublicationAllowed"])
+
+
 if __name__ == "__main__":
     unittest.main()
