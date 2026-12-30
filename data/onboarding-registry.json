@@ -2,18 +2,18 @@
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
   "signed": true,
-  "payloadHash": "be1711197a9fe7178f6b8c9ed189c8aaf090de3aeedb144685d89cd5898de6f3",
+  "payloadHash": "f24b3c9371ee9fe71b83b907765149c59bb388a81530bcae83b4e753d4c1b3dd",
   "kid": "f9c2368b09dafece",
   "proof": {
     "fields": {
       "schema": "stockwatch-company-registry/v1",
-      "registryDigest": "fbe491f29e92131b11e54c1a11800bb0985b66a88d8e38de822512598ec55cca",
+      "registryDigest": "b551234d9082fa93ed468f80eaad71f07fc09a1651ff5f78c61a2846d421ae94",
       "note": "Baseline = frozen 521 benchmark listings. \"added\" lists companies enabled after it; unknown fields are null."
     },
     "signature": {
       "alg": "Ed25519",
       "kid": "f9c2368b09dafece",
-      "value": "ZRSRptxydFRd6TOGeYajZQmVrZjNzNlK9hv8a4UyKN6dIwxTSsymqj1Ul5f4IiXhYp_z5fPNL3HgidqY6bBKBw",
+      "value": "zr4ciE0Tnsz32vPr5vbE7JQOOy5u3eXX4oEpf57C2d_y5oWYxFIRrLkLx8j6AjNNy4y0lXeSllsV3HfEwZrWBA",
       "signs": "canonical JSON of payload (sorted keys)"
     }
   },
@@ -37,7 +37,7 @@
       }
     ]
   },
-  "generation": 53,
+  "generation": 61,
   "added": [
     {
       "id": "entity:CH:CHE193138454",
@@ -62,6 +62,18 @@
       "sector": "Tech & space",
       "status": "enabled",
       "admittedGeneration": 5
+    },
+    {
+      "id": "entity:FI:1704468-3",
+      "kind": "unlisted",
+      "name": "Deltamarin Ltd",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "FI",
+      "sector": "Shipping & offshore",
+      "status": "enabled",
+      "admittedGeneration": 61
     },
     {
       "id": "entity:FR:788627198",
@@ -160,6 +172,30 @@
       "admittedGeneration": 53
     },
     {
+      "id": "entity:NO:934763149",
+      "kind": "unlisted",
+      "name": "DNV Group AS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Business services",
+      "status": "enabled",
+      "admittedGeneration": 60
+    },
+    {
+      "id": "entity:NO:951408743",
+      "kind": "unlisted",
+      "name": "Kistefos AS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Industrial investments",
+      "status": "enabled",
+      "admittedGeneration": 59
+    },
+    {
       "id": "entity:NO:995754606",
       "kind": "unlisted",
       "name": "Consto AS",
@@ -218,6 +254,18 @@
       "sector": "Mining & minerals",
       "status": "enabled",
       "admittedGeneration": 14
+    },
+    {
+      "id": "listing:XASX:AEL",
+      "kind": "listed",
+      "name": "Amplitude Energy Limited",
+      "mic": "XASX",
+      "symbol": "AEL",
+      "isin": "AU0000361909",
+      "country": "AU",
+      "sector": "Energy producers",
+      "status": "enabled",
+      "admittedGeneration": 58
     },
     {
       "id": "listing:XETR:HOT",
@@ -484,6 +532,18 @@
       "admittedGeneration": 38
     },
     {
+      "id": "listing:XNYS:FHI",
+      "kind": "listed",
+      "name": "Federated Hermes, Inc.",
+      "mic": "XNYS",
+      "symbol": "FHI",
+      "isin": "US3142111034",
+      "country": "US",
+      "sector": "Banks & insurance",
+      "status": "enabled",
+      "admittedGeneration": 55
+    },
+    {
       "id": "listing:XNYS:NET",
       "kind": "listed",
       "name": "Cloudflare, Inc.",
@@ -506,6 +566,18 @@
       "sector": "Industry & defence",
       "status": "enabled",
       "admittedGeneration": 43
+    },
+    {
+      "id": "listing:XOSL:NKR",
+      "kind": "listed",
+      "name": "Nekkar ASA",
+      "mic": "XOSL",
+      "symbol": "NKR",
+      "isin": "NO0003049405",
+      "country": "NO",
+      "sector": "Industrial investments",
+      "status": "enabled",
+      "admittedGeneration": 54
     },
     {
       "id": "listing:XOSL:OET",
@@ -580,6 +652,18 @@
       "admittedGeneration": 9
     },
     {
+      "id": "listing:XSWX:ALSN",
+      "kind": "listed",
+      "name": "ALSO Holding AG",
+      "mic": "XSWX",
+      "symbol": "ALSN",
+      "isin": "CH0024590272",
+      "country": "CH",
+      "sector": "Technology & software",
+      "status": "enabled",
+      "admittedGeneration": 56
+    },
+    {
       "id": "listing:XSWX:SRAIL",
       "kind": "listed",
       "name": "Stadler Rail AG",
@@ -640,6 +724,18 @@
       "admittedGeneration": 40
     },
     {
+      "id": "listing:XWBO:VER",
+      "kind": "listed",
+      "name": "VERBUND AG",
+      "mic": "XWBO",
+      "symbol": "VER",
+      "isin": "AT0000746409",
+      "country": "AT",
+      "sector": "Energy producers",
+      "status": "enabled",
+      "admittedGeneration": 57
+    },
+    {
       "id": "listing:XWBO:VOE",
       "kind": "listed",
       "name": "voestalpine AG",
@@ -688,9 +784,9 @@
   },
   "companyCoverage": {
     "schema": 1,
-    "generation": 53,
-    "listed": 536,
-    "unlisted": 26,
-    "total": 562
+    "generation": 61,
+    "listed": 541,
+    "unlisted": 29,
+    "total": 570
   }
 }

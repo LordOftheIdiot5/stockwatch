@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generation": 53,
-  "payloadHash": "be1711197a9fe7178f6b8c9ed189c8aaf090de3aeedb144685d89cd5898de6f3",
+  "generation": 61,
+  "payloadHash": "f24b3c9371ee9fe71b83b907765149c59bb388a81530bcae83b4e753d4c1b3dd",
   "coverage": {
     "schema": 1,
-    "generation": 53,
-    "listed": 536,
-    "unlisted": 26,
-    "total": 562
+    "generation": 61,
+    "listed": 541,
+    "unlisted": 29,
+    "total": 570
   },
   "companies": [
     {
@@ -197,6 +197,27 @@
       "isin": null
     },
     {
+      "id": "AEL.XASX",
+      "name": "Amplitude Energy Limited",
+      "kind": "listed",
+      "listingIds": [
+        "AEL.XASX"
+      ],
+      "members": [
+        "listing:XASX:AEL"
+      ],
+      "profile": "company-preview.html?id=AEL.XASX",
+      "aliases": [
+        "Amplitude Energy",
+        "AEL",
+        "AU0000361909"
+      ],
+      "country": "AU",
+      "sector": "Energy producers",
+      "mic": "XASX",
+      "isin": "AU0000361909"
+    },
+    {
       "id": "AFG.OL",
       "name": "AF Gruppen",
       "kind": "listed",
@@ -357,6 +378,27 @@
       "sector": "Tech & space",
       "mic": "XPAR",
       "isin": null
+    },
+    {
+      "id": "ALSN.SW",
+      "name": "ALSO Holding AG",
+      "kind": "listed",
+      "listingIds": [
+        "ALSN.SW"
+      ],
+      "members": [
+        "listing:XSWX:ALSN"
+      ],
+      "profile": "company-preview.html?id=ALSN.SW",
+      "aliases": [
+        "ALSO",
+        "ALSN",
+        "CH0024590272"
+      ],
+      "country": "CH",
+      "sector": "Technology & software",
+      "mic": "XSWX",
+      "isin": "CH0024590272"
     },
     {
       "id": "AM.PA",
@@ -1175,6 +1217,27 @@
       "isin": "US35671D8570"
     },
     {
+      "id": "FHI",
+      "name": "Federated Hermes, Inc.",
+      "kind": "listed",
+      "listingIds": [
+        "FHI"
+      ],
+      "members": [
+        "listing:XNYS:FHI"
+      ],
+      "profile": "company-preview.html?id=FHI",
+      "aliases": [
+        "Federated Hermes,",
+        "FHI",
+        "US3142111034"
+      ],
+      "country": "US",
+      "sector": "Banks & insurance",
+      "mic": "XNYS",
+      "isin": "US3142111034"
+    },
+    {
       "id": "FM.XTSE",
       "name": "First Quantum Minerals Ltd.",
       "kind": "listed",
@@ -1906,6 +1969,27 @@
       "sector": "Grid & energy",
       "mic": "XSTO",
       "isin": null
+    },
+    {
+      "id": "NKR.OL",
+      "name": "Nekkar ASA",
+      "kind": "listed",
+      "listingIds": [
+        "NKR.OL"
+      ],
+      "members": [
+        "listing:XOSL:NKR"
+      ],
+      "profile": "company-preview.html?id=NKR.OL",
+      "aliases": [
+        "Nekkar",
+        "NKR",
+        "NO0003049405"
+      ],
+      "country": "NO",
+      "sector": "Industrial investments",
+      "mic": "XOSL",
+      "isin": "NO0003049405"
     },
     {
       "id": "NKT.CO",
@@ -2890,6 +2974,27 @@
       "sector": "Construction",
       "mic": "XOSL",
       "isin": null
+    },
+    {
+      "id": "VER.VI",
+      "name": "VERBUND AG",
+      "kind": "listed",
+      "listingIds": [
+        "VER.VI"
+      ],
+      "members": [
+        "listing:XWBO:VER"
+      ],
+      "profile": "company-preview.html?id=VER.VI",
+      "aliases": [
+        "VERBUND",
+        "VER",
+        "AT0000746409"
+      ],
+      "country": "AT",
+      "sector": "Energy producers",
+      "mic": "XWBO",
+      "isin": "AT0000746409"
     },
     {
       "id": "VICO.ST",
@@ -9637,6 +9742,40 @@
       "isin": null
     },
     {
+      "id": "unlisted:deltamarin",
+      "name": "Deltamarin Ltd",
+      "kind": "unlisted",
+      "listingIds": [],
+      "members": [
+        "entity:FI:1704468-3"
+      ],
+      "profile": "company-preview.html?id=unlisted%3Adeltamarin",
+      "aliases": [
+        "Deltamarin"
+      ],
+      "country": "FI",
+      "sector": "Shipping & offshore",
+      "mic": null,
+      "isin": null
+    },
+    {
+      "id": "unlisted:dnv",
+      "name": "DNV Group AS",
+      "kind": "unlisted",
+      "listingIds": [],
+      "members": [
+        "entity:NO:934763149"
+      ],
+      "profile": "company-preview.html?id=unlisted%3Adnv",
+      "aliases": [
+        "DNV"
+      ],
+      "country": "NO",
+      "sector": "Business services",
+      "mic": null,
+      "isin": null
+    },
+    {
       "id": "unlisted:exotec",
       "name": "Exotec SAS",
       "kind": "unlisted",
@@ -9693,6 +9832,23 @@
       "aliases": [],
       "country": null,
       "sector": null,
+      "mic": null,
+      "isin": null
+    },
+    {
+      "id": "unlisted:kistefos",
+      "name": "Kistefos AS",
+      "kind": "unlisted",
+      "listingIds": [],
+      "members": [
+        "entity:NO:951408743"
+      ],
+      "profile": "company-preview.html?id=unlisted%3Akistefos",
+      "aliases": [
+        "Kistefos"
+      ],
+      "country": "NO",
+      "sector": "Industrial investments",
       "mic": null,
       "isin": null
     },
