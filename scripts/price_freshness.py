@@ -271,6 +271,60 @@ def coverage(snapshot,watchlist,context,now):
                      "Unknown venues use 22:00 UTC. Prior bars count for coverage only."}
 
 
+def review_venue_coverage(snapshot, watchlist, context, now):
+    """Private reconciliation only. Do not pool returns or alter the comparison gate."""
+    from collections import Counter
+
+    headline = coverage(snapshot, watchlist, context, now)
+    target = headline["comparisonDate"]
+    at = scan_clock(snapshot, now)
+    version = snapshot_calendar(snapshot)
+    source = [r for r in snapshot.get("companies", []) if r.get("ticker")]
+    rows = {r["ticker"]: r for r in source}
+    tickers = [r.get("ticker") for r in watchlist.get("tickers", [])]
+    if len(rows) != len(source) or len(set(tickers)) != len(tickers) or not all(tickers):
+        raise ValueError("Ambiguous ticker in venue review")
+
+    counts = Counter()
+    details = []
+    for ticker in tickers:
+        row = rows.get(ticker) or {}
+        venue = row.get("exchange")
+        comparison = completed_quality(row, target, at, calendar=version)
+        day = venue_completed_date(venue, at, calendar=version) if venue in VENUE_CLOSE else None
+        # Never infer local coverage from the UTC fallback for an unknown venue.
+        if not row or row.get("unavailable"):
+            reason = "unavailable"
+        elif not day:
+            reason = "unknown_venue"
+        elif row.get("priceStatus") == "retained":
+            reason = "older" if comparison == "older" else "retained"
+        else:
+            reason = completed_quality(row, day, at, calendar=version)
+            if reason == "comparable":
+                if row.get("date") == day:
+                    reason = "completed"
+                else:
+                    # completed_quality checked the prior date and price. Respect
+                    # extra negative evidence if present on the embedded bar.
+                    prior = row["previous"]
+                    blocked = (prior.get("sessionComplete") is False
+                               or prior.get("priceStatus") == "retained"
+                               or prior.get("comparisonEligible") is False
+                               or prior.get("unavailable")
+                               or ("volume" in prior and (not number(prior["volume"]) or prior["volume"] <= 0))
+                               or prior.get("currency", row["currency"]) != row["currency"]
+                               or prior.get("ticker", ticker) != ticker
+                               or prior.get("exchange", venue) != venue)
+                    reason = "unconfirmed" if blocked else "prior_verified"
+        counts[reason] += 1
+        details.append(dict(ticker=ticker, exchange=venue, sessionDate=day,
+                            comparison=comparison, venueStatus=reason))
+    return dict(comparison=headline, venueCounts=dict(sorted(counts.items())),
+                covered=counts["completed"] + counts["prior_verified"],
+                rows=details, publicPublication=False)
+
+
 def direct_comparison(row,target,at):
     return bool(row and row.get("date")==target and completed_quality(row,target,at)=="comparable")
 
