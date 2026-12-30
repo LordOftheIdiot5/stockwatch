@@ -11,6 +11,18 @@
   var files = (me && me.dataset.scripts || "").split(/\s+/).filter(Boolean);
   var base = (me && me.dataset.data) || "/data/";
   var ID = /^(listing:[A-Z0-9]{4}:[A-Z0-9.\-]{1,20}|entity:[A-Z]{2}:[A-Z0-9]{1,40})$/;
+
+  // The hyphen is part of a Finnish Business ID. Keep the exact signed
+  // member key and validate the check digit before joining the directory.
+  function validMember(id) {
+    if (typeof id !== "string") return false;
+    if (!id.startsWith("entity:FI:")) return ID.test(id);
+    const match = /^entity:FI:(\d{7})-(\d)$/.exec(id);
+    if (!match || match[1] === "0000000") return false;
+    const weights = [7, 9, 10, 5, 8, 4, 2];
+    const remainder = weights.reduce((sum, w, i) => sum + w * Number(match[1][i]), 0) % 11;
+    return remainder !== 1 && Number(match[2]) === (11 - remainder) % 11;
+  }
   var EXTRA_VENUES = { XHKG: "HKSE" };
   var DAY = /^\d{4}-\d{2}-\d{2}$/;
   var OLD_DAYS = 5;   // a close this many days older than the compared session is past; fewer can be a long weekend
@@ -108,7 +120,7 @@
     if (!g || g.schema !== 1 || !Array.isArray(g.added)) throw new Error("registry schema");
     var adds = [];
     g.added.forEach(function (c) {
-      if (!c || c.status !== "enabled" || typeof c.id !== "string" || !ID.test(c.id)) return;
+      if (!c || c.status !== "enabled" || !validMember(c.id)) return;
       var unlisted = c.kind === "unlisted", mic = String(c.mic || "").toUpperCase();
       adds.push({
         id: c.id, name: String(c.name || c.id).slice(0, 200),

@@ -157,6 +157,47 @@ function sampleDirectory(){
         {id:"unlisted:example",name:"Private issuer",kind:"unlisted",members:[],listingIds:[]}]}
   });
 }
+function finnishDirectory(member = "entity:FI:1704468-3") {
+  const files = sampleDirectory();
+  files["onboarding-registry.json"].added.push({
+    id:member, name:"Deltamarin Ltd", kind:"unlisted", status:"enabled"
+  });
+  files["company-directory-v1.json"].companies[1] = {
+    id:"unlisted:deltamarin", name:"Deltamarin Ltd", kind:"unlisted", members:[member], listingIds:[]
+  };
+  return files;
+}
+
+test("Finnish business IDs preserve the signed key including the check-digit hyphen", async () => {
+  for (const member of ["entity:FI:1704468-3","entity:FI:0112038-9","entity:FI:1000002-0"]) {
+    const r = await run(finnishDirectory(member));
+    assert.equal(r.dir.total, 2);
+    assert.equal(r.dir.unlisted, 1);
+    assert.equal(r.dir.ids.get("unlisted:deltamarin"), member);
+    assert.equal(r.dir.ids.get(member), member);
+    assert.equal(r.ids.filter(id => id === member).length, 1);
+    assert.equal(r.dir.ids.get("NET-B"), "NET-B");
+  }
+});
+
+test("malformed Finnish IDs and hyphens in other entity namespaces fail closed", async () => {
+  for (const member of ["entity:FI:1704468-4","entity:FI:0000006-0","entity:FI:0000000-0",
+    "entity:FI:17044683","entity:FI:170446-3","entity:FI:1704468--3","entity:FI:1704468-3 ",
+    "entity:FI:1704468-A","entity:FI:1704468-30","entity:SE:1704468-3"]) {
+    assert.equal((await run(finnishDirectory(member))).dir, undefined, member);
+  }
+});
+
+test("Finnish IDs cannot bypass signed directory membership", async () => {
+  for (const change of [(d,r) => r.signed=false, (d,r) => r.generation++,
+    (d,r) => r.added[1].status="paused", d => d.companies[1].members=["entity:FI:0112038-9"],
+    d => d.companies[0].members.push("entity:FI:1704468-3")]) {
+    const files = finnishDirectory();
+    change(files["company-directory-v1.json"], files["onboarding-registry.json"]);
+    assert.equal((await run(files)).dir, undefined);
+  }
+});
+
 test("a new admission, two share classes and a private issuer retain distinct counts",async()=>{
   const r=await run(sampleDirectory());
   assert.equal(r.dir.total,2);
