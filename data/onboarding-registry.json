@@ -2,18 +2,18 @@
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
   "signed": true,
-  "payloadHash": "f24b3c9371ee9fe71b83b907765149c59bb388a81530bcae83b4e753d4c1b3dd",
+  "payloadHash": "54418e1ca60ced42f1fd9331176d35c89b1effb0ba3fe2676d52df4d62e8bfcf",
   "kid": "f9c2368b09dafece",
   "proof": {
     "fields": {
       "schema": "stockwatch-company-registry/v1",
-      "registryDigest": "b551234d9082fa93ed468f80eaad71f07fc09a1651ff5f78c61a2846d421ae94",
+      "registryDigest": "f201cfafe715a1911be981987aa65ee156b2d7d382eec2b5ebcc386ecac6c8d7",
       "note": "Baseline = frozen 521 benchmark listings. \"added\" lists companies enabled after it; unknown fields are null."
     },
     "signature": {
       "alg": "Ed25519",
       "kid": "f9c2368b09dafece",
-      "value": "zr4ciE0Tnsz32vPr5vbE7JQOOy5u3eXX4oEpf57C2d_y5oWYxFIRrLkLx8j6AjNNy4y0lXeSllsV3HfEwZrWBA",
+      "value": "n7lR5rw_hnL2CScjWkMkoC38sp17Yp7OIyN5vKqQI5et7OyRbqcQ3OgN89EBfOOnPbckm3BRdMmGi-dF2PiYBA",
       "signs": "canonical JSON of payload (sorted keys)"
     }
   },
@@ -37,7 +37,7 @@
       }
     ]
   },
-  "generation": 61,
+  "generation": 65,
   "added": [
     {
       "id": "entity:CH:CHE193138454",
@@ -50,6 +50,42 @@
       "sector": "Tech & space",
       "status": "enabled",
       "admittedGeneration": 27
+    },
+    {
+      "id": "entity:CN:91320000064536285P",
+      "kind": "unlisted",
+      "name": "China Merchants Heavy Industry (Jiangsu) Co., Ltd.",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "CN",
+      "sector": "Shipping & offshore",
+      "status": "enabled",
+      "admittedGeneration": 63
+    },
+    {
+      "id": "entity:CN:91440300MA5FLBAH7H",
+      "kind": "unlisted",
+      "name": "BYD Energy Storage Co., Ltd.",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "CN",
+      "sector": "Energy & grid infrastructure",
+      "status": "enabled",
+      "admittedGeneration": 64
+    },
+    {
+      "id": "entity:DE:HRB22056",
+      "kind": "unlisted",
+      "name": "Everllence SE",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "DE",
+      "sector": "Industry & defence",
+      "status": "enabled",
+      "admittedGeneration": 62
     },
     {
       "id": "entity:DE:HRB768826",
@@ -218,6 +254,18 @@
       "sector": "Pharma & medtech",
       "status": "enabled",
       "admittedGeneration": 4
+    },
+    {
+      "id": "entity:US:3427552",
+      "kind": "unlisted",
+      "name": "Breker Verification Systems, Inc.",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "US",
+      "sector": "Technology & software",
+      "status": "enabled",
+      "admittedGeneration": 65
     },
     {
       "id": "listing:FNSE:ESGR-B",
@@ -784,9 +832,9 @@
   },
   "companyCoverage": {
     "schema": 1,
-    "generation": 61,
+    "generation": 65,
     "listed": 541,
-    "unlisted": 29,
-    "total": 570
+    "unlisted": 33,
+    "total": 574
   }
 }
