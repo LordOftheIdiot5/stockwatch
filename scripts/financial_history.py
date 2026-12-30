@@ -801,6 +801,7 @@ def review_annual_documents(*, as_of, records):
     subject = None
     by_digest, by_metric = {}, {}
     holds = set()
+    has_complete_extract = False
     for item in records:
         if not isinstance(item, dict) or item.keys() != {"document", "facts"}:
             raise ValueError("Expected original document and facts")
@@ -816,6 +817,8 @@ def review_annual_documents(*, as_of, records):
         source["links"].add((doc["url"], doc["published"], doc["observed"]))
         source["holds"].update(checked["holds"])
         holds.update(checked["holds"])
+        if not checked["missing"]:
+            has_complete_extract = True
         signature = set()
         for row in checked["observations"]:
             tag = row["metric"]
@@ -850,7 +853,7 @@ def review_annual_documents(*, as_of, records):
         metrics[tag] = dict(variants=variants)
     core = {"assets", "equity", "liabilities", "netIncome"}
     missing = core.difference(metrics)
-    if not missing and all("incomplete" in source["holds"] for source in sources):
+    if not missing and not has_complete_extract:
         holds.add("split_statement")
     return dict(identity=subject, documentCount=len(sources), sources=sources,
                 metrics=metrics, missing=sorted(missing), conflicts=conflicts,

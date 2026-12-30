@@ -157,7 +157,10 @@ class AnnualBalanceReviewTests(unittest.TestCase):
         self.assertEqual(result["holds"], ["incomplete", "split_statement"])
         self.assertEqual(self.compare(a)["missing"], ["liabilities", "netIncome"])
         self.assertNotIn("liabilities", self.compare(a)["metrics"])
-        self.assertIn("inconsistent_extract", self.compare(a, self.extract())["holds"])
+        mixed = self.compare(a, self.extract())
+        self.assertIn("inconsistent_extract", mixed["holds"])
+        self.assertNotIn("split_statement", mixed["holds"])
+        self.assertEqual(mixed, self.compare(self.extract(), a))
 
     def test_duplicate_and_independent_conflicts_stay_visible(self):
         for digest in ("a", "b"):
