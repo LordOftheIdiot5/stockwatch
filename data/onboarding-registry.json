@@ -2,18 +2,18 @@
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
   "signed": true,
-  "payloadHash": "241c52365fdbf08e8dba4a903f67bce06076ee58e727426e8727b27052f54971",
+  "payloadHash": "be1711197a9fe7178f6b8c9ed189c8aaf090de3aeedb144685d89cd5898de6f3",
   "kid": "f9c2368b09dafece",
   "proof": {
     "fields": {
       "schema": "stockwatch-company-registry/v1",
-      "registryDigest": "301670289f41735c9ad26ae8b6e1092a0da9a40ab4a91db0bdc98972f1cf6383",
+      "registryDigest": "fbe491f29e92131b11e54c1a11800bb0985b66a88d8e38de822512598ec55cca",
       "note": "Baseline = frozen 521 benchmark listings. \"added\" lists companies enabled after it; unknown fields are null."
     },
     "signature": {
       "alg": "Ed25519",
       "kid": "f9c2368b09dafece",
-      "value": "hx_KQl5WvDl9w3Po4XDoIgk7YN8IoHQui5OoXx8iIu2nvyrRmu2hCnv68txXyFo-WGx3GgkTRc8aeLKyOXP2Cw",
+      "value": "ZRSRptxydFRd6TOGeYajZQmVrZjNzNlK9hv8a4UyKN6dIwxTSsymqj1Ul5f4IiXhYp_z5fPNL3HgidqY6bBKBw",
       "signs": "canonical JSON of payload (sorted keys)"
     }
   },
@@ -37,7 +37,7 @@
       }
     ]
   },
-  "generation": 52,
+  "generation": 53,
   "added": [
     {
       "id": "entity:CH:CHE193138454",
@@ -146,6 +146,18 @@
       "sector": "Construction",
       "status": "enabled",
       "admittedGeneration": 29
+    },
+    {
+      "id": "entity:NO:929706633",
+      "kind": "unlisted",
+      "name": "FiiZK AS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Aquaculture",
+      "status": "enabled",
+      "admittedGeneration": 53
     },
     {
       "id": "entity:NO:995754606",
@@ -676,9 +688,9 @@
   },
   "companyCoverage": {
     "schema": 1,
-    "generation": 52,
+    "generation": 53,
     "listed": 536,
-    "unlisted": 25,
-    "total": 561
+    "unlisted": 26,
+    "total": 562
   }
 }
