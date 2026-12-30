@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-30T02:49:39Z",
+ "generated": "2026-12-30T06:06:35Z",
  "listings": 382,
  "batchSize": 40,
  "checkedOnce": 374,
  "months": [
   {
    "month": "2026-12",
-   "count": 22375
+   "count": 22376
   },
   {
    "month": "2026-11",
    "count": 3816
   }
  ],
- "total": 26191,
- "companiesWithNews7d": 265,
+ "total": 26192,
+ "companiesWithNews7d": 258,
  "checked": {
   "registry:XHEL:BBG000BR6NM6": "2026-12-28T09:07:38Z",
   "registry:XHEL:BBG000BR6Q58": "2026-12-28T09:07:38Z",
@@ -2680,8 +2680,8 @@
  "exchangeFetch": "received",
  "exchangeSources": {
   "newsweb": {
-   "status": "empty",
-   "count": 0
+   "status": "received",
+   "count": 3
   },
   "mfn": {
    "status": "received",
@@ -3078,15 +3078,14 @@
   "Google News RSS search"
  ],
  "primarySearch": {
-  "status": "queued",
-  "at": "2026-12-30T02:49:29.328099+00:00",
+  "status": "partial",
+  "at": "2026-12-30T06:06:28.575233+00:00",
   "throttled": false,
-  "attempted": 0,
-  "succeeded": 0,
+  "attempted": 1,
+  "succeeded": 1,
   "empty": 0,
-  "deferred": 763,
+  "deferred": 762,
   "rotation": [
-   "6d0de2b142cee6c323d31f7521d3413789bc5ca8a8974045e930224602c7fba0",
    "72de6d3b7923dc3be83b715b397656075a4abea5c00a83832017bc5ec3cb5202",
    "4de4ee4cd49c1b7bd8b76095d00ad25feab166601f84c01f73f515532b73b7ac",
    "55631741525b53235bf2182f041f2b3ad22a765871a8f8997b2ddcb28bcba24a",
@@ -3848,9 +3847,10 @@
    "6c55d85ff219b609ce2d4d2251607dee192d88d8cc02e65ba19f5faffed86286",
    "4596c19c120e70d29d2ace9f878fcac55d6e3e2ece94a6d5230d7c3a951ae5db",
    "6fe8ec2e4fbaeb258de60cf98887aa43c5e37b7c00607c5336e0778f9a7c2863",
-   "fd505133d00d368e21ed91be862984652c29c2eb528ad873f8b51959864bac1d"
+   "fd505133d00d368e21ed91be862984652c29c2eb528ad873f8b51959864bac1d",
+   "6d0de2b142cee6c323d31f7521d3413789bc5ca8a8974045e930224602c7fba0"
   ],
-  "lastSuccess": "2026-12-29T17:07:35.738003+00:00"
+  "lastSuccess": "2026-12-30T06:06:28.575233+00:00"
  },
  "nextSearchQueue": "primary",
  "official": {
@@ -6067,8 +6067,8 @@
    "registry:XOSL:BBG000BPVNF0": {
     "identity": "d6032cf5449abf4df7082494ec29cc537bc44347ca5d7e1835fbe6ae28a622e6",
     "status": "matched",
-    "attempted": "2026-12-22T16:06:58.753425+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXIX5468"
     }
@@ -6084,8 +6084,8 @@
    "registry:XOSL:BBG000CDWVS3": {
     "identity": "de7e6cc059e831dc623ef117b9b836cc20cb0b8b77a17253d51986b0cac12fb7",
     "status": "matched",
-    "attempted": "2026-12-22T16:06:58.753425+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXFMBC26"
     }
@@ -6093,8 +6093,8 @@
    "registry:XOSL:BBG000CHFBZ9": {
     "identity": "21fbeab4d97e1c68074c5bbb3faea4360471cec4b697c6a53c1835d5991441df",
     "status": "matched",
-    "attempted": "2026-12-22T16:06:58.753425+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXGPO018"
     }
@@ -6102,8 +6102,8 @@
    "registry:XOSL:BBG000CHPTC4": {
     "identity": "ba1583a4a51f165f3b0b48fe91852b1e0c4f296eb140620fc615503c1b8046df",
     "status": "matched",
-    "attempted": "2026-12-22T16:06:58.753425+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXIG6009"
     }
@@ -6111,8 +6111,8 @@
    "registry:XOSL:BBG000CJSQG9": {
     "identity": "a4bcc9323ea56e2a423757ae5267cbd77a1377bd5ff82d22b67a299de0473911",
     "status": "matched",
-    "attempted": "2026-12-22T16:06:58.753425+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXJWMW49"
     }
@@ -6125,8 +6125,8 @@
    "registry:XOSL:BBG000GZMBS5": {
     "identity": "40c21195bde6956f4f83684c512ca0cd6b2c6888c10d149594f46aec6f704ed8",
     "status": "matched",
-    "attempted": "2026-12-22T17:08:21.883636+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXIIHC31"
     }
@@ -6134,8 +6134,8 @@
    "registry:XOSL:BBG000JSQ5T6": {
     "identity": "bebb4fe5e7e7d7dbfecae83388401c80405c04dee15ad08d02e97c9eb35abbd9",
     "status": "matched",
-    "attempted": "2026-12-22T17:08:21.883636+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXGR7K47"
     }
@@ -6143,8 +6143,8 @@
    "registry:XOSL:BBG000LW1W12": {
     "identity": "fd29eae201e4b30eedf080d7cdebe5fd4b6cd5d644c8b6350cf4206a09d3f983",
     "status": "matched",
-    "attempted": "2026-12-22T17:08:21.883636+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXHLAW34"
     }
@@ -6156,8 +6156,8 @@
    "registry:XOSL:BBG0029P0143": {
     "identity": "e6bbaf37da039572a8bfe7a891c2078b852b59cf6614916a346563be842dcf12",
     "status": "matched",
-    "attempted": "2026-12-22T17:08:21.883636+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXGGEO44"
     }
@@ -6165,8 +6165,8 @@
    "registry:XOSL:BBG003CC3287": {
     "identity": "56e517851a842b809b97e3cb32a98bcefe8d36d6e563d6bdf56c15684a4566d5",
     "status": "matched",
-    "attempted": "2026-12-22T17:08:21.883636+00:00",
-    "matched": "2026-12-22",
+    "attempted": "2026-12-30T06:06:35.895987+00:00",
+    "matched": "2026-12-30",
     "facts": {
      "lei": "5967007LIEEXZXGYXC05"
     }
@@ -7245,16 +7245,6 @@
    }
   },
   "rotation": [
-   "registry:XOSL:BBG000BPVNF0",
-   "registry:XOSL:BBG000CDWVS3",
-   "registry:XOSL:BBG000CHFBZ9",
-   "registry:XOSL:BBG000CHPTC4",
-   "registry:XOSL:BBG000CJSQG9",
-   "registry:XOSL:BBG000GZMBS5",
-   "registry:XOSL:BBG000JSQ5T6",
-   "registry:XOSL:BBG000LW1W12",
-   "registry:XOSL:BBG0029P0143",
-   "registry:XOSL:BBG003CC3287",
    "registry:XOSL:BBG006FCV2Q6",
    "registry:XOSL:BBG007P8KLP3",
    "registry:XOSL:BBG008NN03P2",

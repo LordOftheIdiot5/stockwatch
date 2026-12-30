@@ -1,14 +1,13 @@
 {
   "schema": 1,
   "provider": {
-    "status": "queued",
-    "attempted": 0,
-    "succeeded": 0,
-    "deferred": 25,
-    "failures": 6
+    "status": "recovered",
+    "attempted": 1,
+    "succeeded": 1,
+    "deferred": 24,
+    "recoveryProbe": true
   },
   "rotation": [
-    "bane-nor-sf",
     "consto",
     "neura",
     "wayve-technologies",
@@ -32,9 +31,10 @@
     "lely",
     "reetec",
     "lkab",
-    "sykehusbygg-hf"
+    "sykehusbygg-hf",
+    "bane-nor-sf"
   ],
-  "attemptedAt": "2026-12-30T02:49:39.683165+00:00",
+  "attemptedAt": "2026-12-30T06:06:34.585324+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1360,12 +1360,12 @@
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-28T17:59:35.451975+00:00",
+      "lastAttempt": "2026-12-30T06:06:34.585324+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-28T17:59:35.451975+00:00"
+      "lastSuccess": "2026-12-30T06:06:34.585324+00:00"
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
