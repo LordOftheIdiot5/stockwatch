@@ -4,6 +4,28 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),N=require('../company-network-v84.js');
 const load=p=>JSON.parse(fs.readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
+test('Issuer disclosures distinguish services from joint initiatives',()=>{
+ const g=N.graph(load('company-relationships.json'));
+ for(const [key,from,to,day,host] of [
+  ['subsea7-equinor-seven-viking-2026','subsea7','equinor','2026-11-26','www.subsea7.com'],
+  ['asml-tsmc-photomasks-2026','asml','tsmc','2026-09-08','investor.asml.com'],
+  ['mistral-airbus-engineering-2026','mistral-ai','airbus','2026-05-28','mistral.ai']
+ ]){
+  const e=g.edges.find(row=>row.id===key);
+  assert.deepEqual([e.from,e.to,e.disclosedOn,new URL(e.sourceUrl).hostname],[from,to,day,host]);
+  assert.equal(e.actualCashFlow,false);
+  assert.equal(e.evidenceStatus,'issuer_disclosed');
+  if(from==='subsea7'){
+   assert.equal(e.type,'service_contract');
+   assert.equal(e.status,'award_announced');
+   assert.deepEqual(e.amount,{currency:'USD',value:50000000,upperValue:150000000,comparison:'range',basis:'issuer_contract_size_category'});
+  }else{
+   assert.equal(e.type,'partnership');
+   assert.equal(e.status,'announced_collaboration');
+   assert.equal(e.amount,null);
+  }
+ }
+});
 test('V84 evidence graph preserves exact directions and amount bases',()=>{
  const data=load('company-relationships.json'),g=N.graph(data);
  assert.equal(g.nodes.size,data.entities.length);assert.equal(g.edges.length,data.relationships.length);
