@@ -1,6 +1,36 @@
 {
-  "generated": "2026-12-30T12:07:53Z",
+  "generated": "2026-12-30T12:37:43Z",
   "items": [
+    {
+      "id": "SBNOR.OL:26db85cc73df55c73319272f6ae190a96291be83d05c31f34e78162529685c34",
+      "ticker": "SBNOR.OL",
+      "name": "Sparebanken Norge",
+      "sector": "Banks & insurance",
+      "type": "disclosure",
+      "headline": "Ny rente",
+      "english": "New interest rate",
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689940",
+      "published": "2026-12-30T12:30:06Z",
+      "lang": "no",
+      "regulatory": true,
+      "sourceIssuer": "SBNOR",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "prices",
+          "basis": "headline phrase: rente"
+        }
+      ],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "normal"
+    },
     {
       "id": "NVDA:1556140ef4f6039a6803fca02e65edc4b363fea587ae0a733fd74294585307aa",
       "ticker": "NVDA",
@@ -2606,54 +2636,29 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "TPE.DE:eb94fa0ce61035396945427f9dcad6d69f4a65cea28bc359f9c4db4fe715b39f",
-      "ticker": "TPE.DE",
-      "name": "PVA Tepla",
-      "sector": "Tech & space",
-      "type": "news",
-      "headline": "PVA TePla Aktie: 2026-Ergebnis bleibt hinter Prognose zurück - Rekordauftragseingang erhöht Planungssicherheit für 2027 und 2028",
-      "english": null,
-      "publisher": "AktienCheck.de",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOSG1IZFMyV2k2anlYU0ZRc1Vnbm5PZ0JXRWhwaXhBaElGRW9PQ3ByeW9wSHgzUGRIb0N5Tm5rQ0NXeGh5ZXVDWWZDNHFHb3NobXNQMFVxUFdOeUdvT3NuRUtPX2FMbTR0elhkTGItYnQwcU9KUXNPaTltVGR0a3pidEw3NHJFQzR0ODdNYjBaNUV3RlNCNGc?oc=5",
-      "published": "2026-12-28T11:44:09Z",
-      "lang": "de",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 7308,
+  "totalStored": 7309,
   "limit": 100,
   "quality": {
-    "total": 7308,
-    "relevant": 4651,
+    "total": 7309,
+    "relevant": 4652,
     "review": 2335,
     "duplicates": 406,
-    "issuerLinked": 571,
+    "issuerLinked": 572,
     "namedReferences": 4402,
     "withheldFromIssuerEvents": 2335,
     "identityTiers": {
-      "issuer_verified": 571,
+      "issuer_verified": 572,
       "named_reference": 4402,
       "review_candidate": 2335
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1443,
+      "classified": 1444,
       "categories": {
         "numbers": 533,
-        "prices": 21,
+        "prices": 22,
         "operations": 4,
         "potential": 911,
         "risk": 20
@@ -2668,7 +2673,7 @@
       "Contracts": 800,
       "Capital & ownership": 31,
       "Management": 292,
-      "General": 5107
+      "General": 5108
     }
   }
 }
