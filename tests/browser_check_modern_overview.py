@@ -116,6 +116,115 @@ for (const mutate of [
 """],cwd=ROOT,check=True)
  print("PASS invalid input rejections")
 
+def check_counter_refresh(browser, base):
+ # Use the real page and local files. Only substitute the next publication in memory.
+ for width in (390,1440):
+  page=browser.new_page(viewport={"width":width,"height":900}, reduced_motion="reduce")
+  errors=[]
+  page.on("pageerror",lambda e:errors.append(str(e)))
+  local_files(page,base)
+  page.add_init_script("""
+    const interval=window.setInterval;
+    window.setInterval=(fn,ms,...args)=>{
+      if(ms===300000){ window.checkCounters=fn; return 0; }
+      return interval(fn,ms,...args);
+    };
+    window.testHidden=false;
+    Object.defineProperty(document,'hidden',{get:()=>window.testHidden});
+  """)
+  page.goto(base,wait_until="domcontentloaded")
+  page.wait_for_function("typeof window.checkCounters==='function'")
+  top=page.locator("#sw2-kpis .nk-value")
+  scope=page.locator("#price-scope .nk-value")
+  def count(card):
+   return int(card.inner_text().replace(",",""))
+  initial=count(top.first)
+  listings=int(scope.nth(2).inner_text().split(" of ")[1].replace(",",""))
+  scanned=int(scope.nth(3).inner_text().split(" of ")[1].replace(",",""))
+  alerts=count(top.nth(2))
+  assert initial==count(scope.first)
+  keys=["data/company-directory-v1.json","data/onboarding-registry.json","data/signals.json","watchlist.json"]
+  directory,registry,signals,watch=[json.loads((ROOT/k).read_bytes()) for k in keys]
+  generation=registry["generation"]
+  # The first update adds five listings and three unlisted profiles.
+  for i in range(8):
+   listed=i<5
+   key=("TEST" if listed else "unlisted:test")+str(i)
+   directory["companies"].append(dict(id=key,name="Example "+str(i),kind="listed" if listed else "unlisted",
+                                       aliases=[],listingIds=[key] if listed else []))
+   if listed:
+    watch["tickers"].append(dict(ticker=key,onboarding="listing:TEST:"+key))
+    signals["companies"].append(dict(ticker=key,name=key,priceStatus="unavailable"))
+  signals["alertsTotal"]=alerts+2
+  registry["generation"]=directory["generation"]=generation+8
+  registry["payloadHash"]=directory["payloadHash"]="a"*64
+  coverage=registry["companyCoverage"]
+  coverage.update(generation=generation+8,total=initial+8,listed=coverage["listed"]+5,unlisted=coverage["unlisted"]+3)
+  directory["coverage"]=coverage
+  calls=[]
+  state="mixed"
+  def changed(route):
+   path=route.request.url[len(base):]
+   if path==keys[1]: calls.append(state)
+   if state=="failed" and path==keys[2]: return route.abort()
+   if path.endswith("dataset-catalog.json"):
+    if state!="malformed": return route.fallback()
+    catalog=json.loads((ROOT/path).read_bytes())
+    catalog["datasets"]=[None]
+    return route.fulfill(json=catalog)
+   if state=="mixed" and path==keys[0]: return route.fallback()
+   route.fulfill(json=[directory,registry,signals,watch][keys.index(path)])
+  for key in keys: page.route(base+key,changed)
+  status=page.locator("#sw2-refresh")
+  page.evaluate("window.testHidden=true")
+  page.evaluate("window.checkCounters()")
+  assert not calls
+  page.evaluate("window.testHidden=false")
+  page.route(base+"data/dataset-catalog.json",changed)
+  for state in ("mixed","failed","malformed"):
+   page.evaluate("window.checkCounters()")
+   assert status.is_visible()
+   assert count(top.first)==count(scope.first)==initial and count(top.nth(2))==alerts
+  state="good"
+  page.evaluate("window.originalBoard=document.getElementById('sw2-map'); window.sentinel=1")
+  page.locator("#sw2-kpis button").first.focus()
+  page.evaluate("Promise.all([window.checkCounters(),window.checkCounters()])")
+  assert calls==["mixed","failed","malformed","good"]
+  assert not status.is_visible(), errors
+  assert count(top.first)==count(scope.first)==initial+8 and count(top.nth(2))==alerts+2
+  assert scope.nth(2).inner_text().endswith(" of "+str(listings+5))
+  assert scope.nth(3).inner_text().endswith(" of "+str(scanned+5))
+  assert page.evaluate("document.activeElement===document.querySelector('#sw2-kpis button')")
+  signals["alertsTotal"]+=1
+  page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+  page.wait_for_function("n=>Number(document.querySelectorAll('#sw2-kpis .nk-value')[2].textContent)===n",arg=alerts+3)
+  page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+  page.evaluate("window.checkCounters()")
+  assert calls==["mixed","failed","malformed","good","good","good"]
+  assert page.locator("#price-scope").count()==1 and page.locator("#sw2-kpis button").count()==6
+  assert page.evaluate("window.sentinel===1 && window.originalBoard===document.getElementById('sw2-map')")
+  # A later valid scan without moves must clear the previous chart and badge.
+  from datetime import timedelta
+  stamp=(datetime.fromisoformat(signals["generated"])+timedelta(seconds=1)).isoformat()
+  signals["generated"]=stamp
+  for company in signals["companies"]: company["changePct"]=None
+  for path,field in [("data/listing-coverage-v1.json","generated"),("data/source-health.json","latestScan")]:
+   doc=json.loads((ROOT/path).read_bytes())
+   doc[field]=stamp
+   page.route(base+path,lambda route,request,doc=doc:route.fulfill(json=doc))
+  assert page.locator("#sw2-breadth .sw2-bar").count()==1
+  page.evaluate("window.checkCounters()")
+  assert not status.is_visible()
+  assert scope.nth(3).inner_text().startswith("0 of ")
+  assert not page.locator("#sw2-breadth .sw2-bar").count()
+  assert page.locator("#sw2-fresh").get_attribute("data-fresh")=="old"
+  print("PASS empty scan",width)
+  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+  assert not errors, errors
+  page.close()
+  print("PASS automatic counters",width,initial,"to",initial+8)
+
+
 def main():
  output=pathlib.Path(os.environ.get("STOCKS_AUDIT_OUTPUT",ROOT/"workspace-previews"))
  server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
@@ -124,6 +233,7 @@ def main():
   with sync_playwright() as p:
    b=p.chromium.launch(headless=True,args=["--no-sandbox"])
    check_price_scope(b,f"http://127.0.0.1:{server.server_port}/")
+   check_counter_refresh(b,f"http://127.0.0.1:{server.server_port}/")
    for width in (1440,390):
     for theme in ("dark","light"):
      page=b.new_page(viewport={"width":width,"height":900})
