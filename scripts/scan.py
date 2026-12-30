@@ -413,6 +413,8 @@ def reference_symbols(root):
 
 
 def main() -> int:
+    from publish_data import refresh_scan_news
+    refresh_scan_news()
     config = json.loads((ROOT / "watchlist.json").read_text(encoding="utf-8"))
     watchlist = config["tickers"]
     extra = config.get("extraLocales", [])

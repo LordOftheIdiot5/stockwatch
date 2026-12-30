@@ -199,10 +199,52 @@ def first_queue(index):
     return first if first in ("unlisted", "rotating") else "primary"
 
 
-# One shared recovery allowance. Count RSS requests, including each language,
-# and leave unused slots with their queue. The unlisted step already caps at 24.
-RECOVERY_PRIMARY = 40
-RECOVERY_ROTATING = 16
+# Reserve 2:1:1 shares of the scheduled RSS allowance. One slot is one
+# language request. Empty queues cannot donate their capacity to a burst.
+MIN_SHARE, MAX_SHARE = 2, 4
+RECOVERY_ROTATING = 16  # Existing limit for standalone collection.
+
+
+def rss_share(index, root, now):
+    """Grow by four requests only after a recent, clean, coordinated pass."""
+    primary = index.get("primarySearch", {})
+    snapshot = load(root / "data/unlisted-news-latest-n41.json", {})
+    unlisted = snapshot.get("provider", {})
+    generated = _search_time(index.get("generated"))
+    started = _search_time(primary.get("at"))
+    attempted = _search_time(snapshot.get("attemptedAt"))
+    # The published generation time is rounded down to seconds.
+    if (not generated or not started or not attempted
+            or not now - timedelta(hours=2) <= generated <= now
+            or not generated - timedelta(hours=1) <= started <= attempted <= now
+            or attempted >= generated + timedelta(seconds=1)
+            or recovery_scan(index, root) or unlisted.get("status") != "available"):
+        return MIN_SHARE
+    if index.get("listings"):
+        rotating = [q.get("status") for q in index.get("queries", {}).values()
+                    if isinstance(q, dict) and q.get("attempted") == index["generated"]]
+        if "complete" not in rotating or "retry" in rotating:
+            return MIN_SHARE
+    count = primary.get("attempted")
+    if (type(count) is not int or count not in (4, 6, 8) or primary.get("succeeded") != count
+            or unlisted.get("attempted") != count // 2 or unlisted.get("succeeded") != count // 2):
+        return MIN_SHARE
+    return min(MAX_SHARE, count // 2 + 1)
+
+
+def rss_key(phrase, lang):
+    from sources import LOCALES
+    return hashlib.sha256(json.dumps([" ".join(phrase.casefold().split()),
+                                     LOCALES.get(lang, LOCALES["en"])]).encode()).hexdigest()
+
+
+def rss_plan(receipt):
+    """Only the private, per-job receipt may carry a plan between steps."""
+    plan = receipt.get("rssPlan", {})
+    share = plan.get("share") if isinstance(plan, dict) else None
+    if type(share) is int and MIN_SHARE <= share <= MAX_SHARE and isinstance(plan.get("seen"), list):
+        return plan
+    return {"share": MIN_SHARE, "seen": []}
 
 
 def recovery_scan(index, root):
@@ -245,7 +287,7 @@ def recovered_this_scan(root, now, previous=None):
             and provider["attempted"] == provider["succeeded"] == 1)
 
 
-def attach_search_progress(index, previous, root, gate, *, rotated=False):
+def attach_search_progress(index, previous, root, gate, *, rotated=False, collision=None):
     """Join the three existing scan steps. A cooldown alone never consumes a turn."""
     path = primary_receipt_path()
     receipt = load(path, {}) if path else {}
@@ -257,6 +299,7 @@ def attach_search_progress(index, previous, root, gate, *, rotated=False):
                 index[key] = previous[key]
         return
     receipt.pop("limitRecovery", None)  # Only for this run, never published.
+    receipt.pop("rssPlan", None)
     index["primarySearch"] = receipt
     # The pause can end between processes. Prefer actual work in the
     # latest step over the primary step's earlier view of the deadline.
@@ -283,6 +326,11 @@ def attach_search_progress(index, previous, root, gate, *, rotated=False):
     elif receipt.get("throttled"):
         first = "unlisted"
     # With no attempts (cooldown or interrupted step), keep the turn.
+    # Give a duplicate that was skipped for another queue the next first
+    # turn. Never displace the handoff required by an actual refusal.
+    if first == "primary" and not (gate.until or receipt.get("throttled") or unlisted.get("resumeAfter")):
+        if collision in ("unlisted", "rotating"):
+            first = collision
     index["nextSearchQueue"] = first
 
 
@@ -325,13 +373,14 @@ def disclosures(companies: list[dict], feeds: list[dict], now: datetime) -> list
     return out
 
 
-def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes=None, gate=None, request_limit=None) -> list[dict]:
+def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes=None, gate=None, request_limit=None, plan=None) -> list[dict]:
     """Open-web headlines for one batch: home language and English."""
     jobs = []
     gate = gate or NewsGate(now)
     if outcomes is None:
         outcomes = {}
     full = False
+    reserved = set()
     for c in batch:
         if full:
             outcomes[c["id"]] = "deferred"
@@ -355,6 +404,15 @@ def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes
             else:
                 outcomes[c["id"]] = "deferred"
                 continue
+        if plan is not None:
+            keys = {rss_key(phrase, lang) for lang in languages}
+            overlap = keys.intersection(plan["seen"])
+            if overlap or keys & reserved:
+                if overlap:
+                    plan.setdefault("collision", "rotating")
+                outcomes[c["id"]] = "deferred"
+                continue
+            reserved.update(keys)
         for lang in languages:
             jobs.append((c, phrase, lang))
     out = []
@@ -1168,11 +1226,15 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     # N41 overwrites its own snapshot between the two searches. A bounded
     # primary receipt must still constrain this job if that clears the pause.
     receipt = primary_receipt_path()
-    limited = receipt and load(receipt, {}).get("limitRecovery") is True
+    progress = load(receipt, {}) if receipt else {}
+    plan = rss_plan(progress) if receipt else None
+    limited = progress.get("limitRecovery") is True
     recovering = recovery_scan(index, root) or probing or limited
     limit = 1 if probing else RECOVERY_ROTATING if recovering else None
-    items = finish(feed_items + web_news(batch, fetch_web, now, workers=1 if recovering else 2,
-                                        outcomes=outcomes, gate=gate, request_limit=limit))
+    if plan is not None:
+        limit = 1 if probing else plan["share"]
+    items = finish(feed_items + web_news(batch, fetch_web, now, workers=1 if recovering or plan else 2,
+                                        outcomes=outcomes, gate=gate, request_limit=limit, plan=plan))
     web_resume = gate.until or web_resume
     # Leave entirely skipped listings at the front without changing timestamps.
     batch = [c for c in batch if outcomes[c["id"]] != "deferred"]
@@ -1207,7 +1269,8 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
              "rotation": [key for key in order if key not in rotated] + [c["id"] for c in batch],
              "sources": ["Oslo NewsWeb", "MFN", "Google News RSS search"]}
     contacted = any(outcomes[key] != "needs_search_alias" for key in rotated)
-    attach_search_progress(index, previous_index, root, gate, rotated=contacted)
+    attach_search_progress(index, previous_index, root, gate, rotated=contacted,
+                           collision=plan.get("collision") if plan else None)
     if web_resume:
         index["webResumeAfter"] = web_resume.isoformat()
     if official:

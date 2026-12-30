@@ -53,9 +53,9 @@ def news_identity(company):
     return hashlib.sha256(json.dumps([company.get("onboarding"), company["aliases"]]).encode()).hexdigest()
 
 
-def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield_turn=False):
+def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield_turn=False, plan=None):
     items, status = [], {}
-    from news_universe import rotate_ids, pending_until, retry_time
+    from news_universe import rotate_ids, pending_until, retry_time, rss_key
     provider = prior.get("provider", {})
     resume = pending_until(provider.get("resumeAfter"), now)
     if shared_pause and shared_pause > now:
@@ -72,7 +72,9 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
     # After repeated backpressure, try one company before resuming the
     # normal batch on a later scan. Keep unattempted companies in order.
     probing = failures >= 2
-    limit = 1 if probing else BATCH
+    limit = 1 if probing else min(BATCH, plan["share"]) if plan else BATCH
+    submitted = []
+    reserved = set()
     by_company = {}
     for item in prior.get("items", []):
         if item.get("tier") == "named reference":
@@ -92,7 +94,15 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
             state, error = "provider_skipped_after_error", unavailable
         elif yield_turn or attempted >= limit:
             state = "queued"
+        elif plan and (key := rss_key(company["aliases"][0], "en")) in plan["seen"]:
+            if key not in reserved:
+                plan["collision"] = "unlisted"
+            state = "queued"
         else:
+            if plan:
+                reserved.add(key)
+                plan["seen"].append(key)
+            submitted.append(ident)
             attempted += 1
             try:
                 raw = fetch(company["aliases"][0], count=LIMIT, locale="en")
@@ -163,7 +173,9 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
         summary['failures'] = failures
     if blocked:
         summary.update(httpStatus=unavailable, resumeAfter=resume.isoformat(), failures=failures)
-    return {"schema":1, "provider":summary, "rotation":order[attempted:]+order[:attempted], "attemptedAt":now.isoformat(),"items":items,"coverage":status,
+    sent = set(submitted)
+    remaining = [ident for ident in order if ident not in sent]
+    return {"schema":1, "provider":summary, "rotation":remaining+submitted, "attemptedAt":now.isoformat(),"items":items,"coverage":status,
             "notice":"Open-web headline references only; no verified issuer event, IPO or trading status inferred."}
 
 
@@ -171,20 +183,22 @@ def main():
     import sources
     registry=json.loads(SEED.read_text(encoding="utf-8"))
     previous=json.loads(OUTPUT.read_text(encoding="utf-8"))
-    from time import sleep
-
     def paced_news(*args, **kwargs):
-        # Avoid a burst of back-to-back searches when service returns.
-        sleep(1)
         return sources.news(*args, **kwargs, strict=True)
 
-    from news_universe import shared_news_pause, first_queue, load, primary_receipt_path
+    from news_universe import shared_news_pause, first_queue, load, primary_receipt_path, rss_plan
     path = primary_receipt_path()
     turn = first_queue(load(ROOT / 'data/news-universe/index.json', {}))
-    waiting = turn == 'rotating' and path is not None and path.is_file()
+    receipt = load(path, {}) if path else {}
+    plan = rss_plan(receipt) if path else None
     now = datetime.now(timezone.utc)
-    doc = collect(registry, previous, paced_news, now, yield_turn=waiting, shared_pause=shared_news_pause(ROOT, now),
-                  clock=lambda: datetime.now(timezone.utc))
+    doc = collect(registry, previous, paced_news, now, yield_turn=turn == "rotating" and bool(path),
+                  shared_pause=shared_news_pause(ROOT, now), plan=plan, clock=lambda: datetime.now(timezone.utc))
+    if path and receipt:
+        receipt["rssPlan"] = plan
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(receipt), encoding="utf-8")
+        temp.replace(path)
     temp=OUTPUT.with_suffix(".tmp")
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(OUTPUT)
