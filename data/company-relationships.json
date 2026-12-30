@@ -4,6 +4,77 @@
   "notice": "Manually reviewed factual issuer disclosures, not current verified cash movements, exposure weights or revenue forecasts. Unmapped entities have no invented ticker. Supply arrows represent goods/services, not payment direction. Rights for commercial bulk export must be assessed separately.",
   "entities": [
     {
+      "id": "endur",
+      "name": "Endúr ASA",
+      "aliases": [
+        "Endúr ASA",
+        "Endur ASA"
+      ],
+      "listingId": "registry:XOSL:BBG000GZMBS5",
+      "isin": "NO0012555459"
+    },
+    {
+      "id": "sleep-cycle",
+      "name": "Sleep Cycle AB",
+      "aliases": [
+        "Sleep Cycle AB"
+      ],
+      "listingId": "registry:XSTO:BBG0118K5KK1",
+      "isin": "SE0015961404"
+    },
+    {
+      "id": "notech",
+      "name": "Notech AS",
+      "aliases": [
+        "Notech AS"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:notech",
+      "memberId": "entity:NO:957503365"
+    },
+    {
+      "id": "f15-anlaggning",
+      "name": "F15 Anläggning AB",
+      "aliases": [
+        "F15 Anläggning AB"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:f15-anlaggning",
+      "memberId": "entity:SE:5593660896"
+    },
+    {
+      "id": "f15-bergteknik",
+      "name": "F15 Bergteknik AB",
+      "aliases": [
+        "F15 Bergteknik AB"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:f15-bergteknik",
+      "memberId": "entity:SE:5592843683"
+    },
+    {
+      "id": "backstrom-anlaggning",
+      "name": "Bäckström Anläggning AB",
+      "aliases": [
+        "Bäckström Anläggning AB",
+        "Bäckström Anläggning Aktiebolag"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:backstrom-anlaggning",
+      "memberId": "entity:SE:5566712872"
+    },
+    {
+      "id": "audiowell-group",
+      "name": "Audiowell Group AB",
+      "aliases": [
+        "Audiowell Group AB",
+        "Audiowell Group"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:audiowell",
+      "memberId": "entity:SE:5593361529"
+    },
+    {
       "id": "nekkar",
       "name": "Nekkar ASA",
       "aliases": [
@@ -1102,6 +1173,90 @@
     }
   ],
   "relationships": [
+    {
+      "id": "endur-group-notech",
+      "from": "endur",
+      "to": "notech",
+      "type": "equity_investment",
+      "subject": "Notech acquisition completed through BMO Entreprenør AS",
+      "disclosedOn": "2026-12-10",
+      "sourceUrl": "https://newsweb.oslobors.no/message/688568",
+      "sourceLocator": "Endúr, 10 December 2026, opening and completion paragraphs. Buyer identified in the 26 October announcement at https://endur.no/bmo-to-acquire-notech/",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "completed_at_disclosure",
+      "conditions": "Endúr’s wholly owned subsidiary BMO Entreprenør AS acquired all Notech shares. This is an indirect group connection.",
+      "discoveryNewsId": "u:3c2b6eaf9074aae53b7563911a91c74f"
+    },
+    {
+      "id": "endur-group-f15-anlaggning",
+      "from": "endur",
+      "to": "f15-anlaggning",
+      "type": "equity_investment",
+      "subject": "F15 Anläggning AB acquisition completed through BMO Fjell AS",
+      "disclosedOn": "2026-12-15",
+      "sourceUrl": "https://newsweb.oslobors.no/message/688979",
+      "sourceLocator": "Endúr, 15 December 2026, opening and completion paragraphs. Buyer structure in the 30 October announcement at https://endur.no/endur-asa-bmo-to-acquire-f15-bergteknik-f15-anlaggning/",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "completed_at_disclosure",
+      "conditions": "BMO Entreprenør AS acquired all shares through BMO Fjell AS. One of two targets in a joint announcement. Endúr’s effective stake is unspecified.",
+      "discoveryNewsId": "u:780d63a40fab6d3fdad1edf8653b9151"
+    },
+    {
+      "id": "endur-group-f15-bergteknik",
+      "from": "endur",
+      "to": "f15-bergteknik",
+      "type": "equity_investment",
+      "subject": "F15 Bergteknik AB acquisition completed through BMO Fjell AS",
+      "disclosedOn": "2026-12-15",
+      "sourceUrl": "https://newsweb.oslobors.no/message/688979",
+      "sourceLocator": "Endúr, 15 December 2026, opening and completion paragraphs. Buyer structure in the 30 October announcement at https://endur.no/endur-asa-bmo-to-acquire-f15-bergteknik-f15-anlaggning/",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "completed_at_disclosure",
+      "conditions": "BMO Entreprenør AS acquired all shares through BMO Fjell AS. One of two targets in a joint announcement. Endúr’s effective stake is unspecified.",
+      "discoveryNewsId": "u:780d63a40fab6d3fdad1edf8653b9151"
+    },
+    {
+      "id": "endur-backstrom-agreement",
+      "from": "endur",
+      "to": "backstrom-anlaggning",
+      "type": "acquisition",
+      "subject": "Agreement to acquire Bäckström Anläggning AB",
+      "disclosedOn": "2026-12-18",
+      "sourceUrl": "https://endur.no/agreement-to-acquire-backstrom-anlaggning-ab/",
+      "sourceLocator": "Endúr, 18 December 2026, opening paragraph and closing conditions",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_pending_close",
+      "conditions": "Endúr agreed to buy all shares from Bäckström Anläggning Holding AB. Closing was expected around January–February 2027, subject to competition clearance, Swedish investment screening and customary conditions.",
+      "discoveryNewsId": "u:d04f6f92ae96d316fd604a646feea807"
+    },
+    {
+      "id": "audiowell-group-sleep-cycle",
+      "from": "audiowell-group",
+      "to": "sleep-cycle",
+      "type": "equity_investment",
+      "subject": "Approximately 81.8% of Sleep Cycle shares and votes at the 17 December 2026 offer",
+      "disclosedOn": "2026-12-22",
+      "sourceUrl": "https://investors.sleepcycle.com/pressreleases/the-independent-bid-committee-of-sleep-cycle-unanimously-recommends-the-shareholders-not-to-accept-the-cash-based-mandatory-public-offer-by-audiowell-group",
+      "sourceLocator": "Sleep Cycle, 22 December 2026, bid committee statement, offer terms, timetable and composition of the committee",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_ownership",
+      "conditions": "Audiowell Group AB offered SEK 24.50 per remaining share. The committee recommended rejection on 22 December. Acceptance was scheduled through 18 January 2027, subject to extension. No purchase of the remaining shares is assumed."
+    },
     {
       "id": "nekkar-to-fiizk-2026-11-05",
       "from": "nekkar",

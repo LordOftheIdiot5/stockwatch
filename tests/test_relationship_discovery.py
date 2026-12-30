@@ -8,6 +8,28 @@ class RelationshipTests(unittest.TestCase):
         self.graph=json.loads((d.ROOT/d.REL).read_text(encoding="utf8"))
     def story(self,headline,**extra):
         return {"id":"test","headline":headline,"published":"2026-11-17T12:00:00Z","url":"https://example.com/test",**extra}
+    def test_nordic_discovery_keeps_group_deals_as_unverified_leads(self):
+        for headline, expected in [
+            ("Endúr ASA completes acquisition of Notech AS", ["endur", "notech"]),
+            ("Endúr ASA acquisition of F15 Bergteknik AB & F15 Anläggning AB",
+             ["endur", "f15-anlaggning", "f15-bergteknik"]),
+            ("Endur ASA agreement to acquire Bäckström Anläggning AB",
+             ["backstrom-anlaggning", "endur"]),
+            ("Audiowell Group AB takeover offer for Sleep Cycle AB",
+             ["audiowell-group", "sleep-cycle"]),
+        ]:
+            item = self.story(headline, supplemental=True, published="2026-12-22T10:00:00Z")
+            hit, = d.discover(self.graph, [item, dict(item, id="repeat")])
+            self.assertEqual(hit["entityIds"], expected)
+            self.assertEqual(hit["status"], "review_required")
+            self.assertFalse(hit["relationshipVerified"])
+            self.assertIsNone(hit["amount"])
+            self.assertFalse(d.discover(self.graph, [dict(item, withheld=True)]))
+        # The operating subsidiary and the selling holding company are different parties.
+        for headline in ["Sleep Cycle AB acquisition of Audiowell AB",
+                         "Endúr ASA agreement with Bäckström Anläggning Holding AB"]:
+            self.assertEqual(d.discover(self.graph, [self.story(headline)]), [])
+
     def test_actual_seed(self):
         self.assertEqual(len(d.validate(self.graph)),len(self.graph["entities"]))
         self.assertGreaterEqual(len(self.graph["relationships"]),83)
