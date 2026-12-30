@@ -47,6 +47,33 @@ test('ownership uses only sourced incoming stakes, with no summing or latest-dat
 const {graph}=createRequire(import.meta.url)('../company-network-v84.js');
 const links=read('company-relationships'),owners=read('issuer-investments');
 
+test('Nekkar disclosed full ownership of FiiZK, with exact issuer identities in both directions',()=>{
+  const parent={id:'NKR.OL',name:'Nekkar ASA',members:['listing:XOSL:NKR'],listingIds:['NKR.OL'],isin:'NO0003049405'};
+  const child={id:'unlisted:fiizk',name:'FiiZK AS',members:['entity:NO:929706633'],listingIds:[]};
+  const g=graph(links);
+  const rows=links.relationships.filter(r=>r.from==='nekkar'&&r.to==='fiizk');
+  assert.equal(rows.length,1);
+  const [edge]=rows;
+  assert.equal(edge.sourceUrl,'https://kommunikasjon.ntb.no/announcement/19131083?lang=en&publisherId=17847326');
+  assert.equal(edge.ownershipBasis,'share_capital');
+  assert.equal(edge.actualCashFlow,false);
+  const idx=maps.connectionIndex([parent,child],{links},g);
+  const summary=rows=>rows.map(r=>[r.id,r.percent,r.asOf,r.at]);
+  assert.deepEqual(summary(holderRows(idx.get(parent.id),true)),[[child.id,100,'2026-11-05','2026-11-05']]);
+  assert.deepEqual(summary(holderRows(idx.get(child.id))),[[parent.id,100,'2026-11-05','2026-11-05']]);
+  assert.deepEqual(holderRows(idx.get(parent.id)),[]);
+  assert.deepEqual(holderRows(idx.get(child.id),true),[]);
+  const resolve=(rows,id)=>maps.issuerResolver(rows).resolve(g.nodes.get(id));
+  assert.equal(resolve([parent,{...parent,id:'shadow'}],'nekkar'),undefined);
+  assert.equal(resolve([{...parent,isin:'NO0000000000'}],'nekkar'),undefined);
+  assert.equal(resolve([{...child,members:['entity:NO:000000000']}],'fiizk'),undefined);
+  assert.equal(resolve([child,{...child,id:'shadow'}],'fiizk'),undefined);
+  for(const patch of [{votingPercent:100},{ownershipBasis:'voting_rights'}]){
+    const rejected=graph({...links,relationships:[{...edge,...patch}]});
+    assert.deepEqual(holderRows(connections(child,[parent,child],{},rejected)),[]);
+  }
+});
+
 test('issuer holdings follow every mapped class once and never use an issuance as a stake',()=>{
   const idx=maps.connectionIndex(companies,{links,owners},graph(links));
   const resolve=maps.issuerResolver(companies);
@@ -510,7 +537,10 @@ test('each portfolio labels the reporting holder, retaining conflicts and unmatc
 const message={id:'CDLR.OL:example',ticker:'CDLR.OL',type:'disclosure',sourceFeed:'newsweb',
   sourceIssuer:'CDLR',match:'issuer_code',identityTier:'issuer_verified',published:'2026-12-28T07:00:00Z',
   url:'https://newsweb.oslobors.no/message/689784',headline:'Installation contract with undisclosed client'};
-function replay({doc=links,g=graph(doc),directory=companies,feeds=[{items:[message]}]}={}){
+// Synthetic pre-event compilation for the positive replay cases.
+const priorLinks={...links,compiledOn:'2026-12-27',relationships:links.relationships.filter(
+  e=>e.disclosedOn<='2026-12-27'&&e.reviewedOn<='2026-12-27')};
+function replay({doc=priorLinks,g=graph(doc),directory=companies,feeds=[{items:[message]}]}={}){
   const c=directory.find(x=>x.id===message.ticker);
   const network=maps.connectionIndex(directory,{links:doc},g);
   const {map}=maps.intelligence({...c,issuer:c},directory,{network,replay:{directory,links:doc,graph:g,feeds}},
@@ -528,12 +558,15 @@ test('replay keeps the client unknown and separates prior direct and indirect ev
 });
 
 test('same-day, later, missing and unverified evidence cannot fill either hop',()=>{
+  for(const compiledOn of ['2026-12-28','2026-12-30']){
+    assert.match(replay({doc:{...priorLinks,compiledOn}}),/No earlier connections/);
+  }
   for(const stamp of ['2026-12-15T21:59:00Z','2026-12-16T23:59:59Z']){
     assert.match(replay({feeds:[{items:[{...message,published:stamp}]}]}),/No earlier connections/);
   }
   for(const key of ['disclosedOn','reviewedOn']){
     for(const from of ['cadeler','nkt']){
-      const doc=structuredClone(links);
+      const doc=structuredClone(priorLinks);
       doc.relationships.find(x=>x.from===from)[key]='2026-12-28';
       const html=replay({doc});
       assert.doesNotMatch(html,/Hornsea/);
@@ -541,13 +574,13 @@ test('same-day, later, missing and unverified evidence cannot fill either hop',(
       else assert.match(html,/Cadeler announcement/);
     }
   }
-  const doc=structuredClone(links);
+  const doc=structuredClone(priorLinks);
   doc.compiledOn='2026-12-15';
   assert.match(replay({doc}),/No earlier connections/);
-  const {nodes,edges}=graph(links);
+  const {nodes,edges}=graph(priorLinks);
   assert.match(replay({g:{nodes,edges}}),/No earlier connections/);
   assert.match(replay({doc:null,g:null}),/No earlier connections/);
-  const raw=structuredClone(links),filtered=graph(raw);
+  const raw=structuredClone(priorLinks),filtered=graph(raw);
   raw.relationships.push({...raw.relationships.find(x=>x.from==='cadeler'),private:true});
   assert.match(replay({doc:raw,g:filtered}),/No earlier connections/);
 });
@@ -582,7 +615,7 @@ test('replay rejects withheld copies and contradictory issuer and archive metada
 });
 
 test('as-of graph keeps opposite directions and excludes claims without dated graph provenance',()=>{
-  const idx=maps.connectionIndex(companies,inputs,graph(links),'2026-12-28');
+  const idx=maps.connectionIndex(companies,{...inputs,links:priorLinks},graph(priorLinks),'2026-12-28');
   const pair=idx.get('CRWV').filter(e=>e.id==='NVDA');
   assert.ok(pair.some(e=>e.outgoing&&e.status==='conditional commitment'));
   assert.ok(pair.some(e=>!e.outgoing&&e.kind==='supplies'));
@@ -679,10 +712,10 @@ test('only two verified, matched share-capital receipts can produce a change on 
     {nodes:graph(links).nodes,edges:graph(links).edges})),/cp-position-history/);
 });
 
-test('graph, loader and renderer share the OWN3 version and old graphs cannot claim full coverage',()=>{
+test('graph, loader and renderer share the data24 version and old graphs cannot claim full coverage',()=>{
   const asset=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-  assert.match(asset('company-preview.html'),/company-network-v84\.js\?v=own3".*sw2\/company-v2\.js\?v=own3"/s);
-  assert.match(asset('sw2/company-v2.js'),/company-intelligence\.js\?v=own3"/);
+  assert.match(asset('company-preview.html'),/company-network-v84\.js\?v=data24".*sw2\/company-v2\.js\?v=data24"/s);
+  assert.match(asset('sw2/company-v2.js'),/company-intelligence\.js\?v=data24"/);
   const {nodes,edges}=graph(links),stale={nodes,edges};
   assert.equal(maps.ownershipSourcesReady(inputs,stale,companies),false);
   const network=maps.connectionIndex(companies,inputs,stale);
