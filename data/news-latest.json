@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T16:13:52Z",
+  "generated": "2026-12-30T16:50:01Z",
   "items": [
     {
       "id": "KLDVK.OL:2a279726966f2a8bcc6ab26352d322cd725eb1911801792b6615db7e79c91ea2",
@@ -230,6 +230,31 @@
       "relevance": "mentioned",
       "identityReviewReason": "named headline reference only; not issuer-confirmed",
       "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "P911.DE:5364fb87c65affe60e4a0660631cd98aa9d3da3756b70139222902a1fc991836",
+      "ticker": "P911.DE",
+      "name": "Porsche",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "Porsche Recall 2026: Do Not Drive Warning and Airbag Fault",
+      "english": null,
+      "publisher": "Digital Boom",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9YSzhkZGk3VWY5WGFiYzhJYjREd3Q4TDk2bnFTSTJZVF9RbGNCdGstSHRJdTZyaWlEMHRBZHpheWVsemswNXVORjdka3ZocXdMdXVGQkJVb085aU1teVotMWpR?oc=5",
+      "published": "2026-12-30T09:24:08Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Porsche brand mention lacks correct legal issuer",
+      "identityTier": "review_candidate",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -2591,47 +2616,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "LOGI-B.ST:38f5c2c5dc9455c05b9620c7afdbad98e362651301b20e89e9c11e7947c92f71",
-      "ticker": "LOGI-B.ST",
-      "name": "Logistea",
-      "sector": "Property",
-      "type": "news",
-      "headline": "Logistea AB (publ) (LOGIBS.XC) Analyst insights, Price targets and Recommendations",
-      "english": null,
-      "publisher": "Yahoo Finance UK",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ILVZpNzV4UjhZYkVHVkVqd1ZCdFZ5eGJUQkJOa0M1S0Z4VVhZMktoSFRDak91YlRacjNPdGg2cDlnOEZTeW41akdVdFpTNHNuMDVDU1NHUDllVkt6aUZrMEgtVmhuNEc4MzlLRzc3Zw?oc=5",
-      "published": "2026-12-28T17:00:10Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 7320,
+  "totalStored": 7321,
   "limit": 100,
   "quality": {
-    "total": 7320,
+    "total": 7321,
     "relevant": 4659,
-    "review": 2339,
+    "review": 2340,
     "duplicates": 406,
     "issuerLinked": 573,
     "namedReferences": 4408,
-    "withheldFromIssuerEvents": 2339,
+    "withheldFromIssuerEvents": 2340,
     "identityTiers": {
       "issuer_verified": 573,
       "named_reference": 4408,
-      "review_candidate": 2339
+      "review_candidate": 2340
     },
     "driverClassification": {
       "version": 1,
@@ -2653,7 +2653,7 @@
       "Contracts": 800,
       "Capital & ownership": 31,
       "Management": 293,
-      "General": 5118
+      "General": 5119
     }
   }
 }

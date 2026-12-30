@@ -1,27 +1,49 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T16:13:50Z",
+  "generated": "2026-12-30T16:50:00Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-30T16:13:50Z",
-      "lastSuccess": "2026-12-30T16:13:50Z",
+      "lastAttempt": "2026-12-30T16:50:00Z",
+      "lastSuccess": "2026-12-30T16:50:00Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-30T16:13:50Z",
-      "lastSuccess": "2026-12-30T16:13:50Z",
+      "lastAttempt": "2026-12-30T16:50:00Z",
+      "lastSuccess": "2026-12-30T16:50:00Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:2226294ea6789702dd2da572ddd6417acab8fab610a806ce969225917d6dc1f4",
+      "title": "Derivatives - New Strikes Stock Products 254/26",
+      "published": "2026-12-30T16:44:01Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b3a42bb7ad2ef8f9ce092148874804270&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:c50d44269644c96ff8d247edf4de5e21aaa29fe923565fb164d9c0776098d0cc",
+      "title": "OMXS30 Daily Options Expiration Value 141/26",
+      "published": "2026-12-30T16:37:49Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=ba563f3d69cc1dfea9f235687a92f408e&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:8b99284e8280feef00cfb657338a7d9103d0172eb1905b01117357a561370bdb",
       "title": "Structured bond(s) issued by J.P Morgan Structured Products B.V will be admitted to trading on STO Structured Products (Record Id 377926)",
