@@ -175,6 +175,117 @@ def annual_preflight(root, as_of, *, retained=None, index=None, year=None):
     return result
 
 
+def _review_json(raw, limit):
+    """Do not silently select one of two JSON facts with the same key."""
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate JSON key")
+        return obj
+
+    def invalid(_):
+        raise ValueError("Non-finite JSON value")
+
+    if not isinstance(raw, bytes) or not 0 < len(raw) <= limit:
+        raise ValueError("Missing or oversized review input")
+    return json.loads(raw, object_pairs_hook=unique, parse_float=str, parse_constant=invalid)
+
+
+def annual_gap_plan(root, as_of, index_bytes):
+    """Match DATA25 gaps only. A locator proves neither facts nor publication."""
+    from esef_bulk_fundamentals import BASE, LIMIT, known_date
+    from company_history import _annual_blocked
+
+    gaps = annual_preflight(root, as_of)
+    exact = {row["lei"]: row for row in gaps["queue"] if "lei" in row}
+    if len(exact) != gaps["exactIdentity"]:
+        raise ValueError("Ambiguous gap identity")
+    index = _review_json(index_bytes, LIMIT)
+    refs = _annual_references(index, exact, 2025, as_of)
+    entities = {e["id"]: e["attributes"]["identifier"] for e in index["included"]
+                if e["type"] == "entity"}
+    counts = Counter(entities[e["relationships"]["entity"]["data"]["id"]] for e in index["data"])
+    routes = {lei: "no_index_match" for lei in exact}
+    candidates = []
+    for entry in index["data"]:
+        link = entry["relationships"]["entity"]["data"]
+        lei = entities[link["id"]]
+        if lei not in exact:
+            continue
+        attrs = entry["attributes"]
+        if counts[lei] != 1:
+            routes[lei] = "multiple_filings"
+            continue
+        if any(_annual_blocked(item) for item in (entry, attrs, link)):
+            routes[lei] = "amended_or_held"
+            continue
+        if not known_date(attrs.get("date_added")) or not known_date(attrs.get("published")):
+            routes[lei] = "missing_date"
+            continue
+        routes[lei] = "index_hold"
+        if len(refs.get(lei, ())) != 1:
+            continue
+        ref = refs[lei][0]
+        published = known_date(attrs.get("published"))
+        indexed = known_date(attrs.get("date_added"))
+        if not published or not indexed or not ref["period"] <= published.isoformat() <= indexed.isoformat() <= as_of:
+            routes[lei] = "publication_hold"
+            continue
+        # The validated issuer/period/country/version directory must be followed
+        # by one plain filename. Never accept external URLs or encoded paths.
+        path = attrs["json_url"]
+        if not re.fullmatch(r"/[A-Z0-9]{20}/[0-9-]{10}/ESEF/[A-Z]{2}/[0-9]+/[A-Za-z0-9_.-]+\.json", path):
+            continue
+        routes[lei] = "eligible"
+        candidates.append(dict(lei=lei, listing=exact[lei]["id"], evidenceDate=exact[lei]["evidenceDate"],
+                               periodEnd=ref["period"], sourceUrl=ref["url"], jsonUrl=BASE + path[1:],
+                               published=published.isoformat(), indexed=ref["indexed"],
+                               filingSha256=ref["sha256"]))
+    return dict(asOf=as_of, indexUrl=URL, indexSha256=hashlib.sha256(index_bytes).hexdigest(),
+                exactIdentity=len(exact), routes=dict(Counter(routes.values())),
+                candidates=sorted(candidates, key=lambda c: c["listing"]))
+
+
+def annual_gap_facts(candidate, raw, as_of):
+    """Extract only directly reported IFRS facts. Keep review status and provenance."""
+    from company_history import _annual_blocked
+    from esef_bulk_fundamentals import REPORT_LIMIT, FIELDS, extract
+    from financial_history import _annual_receipts, _annual_facts
+    report = _review_json(raw, REPORT_LIMIT)
+    if (_annual_blocked(report) or _annual_blocked(report["documentInfo"])
+            or not isinstance(report["facts"], dict)):
+        raise ValueError("Report hold")
+    for fact in report["facts"].values():
+        if _annual_blocked(fact):
+            raise ValueError("Fact hold")
+        dimensions = fact.get("dimensions", {})
+        if (set(dimensions) == {"concept", "entity", "period", "unit"}
+                and dimensions["concept"].split(":")[-1] in FIELDS
+                and dimensions["entity"].split(":")[-1] == candidate["lei"]):
+            # xBRL-JSON monetary amounts are already absolute. Never infer
+            # a multiplier or convert an unknown scale to base currency.
+            amount = fact.get("value")
+            if (type(fact.get("scale", 0)) is not int or fact.get("scale", 0) != 0
+                    or (amount is not None and not re.fullmatch(
+                        r"-?[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]{1,2})?", str(amount)))):
+                raise ValueError("Unsupported monetary scale or value")
+    values = extract(report, candidate)
+    if values["conflictingFacts"]:
+        raise ValueError("Conflicting annual facts")
+    receipt = dict(url=candidate["sourceUrl"], published=candidate["published"],
+                   available=candidate["indexed"])
+    result = dict(issuerLei=candidate["lei"], listingIds=[candidate["listing"]],
+                  evidenceDate=candidate["evidenceDate"], periodEnd=candidate["periodEnd"],
+                  periodStart=values["periodStart"], currency=values["currency"],
+                  unit=values["currency"], scale=0, metrics=values["metrics"], filings=[receipt],
+                  reportUrl=candidate["jsonUrl"], reportSha256=hashlib.sha256(raw).hexdigest(),
+                  filingSha256=candidate["filingSha256"], identityMatch="esma_gleif_agreement",
+                  reviewRequired=True, consolidationVerified=False, publicPublication=False)
+    if not _annual_receipts(result, as_of) or not _annual_facts(result):
+        raise ValueError("Invalid annual evidence")
+    return result
+
+
 def private_review(root, directory, history, index, year, as_of, *, retained=()):
     """Offline replay using the preflight checksum and ESMA/GLEIF agreement."""
     from company_history import filing_backlog, retained_filings
