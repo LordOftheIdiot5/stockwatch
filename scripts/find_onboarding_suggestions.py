@@ -27,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from relationship_discovery import reviewable, supplemental_items  # noqa: E402
 from sync_onboarding_registry import CARD_LEGAL, name_key as _name_key  # noqa: E402
 
 # Letters NFKD cannot split into ASCII (Ørsted would otherwise become RSTED).
@@ -96,6 +97,8 @@ def tracked_index():
         for r in (read(f, {}) or {}).get("records", []):
             if r.get("name"):
                 add(r["name"])
+                if r.get("id"):
+                    issuer_names.setdefault(r["id"].upper(), set()).add(name_key(r["name"]))
             if r.get("isin"):
                 isins.add(r["isin"])
     for x in (read("data/onboarding-registry.json", {}) or {}).get("added", []):
@@ -175,7 +178,12 @@ def brand_lead(it, headline, own, idx, published, through):
             or any(it.get(k) for k in ("private", "restricted", "reviewRequired", "candidate"))
             or it.get("status") in ("held", "restricted", "blocked")):
         return None
-    if it.get("sourceFeed") == "newsweb" and (
+    if it.get("sourceFeed") == "newsweb" and it.get("supplemental"):
+        if (it.get("type") != "disclosure" or it.get("match") != "source_issuer_name"
+                or it.get("relevance") != "strong" or it.get("sourceIssuer")
+                or not re.fullmatch(r"https://newsweb\.oslobors\.no/message/[0-9]+", str(it.get("url") or ""))):
+            return None
+    elif it.get("sourceFeed") == "newsweb" and (
             it.get("match") != "issuer_code" or it.get("sourceIssuer") != ticker_root(ticker)
             or not re.fullmatch(r"https://newsweb\.oslobors\.no/message/[0-9]+", str(it.get("url") or ""))):
         return None
@@ -209,8 +217,14 @@ def mentions(items, idx, since, through=None):
     through = through or datetime.now(timezone.utc).date()
     found, brands = {}, {}
     for it in items:
+        if not reviewable(it):
+            continue
         published = str(it.get("published") or "")
-        if published[:10] < since:
+        try:
+            day = datetime.fromisoformat(published).date()
+        except ValueError:
+            continue
+        if day > through or day.isoformat() != published[:10] or published[:10] < since:
             continue
         headline = str(it.get("english") or it.get("headline") or "").strip()
         if not headline or headline.isupper():
@@ -500,13 +514,30 @@ def review_batch(rows, previous, checked, official_leis, today):
     return [x for x in rows if x["key"] in selected], after
 
 
+def include_review_leads(found, rows, idx, since, today):
+    """Supplemental mentions never spend lookup slots or replace primary evidence."""
+    # Require an actual transaction cue. Routine renames, market-making
+    # notices and legal suffixes in boilerplate are poor discovery signals.
+    cue = re.compile(r"\b(?:acquir(?:e|es|ed)|acquisition|mandatory bid|invests?|"
+                     r"awarded|wins|signs|secures|call option|contract|agreement|"
+                     r"partnership|supply|supplies|supplier|financing|customer)\b", re.I)
+    extra = [r for r in rows if isinstance(r, dict) and r.get("supplemental")
+             and r.get("identityTier") == "issuer_verified" and cue.search(r.get("headline") or "")]
+    for key, lead in mentions(extra, idx, since, today).items():
+        if key not in found and key not in {"FINANCING", "ACQUISITION", "INVESTMENT", "SUPPLY"}:
+            lead["brandOnly"] = True
+            lead["supplemental"] = True
+            found[key] = lead
+
+
 def build(items, idx, prior, net, days, max_lookups, today=None, relationships=None, official_leis=()):
     today = today or datetime.now(timezone.utc).date()
     since = (today - timedelta(days=days)).isoformat()
     cache = dict((prior or {}).get("resolutions") or {})
     cache = {k: unknown_listing(v) if v.get("status") == "unlisted" else v for k, v in cache.items()}
     first_seen = {x["key"]: x.get("firstSeen") for x in (prior or {}).get("items", [])}
-    found = mentions(items, idx, since, today)
+    items = list(items)
+    found = mentions((r for r in items if isinstance(r, dict) and not r.get("supplemental")), idx, since, today)
     for lead in counterparties(relationships or {}, idx, since):
         if found.get(lead['key'], {}).get("brandOnly"):
             del found[lead['key']]
@@ -518,13 +549,15 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
             f['score'] += 1
             if len(f['evidence']) < 3:
                 f['evidence'].append({k:lead[k] for k in ('headline','url','published')})
+    include_review_leads(found, items, idx, since, today)
     ranked = sorted(found.values(), key=lambda f: (-f["score"], -len(f["articles"]), f["key"]))
     # Interleave new names with oldest retries. A failing top-ranked
     # lookup must not consume tomorrow's budget before untouched leads.
     pending, retries = [], []
     for f in ranked:
         if f.get("brandOnly"):
-            cache.pop(f["key"], None)
+            if not f.get("supplemental"):
+                cache.pop(f["key"], None)
             continue
         prior_result = cache.get(f["key"])
         if f["score"] >= 0.3 and stale(prior_result):
@@ -550,7 +583,8 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
     for f in ranked:
         res = cache.get(f["key"]) or {"status": "pending"}
         if f.get("brandOnly"):
-            res = {"status": "needs_human", "reason": "Issuer headline only. Verify legal name and identity."}
+            reason = "Stored mention only. Check identity and role." if f.get("supplemental") else "Issuer headline only. Verify legal name and identity."
+            res = {"status": "needs_human", "reason": reason}
         if res.get("status") == "tracked":
             continue
         ready = res.get("status") == "listed" or bool(res.get("lei") and res.get("registrationNumber"))
@@ -589,7 +623,7 @@ def news_items(days):
     for p in sorted((ROOT / "data/news-store").glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json")):
         if p.stem >= cutoff:
             items += json.loads(p.read_text(encoding="utf-8")).get("items", [])
-    return items
+    return items + list(supplemental_items(ROOT, items, datetime.now(timezone.utc), days))
 
 
 def review_queue(doc):

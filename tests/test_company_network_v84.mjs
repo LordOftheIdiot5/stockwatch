@@ -4,6 +4,69 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),N=require('../company-network-v84.js');
 const load=p=>JSON.parse(fs.readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
+test('Four unlisted counterparties resolve once and keep their documented roles',()=>{
+ const g=N.graph(load('company-relationships.json'));
+ const expected=[
+ [
+  "everllence",
+  "unlisted:everllence",
+  "entity:DE:HRB22056"
+ ],
+ [
+  "cmhi-jiangsu",
+  "unlisted:china-merchants-heavy-industry-jiangsu",
+  "entity:CN:91320000064536285P"
+ ],
+ [
+  "byd-storage",
+  "unlisted:byd-energy-storage",
+  "entity:CN:91440300MA5FLBAH7H"
+ ],
+ [
+  "breker",
+  "unlisted:breker-verification-systems",
+  "entity:US:3427552"
+ ]
+];
+ for(const [id,profileId,memberId] of expected){
+  const matches=[...g.nodes.values()].filter(n=>n.profileId===profileId||n.memberId===memberId);
+  assert.deepEqual(matches.map(n=>[n.id,n.profileId,n.memberId]),[[id,profileId,memberId]]);
+  assert.equal(matches[0].listingId,null);
+ }
+ for(const [from,to,status] of [
+  ['siemens','breker','signed_pending_close'],['byd-storage','hoegh','reported_cooperation'],
+  ['everllence','hoegh','reported_supplier'],['cmhi-jiangsu','hoegh','reported_supplier'],
+  ['unicredit','premier-energy','reported_role']
+ ]){
+  for(const end of [from,to]){
+   const hits=N.neighborhood(g,end).edges.filter(e=>e.from===from&&e.to===to);
+   assert.equal(hits.length,1);
+   assert.equal(hits[0].status,status);
+   assert.equal(hits[0].amount,null);
+   assert.equal(hits[0].actualCashFlow,false);
+   assert.ok(hits[0].sourceLocator);
+  }
+ }
+});
+test('Unlisted company profiles navigate in both directions with exact membership',async()=>{
+ const {connectionIndex}=await import('../sw2/company-intelligence.js');
+ const links=load('company-relationships.json'),g=N.graph(links);
+ const targets=['everllence','cmhi-jiangsu','byd-storage','breker'].map(id=>g.nodes.get(id));
+ const ids=new Set(targets.map(n=>n.profileId));
+ const base=load('company-directory-v1.json').companies.filter(c=>!ids.has(c.id));
+ const profiles=targets.map(n=>({id:n.profileId,name:n.name,listingIds:[],members:[n.memberId]}));
+ const index=rows=>connectionIndex([...base,...rows],{links},g);
+ const active=index(profiles),missing=index(profiles.map(c=>({...c,members:[]})));
+ for(const n of targets){
+  const issuer=n.id==='breker'?'SIE.DE':'HAUTO.OL';
+  const hits=active.get(issuer).filter(r=>r.id===n.profileId);
+  assert.equal(hits.length,1,n.id);
+  assert.equal(hits[0].outgoing,n.id==='breker');
+  assert.ok(active.get(n.profileId).some(r=>r.id===issuer&&r.outgoing!==hits[0].outgoing&&r.url===hits[0].url));
+  assert.ok(!missing.get(issuer).some(r=>r.id===n.profileId));
+ }
+ assert.ok(active.get('UCG.MI').some(r=>r.other==='Premier Energy PLC'&&r.type==='arrangement'&&r.outgoing));
+});
 test('Issuer disclosures distinguish services from joint initiatives',()=>{
  const g=N.graph(load('company-relationships.json'));
  for(const [key,from,to,day,host] of [
@@ -71,7 +134,14 @@ test('Expanded contracts preserve upper bounds and prevent syndicate double coun
  const measured=financing.edges.filter(e=>e.amount!==null);
  assert.equal(measured.length,1);
  assert.equal(measured[0].amount.value,850000000);
- assert.equal(financing.edges.filter(e=>e.type==='arrangement').length,2);
+ assert.deepEqual(financing.edges.filter(e=>e.type==='arrangement').map(e=>e.id).sort(),[
+  'exim-premier-syndicate-role','unicredit-premier-energy-coordination','unicredit-premier-syndicate-role'
+ ]);
+ assert.equal(measured[0].id,'syndicate-premier-facility');
+ const direct=financing.edges.find(e=>e.id==='unicredit-premier-energy-coordination');
+ assert.equal(direct.disclosedOn,'2026-11-17');
+ assert.equal(new URL(direct.sourceUrl).hostname,'www.eximbank.ro');
+ assert.match(direct.conditions,/commitments and drawdowns are unknown/);
  assert.equal(N.entityForListing(data,'AIR.PA'),'airbus');
 });
 

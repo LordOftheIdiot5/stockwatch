@@ -247,7 +247,9 @@
       "aliases": [
         "Breker Verification Systems"
       ],
-      "listingId": null
+      "listingId": null,
+      "profileId": "unlisted:breker-verification-systems",
+      "memberId": "entity:US:3427552"
     },
     {
       "id": "infineon",
@@ -293,11 +295,13 @@
     },
     {
       "id": "byd-storage",
-      "name": "BYD Energy Storage",
+      "name": "BYD Energy Storage Co., Ltd.",
       "aliases": [
         "BYD Energy Storage"
       ],
-      "listingId": null
+      "listingId": null,
+      "profileId": "unlisted:byd-energy-storage",
+      "memberId": "entity:CN:91440300MA5FLBAH7H"
     },
     {
       "id": "kongsberg-maritime",
@@ -311,11 +315,13 @@
     },
     {
       "id": "everllence",
-      "name": "Everllence",
+      "name": "Everllence SE",
       "aliases": [
         "Everllence"
       ],
-      "listingId": null
+      "listingId": null,
+      "profileId": "unlisted:everllence",
+      "memberId": "entity:DE:HRB22056"
     },
     {
       "id": "cmhi-jiangsu",
@@ -324,7 +330,9 @@
         "China Merchants Heavy Industry (Jiangsu)",
         "CMHI"
       ],
-      "listingId": null
+      "listingId": null,
+      "profileId": "unlisted:china-merchants-heavy-industry-jiangsu",
+      "memberId": "entity:CN:91320000064536285P"
     },
     {
       "id": "dnv",
@@ -1517,6 +1525,22 @@
       "conditions": "UniCredit S.p.A. and UniCredit Bank are named as coordinators and underwriters. Individual commitment unknown; do not add the total facility again."
     },
     {
+      "id": "unicredit-premier-energy-coordination",
+      "from": "unicredit",
+      "to": "premier-energy",
+      "type": "arrangement",
+      "subject": "Joint global coordinator and underwriter for Premier Energy’s Evryo acquisition facility",
+      "disclosedOn": "2026-11-17",
+      "sourceUrl": "https://www.eximbank.ro/en/2026/11/17/exim-banca-romaneasca-joins-one-of-romanias-largest-financing-transactions/",
+      "sourceLocator": "Exim Banca Romaneasca, 17 November 2026, signing paragraph naming global coordinators and underwriters",
+      "amount": null,
+      "status": "reported_role",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "actualCashFlow": false,
+      "conditions": "UniCredit S.p.A. and UniCredit Bank were global coordinators and two of the underwriters. The amount belongs to the existing syndicated facility. Individual commitments and drawdowns are unknown."
+    },
+    {
       "id": "exim-premier-syndicate-role",
       "from": "exim-banca-romaneasca",
       "to": "premier-energy-2026-syndicate",
@@ -1644,7 +1668,7 @@
       "sourceLocator": "Original issuer announcement",
       "amount": null,
       "status": "reported_cooperation",
-      "conditions": "Technical cooperation signed November 9, 2026; no purchase price or binding order volume disclosed.",
+      "conditions": "Höegh names BYD Energy Storage for technical cooperation signed 9 November 2026. The announcement does not identify the legal signatory, purchase price or binding order volume.",
       "evidenceStatus": "issuer_disclosed",
       "reviewedOn": "2026-11-18",
       "actualCashFlow": false,

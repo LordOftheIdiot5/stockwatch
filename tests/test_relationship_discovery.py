@@ -19,6 +19,79 @@ class RelationshipTests(unittest.TestCase):
         order=next(x for x in self.graph["relationships"] if x["id"]=="singulus-spacex-line")
         self.assertEqual(order["amount"]["comparison"],"greater_than")
         self.assertEqual((order["from"],order["to"]),("singulus","spacex"))
+    def test_unlisted_replay_during_throttle_preserves_tier(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        from unlisted_news_n41 import news_identity
+        company = dict(id="fiizk", name="FiiZK", aliases=["FiiZK"])
+        coverage = dict(identity=news_identity(company), status="provider_skipped_after_error", httpStatus=429)
+        item = dict(company="fiizk", title="Nekkar exercises FiiZK call option", id="named",
+                    tier="named reference", url="https://news.google.com/rss/articles/1", date="2026-12-10T01:00:00Z")
+        docs = {"unlisted-news-reviewed-n41.json": {"companies": [company]},
+                "unlisted-news-latest-n41.json": {"coverage": {"fiizk": coverage}, "items": [item]}}
+        with patch.object(Path, "read_text", lambda p, **kw: json.dumps(docs.get(p.name, {}))), \
+                patch.object(Path, "exists", return_value=True):
+            def run():
+                return list(d.supplemental_items(d.ROOT, [], datetime(2026, 12, 30, tzinfo=timezone.utc)))
+            lead, = run()
+            self.assertEqual(lead["identityTier"], "named_reference")
+            self.assertFalse(d.discover(self.graph, [lead])[0]["relationshipVerified"])
+            coverage["private"] = True
+            self.assertFalse(run())
+            coverage.update(private=False, identity="old")
+            self.assertFalse(run())
+
+    def test_replayed_public_pairs_are_not_confirmations(self):
+        for headline, ids in [
+            ("Nekkar exercises FiiZK call option", ["fiizk", "nekkar"]),
+            ("Siemens to acquire Breker Verification Systems", ["breker", "siemens"]),
+            ("Everllence supplies Höegh Autoliners", ["everllence", "hoegh"]),
+            ("UniCredit financing for Premier Energy", ["premier-energy", "unicredit"]),
+        ]:
+            record = self.story(headline, supplemental=True)
+            hit, = d.discover(self.graph, [record, record])
+            self.assertEqual(hit["entityIds"], ids)
+            self.assertFalse(hit["relationshipVerified"])
+            self.assertIsNone(hit["amount"])
+            for bad in (dict(private=True), dict(eligible=False), dict(restricted=True),
+                        dict(published="2999-01-01T01:00:00Z")):
+                self.assertFalse(d.discover(self.graph, [dict(record, **bad)]))
+
+    def test_secondary_archive_checks_identity_date_and_source(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        now = datetime(2026, 12, 30, tzinfo=timezone.utc)
+        row = self.story("Nekkar exercises FiiZK call option", type="disclosure",
+                         name="Nekkar", ticker="ref:XOSL:NKR", relevance="strong",
+                         identityTier="issuer_verified", match="source_issuer_name",
+                         sourceFeed="newsweb", url="https://newsweb.oslobors.no/message/123")
+        listing = dict(id=row["ticker"], name="Nekkar")
+        docs = {"listing-coverage-v1.json": {"records": [listing]},
+                "index.json": {"months": [{"month": "2026-11"}]},
+                "2026-11.json": {"items": [row, row]}}
+        def read(path, **kw):
+            return json.dumps(docs.get(path.name, {}))
+        with patch.object(Path, "read_text", read), patch.object(Path, "exists", return_value=True):
+            def run(primary=()):
+                return list(d.supplemental_items(d.ROOT, primary, now))
+            self.assertEqual(len(run()), 1)
+            self.assertFalse(run([row]))
+            for bad in (dict(name="Other"), dict(restricted=True), dict(duplicateOf="x"),
+                        dict(url="https://newsweb.oslobors.no.example/message/123"),
+                        dict(published="2026-12-31T00:00:00Z"), dict(published="2025-11-01T00:00:00Z")):
+                docs["2026-11.json"]["items"] = [dict(row, **bad)]
+                self.assertFalse(run())
+            for conflict in (dict(row, restricted=True), dict(row, ticker="OTHER"), dict(row, held=True, url=row["url"]+"#p")):
+                for rows in ([row, conflict], [conflict, row]):
+                    docs["2026-11.json"]["items"] = rows
+                    self.assertFalse(run())
+            docs["2026-11.json"]["items"] = [row]
+            docs["index.json"]["months"][0]["blocked"] = True
+            self.assertFalse(run())
+            del docs["index.json"]["months"][0]["blocked"]
+            docs["listing-coverage-v1.json"]["records"].append(dict(listing, name="Other"))
+            self.assertFalse(run())
+
     def test_no_headline_promotion(self):
         result=d.discover(self.graph,[self.story("SpaceX signs supply contract with Singulus")])
         self.assertEqual(len(result),1)
@@ -42,6 +115,21 @@ class RelationshipTests(unittest.TestCase):
         self.assertEqual(result[0]["candidateType"],"headline_event")
         self.assertFalse(result[0]["relationshipVerified"])
         self.assertEqual(result[0]["entityIds"],[])
+    def test_unlisted_connection_profiles_require_both_registry_keys(self):
+        from datetime import date
+        today = date.fromisoformat(self.graph["compiledOn"])
+        def refs(rows):
+            return list(d.reviewed_references(self.graph, rows, today))
+        for node_id in ("everllence", "byd-storage", "cmhi-jiangsu", "breker"):
+            node = next(n for n in self.graph["entities"] if n["id"] == node_id)
+            row = dict(id=node["profileId"], listingIds=[], members=[node["memberId"]])
+            edge, = [e for e in self.graph["relationships"] if node_id in (e["from"], e["to"])]
+            self.assertEqual(refs([row]), [(row["id"], edge["sourceUrl"], edge["disclosedOn"])])
+            self.assertFalse(refs([dict(row, members=[])]))
+            self.assertFalse(refs([dict(row, id="unlisted:other")]))
+            self.assertFalse(refs([row, dict(row, id="unlisted:other")]))
+            self.assertFalse(refs([dict(row, members=[]), dict(row, id="unlisted:other")]))
+
     def test_current_directory_references(self):
         from datetime import date
         snap = date.fromisoformat(self.graph['compiledOn'])
