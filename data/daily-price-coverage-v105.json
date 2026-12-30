@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T17:07:13+00:00",
+  "generated": "2026-12-30T18:59:45+00:00",
   "comparisonDate": "2026-12-30",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -10,7 +10,7 @@
     "scanner": 183,
     "scannerInBaseline": 139,
     "onboardingExcluded": 44,
-    "scannerRetained": 8,
+    "scannerRetained": 9,
     "scannerUnavailable": 6,
     "gridAdditions": 21,
     "expandedDirectory": 565
@@ -383,7 +383,7 @@
       }
     },
     "generation": 61,
-    "scannedAt": "2026-12-30T17:07:13+00:00",
+    "scannedAt": "2026-12-30T18:59:45+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 44,
@@ -396,32 +396,32 @@
     "listings": 565,
     "dated": 552,
     "missing": 13,
-    "retained": 51,
+    "retained": 25,
     "intradaySelected": 9,
     "scanMissing": 6,
     "scanSelected": 177,
-    "scanRetained": 8,
+    "scanRetained": 9,
     "otherSelected": 375,
-    "otherRetained": 43,
+    "otherRetained": 16,
     "filledElsewhere": 2,
     "sources": {
       "Scan": 177,
       "TMX Money": 3,
-      "Cboe Europe": 326,
+      "Cboe Europe": 321,
       "Naver Finance": 6,
       "Tiingo": 7,
       "NSE": 1,
       "Zagreb Stock Exchange": 3,
       "Share class": 8,
-      "Euronext": 8,
-      "EODHD": 13
+      "Euronext": 7,
+      "EODHD": 19
     },
     "dates": {
-      "2026-12-30": 188,
-      "2026-12-29": 328,
+      "2026-12-30": 203,
+      "2026-12-29": 332,
       "2026-11-19": 1,
-      "2026-12-23": 4,
-      "2026-12-28": 30,
+      "2026-12-23": 3,
+      "2026-12-28": 12,
       "2026-12-22": 1
     },
     "sourceDates": {
@@ -434,9 +434,8 @@
         "2026-12-29": 3
       },
       "Cboe Europe": {
-        "2026-12-29": 307,
-        "2026-12-28": 17,
-        "2026-12-23": 1,
+        "2026-12-29": 309,
+        "2026-12-28": 11,
         "2026-12-22": 1
       },
       "Naver Finance": {
@@ -455,10 +454,13 @@
         "2026-12-30": 8
       },
       "Euronext": {
-        "2026-12-29": 8
+        "2026-12-30": 6,
+        "2026-12-29": 1
       },
       "EODHD": {
-        "2026-12-28": 13
+        "2026-12-28": 1,
+        "2026-12-30": 9,
+        "2026-12-29": 9
       }
     },
     "status": "reconciled",
