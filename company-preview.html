@@ -15,6 +15,9 @@
 <link rel="stylesheet" href="sw2/news-v2.css?v=n01">
 <link rel="stylesheet" href="sw2/company-v2.css?v=brand4">
 <style>
+#cp-annual, #cp-annual-status {scroll-margin-top:90px;overflow-wrap:anywhere}
+#cp-annual:focus, #cp-annual-status:focus {outline:2px solid var(--nk-accent);outline-offset:3px}
+:is(#cp-annual,#cp-annual-status) + .sw2-more {display:inline-flex;align-items:center;min-height:44px}
 #cp-filings {min-width:0;max-width:100%;overflow:hidden}
 #cp-filings summary {cursor:pointer;padding:.75rem 0;font-weight:600}
 #cp-filings .rs-tablewrap {overflow:auto;max-height:24rem;margin-top:.75rem}
@@ -104,8 +107,8 @@
   </main>
 </div>
 <script src="sw2/menu-v2.js?v=brand3"></script>
-<script src="company-network-v84.js?v=data24"></script>
-<script src="radar-financial-history-n101.js?v=data24"></script>
-<script type="module" src="sw2/company-v2.js?v=data24"></script>
+<script src="company-network-v84.js?v=data33"></script>
+<script src="radar-financial-history-n101.js?v=data33"></script>
+<script type="module" src="sw2/company-v2.js?v=data33"></script>
 </body>
 </html>

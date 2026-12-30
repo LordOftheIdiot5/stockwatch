@@ -1,5 +1,5 @@
-import { annualReports, hasReportedRelease, reportedFigures, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data24";
-import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data24";
+import { annualReports, hasReportedRelease, reportedFigures, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data33";
+import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data33";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -230,6 +230,7 @@ function renderCompany(u, all, news, d) {
   const actions=`<nav class="cp-actions" aria-label="Company tools">
     <button class="nk-button" id="cp-save" type="button"></button>
     <a class="sw2-more" href="#company-brief">Company brief</a>
+    ${u.fund?'<a class="sw2-more" href="#cp-annual">Annual figures</a>':""}
     <a class="sw2-more" href="#intelligence-map">Connections</a> <a class="sw2-more" href="#cp-ownership">Ownership</a>
     <a class="sw2-more" href="workspace-v2.html">My watchlist</a>
     <a class="sw2-more" href="terminal-v2.html?tab=co&amp;c=${encodeURIComponent(u.id)}">Compare</a>
@@ -280,8 +281,11 @@ function renderCompany(u, all, news, d) {
         ${map}
         ${fundCard(u.fund)}
         ${reportedCard(u.reported)}
-        ${u.reportClass?`<div class="nk-card"><p class="nk-label">Annual report on another share class</p>
+        ${u.reportClass?`<div id="cp-annual-status" class="nk-card"><p class="nk-label">Annual report on another share class</p>
           <a class="sw2-more" href="?id=${encodeURIComponent(u.reportClass)}#cp-annual">View report for ${esc(shareName(shares.get(u.reportClass)))} ↗</a></div>`:""}
+        ${!u.reportClass&&!u.fund&&location.hash==="#cp-annual"?`<div id="cp-annual-status" class="nk-card">
+          <p class="nk-label">Annual figures unavailable</p>
+          <p class="nk-source">No eligible annual figures are available here for ${esc(u.name)}. Check the original filings for other disclosures.</p></div>`:""}
         <section id="cp-filings" class="nk-card" aria-label="SEC financial history"><p class="nk-label">US filings · financial history</p></section>
         <section class="cp-news" aria-labelledby="cp-news-h"><div class="sw2-head"><h2 id="cp-news-h">News and filings</h2><a class="sw2-more" href="${newsHref}">All news for ${esc(u.name)} →</a></div>
           <ul class="sw2-news cp-newslist">${mine.slice(0, 15).map((x) => {
@@ -311,7 +315,22 @@ function renderCompany(u, all, news, d) {
     button.textContent=saved?"★ Saved to watchlist":"☆ Save to watchlist";
   };
   button.onclick=()=>{favorites.toggle(u.id);refresh()};refresh();
-  if(["#intelligence-map","#company-brief","#cp-ownership"].includes(location.hash)){
+  // The initial fragment resolves before the evidence feeds finish loading.
+  const annual = $("cp-annual") || $("cp-annual-status");
+  if(annual){
+    annual.tabIndex=-1;
+    annual.setAttribute("role","region");
+    annual.setAttribute("aria-label","Annual report coverage for "+u.name);
+    const back=document.createElement("a");
+    back.className="sw2-more";
+    back.href="intelligence-map/?company="+encodeURIComponent(u.issuer.id);
+    back.textContent="Open company on the intelligence map →";
+    annual.after(back);
+  }
+  if(location.hash==="#cp-annual" && annual){
+    annual.focus({preventScroll:true});
+    annual.scrollIntoView({block:"start",behavior:"instant"});
+  }else if(["#intelligence-map","#company-brief","#cp-ownership"].includes(location.hash)){
     const section=$(location.hash.slice(1));
     section.focus({preventScroll:true});
     section.scrollIntoView({block:"start",behavior:"instant"});
@@ -364,7 +383,8 @@ async function main() {
     u.reportClass=u.fund?null:u.issuer.listingIds.find(id=>reports.has(id));
   }
   const f = $("cp-fresh"); if (Date.parse(d.signals?.generated)<=Date.now()) { f.dataset.fresh = Date.now() - Date.parse(d.signals.generated) < 3 * 36e5 ? "fresh" : "old"; f.lastElementChild.textContent = "Market scan " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
-  const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
+  const exact = id && all.find(x => x.id === id);
+  const u = exact || (id && location.hash!=="#cp-annual" && all.find(x => x.c?.ticker === id));
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }
   if(u&&u.id===id)u.reported=reportedFigures(d,id);
   u ? renderCompany(u, issuers, news, d) : renderList(issuers, news, d);

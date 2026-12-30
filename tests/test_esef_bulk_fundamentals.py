@@ -314,4 +314,153 @@ class ESEFTests(unittest.TestCase):
         row["periodStart"]="2025-11-01"
         with self.assertRaises(ValueError):m.coverage_review({"asOf":"2026-12-05","profiles":[row]},{LEI:["a"]},[{"id":"a"}])
 
+# Synthetic fixtures only. Context IDs here represent a separate review of the
+# consolidated statements for the exact supplied bytes, not a naming convention.
+class PrivatePackageTests(unittest.TestCase):
+    @staticmethod
+    def document():
+        return f'''<html xmlns="http://www.w3.org/1999/xhtml"
+            xmlns:ix="http://www.xbrl.org/2013/inlineXBRL"
+            xmlns:x="http://www.xbrl.org/2003/instance" xmlns:ifrs="{N['ifrs']}"
+            xmlns:iso="{N['iso4217']}" xmlns:ixt="http://www.xbrl.org/inlineXBRL/transformation/2020-02-12">
+        <body><ix:header><ix:resources>
+        <x:context id="I"><x:entity><x:identifier scheme="{N['lei']}">{LEI}</x:identifier></x:entity>
+        <x:period><x:instant>2025-03-31</x:instant></x:period></x:context>
+        <x:context id="D"><x:entity><x:identifier scheme="{N['lei']}">{LEI}</x:identifier></x:entity>
+        <x:period><x:startDate>2024-04-01</x:startDate><x:endDate>2025-03-31</x:endDate></x:period></x:context>
+        <x:unit id="money"><x:measure>iso:DKK</x:measure></x:unit>
+        </ix:resources></ix:header>
+        <ix:nonFraction contextRef="I" name="ifrs:Assets" unitRef="money" decimals="-3" scale="3"
+        format="ixt:num-comma-decimal">1.200,5</ix:nonFraction>
+        <ix:nonFraction contextRef="I" name="ifrs:Equity" unitRef="money" decimals="0">400500</ix:nonFraction>
+        <ix:nonFraction contextRef="I" name="ifrs:Liabilities" unitRef="money" decimals="0">800000</ix:nonFraction>
+        <ix:nonFraction contextRef="D" name="ifrs:ProfitLoss" unitRef="money" decimals="0" sign="-">1200</ix:nonFraction>
+        <ix:nonFraction contextRef="D" name="ifrs:Revenue" unitRef="money" decimals="0">0</ix:nonFraction>
+        </body></html>'''
+
+    @staticmethod
+    def package(*pairs):
+        import io
+        import zipfile
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as bundle:
+            for name, data in pairs:
+                bundle.writestr(name, data)
+        return out.getvalue()
+
+    def inspect(self, payload=None, **kwargs):
+        import hashlib
+        if payload is None:
+            payload = self.document()
+        if isinstance(payload, str):
+            payload = payload.encode()
+        review = dict(lei=LEI, periodStart="2024-04-01", periodEnd="2025-03-31", currency="DKK",
+                      scope="consolidated", groupContexts=["D", "I"], sha256=hashlib.sha256(payload).hexdigest())
+        return m.inspect_issuer_package(payload, {**review, **kwargs})
+
+    def test_off_cycle_package_is_private_and_never_enters_collection(self):
+        payload = self.package(("issuer/reports/Report.HTML", self.document()),
+                               ("issuer/META-INF/preview.xhtml", "<bad/>"))
+        with patch.object(m, "urlopen") as request, patch.object(m, "archive") as save, patch("builtins.print") as log:
+            result = self.inspect(payload)
+            request.assert_not_called()
+            save.assert_not_called()
+            log.assert_not_called()
+        self.assertEqual(result["publication"], "private_review_only")
+        self.assertEqual(result["metrics"], dict(netIncome="-1200", assets="1200500", equity="400500",
+                                                  liabilities="800000", revenue="0"))
+        self.assertEqual(result["periodEnd"], "2025-03-31")
+        self.assertNotIn("<", str(result))
+
+    def test_scope_is_not_inferred_from_undimensioned_facts(self):
+        for updates, reason in [
+            (dict(scope="issuer"), "scope"), (dict(groupContexts=[]), "scope"),
+            (dict(groupContexts=["I"]), "scope"), (dict(groupContexts=["I", "D", "missing"]), "context"),
+            (dict(sha256="0"*64), "digest"), (dict(lei="INVALID"), "identity"),
+            (dict(currency="EUR"), "unit"), (dict(periodStart="2025-01-01"), "annual"),
+            (dict(periodStart="2024-04-02"), "period"), (dict(periodEnd="2025-04-01"), "period")]:
+            with self.subTest(updates=updates), self.assertRaisesRegex(ValueError, reason):
+                self.inspect(**updates)
+
+    def test_malformed_and_ambiguous_reports(self):
+        body = self.document()
+        for payload in [b"PK\x03\x04", b"<html/>", body[:-2],
+                        '<!DOCTYPE html [<!ENTITY x SYSTEM "file:///unused">]>'+body,
+                        self.package(("metadata.xml", body)),
+                        self.package(("reports/a.xhtml", body), ("reports/b.htm", body)),
+                        self.package(("reports/a.xhtml", body), ("reports/A.xhtml", body)),
+                        self.package(("reports/a.xhtml", body), ("../preview", ""))]:
+            with self.subTest(size=len(payload)), self.assertRaises(ValueError):
+                self.inspect(payload)
+        zipped = self.package(("reports/a.xhtml", body))
+        with patch.object(m, "REPORT_LIMIT", 1000), self.assertRaisesRegex(ValueError, "size"):
+            self.inspect(zipped)
+        with patch.object(m, "LIMIT", 32), self.assertRaisesRegex(ValueError, "size"):
+            self.inspect(zipped)
+
+    def test_wrong_identity_unit_dimension_and_unsupported_amount(self):
+        for before, after, reason in [
+            (LEI, "549300EF0CDEQZBMA097", "identity"), (N['lei'], "urn:other", "scheme"),
+            ("</x:entity>", "<x:segment/></x:entity>", "dimension"),
+            ("</x:period>", "</x:period><x:scenario/>", "dimension"),
+            ('id="I"', 'id="D"', "duplicate"),
+            ('<x:measure>', '<x:measure>iso:USD</x:measure><x:measure>', "unit"),
+            (N['iso4217'], "urn:other", "unit"), ("iso:DKK", "iso:EUR", "unit"),
+            ("ifrs:Assets", "ifrs:Equity", "conflict"),
+            ("ifrs:ProfitLoss", "ifrs:ProfitLossAttributableToOwnersOfParent", "core"),
+            ("800000", "800001", "balance"), ("1.200,5", "1.2.00,5", "amount"),
+            ('scale="3"', 'scale="55"', "amount"), ('sign="-"', 'sign="+"', "amount"),
+            ('sign="-"', 'target="other"', "target"),
+            ('sign="-"', 'continuedAt="other"', "amount"),
+            ('name="ifrs:Revenue"', 'xmlns:ifrs="urn:other" name="ifrs:Revenue"', "namespace")]:
+            with self.subTest(change=before), self.assertRaisesRegex(ValueError, reason):
+                self.inspect(self.document().replace(before, after))
+
+    def test_equivalent_and_conflicting_duplicates_across_context_ids(self):
+        body = self.document()
+        context = body[body.index('<x:context id="D">'):body.index('<x:unit')].replace('id="D"', 'id="D2"')
+        duplicate = ('<ix:nonFraction contextRef="D2" name="ifrs:ProfitLoss" decimals="0" '
+                     'unitRef="money" scale="2" sign="-">12</ix:nonFraction>')
+        body = body.replace("<x:unit", context+"<x:unit").replace("</body>", duplicate+"</body>")
+        scopes = ["D", "I", "D2"]
+        self.assertEqual(self.inspect(body, groupContexts=scopes)["metrics"]["netIncome"], "-1200")
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            self.inspect(body.replace(">12<", ">13<"), groupContexts=scopes)
+        with self.assertRaisesRegex(ValueError, "scope"):
+            self.inspect(body)
+
+    def test_prefix_on_sibling_does_not_authorize_fact_or_unit(self):
+        for prefix in ["ifrs", "iso", "ixt"]:
+            body = self.document()
+            start = body.index("xmlns:"+prefix+"=")
+            declaration = body[start:body.index('"', body.index('"', start)+1)+1]
+            body = body.replace(declaration, "").replace("<body>", "<body><p "+declaration+"/>")
+            with self.subTest(prefix=prefix), self.assertRaises(ValueError):
+                self.inspect(body)
+
+    def test_precision_is_local_and_placeholders_fail_closed(self):
+        from decimal import localcontext
+        with localcontext() as ctx:
+            ctx.prec = 3
+            self.assertEqual(self.inspect()["metrics"]["assets"], "1200500")
+            self.assertEqual(ctx.prec, 3)
+            with self.assertRaisesRegex(ValueError, "balance"):
+                self.inspect(self.document().replace(">800000<", ">800001<"))
+        for ccy in ["XXX", "ZZZ", "UNK"]:
+            with self.assertRaisesRegex(ValueError, "unit"):
+                self.inspect(self.document().replace("iso:DKK", "iso:"+ccy), currency=ccy)
+        for flag in ['xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"',
+                     'scale="-13"', 'precision="5"', 'format="ixt:unknown"']:
+            with self.assertRaisesRegex(ValueError, "amount"):
+                self.inspect(self.document().replace('sign="-"', flag))
+
+    def test_document_limits_and_length(self):
+        body = self.document()
+        with self.assertRaisesRegex(ValueError, "complexity"):
+            self.inspect(body.replace("<body>", "<body>"+"<div>"*130+"</div>"*130))
+        with self.assertRaisesRegex(ValueError, "directory"):
+            self.inspect(self.package(("reports/a.html", body))[:-3])
+        with self.assertRaisesRegex(ValueError, "size"):
+            self.inspect(self.package(("reports/a.html", body+" "*1200000)))
+
 if __name__=="__main__":unittest.main()

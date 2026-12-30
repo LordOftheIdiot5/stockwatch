@@ -253,6 +253,244 @@ def extract(report,filing):
         raise ValueError("insufficient core annual facts")
     if Decimal(metrics["assets"])<=0:raise ValueError("invalid assets")
     return {"currency":ccy,"periodStart":next(iter(starts[ccy])),"metrics":metrics,"conflictingFacts":conflicts}
+
+
+# Caller-only private review, separate from the JSON feed and its receipt format.
+_IX = "{http://www.xbrl.org/2013/inlineXBRL}"
+_X = "{http://www.xbrl.org/2003/instance}"
+_HTML = "{http://www.w3.org/1999/xhtml}"
+_ISO = "http://www.xbrl.org/2003/iso4217"
+
+
+def _primary_document(payload):
+    import io
+    import struct
+    import zipfile
+    import zlib
+
+    if not payload.startswith(b"PK"):
+        if len(payload) > REPORT_LIMIT:
+            raise ValueError("report size")
+        return payload
+    # Bound central directory memory before ZipFile builds any member objects.
+    # Only ordinary single-disk ZIPs without trailing comments are supported.
+    if len(payload) < 22 or payload[-22:-18] != b"PK\x05\x06":
+        raise ValueError("invalid package directory")
+    disk, parent, count, entries, size, offset, comment = struct.unpack("<4H2IH", payload[-18:])
+    if (disk or parent or comment or count != entries or entries > 512 or size > 512*1024
+            or offset + size != len(payload) - 22):
+        raise ValueError("package directory size")
+    try:
+        with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+            if len(archive.infolist()) != entries:
+                raise ValueError("package directory count")
+            seen, primary, total = set(), [], 0
+            for entry in archive.infolist():
+                name = entry.filename.casefold()
+                parts = name.rstrip("/").split("/")
+                if (name in seen or entry.orig_filename != entry.filename or "\\" in name
+                        or ":" in name or any(p in ("", ".", "..") for p in parts)
+                        or entry.flag_bits & 1 or entry.compress_type not in (0, 8)
+                        or (entry.external_attr >> 16) & 0o170000 == 0o120000):
+                    raise ValueError("unsafe package member")
+                seen.add(name)
+                total += entry.file_size
+                if len(seen) > 512 or total > LIMIT:
+                    raise ValueError("package size")
+                if not entry.is_dir() and name.endswith((".xhtml", ".xht", ".htm", ".html")):
+                    if len(parts) == 1 or "reports" in parts[:-1]:
+                        primary.append(entry)
+                    elif "meta-inf" not in parts[:-1]:
+                        raise ValueError("ambiguous report location")
+            if len(primary) != 1:
+                raise ValueError("missing or ambiguous primary report")
+            entry = primary[0]
+            if entry.file_size > REPORT_LIMIT or entry.file_size > 200 * entry.compress_size:
+                raise ValueError("report size")
+            with archive.open(entry) as fp:
+                doc = fp.read(REPORT_LIMIT + 1)
+            if len(doc) != entry.file_size:
+                raise ValueError("report size mismatch")
+            return doc
+    except (zipfile.BadZipFile, OSError, EOFError, RuntimeError, zlib.error, UnicodeError):
+        raise ValueError("invalid report package") from None
+
+
+def _inline_tree(document):
+    import io
+    from defusedxml import ElementTree as et
+    from defusedxml.common import DefusedXmlException
+
+    ns, ids = {}, set()
+    depth = count = 0
+    try:
+        events = et.iterparse(io.BytesIO(document), events=("start-ns", "start", "end"),
+                              forbid_dtd=True, forbid_entities=True, forbid_external=True)
+        for event, node in events:
+            if event == "start-ns":
+                key, uri = node
+                # Only root bindings may resolve QName values. A sibling
+                # declaration cannot grant a prefix to another statement.
+                if depth and key not in ns:
+                    continue
+                if ns.setdefault(key, uri) != uri:
+                    raise ValueError("namespace redefinition")
+            elif event == "start":
+                count += 1
+                depth += 1
+                if count > 200000 or depth > 128 or len(ns) > 512:
+                    raise ValueError("document complexity")
+                if node.tag.startswith(_IX) and node.get("target", ""):
+                    raise ValueError("unsupported report target")
+                if "id" in node.attrib:
+                    if not node.get("id") or node.get("id") in ids:
+                        raise ValueError("empty or duplicate id")
+                    ids.add(node.get("id"))
+            else:
+                depth -= 1
+    except (DefusedXmlException, et.ParseError, LookupError, UnicodeError):
+        raise ValueError("unsafe or malformed XML") from None
+    root = events.root
+    if root.tag != _HTML+"html" or len(list(root.iter(_IX+"resources"))) != 1:
+        raise ValueError("expected one inline report")
+    return root, ns
+
+
+def _group_period(context, review):
+    if context.find(".//"+_X+"segment") is not None or context.find(".//"+_X+"scenario") is not None:
+        raise ValueError("dimensioned context")
+    if [n.tag for n in context] != [_X+"entity", _X+"period"]:
+        raise ValueError("invalid annual context")
+    entity, period = context
+    if len(entity) != 1 or entity[0].tag != _X+"identifier" or entity[0].get("scheme") not in LEI_NS:
+        raise ValueError("invalid identity scheme")
+    if len(entity[0]) or entity[0].text != review["lei"]:
+        raise ValueError("issuer identity mismatch")
+    if not any(len(n) for n in period):
+        dates = [(n.tag, n.text) for n in period]
+        if dates == [(_X+"instant", review["periodEnd"])]:
+            return "instant"
+        if dates == [(_X+"startDate", review["periodStart"]), (_X+"endDate", review["periodEnd"])]:
+            return "duration"
+    raise ValueError("annual period mismatch")
+
+
+def _inline_amount(node, ns):
+    if (len(node) or "continuedAt" in node.attrib or node.get("sign", "") not in ("", "-")
+            or "{http://www.w3.org/2001/XMLSchema-instance}nil" in node.attrib
+            or not re.fullmatch(r"-?[0-9]{1,2}", node.get("scale", "0"))
+            or not re.fullmatch(r"INF|-?[0-9]{1,2}", node.get("decimals", ""))):
+        raise ValueError("unsupported amount")
+    text = (node.text or "").strip()
+    if "precision" in node.attrib or len(text) > 48:
+        raise ValueError("amount size or precision")
+    if "format" in node.attrib:
+        prefix, _, fmt = node.get("format").partition(":")
+        if (ns.get(prefix) not in {"http://www.xbrl.org/inlineXBRL/transformation/2020-02-12",
+                                  "http://www.xbrl.org/inlineXBRL/transformation/2022-02-16"}
+                or fmt not in ("num-dot-decimal", "num-comma-decimal")):
+            raise ValueError("unsupported amount format")
+        if fmt == "num-comma-decimal":
+            text = text.translate(str.maketrans(",.", ".,"))
+        if re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?", text):
+            text = text.replace(",", "")
+    scale = int(node.get("scale", "0"))
+    if abs(scale) > 12 or not re.fullmatch(r"[0-9]{1,19}(?:\.[0-9]{1,8})?", text):
+        raise ValueError("invalid amount")
+    amount = Decimal(node.get("sign", "")+text).scaleb(scale)
+    if amount.copy_abs() > Decimal("1e18"):
+        raise ValueError("amount out of range")
+    return amount
+
+
+def inspect_issuer_package(payload, review):
+    '''Offline only. The reviewer supplies the original file digest, exact LEI,
+    consolidated statement context IDs, annual dates and reporting currency.
+    Never infer group scope from a name, available facts, or a missing dimension.
+    No receipt, permission, publication or collection is produced by this call.
+    '''
+    from decimal import Context, localcontext
+
+    # Insulate both scaled values and balance comparisons from caller precision.
+    with localcontext(Context(prec=50)):
+        return _inspect_private(payload, review)
+
+
+def _inspect_private(payload, review):
+    if not isinstance(payload, bytes) or not 0 < len(payload) <= LIMIT:
+        raise ValueError("package size")
+    if not isinstance(review, dict) or hashlib.sha256(payload).hexdigest() != review.get("sha256"):
+        raise ValueError("unverified package digest")
+    if not valid_lei(review.get("lei")):
+        raise ValueError("invalid issuer identity")
+    start, end = iso_day(review.get("periodStart")), iso_day(review.get("periodEnd"))
+    if not 350 <= (end-start).days+1 <= 380:
+        raise ValueError("invalid annual period")
+    currency = review.get("currency")
+    if currency not in ("DKK", "EUR", "NOK", "SEK", "USD", "GBP", "CHF"):
+        raise ValueError("invalid currency unit")
+    refs = review.get("groupContexts")
+    if (review.get("scope") != "consolidated" or not isinstance(refs, list) or not 1 <= len(refs) <= 512
+            or any(not isinstance(r, str) or not 1 <= len(r) <= 256 for r in refs)
+            or len(set(refs)) != len(refs)):
+        raise ValueError("missing consolidated scope")
+
+    root, ns = _inline_tree(_primary_document(payload))
+    resources = root.find(".//"+_IX+"resources")
+    contexts = {c.get("id"): c for c in resources.findall(_X+"context")}
+    if set(refs) - contexts.keys():
+        raise ValueError("missing reviewed context")
+    periods = {r: _group_period(contexts[r], review) for r in refs}
+    units = {u.get("id"): u for u in resources.findall(_X+"unit") if u.get("id")}
+    values, used, taxonomies = {}, set(), set()
+    for node in root.iter(_IX+"nonFraction"):
+        prefix, _, concept = node.get("name", "").partition(":")
+        if not prefix or prefix not in ns:
+            raise ValueError("unverified fact namespace")
+        taxonomy = ns[prefix]
+        if concept not in FIELDS or not IFRS.fullmatch(taxonomy):
+            continue
+        ref = node.get("contextRef")
+        if ref not in periods:
+            # Ignore comparatives and dimensional breakdowns, but a second
+            # undimensioned statement for this year cannot be silently ignored.
+            c = contexts.get(ref)
+            if c is None:
+                raise ValueError("unknown fact context")
+            if c.find(".//"+_X+"segment") is not None or c.find(".//"+_X+"scenario") is not None:
+                continue
+            dates = [n.text for n in c.findall(_X+"period/*") if n.tag in (_X+"instant", _X+"endDate")]
+            if len(dates) != 1 or iso_day(dates[0]) == end:
+                raise ValueError("ambiguous statement scope")
+            continue
+        metric, kind = FIELDS[concept]
+        if periods[ref] != kind:
+            raise ValueError("fact period type")
+        unit = units.get(node.get("unitRef"))
+        if unit is None or len(unit) != 1 or unit[0].tag != _X+"measure" or len(unit[0]):
+            raise ValueError("unsupported unit")
+        code, _, ccy = (unit[0].text or "").partition(":")
+        if ns.get(code) != _ISO or ccy != currency:
+            raise ValueError("unexpected currency unit")
+        used.add(ref)
+        taxonomies.add(taxonomy)
+        amount = _inline_amount(node, ns)
+        if values.setdefault(metric, amount) != amount:
+            raise ValueError("conflicting duplicate fact")
+    if not {"assets", "equity", "netIncome"} <= values.keys() or values["assets"] <= 0:
+        raise ValueError("missing or invalid group core")
+    if used != set(refs) or len(taxonomies) != 1:
+        raise ValueError("ambiguous consolidated scope")
+    if "liabilities" in values and values["assets"] != values["equity"] + values["liabilities"]:
+        raise ValueError("balance conflict")
+    return {"issuerLei": review["lei"], "sha256": review["sha256"],
+            "periodStart": start.isoformat(), "periodEnd": end.isoformat(),
+            "currency": currency, "scope": "reviewed_consolidated_contexts",
+            "publication": "private_review_only",
+            "metrics": {k: format(v.normalize(), "f") for k, v in values.items()}}
+
+
+
 def combine(versions,filings,listings):
     if not versions:raise ValueError("no usable filing")
     base=versions[0]

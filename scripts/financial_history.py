@@ -700,6 +700,99 @@ def build(root, db_path, reviewed=None, observed_at=None):
             y=event(x)
             if y:db.execute("INSERT OR IGNORE INTO corporate_event_revision VALUES (?,?,?,?,?,?,?)",(y["ticker"],y["type"],y["date"],digest(y),stamp,y["sourceUrl"],canon(y)))
         return {t:db.execute("SELECT COUNT(*) FROM "+t).fetchone()[0] for t in ("financial_revision","filing_fact","identity_revision","corporate_action_evidence","corporate_event_revision")}
+
+
+def review_annual_balance(*, as_of, document, facts):
+    """Private offline review of one independently verified annual document.
+
+    Facts are base-unit decimal strings. 'decimals' is explicit base-unit
+    reporting precision (e.g. -3 for nearest thousand, 'INF' for exact).
+    A balance compatible with rounding still needs review. Never plug a gap.
+    """
+    from decimal import localcontext
+    from exchange_identity import valid_isin
+    from gleif_isin_lei import valid_lei
+
+    identity = {"listingId", "isin", "mic", "lei", "scope", "sha256"}
+    fields = identity | {"url", "verified", "published", "observed", "currency",
+                         "periodStart", "periodEnd", "kind"}
+    if (not isinstance(document, dict) or document.keys() != fields
+            or document["verified"] is not True or document["kind"] != "annual_report"
+            or document["scope"] not in ("consolidated", "parent_only")
+            or not _security(document) or not valid_isin(document["isin"])
+            or not _lei(document["lei"]) or not valid_lei(document["lei"])
+            or document["currency"] not in ("NOK", "SEK", "DKK", "EUR", "USD", "GBP", "CHF", "CAD")
+            or not _source(document["url"]) or re.search(r"[\s\\#\x00-\x1f]", document["url"])
+            or not _text(document["sha256"]) or not re.fullmatch("[a-f0-9]{64}", document["sha256"])):
+        raise ValueError("Unverified annual document")
+    start, end = document["periodStart"], document["periodEnd"]
+    published, observed = document["published"], document["observed"]
+    if (not all(map(day, (as_of, start, end, published, observed)))
+            or not end <= published <= observed <= as_of
+            or not 350 <= (date.fromisoformat(end) - date.fromisoformat(start)).days + 1 <= 380):
+        raise ValueError("Invalid annual dates")
+    if not isinstance(facts, (list, tuple)) or len(facts) > 500:
+        raise ValueError("Invalid fact batch")
+
+    balance = {"assets", "liabilities", "equity"}
+    required = balance | {"netIncome"}
+    instant = balance | {"parentEquity", "cash"}
+    fact_fields = identity | {"metric", "amount", "decimals", "unit", "scale", "start", "end", "locator"}
+    amounts, precision, conflicts = {}, {}, set()
+    # At most 19 integer and 12 fractional digits per input. Preserve the
+    # smallest supported unit even when subtracting two very large totals.
+    with localcontext() as ctx:
+        ctx.prec = 48
+        for row in facts:
+            if not isinstance(row, dict) or row.keys() != fact_fields:
+                raise ValueError("Unverified annual fact fields")
+            tag, raw, decimals = row["metric"], row["amount"], row["decimals"]
+            if (not _text(tag) or tag not in _ESEF_TAGS
+                    or any(row[k] != document[k] for k in identity)
+                    or row["start"] != (None if tag in instant else start) or row["end"] != end
+                    or row["unit"] != document["currency"] or type(row["scale"]) is not int or row["scale"] != 0
+                    or not _text(row["locator"]) or len(row["locator"]) > 240
+                    or not _text(raw) or not re.fullmatch(r"-?[0-9]{1,19}(?:\.[0-9]{1,12})?", raw)
+                    or not (decimals == "INF" or (type(decimals) is int and -9 <= decimals <= 12))):
+                raise ValueError("Unverified annual fact")
+            value = Decimal(raw)
+            quantum = Decimal(0) if decimals == "INF" else Decimal(1).scaleb(-decimals)
+            if value.copy_abs() > Decimal("1e18") or (quantum and value % quantum):
+                raise ValueError("Amount contradicts stated precision")
+            if tag in amounts and (amounts[tag] != value or precision[tag] != decimals):
+                conflicts.add(tag)
+            amounts.setdefault(tag, value)
+            precision.setdefault(tag, decimals)
+
+        # A conflicting tag has no safely selectable amount. Preserve all
+        # supplied observations for review without promoting the first one.
+        usable = amounts.keys() - conflicts
+        missing = required - amounts.keys()
+        delta = tolerance = None
+        status = "unavailable"
+        if balance <= usable:
+            delta = amounts["assets"] - amounts["liabilities"] - amounts["equity"]
+            tolerance = sum((Decimal(1).scaleb(-precision[k]) for k in balance
+                             if precision[k] != "INF"), Decimal(0)) / 2
+            status = ("exact" if delta == 0 else
+                      "possible_rounding" if abs(delta) <= tolerance else "unresolved")
+        holds = []
+        if document["scope"] != "consolidated":
+            holds.append("parent_only")
+        if missing:
+            holds.append("incomplete")
+        if conflicts:
+            holds.append("conflict")
+        if status in ("possible_rounding", "unresolved"):
+            holds.append(status)
+        return dict(document=document.copy(), reviewRequired=True, publicPublication=False,
+                    balanceStatus=status, difference=format(delta, "f") if delta is not None else None,
+                    roundingBound=format(tolerance, "f") if tolerance is not None else None,
+                    holds=holds, missing=sorted(missing), conflicts=sorted(conflicts),
+                    observations=[row.copy() for row in facts],
+                    metrics={tag: format(amounts[tag], "f") for tag in sorted(usable)})
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--private-db",required=True);p.add_argument("--reviewed-filings")
     a=p.parse_args();batch=json.loads(Path(a.reviewed_filings).read_text(encoding="utf8")) if a.reviewed_filings else []

@@ -252,10 +252,16 @@ else (async()=>{
  for(const width of [320,1440]){
    await page.setViewportSize({width,height:840});
    const card=page.locator('#cp-annual');
-   await visit('company-preview.html?id=ref%3AXHEL%3ASTE%20A');
+   await visit('company-preview.html?id=ref%3AXHEL%3ASTE%20A#cp-annual');
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'cp-annual-status');
+   assert.match(await page.locator('#cp-annual-status').innerText(),/another share class/i);
    assert.equal(await card.count(),0);
    await page.locator('a[href$="#cp-annual"]').click();
    await card.waitFor();
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'cp-annual');
+   assert.ok(await card.evaluate(el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().top<innerHeight));
+   const mapLink=new URL(await page.locator('#cp-annual + a[href^="intelligence-map/"]').evaluate(a=>a.href));
+   assert.equal(mapLink.searchParams.get('company'),dir.companies.find(c=>c.listingIds.includes('ref:XHEL:STERV')).id);
    assert.equal(new URL(page.url()).searchParams.get('id'),'ref:XHEL:STERV');
    const two=annualRows.find(r=>r.filings.length>1&&r.filings.every(x=>x.published==null));
    if(two){
@@ -267,7 +273,9 @@ else (async()=>{
  const duplicate=structuredClone(annualRows[0]);
  await page.route('**/data/fundamentals-esef-v1.json',r=>r.fulfill({json:{
    ...require('../data/fundamentals-esef-v1.json'),companies:[...annualRows,duplicate]}}));
- await visit('company-preview.html?id='+encodeURIComponent(duplicate.listingIds[0]));
+ await visit('company-preview.html?id='+encodeURIComponent(duplicate.listingIds[0])+'#cp-annual');
+ assert.match(await page.locator('#cp-annual-status').innerText(),/unavailable/i);
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'cp-annual-status');
  assert.equal(await page.locator('#cp-annual').count(),0);
  assert.equal(await page.locator('[data-capability="Financial statements"].yes').count(),0);
  await page.unroute('**/data/fundamentals-esef-v1.json');

@@ -503,7 +503,13 @@ function render(){
    profile.href='https://stocks.nordl.dev/company-preview.html?id='+encodeURIComponent(selected.company);
    profile.textContent='Company brief, news and ownership ↗';
    profile.style.cssText='display:flex;align-items:center;min-height:44px;color:#7de5d1';
-   $('detail').querySelector('.companytitle')?.after(profile);
+   const annual=profile.cloneNode(false);
+   annual.hash='cp-annual';
+   annual.textContent='Check annual figures ↗';
+   const links=document.createElement('div');
+   links.style.cssText='display:flex;flex-wrap:wrap;column-gap:18px';
+   links.append(profile,annual);
+   $('detail').querySelector('.companytitle')?.after(links);
  }
  if(!HOME){renderNetwork();renderFeed();renderMaterials();}const a=$('openFull');a.href=pageLink('intel')+evidenceQuery(state.selected,selectedDisclosure);}
 function setFocus(f){state.role='all';if(!HOME&&byId.has(themes[f].start)){missingCompany=false;hasSelection=true}state.focus=f;$('focus').value=f;state.family='all';state.sector='all';$('sector').value='all';if(byId.has(themes[f].start))state.selected=themes[f].start;state.city=null;setView([0,0,1000,437.36283]);render()}
