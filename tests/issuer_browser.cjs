@@ -311,6 +311,16 @@ else (async()=>{
       if(!card||!card.textContent.includes(filing.issuerLei)||!card.textContent.includes(filing.currency)||
          !card.textContent.includes(filing.periodStart+' to '+filing.periodEnd)||
          card.scrollWidth>card.clientWidth+1)throw Error('report identity or overflow '+id);
+      const ratioCard=card.querySelector('[aria-label="Calculated ratios"]');
+      const m=filing.metrics, expectedRatios=[];
+      for(const [label,num,den] of [["Total equity / assets",m.equity,m.assets],["Cash / assets",m.cash,m.assets],
+        ["Operating profit / revenue",m.operatingIncome,m.insuranceRevenue==null&&m.revenueFromContracts==null?m.revenue:null]]){
+        if(num!=null&&Number(den)>0)expectedRatios.push(label,(num/den*100).toLocaleString("en-US",{maximumFractionDigits:2})+"%");
+      }
+      const actualRatios=[...(ratioCard?.querySelectorAll("dt,dd")||[])].map(x=>x.textContent);
+      if(JSON.stringify(actualRatios)!==JSON.stringify(expectedRatios)||
+         !card.textContent.includes("Consolidation is unverified")||!card.textContent.includes("not been manually reviewed"))
+        throw Error("calculated financial context "+id);
       const links=[...card.querySelectorAll('a')];
       if(links.length!==filing.filings.length||filing.filings.some((f,i)=>links[i].href!==f.url||
          !links[i].parentNode.textContent.includes('Published '+(f.published??'unknown')+' · Available '+f.available)))throw Error('report source '+id);

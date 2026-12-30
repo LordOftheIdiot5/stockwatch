@@ -8,6 +8,28 @@ const engine=createRequire(import.meta.url)('../brand/global-search.js');
 const read=f=>JSON.parse(file(new URL('../data/'+f+'.json',import.meta.url)));
 const d={issuersV1:read('company-directory-v1'),onboard:read('onboarding-registry'),listing:read('listing-coverage-v1'),grid:read('grid-listing-expansion-v1'),signals:read('signals'),fund:read('fundamentals-esef-v1'),sec:read('fundamentals-sec-v1')};
 
+test('ESEF calculates only same-scope ratios and keeps missing values distinct from zero',()=>{
+ const row=d.fund.companies[0], id=row.listingIds[0];
+ const metrics={assets:"100",equity:"-30",cash:"0",operatingIncome:"-5",revenue:"40",netIncome:"1"};
+ function ratios(fields={},patch={},extra={}){
+   const fund={...d.fund,...extra,companies:[{...row,metrics:{...metrics,...fields},...patch}]};
+   return annualReports({...d,fund}).get(id)?.ratios?.map(x=>x.percent);
+ }
+ assert.deepEqual(ratios(),[-30,0,-12.5]);
+ assert.deepEqual(ratios({assets:"0"}),[-12.5]);
+ assert.deepEqual(ratios({assets:"-1",revenue:"0"}),[]);
+ for(const change of [{revenue:"-1"},{insuranceRevenue:"20"},{revenueFromContracts:"50"}])
+   assert.deepEqual(ratios(change),[-30,0]);
+ assert.deepEqual(ratios({},{metrics:{assets:"20",equity:"5",parentEquity:"3",netIncome:"1"}}),[25]);
+ assert.deepEqual(ratios({},{metrics:{assets:"20",equity:"5",netIncome:"1",revenueFromContracts:"5",operatingIncome:"2"}}),[25]);
+ for(const extra of [{currency:"ZZZ"},{units:{cash:"USD"}},{conflictingFacts:["cash"]},{review:"pending"},{scope:"segment"}])
+   assert.deepEqual(ratios({},extra),[]);
+ assert.deepEqual(ratios({},{},{conflict:true}),[]);
+ assert.deepEqual(ratios({},{filings:[{...row.filings[0],currency:"CAD"}]}),[]);
+ assert.equal(ratios({},{consolidationVerified:true}),undefined);
+ assert.equal(ratios({cash:"NaN"}),undefined);
+ assert.deepEqual(annualReports(d).get("NVDA").ratios,[]);
+});
 const feeds={gridResults:read('grid-financial-evidence-n55c'),extraResults:read('grid-company-updates-n57d'),quarterResults:read('fundamentals')};
 const figures=(id,override={})=>reportedFigures({...d,...feeds,...override},id);
 test('reported releases stay on their exact listing, separate from annual statements',()=>{

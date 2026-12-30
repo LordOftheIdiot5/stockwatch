@@ -57,7 +57,7 @@ def check_intelligence(page,width):
           "intelligence-context.json":rules,"company-intelligence-v1.json":feed}
     fetched=[]
     def intercept(route):
-        path=route.request.url.removeprefix(base+"data/")
+        path=route.request.url.removeprefix(base+"data/").split("?")[0]
         if path in docs:
             fetched.append(path)
             route.fulfill(body=docs[path],content_type="application/json")
@@ -88,6 +88,7 @@ def check_intelligence(page,width):
     check("Unlisted")
     assert "could not be verified" in page.locator("#briefStatus").inner_text()
     assert page.locator("#briefResults article").count()==2
+    assert "Unlisted company" in page.locator("#briefResults").inner_text()
     assert "Reported mention" in page.locator("#briefResults").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     page.locator("#briefKind").select_option("named_mention")
@@ -109,6 +110,58 @@ def check_intelligence(page,width):
         page.wait_for_function("document.querySelector('#briefStatus').innerText.includes('unavailable')")
         assert page.locator("#briefSources button").count()==0
         page.wait_for_selector("#newsGroups")
+    # Fixed clock keeps same-session and post-session checks independent of the host timezone.
+    page.clock.set_fixed_time(datetime(2026,12,30,10,tzinfo=timezone.utc))
+    stamp="2026-12-29"
+    monitored="news-store/2026-12.json"
+    issuer.update(id="TEST.OL",listingIds=["TEST.OL","TEST-B.OL"],mic="XOSL")
+    filing={**row,"name":"Fixture Co","ticker":"TEST.OL","sourceFeed":"newsweb","sourceIssuer":"TEST",
+            "publisher":"Oslo NewsWeb","sourceDomain":"newsweb.oslobors.no","match":"issuer_code",
+            "url":"https://newsweb.oslobors.no/message/123","relevance":"strong","published":stamp+"T10:15:00Z"}
+    quote={"ticker":"TEST.OL","exchange":"Oslo","name":"Fixture Co","date":stamp,"currency":"NOK",
+           "close":102,"changePct":2,"previous":{"date":"2026-12-28","close":100},"sessionComplete":True,
+           "priceStatus":"reported","priceObservedAt":stamp+"T17:00:00Z"}
+    edge={"id":"sale-2","from":"seller","to":"customer","evidenceStatus":"issuer_disclosed",
+          "type":"supplies","status":"reported_supplier","subject":"Equipment","actualCashFlow":False,
+          "sourceUrl":"https://example.invalid/notice","sourceLocator":"page 4",
+          "disclosedOn":"2026-12-19","reviewedOn":"2026-12-22"}
+    graph={"schemaVersion":1,"compiledOn":"2026-12-23","relationships":[edge],
+           "entities":[{"id":"seller","listingId":"TEST.OL","name":"Fixture Co"},{"id":"customer","name":"Buyer"}]}
+    def render(rows=None,prices=None,links=None,scan=stamp+"T18:00:00Z"):
+        rows=rows if rows is not None else [filing]
+        docs[monitored]=json.dumps({"items":rows}).encode()
+        pointers=[{**pointer(monitored,i,x),"companyId":"TEST.OL","published":x["published"],
+                   "id":sha(json.dumps(["TEST.OL",x["url"].split("#")[0]],separators=(",",":")).encode())[:32]}
+                  for i,x in enumerate(rows)]
+        data["company-intelligence-v1.json"]={**meta,"fromDate":"2026-12-23","throughDate":stamp,
+              "inputs":{monitored:{"status":"available","sha256":sha(docs[monitored]),"sourceDate":stamp}},
+              "items":pointers,"eligible":len(rows),"truncated":False}
+        data["signals.json"]={"generated":scan,"companies":[quote] if prices is None else prices}
+        data["company-relationships.json"]=graph if links is None else links
+        page.reload()
+        page.wait_for_selector("#briefSources button")
+        check("monitored")
+        return page.locator("#briefResults").inner_text()
+    results=render()
+    assert "TEST.OL" in results and "+2.00%" in results and "11:15 Oslo" in results,results
+    assert page.locator(".nd-market a").get_attribute("href")=="intelligence-map/?company=TEST.OL&disclosure=sale-2"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    for override in ({"ticker":"TEST-B.OL"},{"priceStatus":"retained"},{"restricted":True},
+                     {"sessionComplete":False},{"date":"2026-12-28"},{"changePct":4},
+                     {"previous":{**quote["previous"],"ticker":"OTHER"}},
+                     {"priceObservedAt":"2026-12-31T17:00:00Z"}):
+        result=render(prices=[{**quote,**override}])
+        assert title in result and "No verified close" in result and "+2.00%" not in result,override
+    assert "No verified close" in render(prices=[quote,quote])
+    assert "No verified close" in render(prices=[])
+    assert "earlier move withheld" in render(rows=[{**filing,"published":stamp+"T16:15:00Z"}])
+    assert "+2.00%" not in render(rows=[filing,{**filing,"ticker":"TEST-B.OL","url":filing["url"]+"#same"}])
+    assert title not in render(rows=[{**filing,"restricted":True}])
+    for override in ({"restricted":True},{"reviewedOn":"2027-01-01"},{"to":"absent"},{"actualCashFlow":True}):
+        assert "+2.00%" in render(links={**graph,"relationships":[{**edge,**override}]})
+        assert page.locator(".nd-market a").count()==0
+    assert "Company relationship" not in render(links={**graph,"relationships":[edge,edge]})
+    print(f"NEWS7 exact listing, timing, reviewed edges and exclusions at {width}px passed",flush=True)
     page.unroute(base+"data/**")
     print(f"NEWS1 disclosures, mentions, duplicates, publication gates and fallback at {width}px passed",flush=True)
 

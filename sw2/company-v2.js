@@ -1,5 +1,5 @@
-import { annualReports, hasReportedRelease, reportedFigures, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data22";
-import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data16";
+import { annualReports, hasReportedRelease, reportedFigures, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data24";
+import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data24";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -84,6 +84,8 @@ function europeanReport(f) {
   ];
   const rows = fields.filter(([key])=>f.metrics[key]!==undefined).map(([key,label])=>
     `<div><dt>${label}</dt><dd>${esc(big(f.metrics[key],f.currency))}</dd></div>`).join("");
+  const ratios = (f.ratios??[]).map(({label,percent})=>
+    `<div><dt>${esc(label)}</dt><dd>${percent.toLocaleString("en-US",{maximumFractionDigits:2})}%</dd></div>`).join("");
   const sources = f.filings.map((src,i)=>`<li>
     <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">ESEF filing ${i+1} ↗</a>
     · Published ${esc(src.published??"unknown")} · Available ${esc(src.available)}</li>`).join("");
@@ -92,6 +94,8 @@ function europeanReport(f) {
     <p>${f.periodStart} to ${f.periodEnd}</p>
     <p class="nk-source">Figures as tagged in the annual report. Consolidation is unverified. Parent amounts refer to shareholders of the parent.</p>
     <dl class="cp-fund-grid">${rows}</dl>
+    ${ratios?`<section aria-label="Calculated ratios"><p class="nk-label">Calculated from this annual report</p>
+      <dl class="cp-fund-grid">${ratios}</dl></section>`:""}
     <p class="nk-source">LEI ${f.issuerLei} · The listing match uses ISIN, market and FIGI. It has not been manually reviewed.</p>
     <ul class="nk-source">${sources}</ul></div>`;
 }
