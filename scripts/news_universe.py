@@ -204,6 +204,30 @@ def primary_receipt_path():
     return marker.with_suffix(".primary.json") if marker else None
 
 
+def recovered_this_scan(root, now, previous=None):
+    """Keep a successful single-company probe from triggering a burst in the same job."""
+    path = primary_receipt_path()
+    if not path:
+        return False
+    receipt = load(path, {})
+    snapshot = load(root / "data/unlisted-news-latest-n41.json", {})
+    if not isinstance(receipt, dict) or not isinstance(snapshot, dict):
+        return False
+    started = _search_time(receipt.get("at"))
+    prior = (previous or {}).get("primarySearch")
+    if isinstance(prior, dict) and started:
+        consumed = _search_time(prior.get("at"))
+        if consumed and started <= consumed:
+            return False
+    observed = _search_time(snapshot.get("attemptedAt"))
+    provider = snapshot.get("provider")
+    return (started is not None and observed is not None and started <= observed <= now
+            and isinstance(provider, dict) and provider.get("recoveryProbe") is True
+            and provider.get("status") == "recovered"
+            and type(provider.get("attempted")) is int and type(provider.get("succeeded")) is int
+            and provider["attempted"] == provider["succeeded"] == 1)
+
+
 def attach_search_progress(index, previous, root, gate, *, rotated=False):
     """Join the three existing scan steps. A cooldown alone never consumes a turn."""
     path = primary_receipt_path()
@@ -1084,7 +1108,7 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     gate = NewsGate(now, clock)
     web_resume = shared_news_pause(root, now)
     probing = repeated_backpressure(root)
-    if web_resume:
+    if web_resume or recovered_this_scan(root, now, index):
         batch = []
     elif probing:
         batch = batch[:1]

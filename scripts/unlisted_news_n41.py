@@ -67,7 +67,8 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
     attempted = 0
     # After repeated backpressure, try one company before resuming the
     # normal batch on a later scan. Keep unattempted companies in order.
-    limit = 1 if failures >= 2 else BATCH
+    probing = failures >= 2
+    limit = 1 if probing else BATCH
     by_company = {}
     for item in prior.get("items", []):
         if item.get("tier") == "named reference":
@@ -141,12 +142,14 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
         health = "partial" if successful else "unavailable"
     elif not attempted:
         health = "queued" if yield_turn and order else "idle"
-    elif provider.get("status") in ("cooldown", "unavailable", "partial"):
+    elif probing or provider.get("status") in ("cooldown", "unavailable", "partial"):
         health = "recovered"
     else:
         health = "available"
     summary = {"status":health, "attempted":attempted, "succeeded":successful,
                "deferred":len(order)-attempted}
+    if probing and attempted == successful == 1:
+        summary["recoveryProbe"] = True
     if not successful and failures:
         summary['failures'] = failures
     if blocked:
