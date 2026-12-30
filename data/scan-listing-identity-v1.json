@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-22T04:46:19Z",
+ "generated": "2026-12-30T16:09:47Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -615,6 +615,16 @@
    "match": "exact_mic_ticker_and_name"
   },
   {
+   "listingId": "NKR.OL",
+   "mic": "XOSL",
+   "figi": "BBG000DD5RT0",
+   "compositeFIGI": "BBG000DD5RF5",
+   "shareClassFIGI": "BBG001S876S8",
+   "directoryName": "NEKKAR ASA",
+   "directoryTicker": "NKR",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
    "listingId": "NKT.CO",
    "mic": "XCSE",
    "figi": "BBG000BSCYF1",
@@ -1107,6 +1117,11 @@
    "reason": "no_directory_record"
   },
   {
+   "listingId": "AEL.XASX",
+   "mic": "XASX",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "AHR.XTSX",
    "mic": "XTSX",
    "reason": "venue_not_in_directory"
@@ -1114,6 +1129,11 @@
   {
    "listingId": "ALAB",
    "mic": "XNAS",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "ALSN.SW",
+   "mic": "XSWX",
    "reason": "venue_not_in_directory"
   },
   {
@@ -1208,6 +1228,11 @@
   },
   {
    "listingId": "FCX",
+   "mic": "XNYS",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "FHI",
    "mic": "XNYS",
    "reason": "venue_not_in_directory"
   },
@@ -1402,6 +1427,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "VER.VI",
+   "mic": "XWBO",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "VIG.VI",
    "mic": "XWBO",
    "reason": "venue_not_in_directory"
@@ -1423,8 +1453,8 @@
   }
  ],
  "coverage": {
-  "listings": 178,
-  "mic": 178,
-  "figi": 105
+  "listings": 183,
+  "mic": 183,
+  "figi": 106
  }
 }

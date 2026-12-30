@@ -1,6 +1,31 @@
 {
-  "generated": "2026-12-30T15:08:51Z",
+  "generated": "2026-12-30T16:09:45Z",
   "items": [
+    {
+      "id": "KLDVK.OL:2a279726966f2a8bcc6ab26352d322cd725eb1911801792b6615db7e79c91ea2",
+      "ticker": "KLDVK.OL",
+      "name": "Kaldvik",
+      "sector": "Aquaculture",
+      "type": "disclosure",
+      "headline": "Kaldvik AS - Proposed changes to the board of directors",
+      "english": null,
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689944",
+      "published": "2026-12-30T15:23:40Z",
+      "lang": "no",
+      "regulatory": false,
+      "sourceIssuer": "KLDVK",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "normal"
+    },
     {
       "id": "SBNOR.OL:26db85cc73df55c73319272f6ae190a96291be83d05c31f34e78162529685c34",
       "ticker": "SBNOR.OL",
@@ -2591,50 +2616,20 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "FCT.MI:38cb69decc5b04b39c36ad3a2c05e70daa46f313dfe9b44a0477ef51932a42d5",
-      "ticker": "FCT.MI",
-      "name": "Fincantieri",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "Fincantieri Marine Group secures $1.2 billion shipbuilding contract",
-      "english": null,
-      "publisher": "In Business Madison",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcWxfMEdZbjFKd2hjOHA4NkVBNWpYYjNDcUJqYXRWMUFPWWlJYk90elMtRWEwS3YtUkhUVGREa1ZtRGdFT2ZzQmhzNHQ3WU1MaXFnbFJoWFk0bUZqTnlLZW5lNWk3UmtYdkg5VWFjMmZ2MmNyX3RlOS1PTnJrYXdvYkc2ZXI4cTF2cmVHcFJkMUd5QzQ?oc=5",
-      "published": "2026-12-28T15:46:21Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Contracts",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "potential",
-          "basis": "headline category: Contracts"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 7318,
+  "totalStored": 7319,
   "limit": 100,
   "quality": {
-    "total": 7318,
-    "relevant": 4658,
+    "total": 7319,
+    "relevant": 4659,
     "review": 2338,
     "duplicates": 406,
-    "issuerLinked": 572,
+    "issuerLinked": 573,
     "namedReferences": 4408,
     "withheldFromIssuerEvents": 2338,
     "identityTiers": {
-      "issuer_verified": 572,
+      "issuer_verified": 573,
       "named_reference": 4408,
       "review_candidate": 2338
     },
@@ -2658,7 +2653,7 @@
       "Contracts": 800,
       "Capital & ownership": 31,
       "Management": 292,
-      "General": 5117
+      "General": 5118
     }
   }
 }

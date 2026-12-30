@@ -1,17 +1,12 @@
 {
   "schema": 1,
   "provider": {
-    "status": "cooldown",
-    "attempted": 0,
-    "succeeded": 0,
-    "deferred": 26,
-    "failures": 1,
-    "httpStatus": null,
-    "resumeAfter": "2026-12-30T15:23:13.906941+00:00"
+    "status": "recovered",
+    "attempted": 2,
+    "succeeded": 2,
+    "deferred": 27
   },
   "rotation": [
-    "anybotics",
-    "exotec",
     "saga",
     "wandercraft",
     "1x",
@@ -35,9 +30,14 @@
     "agile",
     "sitegeist",
     "sit",
-    "fiizk"
+    "fiizk",
+    "deltamarin",
+    "dnv",
+    "kistefos",
+    "anybotics",
+    "exotec"
   ],
-  "attemptedAt": "2026-12-30T15:08:30.846402+00:00",
+  "attemptedAt": "2026-12-30T16:09:18.288935+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1187,7 +1187,7 @@
   "coverage": {
     "neura": {
       "identity": "416f12e5c96be810f2f7b310b53ebf68b7825652ac27d3d87ef53e55062ee5d5",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
@@ -1197,7 +1197,7 @@
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 6,
@@ -1207,7 +1207,7 @@
     },
     "sitegeist": {
       "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1217,7 +1217,7 @@
     },
     "sit": {
       "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1227,27 +1227,32 @@
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "freshReferenceIds": [
+        "web-22997cb7ca8ef250d9e1ed0dd8a856b7e4a576a0fc4c7e37bdf8c489ba2346b6"
+      ],
       "retainedReferences": 3,
-      "lastAttempt": "2026-12-30T12:36:40.720272+00:00",
+      "lastAttempt": "2026-12-30T16:09:18.288935+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-30T12:36:40.720272+00:00"
+      "lastSuccess": "2026-12-30T16:09:18.288935+00:00"
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "freshReferenceIds": [
+        "web-cf58a505939fedc92ffcdbf849547dd73571e3a7a73f7b8e7b04b3368d9f0695",
+        "web-6750b51e20ea6390331e9abcf546889c538ffb3bec266af80c5a216a35dc9898"
+      ],
       "retainedReferences": 14,
-      "lastAttempt": "2026-12-30T12:36:40.720272+00:00",
+      "lastAttempt": "2026-12-30T16:09:18.288935+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-30T12:36:40.720272+00:00"
+      "lastSuccess": "2026-12-30T16:09:18.288935+00:00"
     },
     "saga": {
       "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 3,
@@ -1257,7 +1262,7 @@
     },
     "wandercraft": {
       "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
@@ -1267,7 +1272,7 @@
     },
     "1x": {
       "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
@@ -1277,7 +1282,7 @@
     },
     "robco": {
       "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
@@ -1287,7 +1292,7 @@
     },
     "lovable": {
       "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
@@ -1297,7 +1302,7 @@
     },
     "mistral": {
       "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
@@ -1307,7 +1312,7 @@
     },
     "helsing": {
       "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1317,7 +1322,7 @@
     },
     "monumental": {
       "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1327,7 +1332,7 @@
     },
     "iceye": {
       "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
@@ -1337,7 +1342,7 @@
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
@@ -1347,7 +1352,7 @@
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
@@ -1357,7 +1362,7 @@
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1367,7 +1372,7 @@
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1377,7 +1382,7 @@
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1387,7 +1392,7 @@
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 3,
@@ -1397,7 +1402,7 @@
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1407,7 +1412,7 @@
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1417,7 +1422,7 @@
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
@@ -1427,7 +1432,7 @@
     },
     "wayve-technologies": {
       "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1437,7 +1442,28 @@
     },
     "fiizk": {
       "identity": "f60826677fe143edf3eda7d2e9fa05ef63fd9687fcb1cc2fcb1a8c5ba4d42f21",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0
+    },
+    "deltamarin": {
+      "identity": "18a9bd634b79c4a0382a284cec3d01f8786b047e491db6bd6587043478c77083",
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0
+    },
+    "dnv": {
+      "identity": "267bbb482c2b07e0c91abf4266ba4e1a91d1f3c425404fd1e234f41e82199d9c",
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0
+    },
+    "kistefos": {
+      "identity": "ba89e36bf04ad6007c050b030e78813a7def1205ecce3c698ed44b14189d86bb",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0
