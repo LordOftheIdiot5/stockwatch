@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T10:08:46Z",
+  "generated": "2026-12-30T11:09:21Z",
   "windowStart": "2026-12-16",
   "windowEnd": "2026-12-29",
   "notice": "Counts are from this retained rolling archive, not comprehensive monitoring. Zero means no matching retained records, not no news. No attention, sentiment, hype, upside or price-impact score.",
@@ -4666,10 +4666,26 @@
         {
           "date": "2026-12-29",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [
+        {
+          "id": "CDLR.OL:d53ce5b5576668763e019a9cde8eab997ce8bfadf421ffa09c2de60d869a3f46",
+          "published": "2026-12-30T09:55:22Z",
+          "headline": "Cadeler signs offshore wind foundation installation contract",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZUVpLTlyZVBxY29PeHRaSDdFUnJDS3NiZXBIcWV2X3FRWTV1SFk2ZXFJQjdWSmR6V3d4SUtPY3ZxWGxPaHVBSm1EdmlZak9ISElCeTZuZHJOUm1nUU9tdTU1dVVIenJ3UHQ1Y1d6NjZEZGs4WjJWTXBVT2c0SlFXUk9LeVpWQ3NTdXZrS3lpSFF3SzN0UkVpUDRPeWNNNWRaS1hsdlFoRlByZ0U4aWdVUDF5UTlaOHZaX2tB?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
+        {
+          "id": "CDLR.OL:d0e51805b6186dd6ee2ba2b7abaebb6c97f82f8516d7ef27851256513f62245b",
+          "published": "2026-12-29T18:23:00Z",
+          "headline": "Is a Contract of up to EUR 300 Million Why Cadeler (NYSE:CDLR) Jumped 4.3%?",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTE5BRkNRRlExTG1UNHMxcTBHQU5MRHZYeVFFaVUweWwzRnI3ZnVYQ1RqNHV1Mll6Q0VUVlV3Yy1RdDAzTTY2QXowcWMtS2s2QjF2dEcyYTNwNkZsYUFvSFRQd0duTUJuUDZ6QjlvSTBBVUpyQ2c5S1RsZTNpNmF2MjFCMnNRUHJSbFhxWGlCUmFFOGtiVzc4dGcyaDBrdUdqNWxFT0V1VQ?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
         {
           "id": "CDLR.OL:533eaa5844cc5bda54b1d04c0b037a8b52a400222b937f76fc5516c7d89e76cd",
           "published": "2026-12-28T07:00:00Z",
@@ -4751,13 +4767,13 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 46,
-      "latestRecord": "2026-12-28T13:44:02Z",
+      "observedRecords": 48,
+      "latestRecord": "2026-12-30T09:55:22Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 2,
         "risk": 0
       },
       "prior7": {
@@ -4766,7 +4782,7 @@
       },
       "recent7": {
         "issuer": 1,
-        "media": 4
+        "media": 5
       }
     },
     "CEZ.PR": {
@@ -7373,7 +7389,7 @@
         {
           "date": "2026-12-28",
           "issuer": 0,
-          "media": 1
+          "media": 2
         },
         {
           "date": "2026-12-29",
@@ -7382,6 +7398,14 @@
         }
       ],
       "potential": [
+        {
+          "id": "FCT.MI:38cb69decc5b04b39c36ad3a2c05e70daa46f313dfe9b44a0477ef51932a42d5",
+          "published": "2026-12-28T15:46:21Z",
+          "headline": "Fincantieri Marine Group secures $1.2 billion shipbuilding contract",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcWxfMEdZbjFKd2hjOHA4NkVBNWpYYjNDcUJqYXRWMUFPWWlJYk90elMtRWEwS3YtUkhUVGREa1ZtRGdFT2ZzQmhzNHQ3WU1MaXFnbFJoWFk0bUZqTnlLZW5lNWk3UmtYdkg5VWFjMmZ2MmNyX3RlOS1PTnJrYXdvYkc2ZXI4cTF2cmVHcFJkMUd5QzQ?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
         {
           "id": "FCT.MI:6b82432577afd3a85a4a94f1f531799c5176e32e5c0d0a7d12553061f61e1c3f",
           "published": "2026-12-27T19:40:12Z",
@@ -7533,23 +7557,15 @@
           "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSnVRSkd5UElScE9hM1ViU3BtN0piRHdULXl3MVdlRHRuRHZYWlgxUk5rTGdsY3BIR2s5d2F4SW5iY0FBcWFaUDROV2RtdTkwZnVqYUhDbHNsdWZVWFYxZHY1RldRNzdiRkY2VlhRREM5YzRPNWt2VHB4YkVBRmxWWEJlUWRHNFhkTzF6MkExdnVFTU9YcmNPT3VTVXJSaGZPaTZsTV9YVUczSFVTeTJTZ2x1b0VvN2Zha0ZqU0JPbXVmQTYyVzZNQWs4UGcteXhpRWhtMWlB?oc=5",
           "evidence": "named_reference",
           "topic": "Contracts / agreements"
-        },
-        {
-          "id": "FCT.MI:13e9865f15f3eb0ec453f451776df820bb234f75a8aa7fa7e74b0d66e7358376",
-          "published": "2026-11-27T09:45:00Z",
-          "headline": "Fincantieri wins €500M navy contract, shares rise 6% By Investing.com",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRlh4SnUtZl81ZVM2WklKQjUyLV84Y1UzbVFQbUVpWGVoYXFWS2lFRWpBS3BBdlpYOERZSU5EQW9jcXVtRmZiSEx0b21Zalk0SmZUaFBpd2xlY284U2k2bHlUeVhPTEh6aFFvUjZqTllIQzJkdnAtb3JacHEtMWZsWDczdFVxdXJjRlVGUW56VEZKYmpGbVk5TV82bTA3WnY5Qzdia2ozN2FRRU4yaWdJ?oc=5",
-          "evidence": "named_reference",
-          "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 183,
-      "latestRecord": "2026-12-28T08:45:59Z",
+      "observedRecords": 184,
+      "latestRecord": "2026-12-28T15:46:21Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 2,
         "risk": 0
       },
       "prior7": {
@@ -7558,7 +7574,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 6
+        "media": 7
       }
     },
     "FCX": {
@@ -9741,12 +9757,12 @@
         {
           "date": "2026-12-29",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [],
-      "observedRecords": 4,
-      "latestRecord": "2026-12-23T09:58:17Z",
+      "observedRecords": 5,
+      "latestRecord": "2026-12-29T17:08:40Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -9760,7 +9776,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 2
       }
     },
     "IVU.DE": {
@@ -10677,7 +10693,7 @@
         {
           "date": "2026-12-28",
           "issuer": 0,
-          "media": 0
+          "media": 1
         },
         {
           "date": "2026-12-29",
@@ -10703,8 +10719,8 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 6,
-      "latestRecord": "2026-12-07T07:49:12Z",
+      "observedRecords": 7,
+      "latestRecord": "2026-12-28T17:00:10Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -10718,7 +10734,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       }
     },
     "MGNS.L": {
@@ -11563,8 +11579,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 47,
-      "latestRecord": "2026-12-28T10:08:19Z",
+      "observedRecords": 48,
+      "latestRecord": "2026-12-30T07:01:00Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -12509,7 +12525,7 @@
         {
           "date": "2026-12-29",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [
@@ -12522,8 +12538,8 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 16,
-      "latestRecord": "2026-12-17T16:09:05Z",
+      "observedRecords": 17,
+      "latestRecord": "2026-12-29T02:24:21Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -12537,7 +12553,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       }
     },
     "NIBE-B.ST": {
@@ -13034,7 +13050,7 @@
         {
           "date": "2026-12-29",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [
@@ -13111,8 +13127,8 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 104,
-      "latestRecord": "2026-12-23T14:37:39Z",
+      "observedRecords": 105,
+      "latestRecord": "2026-12-29T08:00:00Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -13126,7 +13142,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 2
+        "media": 3
       }
     },
     "NRC.OL": {
@@ -17973,7 +17989,7 @@
         {
           "date": "2026-12-28",
           "issuer": 0,
-          "media": 5
+          "media": 6
         },
         {
           "date": "2026-12-29",
@@ -17982,6 +17998,14 @@
         }
       ],
       "potential": [
+        {
+          "id": "SKA-B.ST:e0f6ceec21fa4552bab86c63d6d454667582e1f4e6e8a3984272039a3bed98f5",
+          "published": "2026-12-30T01:48:00Z",
+          "headline": "What Is Skanska (OTC:SKBSY) Building Under Its US$57 Million California Contract?",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNVVoRWctUjY1RXoyUmhaeEs4OWFjM1BQSVp6TFhRTXlqV3hvSzc0M0lCZEFLYmVuQWo4MHY1RkZ2SWJiN1lYc1pSM2VRREdtRmlLV0tVSDdxN2pIMnpHV2pqd1pmVXlOdEFud2wtY2VmY3RydUZxd2hreGFOSFRfenk1VDc0dEZGaElaRV96RzRjOG1ER0NscHFLa2tyZkNWUGdhNkVZa1VfZVA0dEoyYUtyaDVjUW8?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
         {
           "id": "SKA-B.ST:05caabadcd5a025d00a7415c825de46abae39a40875e6a1037f5cb58da9cdc52",
           "published": "2026-12-28T17:55:35Z",
@@ -17995,6 +18019,14 @@
           "published": "2026-12-28T14:01:02Z",
           "headline": "Skanska inngår STEM-kontrakt på 70 millioner dollar med University of Cincinnati",
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdmVrNm4tTmJnanFCVl8zR1Y1NUZHRHVVdnVZNTNCNlBhTV9ic0o4NFFSU1pGay1XMVV4VTZ2ZlBhZ0RiWkJobGVFSml6VmI2WFZRZFl1SFN6TS1vVkxyMVdlSWpuZ2hOTWlnZjRSeFdTNTFjTnd6LUdWZDdUbmtqUHpCWlBSa0U1RkJvdVl4Y2FpOHNjMExMTw?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
+        {
+          "id": "SKA-B.ST:0713bfa9dee561ad6989b87f86ea0af48cb4504c6833439c339e639506df997d",
+          "published": "2026-12-28T13:01:18Z",
+          "headline": "Skanska wins order in the US worth around SEK 665m",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPM2Iza3kxNnFCWW9UaUpHQkJjeDNTXzFEdTZfRWxrZW14ak5uTWZraTlLU1I0dUc2QXJQSmdZM0ZVQ0dveDJ1RVE5U1NnR3BBRTE2UjhUd3Y0RkVrVG1NTnJ0OURheThGaEZQMkF3ZDFMdG9fWnVFUTJrUTkxZDdVNFRKZ05sODNDNWlKZjZ4ZU9QcHRfY2x5MzlablFnRmQ2SVdmV2Vn?oc=5",
           "evidence": "named_reference",
           "topic": "Contracts / agreements"
         },
@@ -18125,31 +18157,15 @@
           "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4ybE1aSVFGODJzYWhvand4ck5Vcnh4dFZnXzZ2dGUtRENiT1ZwajczUU5YTWdvX1hoTGNSZTFOZHc4R09aZGhGbVpRcjBMcDNWSGc?oc=5",
           "evidence": "named_reference",
           "topic": "Contracts / agreements"
-        },
-        {
-          "id": "SKA-B.ST:3b23d5c90be86db6a7928759f80c1d9b9167a4158abca023c86b5b088c8b1d80",
-          "published": "2026-12-15T11:31:23Z",
-          "headline": "Skanska wins hydropower order in Norway worth SEK 770m",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNjRXd1ZhVng4eGJkRmhWYTZoTjlqd2RhajBwSFlRM2Vabk1LcHhNWDZNY3pqWlM4NTJjODRvRnR3R0FiSHpIMU1ubVNtdG5UUzZlb1pQeWRsMkdGQTMycFk4U210N0dRbDlSZVFMYXJQMkRqaGhoeTk4c0ZmbzhHSFVqOWFWM2luWGZCSjY2MXBScTZJdW5hS1hLSEFoQ2pNSVgzVURFbnR4NWs?oc=5",
-          "evidence": "named_reference",
-          "topic": "Contracts / agreements"
-        },
-        {
-          "id": "SKA-B.ST:514b004dd8dfcff47392044ee149e818f95edc4ef24753318db872ab6e400fb1",
-          "published": "2026-12-15T09:35:02Z",
-          "headline": "(+) Skanska signerte avtale i milliardprosjekt – skal bygge ny forskningsstasjon i Antarktis",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQLVFUMHFEaU5DMHJnci1hMjdfR2M3aU8wM0RfMUVWdmpkTFItSGpOMVltVFY5dnRJTTB0ZVZ3U2JZSERaN01GQko5c3d0c2tCVVMwNWxtVTdfUEtNcWRmVDYtcmxsdjc1UFVvajM0UGV1M0YwMmJmWGJJbDYtd0hnZWRZZVZyVWZBc2s5Qld0QjdLS2ZHQUl0aXVFODdCdG5IUjREeW1FM3JROUlrUVVlSEI3ZS0?oc=5",
-          "evidence": "named_reference",
-          "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 96,
-      "latestRecord": "2026-12-28T17:55:35Z",
+      "observedRecords": 99,
+      "latestRecord": "2026-12-30T09:56:15Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 8,
+        "potential": 9,
         "risk": 0
       },
       "prior7": {
@@ -18158,7 +18174,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 17
+        "media": 18
       }
     },
     "SL.MI": {
@@ -18957,7 +18973,7 @@
         {
           "date": "2026-12-28",
           "issuer": 0,
-          "media": 0
+          "media": 1
         },
         {
           "date": "2026-12-29",
@@ -18966,6 +18982,14 @@
         }
       ],
       "potential": [
+        {
+          "id": "SUBC.OL:15c68ed10b33905d3c2c17ec84afc8fc0f50a59d32b716fd3f99aabbec3c53b5",
+          "published": "2026-12-28T12:27:46Z",
+          "headline": "Saipem and Subsea 7 backers extend merger pact into 2027",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPV2k4MUh2R1d5d2Z6bzB2TjlJVkpuck15cFhUbVFFWlVHS1hzcVpBdWctWHNMRDY0clphajR2X2RwbEdmaVc2eTRmVnByckwxNzlwanEtemRUUC1PeXFGQ0RBUDEzWjB6NVo5TV9NZ1oxcWk4bTBBWXdiZUg5ZHhWcHBCQjh0OTd6eEh6Tk9LM2dTLUlvdTYwM0lqLW5DOU9tNnc?oc=5",
+          "evidence": "named_reference",
+          "topic": "Transactions"
+        },
         {
           "id": "SUBC.OL:a9eb2345b20cf27da2db7f15a91936104723d8a7595c8a2a563fcb7af9a59082",
           "published": "2026-12-25T08:13:17Z",
@@ -19117,23 +19141,15 @@
           "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQUTljVzNMUWt5Y3lOZTc5OGpBcXJIQ2dSa1B1Z0VTeUl3ejgyRHpSQk5fbnlTSUxoNjBMcmFKTWxCWi1tRWVsY1NDcDdzWDBWNVBQdG04UUJSN1hkMmJTNEtWV0NsamdOY0N5ZmVvZGZmSkJGVldSb1FMdFllQ29ZUnlGREZXM1piZ0J5QmpENkh3WV81aVNQWTJqSmhvTkFRZTlYYTl0cjVzcmNzM2lGamUxa2Q2TDkxYWdhbVI5SVZPZWNfTzJQR1A4UmFtQzIz?oc=5",
           "evidence": "named_reference",
           "topic": "Transactions"
-        },
-        {
-          "id": "SUBC.OL:7f6b6e1507ccc4c8a879f0404012dcbd3fd7cd04d4a8198242d9ed5281cbab1c",
-          "published": "2026-11-19T11:51:48Z",
-          "headline": "Subsea 7 shares jump over 5% as Q3 results lift 2026 revenue outlook",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ0N0aGh6VnE2MUNkbTA5TFRUN3lEb09Ya3YyemViSlhDVWNfcWJpa2JRd0h1UDFyT1NfMXZXakdSdlpOdENXOHZPQ2V0ZndONzhOZFc5elM2akFEVUlNZVpoVmtIZUI4TVRnQ3c3OUtQbmFoQ0lldU1fY2JRT2VGaVpmXzN5MzFFZURnTGptdUQxcUNPRWxJNEw0bFVvMGhhdXNrTG1xUkdwbmxvZ1dEZXp5ZGxaMWNfMUlnMUl2ZndhRGM3WlJ6Uk94T2U?oc=5",
-          "evidence": "named_reference",
-          "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 57,
-      "latestRecord": "2026-12-25T08:13:17Z",
+      "observedRecords": 58,
+      "latestRecord": "2026-12-28T12:27:46Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 2,
+        "potential": 3,
         "risk": 0
       },
       "prior7": {
@@ -19142,7 +19158,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 2
+        "media": 3
       }
     },
     "TEM": {
@@ -19692,7 +19708,7 @@
         {
           "date": "2026-12-28",
           "issuer": 0,
-          "media": 0
+          "media": 1
         },
         {
           "date": "2026-12-29",
@@ -19726,8 +19742,8 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 35,
-      "latestRecord": "2026-12-26T08:55:53Z",
+      "observedRecords": 36,
+      "latestRecord": "2026-12-28T11:44:09Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -19741,7 +19757,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 4
+        "media": 5
       }
     },
     "TRMED.OL": {
@@ -20745,7 +20761,7 @@
         {
           "date": "2026-12-29",
           "issuer": 0,
-          "media": 0
+          "media": 2
         }
       ],
       "potential": [
@@ -20758,10 +20774,10 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 74,
-      "latestRecord": "2026-12-28T07:00:00Z",
+      "observedRecords": 77,
+      "latestRecord": "2026-12-30T09:43:04Z",
       "topicCounts": {
-        "numbers": 0,
+        "numbers": 1,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -20773,7 +20789,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 2
+        "media": 4
       }
     },
     "VOE.VI": {
@@ -26372,8 +26388,8 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 31,
-      "latestRecord": "2026-12-22T11:00:35Z",
+      "observedRecords": 32,
+      "latestRecord": "2026-12-30T06:55:00Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
