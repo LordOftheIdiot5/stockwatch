@@ -793,6 +793,70 @@ def review_annual_balance(*, as_of, document, facts):
                     metrics={tag: format(amounts[tag], "f") for tag in sorted(usable)})
 
 
+def review_annual_documents(*, as_of, records):
+    """Compare verified extracts privately. Never assemble a statement from fragments."""
+    if not isinstance(records, (list, tuple)) or not 1 <= len(records) <= 32:
+        raise ValueError("Expected one to 32 annual extracts")
+    keys = ("listingId", "isin", "mic", "lei", "periodStart", "periodEnd", "scope", "currency")
+    subject = None
+    by_digest, by_metric = {}, {}
+    holds = set()
+    for item in records:
+        if not isinstance(item, dict) or item.keys() != {"document", "facts"}:
+            raise ValueError("Expected original document and facts")
+        checked = review_annual_balance(as_of=as_of, **item)
+        doc = checked["document"]
+        identity = {k: doc[k] for k in keys}
+        if subject is None:
+            subject = identity
+        elif subject != identity:
+            raise ValueError("Different issuer, listing, year, scope or currency")
+        digest = doc["sha256"]
+        source = by_digest.setdefault(digest, dict(links=set(), signatures=set(), holds=set()))
+        source["links"].add((doc["url"], doc["published"], doc["observed"]))
+        source["holds"].update(checked["holds"])
+        holds.update(checked["holds"])
+        signature = set()
+        for row in checked["observations"]:
+            tag = row["metric"]
+            # Precision is part of the claim. Never resolve a conflict by order.
+            key = (Decimal(row["amount"]), row["decimals"])
+            signature.add((tag, key))
+            evidence = by_metric.setdefault(tag, {})
+            refs = evidence.setdefault(key, set())
+            refs.add((digest, doc["url"], row["locator"], row["amount"]))
+        source["signatures"].add((doc["published"], frozenset(signature)))
+
+    sources = []
+    for digest, entry in sorted(by_digest.items()):
+        if len(entry["signatures"]) > 1:
+            entry["holds"].add("inconsistent_extract")
+            holds.add("inconsistent_extract")
+        sources.append(dict(sha256=digest, holds=sorted(entry["holds"]),
+                            references=[dict(url=u, published=p, observed=o)
+                                        for u, p, o in sorted(entry["links"])]))
+
+    metrics = {}
+    conflicts = []
+    for tag, groups in sorted(by_metric.items()):
+        variants = []
+        for (_, decimals), refs in sorted(groups.items(), key=lambda v: (v[0][0], str(v[0][1]))):
+            variants.append(dict(decimals=decimals, documents=len({ref[0] for ref in refs}),
+                                 references=[dict(sha256=h, url=u, locator=loc, amount=value)
+                                             for h, u, loc, value in sorted(refs)]))
+        if len(variants) > 1:
+            conflicts.append(tag)
+            holds.add("conflict")
+        metrics[tag] = dict(variants=variants)
+    core = {"assets", "equity", "liabilities", "netIncome"}
+    missing = core.difference(metrics)
+    if not missing and all("incomplete" in source["holds"] for source in sources):
+        holds.add("split_statement")
+    return dict(identity=subject, documentCount=len(sources), sources=sources,
+                metrics=metrics, missing=sorted(missing), conflicts=conflicts,
+                holds=sorted(holds), reviewRequired=True, publicPublication=False)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--private-db",required=True);p.add_argument("--reviewed-filings")
     a=p.parse_args();batch=json.loads(Path(a.reviewed_filings).read_text(encoding="utf8")) if a.reviewed_filings else []
