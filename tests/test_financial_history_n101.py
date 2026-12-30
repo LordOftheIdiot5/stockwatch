@@ -123,4 +123,78 @@ class AnnualBalanceReviewTests(unittest.TestCase):
                 self.assess([], **{field:value})
 
 
+    def extract(self, digest="a", rows=None, **overrides):
+        doc = dict(self.doc, sha256=digest*64, **overrides)
+        facts = [dict(row, sha256=doc["sha256"]) for row in (self.rows if rows is None else rows)]
+        return dict(document=doc, facts=facts)
+
+    def compare(self, *records):
+        from financial_history import review_annual_documents
+        return review_annual_documents(as_of="2026-12-30", records=records)
+
+    def test_repeat_mirror_and_distinct_documents(self):
+        import copy
+        original = self.extract()
+        mirror = self.extract(url="https://other.invalid/filing")
+        second = self.extract("b")
+        before = copy.deepcopy(original)
+        result = self.compare(original, mirror, second, original)
+        self.assertEqual(result, self.compare(second, mirror, original))
+        self.assertEqual(original, before)
+        self.assertEqual(result["documentCount"], 2)
+        self.assertEqual(result["holds"], [])
+        self.assertTrue(result["reviewRequired"])
+        self.assertFalse(result["publicPublication"])
+        zero = result["metrics"]["netIncome"]["variants"][0]
+        self.assertEqual(zero["documents"], 2)
+        self.assertEqual(len(zero["references"]), 3)
+        self.assertEqual({r["amount"] for r in zero["references"]}, {"0"})
+
+    def test_no_synthetic_complete_statement(self):
+        a = self.extract(rows=self.rows[:2])
+        b = self.extract("b", self.rows[2:])
+        result = self.compare(a, b)
+        self.assertEqual(result["holds"], ["incomplete", "split_statement"])
+        self.assertEqual(self.compare(a)["missing"], ["liabilities", "netIncome"])
+        self.assertNotIn("liabilities", self.compare(a)["metrics"])
+        mixed = self.compare(a, self.extract())
+        self.assertIn("inconsistent_extract", mixed["holds"])
+        self.assertNotIn("split_statement", mixed["holds"])
+        self.assertEqual(mixed, self.compare(self.extract(), a))
+
+    def test_duplicate_and_independent_conflicts_stay_visible(self):
+        for digest in ("a", "b"):
+            for field, value in (("amount", "-1000"), ("decimals", -2)):
+                other = self.extract(digest)
+                other["facts"][-1][field] = value
+                r = self.compare(self.extract(), other)
+                self.assertEqual(r, self.compare(other, self.extract()))
+                self.assertEqual(r["conflicts"], ["netIncome"])
+                self.assertIn("conflict", r["holds"])
+                self.assertEqual("inconsistent_extract" in r["holds"], digest == "a")
+                self.assertEqual(len(r["metrics"]["netIncome"]["variants"]), 2)
+        self.assertIn("inconsistent_extract", self.compare(
+            self.extract(), self.extract(published="2026-03-02"))["holds"])
+
+    def test_revalidate_inputs_and_refuse_mixed_evidence(self):
+        for change in (dict(listingId="ref:XOSL:OTHER"), dict(scope="parent_only"),
+                       dict(currency="USD"), dict(periodEnd="2025-12-30"), dict(verified=False)):
+            with self.assertRaises(ValueError):
+                self.compare(self.extract(), self.extract("b", [], **change))
+        for batch in ([], [self.extract()]*33, [dict(self.extract(), verified=True)],
+                      [dict(self.extract(), facts=[dict(self.rows[0], scale=3)])]):
+            with self.assertRaises(ValueError):
+                self.compare(*batch)
+        self.assertIn("parent_only", self.compare(self.extract(rows=[], scope="parent_only"))["holds"])
+
+    def test_keep_each_original_balance_hold(self):
+        for amount, hold in [("101000", "possible_rounding"), ("102000", "unresolved")]:
+            other = self.extract("b")
+            other["facts"][0]["amount"] = amount
+            r = self.compare(self.extract(), other)
+            self.assertIn(hold, r["holds"])
+            self.assertIn(hold, r["sources"][1]["holds"])
+            self.assertEqual(r["conflicts"], ["assets"])
+
+
 if __name__=="__main__":unittest.main()
