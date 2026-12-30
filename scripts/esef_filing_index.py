@@ -91,6 +91,90 @@ def review_index(index, wanted, year, as_of):
     return {k:sorted(rows,key=lambda x:(x["period"],x["url"])) for k,rows in out.items()}
 
 
+def _annual_references(index, wanted, year, as_of):
+    from company_history import _annual_blocked
+    refs = review_index(index, wanted, year, as_of)
+    # A newer invalid version must not leave its older sibling eligible.
+    entities = {e["id"]: e["attributes"]["identifier"] for e in index["included"] if e["type"] == "entity"}
+    counts = Counter(entities[f["relationships"]["entity"]["data"]["id"]] for f in index["data"])
+    for filing in index["data"]:
+        lei = entities[filing["relationships"]["entity"]["data"]["id"]]
+        if counts[lei] != 1 or _annual_blocked(filing) or _annual_blocked(filing["attributes"]):
+            refs.pop(lei, None)
+    return refs
+
+
+def annual_preflight(root, as_of, *, retained=None, index=None, year=None):
+    """Private offline review of stored annual sets. No downloads or writes."""
+    from datetime import datetime, timezone
+    from company_history import _directory, annual_recovery
+    from financial_history import _annual_facts
+
+    cutoff = date.fromisoformat(as_of)
+    directory, registry = _directory(root / "data")
+    if registry.get("signed") is not True:
+        raise ValueError("Unsigned directory")
+    published = []
+    undated = 0
+    for kind, key in (("sec", "issuerCik"), ("esef", "issuerLei")):
+        doc = json.loads((root / "data" / f"fundamentals-{kind}-v1.json").read_text(encoding="utf8"))
+        generated = datetime.fromisoformat(doc["generated"])
+        rows = doc["companies"]
+        if (doc.get("schemaVersion") != 1 or doc["dataset"] != kind+"-annual-fundamentals"
+                or generated.tzinfo is None or generated.astimezone(timezone.utc).date() > cutoff
+                or not isinstance(rows, list) or not rows or doc["coverage"]["companies"] != len(rows)
+                or len({r[key] for r in rows}) != len(rows)
+                or doc["coverage"]["listings"] != sum(len(r["listingIds"]) for r in rows)):
+            raise ValueError("Incomplete published annual set")
+        limit = generated.astimezone(timezone.utc).date()
+        if kind == "esef":
+            if date.fromisoformat(doc["asOf"]) > limit:
+                raise ValueError("Invalid annual set date")
+            limit = date.fromisoformat(doc["asOf"])
+        for row in rows:
+            end = date.fromisoformat(row["periodEnd"])
+            if (not row["filings"] or not 350 <= (end - date.fromisoformat(row["periodStart"])).days + 1 <= 380
+                    or len({r["url"] for r in row["filings"]}) != len(row["filings"])):
+                raise ValueError("Invalid published receipts")
+            if kind == "esef":
+                if (row["identityMatch"] != "exact_isin_mic_figi_to_lei_unreviewed"
+                        or not valid_lei(row[key]) or not _annual_facts(row)):
+                    raise ValueError("Invalid published ESEF period")
+                # Some published annual sets have repository availability only.
+                # Count their presence separately from eligibility for dated analysis.
+                prefix = f"https://filings.xbrl.org/filing/{row[key]}-{end}-ESEF-"
+                for receipt in row["filings"]:
+                    available = date.fromisoformat(receipt["available"])
+                    if (not re.fullmatch(re.escape(prefix) + r"[A-Z]{2}-[0-9]+", receipt["url"])
+                            or not end <= available <= limit or (receipt["published"] is not None
+                                and not end <= date.fromisoformat(receipt["published"]) <= available)):
+                        raise ValueError("Invalid published ESEF receipt")
+                undated += any(f["published"] is None for f in row["filings"])
+            else:
+                if (row["identityMatch"] != "sec_issuer_listing" or not re.fullmatch("[0-9]{10}", row[key])
+                        or not row["metrics"]):
+                    raise ValueError("Invalid published SEC period")
+                for receipt in row["filings"]:
+                    acc = receipt["accession"]
+                    prefix = f"https://www.sec.gov/Archives/edgar/data/{int(row[key])}/{acc.replace('-', '')}/"
+                    if (not re.fullmatch("[0-9]{10}-[0-9]{2}-[0-9]{6}", acc)
+                            or receipt["url"] != prefix + acc + "-index.htm"
+                            or not end <= date.fromisoformat(receipt["published"]) <= limit):
+                        raise ValueError("Invalid published SEC receipt")
+        published.extend(rows)
+
+    links = []
+    wanted = targets(root, evidence=links)
+    if any(date.fromisoformat(r["sourceDate"]) > cutoff for r in links):
+        raise ValueError("Future identity evidence")
+    refs = None
+    if index is not None:
+        refs = _annual_references(index, wanted, year, as_of)
+    result = annual_recovery(directory, published, links, as_of, retained=retained, references=refs)
+    result["publishedWithMissingPublicationDate"] = undated
+    return result
+
+
 def private_review(root, directory, history, index, year, as_of, *, retained=()):
     """Offline replay using the preflight checksum and ESMA/GLEIF agreement."""
     from company_history import filing_backlog, retained_filings

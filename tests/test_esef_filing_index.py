@@ -6,6 +6,31 @@ LEI="549300W1OGQF5LZIH349"
 def fixture():
     return {"meta":{"count":1},"included":[{"type":"entity","id":"1","attributes":{"identifier":LEI}}],"data":[{"type":"filing","id":"2","relationships":{"entity":{"data":{"id":"1"}}},"attributes":{"period_end":"2025-12-31","country":"NO","json_url":"/example.json","error_count":0}}]}
 class Tests(unittest.TestCase):
+    def test_annual_references_hold_revisions_even_if_latest_invalid(self):
+        from esef_filing_index import _annual_references
+        import copy
+        z=fixture()
+        attr=z["data"][0]["attributes"]
+        ident=LEI+"-2025-12-31-ESEF-NO-0"
+        attr.update(fxo_id=ident,sha256="a"*64,date_added="2026-03-01 10:11:12",
+                    json_url=f"/{LEI}/2025-12-31/ESEF/NO/0/a.json",inconsistency_count=0)
+        def read():
+            return _annual_references(z,{LEI},2025,"2026-06-30")
+        self.assertIn(LEI,read())
+        for flag in ("amended", "withdrawn", "restated", "superseded", "revoked", "void", "held"):
+            attr[flag]=True
+            self.assertNotIn(LEI,read())
+            del attr[flag]
+        z["data"][0]["status"]="REVOKED"
+        self.assertNotIn(LEI,read())
+        del z["data"][0]["status"]
+        newer=copy.deepcopy(z["data"][0])
+        newer["id"]="3"
+        newer["attributes"].update(fxo_id=ident[:-1]+"1",error_count=1)
+        z["data"].append(newer)
+        z["meta"]["count"]=2
+        self.assertNotIn(LEI,read())
+
     def test_private_index(self):
         from esef_filing_index import review_index
         import copy
