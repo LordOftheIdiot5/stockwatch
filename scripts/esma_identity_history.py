@@ -70,6 +70,44 @@ def make_snapshot(manifest,expected,matches,parts,gmap,gmeta):
             "comparisonCounts":dict(Counter(r["gleifComparison"] for r in rows)),
             "currentStateEstablished":False,"notice":NOTICE,"records":rows}
 
+def private_identity_review(*, as_of=None):
+    """Read the local verified inputs only. Never call build(), fetch or save."""
+    from company_directory import project
+    from gleif_isin_lei import review_roster
+    from sync_onboarding_registry import verify
+
+    def unique(pairs):
+        doc = dict(pairs)
+        if len(doc) != len(pairs):
+            raise ValueError("Duplicate key in identity snapshot")
+        return doc
+
+    def load(path):
+        return json.loads((ROOT/path).read_text(encoding="utf8"), object_pairs_hook=unique)
+
+    registry = load("data/onboarding-registry.json")
+    proof = registry["proof"]
+    signed = {k:registry[k] for k in ("generation","added","baseline","listingRevision")}
+    receipt = verify(dict(payload={**proof["fields"], **signed}, signature=proof["signature"]), registry)
+    if receipt != {k:registry[k] for k in ("generation","payloadHash","kid")}:
+        raise ValueError("Invalid retained registry proof")
+    directory = load("data/company-directory-v1.json")
+    if directory != project(registry, load("watchlist.json"), load("data/unlisted-news-reviewed-n41.json")):
+        raise ValueError("Directory projection changed")
+    result = review_roster(load("data/listing-coverage-v1.json"), load("data/grid-listing-expansion-v1.json"),
+                           directory, registry, load("scripts/reviewed-share-classes.json"))
+    if as_of is not None:
+        from esef_filing_index import annual_preflight
+        audit = annual_preflight(ROOT, as_of)
+        if audit["listed"] != result["listed"] or load("data/company-directory-v1.json") != directory:
+            raise ValueError("Annual review and roster disagree")
+        gaps = {row["id"] for row in audit["queue"]}
+        additions = [r for r in result["records"] if r["source"] != "baseline" and r["issuer"] in gaps]
+        result["annual"] = dict(asOf=as_of, uncovered=len(gaps), additionalListings=len(additions),
+                                additionalIssuers=len({r["issuer"] for r in additions}))
+    return result
+
+
 def build(root=ROOT,now=None,discover=probe,fetch=collect,write=True):
     now=now or datetime.now(timezone.utc);stamp=now.isoformat(timespec="seconds")
     out=root/"data/esma-equity-history";idx=out/"index.json"
