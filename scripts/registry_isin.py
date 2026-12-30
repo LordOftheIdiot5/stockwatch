@@ -362,6 +362,113 @@ def review_dated_evidence(lead, inventory, registry, as_of, evidence):
     return "historical_notice" if (as_of - published).days > 14 else "identity_matched"
 
 
+def review_firds_evidence(lead, inventory, registry, as_of, evidence):
+    """Review a complete dated FIRDS result and its single listing-level FIGI reply.
+
+    Never promotes a ticker to a provider code or asserts trading availability.
+    The expected issuer LEI must be supplied independently of the response.
+    """
+    from datetime import date
+    from gleif_isin_lei import valid_lei
+
+    prior = review_registry_lead(lead, inventory, registry, as_of)
+    if prior not in ("identity_matched", "unverified_mapping"):
+        return prior
+    lid, mic, isin, figi = (lead[k] for k in ("listingId", "mic", "isin", "figi"))
+    venues = {"XSTO": ("SS", "SEK"), "XHEL": ("FH", "EUR"), "XCSE": ("DC", "DKK")}
+    if mic not in venues:
+        return "unsupported_venue"
+    market, currency = venues[mic]
+    lei, share = lead.get("lei"), lead.get("shareClass")
+    if not valid_lei(lei) or share not in (None, "A", "B") or lead.get("currency") != currency:
+        return "invalid_lead"
+    listing = next(r for r in inventory["records"] if r.get("id") == lid)
+    ref = next(r for r in registry["records"] if r.get("listingId") == lid)
+    if prior == "unverified_mapping" and not (
+            ref.get("status") == "unresolved" and ref.get("isin") is None
+            and listing.get("identityStatus") == "figi_and_mic" and listing.get("isin") is None):
+        return "registry_conflict"
+    if (not isinstance(evidence, dict) or set(evidence) != {"firds", "lookup"}
+            or not all(isinstance(x, dict) for x in evidence.values())):
+        return "missing_evidence"
+    source, lookup = evidence["firds"], evidence["lookup"]
+    if source.get("url") != FIRDS or lookup.get("url") != OPENFIGI:
+        return "source_mismatch"
+    if any(x.get("checkedAt") != as_of.isoformat() for x in (source, lookup)):
+        return "stale_lookup"
+    dates = [datetime.fromisoformat(d["generated"]).astimezone(timezone.utc).date()
+             for d in (inventory, registry)]
+    if (as_of - min(*dates, date.fromisoformat(ref["checkedAt"]))).days > 14:
+        return "stale_snapshot"
+    response, header = source.get("response"), source.get("responseHeader", {})
+    if (not isinstance(response, dict) or not isinstance(header, dict)
+            or type(header.get("status", 0)) is not int or header.get("status", 0) != 0
+            or header.get("partialResults", False) is not False
+            or type(response.get("start")) is not int or response["start"] != 0
+            or type(response.get("numFound")) is not int
+            or not isinstance(response.get("docs"), list)
+            or not 0 < response["numFound"] == len(response["docs"]) <= 300
+            or not all(isinstance(row, dict) for row in response["docs"])):
+        return "incomplete_reference"
+    # Resolve cardinality before filtering flags. A second withdrawn row is not a tie-break.
+    rows = [r for r in response["docs"] if (r.get("mic"), r.get("isin")) == (mic, isin)]
+    if len(rows) != 1:
+        return "reference_not_unique"
+    row = rows[0]
+    if any(r.get("isin") == isin and r.get("lei") != lei for r in response["docs"]):
+        return "issuer_conflict"
+    if (row.get("lei") != lei or row.get("gnr_notional_curr_code") != currency
+            or not isinstance(row.get("gnr_cfi_code"), str)
+            or not re.fullmatch("ES[A-Z]{4}", row["gnr_cfi_code"])):
+        return "instrument_conflict"
+    try:
+        for key in ("publication_date", "valid_from_date"):
+            stamp = datetime.fromisoformat(row[key])
+            if stamp.tzinfo is None or stamp.astimezone(timezone.utc).date() != stamp.date():
+                return "invalid_dates"
+        if not current_equities({"response": {"docs": rows, "numFound": 1, "start": 0}}, mic, as_of):
+            return "instrument_hold"
+    except (ValueError, TypeError, KeyError, OverflowError):
+        return "invalid_dates"
+    expected = dict(idType="ID_ISIN", idValue=isin, currency=currency, micCode=mic, marketSecDes="Equity")
+    if lookup.get("request") != expected:
+        return "lookup_conflict"
+    hits = lookup.get("data")
+    if not isinstance(hits, list) or len(hits) != 1 or not isinstance(hits[0], dict):
+        return "lookup_not_unique"
+    hit = hits[0]
+    if (hit.get("figi") != figi or hit.get("exchCode") != market or hit.get("marketSector") != "Equity"
+            or hit.get("securityType", "Common Stock") != "Common Stock"
+            or not hit.get("name") or hit["name"] != listing.get("name") or hit["name"] != ref.get("registryName")):
+        return "lookup_conflict"
+    held_statuses = {"suspended", "susp", "delisted", "revoked", "inactive", "withdrawn",
+                     "expired", "terminated", "reassigned", "blocked", "cancelled", "canceled"}
+    for record in (lead, listing, ref, source, response, row, lookup, hit):
+        if (any(record.get(k, False) is not False for k in (
+                "suspended", "revoked", "expired", "terminated", "withdrawn", "reassigned",
+                "isSuspended", "tradingSuspended", "blocked", "partialResults", "reviewRequired"))
+                or record.get("active", True) is not True or record.get("error") is not None
+                or record.get("warning") is not None or record.get("mrkt_trdng_trmination_date")
+                or record.get("tradingStatus", "active") != "active"
+                or record.get("valid_to_date")):
+            return "evidence_withheld"
+        if str(record.get("status", "")).strip().lower() in held_statuses:
+            return "evidence_withheld"
+        if (record.get("lei", lei) != lei or record.get("issuerLei", lei) != lei
+                or record.get("shareClass", share) != share):
+            return "identity_conflict"
+    fields = dict(mic=mic, isin=isin, currency=currency, listingId=lid, figi=figi)
+    if any(rec.get(k, v) != v for rec in (row, hit) for k, v in fields.items()):
+        return "identity_conflict"
+    name, ticker = row.get("gnr_full_name"), hit.get("ticker")
+    if not isinstance(name, str) or not name.strip() or not isinstance(ticker, str) or not re.fullmatch("[A-Z0-9]+", ticker):
+        return "class_or_ticker_conflict"
+    label = re.search(r"(?:\b(?:SER(?:IES)?\.?|CLASS)\s+|-)([A-Z])$", name.strip().upper())
+    if (label[1] if label else None) != share or (share and not ticker.endswith(share)):
+        return "class_or_ticker_conflict"
+    return "identity_matched"
+
+
 def isin_map(root: Path = ROOT) -> dict[str, dict]:
     """listingId -> verified record, for inventory and price-source joins."""
     try:

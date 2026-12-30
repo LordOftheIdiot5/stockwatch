@@ -471,6 +471,34 @@ class PrivateSymbolReviewTests(unittest.TestCase):
         row, = check([lead], [proof])
         self.assertEqual(row["historicalCacheCheck"], "no_confirmed_symbol")
 
+    def test_instrument_evidence_cannot_create_symbol_or_grant(self):
+        import json
+        from test_exchange_identity import instrument_fixture
+        lead, inv, ref, proof = instrument_fixture("XHEL", None)
+        cache = self.cache
+        cache["symbols"] = {}
+        def review(leads, evidence):
+            with mock.patch.object(Path, "read_text", side_effect=[json.dumps(x) for x in (inv,ref,cache)]), \
+                    mock.patch.object(Path, "write_text", self.fail), mock.patch("urllib.request.urlopen", self.fail):
+                rows = N.review_symbol_leads(leads, TODAY, evidence=evidence)
+            for row in rows:
+                self.assertFalse(row["collectionAllowed"] or row["pricePublicationAllowed"])
+                self.assertNotIn("code", row)
+                self.assertNotIn("close", row)
+            return rows
+        row, = review([lead],[proof])
+        self.assertEqual((row["identity"],row["symbol"]), ("identity_matched","no_confirmed_symbol"))
+        cache["symbols"][lead["listingId"]] = dict(self.entry, isin=lead["isin"])
+        self.assertEqual(review([lead],[proof])[0]["symbol"], "symbol_matched")
+        cache["symbols"]["other"] = dict(self.entry)
+        self.assertEqual(review([lead],[proof])[0]["symbol"], "ambiguous_symbol")
+        self.assertEqual(review([lead, lead],[proof, proof])[0]["identity"], "ambiguous_ticker")
+        import copy
+        other = copy.deepcopy(proof)
+        other["lookup"]["data"][0]["ticker"] = "DIFFERENT"
+        second = dict(lead, figi="BBG000000001", listingId="registry:XHEL:BBG000000001", isin="SE0005497732")
+        self.assertTrue(all(r["identity"] == "ambiguous_leads" for r in review([lead, second], [proof, other])))
+
     def test_private_diagnostic_has_no_network_or_grants(self):
         from unittest.mock import patch
         lumi = dict(listingId="registry:XOSL:BBG00Z5NB325", figi="BBG00Z5NB325",
