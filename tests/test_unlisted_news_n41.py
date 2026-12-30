@@ -116,6 +116,13 @@ class UnlistedNewsTests(unittest.TestCase):
             return []
         probe = n.collect(reg, yielded, available, deadline)
         self.assertEqual(seen, [COMP["aliases"][0]])
+        self.assertNotIn("recoveryProbe", paused["provider"])
+        self.assertNotIn("recoveryProbe", yielded["provider"])
+        self.assertEqual(probe["provider"]["status"], "recovered")
+        self.assertIs(probe["provider"]["recoveryProbe"], True)
+        resumed = n.collect(reg, probe, available, deadline + timedelta(minutes=1))
+        self.assertEqual(resumed["provider"]["attempted"], 2)
+        self.assertNotIn("recoveryProbe", resumed["provider"])
         self.assertEqual(probe["provider"]["deferred"], 1)
         self.assertEqual(probe["items"], first["items"])
         self.assertEqual(probe["coverage"]["sit"]["freshNamedReferences"], 0)
@@ -127,6 +134,7 @@ class UnlistedNewsTests(unittest.TestCase):
         rejected = n.collect(reg, yielded, busy, deadline)
         self.assertEqual(len(calls), 1)
         self.assertEqual(rejected["provider"]["resumeAfter"], (deadline+timedelta(seconds=40000)).isoformat())
+        self.assertNotIn("recoveryProbe", rejected["provider"])
 
     def test_cooldown_and_first_recovered_request(self):
         reg={"companies":[COMP,{"id":"other","aliases":["Other company"]}]}

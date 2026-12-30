@@ -468,6 +468,49 @@ class OfficialEvidenceTests(unittest.TestCase):
                     nu.attach_search_progress(index, {"nextSearchQueue":queue}, root, nu.NewsGate(NOW))
                     self.assertEqual(index["nextSearchQueue"], "primary")
 
+    def test_unlisted_recovery_defers_only_this_jobs_rotating_web_batch(self):
+        from datetime import timedelta
+        from unittest.mock import patch, Mock
+        import unlisted_news_n41 as un
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            receipt = root / "receipt.json"
+            snap = root / "data/unlisted-news-latest-n41.json"
+            index = root / "data/news-universe/index.json"
+            index.parent.mkdir(exist_ok=True)
+            order = [c["id"] for c in nu.universe(root)]
+            index.write_text(json.dumps({"rotation":order, "nextSearchQueue":"unlisted"}))
+
+            def start(t):
+                receipt.write_text(json.dumps({"at":t.isoformat(), "status":"queued", "attempted":0}))
+
+            edge = NOW + timedelta(microseconds=500001)
+            reg = {"companies":[{"id":k, "aliases":[k]} for k in ("One", "Two")]}
+            prior = {"provider":{"status":"queued", "failures":6}}
+            probe = Mock(return_value=[])
+            data = un.collect(reg, prior, probe, edge)
+            probe.assert_called_once()
+            snap.write_text(json.dumps(data))
+            with patch.object(nu, "primary_receipt_path", return_value=receipt):
+                start(NOW)
+                rss = Mock(side_effect=web)
+                result = nu.run(edge, root, rss, feeds)
+                rss.assert_not_called()
+                self.assertFalse(nu.recovered_this_scan(root, NOW))
+                self.assertEqual(result["batch"], [])
+                self.assertEqual(result["index"]["rotation"], order)
+                self.assertEqual(result["index"]["queries"], {})
+                self.assertEqual(result["index"]["exchangeFetch"], "received")
+                self.assertNotIn("webResumeAfter", result["index"])
+                self.assertEqual(result["index"]["nextSearchQueue"], "primary")
+                self.assertFalse(nu.recovered_this_scan(root, edge, result["index"]))
+                later = edge + timedelta(microseconds=1)
+                start(later)
+                self.assertFalse(nu.recovered_this_scan(root, edge))
+                self.assertFalse(nu.recovered_this_scan(root, later))
+                self.assertTrue(nu.run(later, root, rss, feeds)["batch"])
+                self.assertTrue(rss.called)
+
     def test_shared_pause_expires_before_unlisted_then_recurs(self):
         import os
         from datetime import timedelta

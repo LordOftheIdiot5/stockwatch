@@ -1,4 +1,4 @@
-import { annualReports, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data21";
+import { annualReports, hasReportedRelease, reportedFigures, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data22";
 import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data16";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
@@ -56,6 +56,23 @@ const big = (v, ccy) => {
   const [n, u] = a >= 1e9 ? [a / 1e9, " bn"] : a >= 1e6 ? [a / 1e6, " m"] : a >= 1e3 ? [a / 1e3, " k"] : [a, ""];
   return `${s}${n.toLocaleString("en-GB", { maximumFractionDigits: n >= 100 ? 0 : 1 })}${u} ${ccy}`;
 };
+function reportedCard(report){
+  if(!report)return "";
+  const rows=report.metrics.map(({label,value,unit})=>{
+    const amount=value===null?"Unavailable":value.toLocaleString("en-US",{maximumSignificantDigits:17});
+    return `<div><dt>${esc(label)}</dt><dd>${esc(amount)} ${esc(unit)}</dd></div>`;
+  }).join("");
+  return `<section id="cp-reported" class="nk-card cp-fund" aria-label="Reported figures" style="overflow-wrap:anywhere">
+    <p class="nk-label">Reported figures</p>
+    <p>${esc(report.period)} · Ended ${esc(report.end)}</p>
+    <p class="nk-source">${esc(report.scope)}</p>
+    <dl class="cp-fund-grid">${rows}</dl>
+    ${report.note?`<p class="nk-source">${esc(report.note)}</p>`:""}
+    <p class="nk-source"><a href="${esc(report.url)}" target="_blank" rel="noopener noreferrer">${esc(report.source)} ↗</a>
+      · Published ${esc(report.published??"unknown")}</p>
+  </section>`;
+}
+
 function europeanReport(f) {
   const fields = [
     ["revenue","Revenue"],["revenueFromContracts","Revenue from customer contracts"],
@@ -258,6 +275,7 @@ function renderCompany(u, all, news, d) {
         ${priceCard}
         ${map}
         ${fundCard(u.fund)}
+        ${reportedCard(u.reported)}
         ${u.reportClass?`<div class="nk-card"><p class="nk-label">Annual report on another share class</p>
           <a class="sw2-more" href="?id=${encodeURIComponent(u.reportClass)}#cp-annual">View report for ${esc(shareName(shares.get(u.reportClass)))} ↗</a></div>`:""}
         <section id="cp-filings" class="nk-card" aria-label="SEC financial history"><p class="nk-label">US filings · financial history</p></section>
@@ -302,6 +320,10 @@ async function main() {
   const want = { cards:"data/unlisted-news-reviewed-n41.json",unlisted:"data/unlisted-news-latest-n41.json", context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", no: "data/nordic-closes-v1.json", as: "data/asia-closes-v1.json", ca: "data/canada-closes-v1.json", hr: "data/croatia-closes-v1.json", ni: "data/india-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   want.history="data/company-history-v1.json";
   if(id&&!id.startsWith("unlisted:"))want.priceCoverage="data/history-coverage.json";
+  if(hasReportedRelease(id))Object.assign(want,{
+    gridResults:"data/grid-financial-evidence-n55c.json",
+    extraResults:"data/grid-company-updates-n57d.json",quarterResults:"data/fundamentals.json"
+  });
   Object.assign(want,{owners:"data/issuer-investments.json",links:"data/company-relationships.json",
     gridRegistry:"data/grid-evidence-registry-v1.json",subsidiaries:"data/ownership-pilot-v1.json"});
   if(id) Object.assign(want,{secHistory:"data/sec-companyfacts/index.json",econ:"data/company-economic-segments-v1.json",events:"data/events.json",metrics:"data/company-operating-metrics.json",
@@ -340,6 +362,7 @@ async function main() {
   const f = $("cp-fresh"); if (Date.parse(d.signals?.generated)<=Date.now()) { f.dataset.fresh = Date.now() - Date.parse(d.signals.generated) < 3 * 36e5 ? "fresh" : "old"; f.lastElementChild.textContent = "Market scan " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }
+  if(u&&u.id===id)u.reported=reportedFigures(d,id);
   u ? renderCompany(u, issuers, news, d) : renderList(issuers, news, d);
 }
 const btn = document.querySelector(".sw2-menu"), drawer = $("sw2-drawer");

@@ -66,6 +66,107 @@ export function annualReports(d){
   return out;
 }
 
+// These reviewed releases are distinct from annual statements. Listing, source,
+// scope and units must be reviewed together if a feed changes its report.
+const releases=new Map([
+  ["grid:XZAG:KOEI",{feed:"gridResults",mic:"XZAG",isin:"HRKOEIRA0009",name:"KONČAR",
+    url:"https://koncar.hr/en/news/revenue-exceeds-eur-1-billion-first-nine-months-eur-175-billion-new-orders-secured",
+    period:"9M 2026",end:"2026-09-30",published:"2026-10-29",scope:"Consolidated group",
+    units:{"Revenue":"EURm","Revenue YoY":"%","EBITDA margin":"%","New orders":"EURm","Order backlog":"EURm","Export share":"%"}}],
+  ["grid:XETR:ENR",{feed:"gridResults",mic:"XETR",isin:"DE000ENER6Y0",name:"Siemens Energy",
+    url:"https://www.siemens-energy.com/content/siemensenergy-aem/global/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html",
+    period:"FY 2026",end:"2026-09-30",published:"2026-11-11",scope:"Grid Technologies segment",
+    units:{"Comparable revenue growth":"%","Profit margin before special items":"%","New orders":"EURm"}}],
+  ["NKT.CO",{feed:"gridResults",mic:"XCSE",isin:null,name:"NKT A/S",
+    url:"https://investors.nkt.com/financial-reports/nkt-as-interim-report-q1-q3-2026-continued-solid-financial-and-operational-execution/",
+    period:"9M 2026",end:"2026-09-30",published:"2026-11-19",scope:"Consolidated group; backlog = Transmission segment",
+    units:{"Revenue":"EURm","Revenue at standard metal prices":"EURm","Operational EBITDA margin (standard metal prices)":"%","Transmission backlog":"EURm","Free cash flow (issuer definition)":"EURm"}}],
+  ["grid:XSWX:RSGN",{feed:"gridResults",mic:"XSWX",isin:"CH1107979838",name:"R&S Group Holding",
+    url:"https://ir.the-rsgroup.com/key-financial-figures",
+    period:"H1 2026",end:"2026-06-30",published:"2026-09-16",scope:"Consolidated group",
+    units:{"Net sales":"CHFm","Sales YoY":"%","EBITDA margin":"%","Order backlog":"CHFm","Backlog YoY":"%"}}],
+  ["grid:XTSE:HPS.A",{feed:"gridResults",mic:"XTSE",isin:"CA4085491039",name:"Hammond Power Solutions",
+    url:"https://emea.hammondpowersolutions.com/news/2026/october/Quarter-3-2026-Financial-Results",
+    period:"Q3 2026",end:"2026-09-30",published:"2026-10-29",scope:"Consolidated group; backlog growth = Power Magnetics",
+    units:{"Revenue":"CADm","Sales YoY":"%","Adjusted EBITDA margin":"%","Power Magnetics backlog YoY":"%"}}],
+  ["grid:XKRX:267260",{feed:"gridResults",mic:"XKRX",isin:"KR7267260008",name:"HD Hyundai Electric",
+    url:"https://en.yna.co.kr/view/AEN20261027006451320",
+    period:"Q3 2026",end:"2026-09-30",published:"2026-10-27",scope:"Consolidated group",
+    units:{"Revenue YoY":"%","Operating profit":"KRWm","Operating profit YoY":"%","Order backlog":"USDm"}}],
+  ["grid:XKRX:298040",{feed:"gridResults",mic:"XKRX",isin:"KR7298040007",name:"Hyosung Heavy Industries",
+    url:"https://www.hyosungheavyindustries.com/en/company/ir/financial/income-statement",
+    period:"FY 2025",end:"2025-12-31",published:null,scope:"Consolidated group",
+    units:{"Revenue":"KRWm","Operating profit":"KRWm","Net income":"KRWm"}}],
+  ["grid:XNYS:CLF",{feed:"extraResults",mic:"XNYS",isin:"US1858991011",name:"Cleveland-Cliffs",
+    url:"https://www.sec.gov/Archives/edgar/data/764065/000076406526000112/clf-202609308xkex991.htm",
+    period:"Q3 2026",end:"2026-09-30",published:"2026-10-19",scope:"Consolidated group",
+    units:{"Revenue":"USDm","Net income":"USDm","Adjusted EBITDA":"USDm","Liquidity":"USDm"}}],
+  ["grid:XIST:ASTOR",{feed:"extraResults",mic:"XIST",isin:"TREASTR00013",name:"Astor Enerji",
+    url:"https://www.kap.org.tr/en/Bildirim/1696065",
+    period:"9M 2026",end:"2026-09-30",published:"2026-11-09",scope:"Consolidated; reported TRY",
+    units:{"Revenue":"TRYm","Gross profit":"TRYm","Q3 revenue":"TRYm"}}],
+  ["NOVO-B.CO",{feed:"quarterResults",mic:"XCSE",isin:null,name:"Novo Nordisk",
+    url:"https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=919765",
+    period:"Q3 2026 (three months)",end:"2026-09-30",published:"2026-11-04",scope:"Novo Nordisk company announcement 65/2026",
+    units:{"revenue":"DKK","operatingIncome":"DKK","adjustedOperatingIncome":"DKK"}}],
+  ["VOLV-B.ST",{feed:"quarterResults",mic:"XSTO",isin:null,name:"Volvo B",
+    url:"https://www.volvogroup.com/en/news-and-media/news/2026/oct/volvo-group--the-third-quarter-2026.html",
+    period:"Q3 2026 (three months)",end:"2026-09-30",published:"2026-10-23",scope:"AB Volvo regulated Q3 announcement",
+    units:{"revenue":"SEK","operatingIncome":"SEK","adjustedOperatingIncome":"SEK","eps":"SEK/share"}}],
+  ["ref:XOSL:EQNR",{feed:"quarterResults",mic:"XOSL",isin:"NO0010096985",name:"Equinor",
+    url:"https://www.equinor.com/news/equinor-third-quarter-2026-results",
+    period:"Q3 2026 (three months)",end:"2026-09-30",published:null,scope:"Equinor Q3 results release",
+    units:{"netIncome":"USD","operatingIncome":"USD","adjustedOperatingIncome":"USD","dividendPerShare":"USD/share"}}]
+]);
+export const hasReportedRelease=id=>releases.has(id);
+const quarterLabels={revenue:"Revenue",operatingIncome:"Operating income",adjustedOperatingIncome:"Adjusted operating income",
+  netIncome:"Net income",eps:"Earnings per share",dividendPerShare:"Dividend per share"};
+function publicRelease(r){
+  return cleared(r)&&!r.privateOnly&&!r.blocked&&!r.unverified&&!r.pendingReview&&!r.evaluationOnly&&
+    r.publicDisplay!==false&&r.approved!==false&&r.publishable!==false;
+}
+export function reportedFigures(d,id){
+  const rule=releases.get(id);
+  if(!rule||d.onboard?.signed!==true||!Number.isSafeInteger(d.onboard.generation)||
+     !/^[a-f0-9]{64}$/.test(d.onboard.payloadHash))return null;
+  const issuer=companyIndex(d)?.find(row=>row.id===id);
+  if(issuer?.kind!=="listed"||issuer.mic!==rule.mic||issuer.isin!==rule.isin||issuer.name!==rule.name)return null;
+
+  // Count competing claims across all three feeds before checking any one row.
+  const claims=[];
+  for(const [feed,key] of [["gridResults","rows"],["extraResults","additionalFinancials"]]){
+    const rows=d[feed]?.[key];
+    if(Array.isArray(rows))for(const r of rows)if(r?.listingId===id)claims.push([feed,r]);
+  }
+  const quarters=d.quarterResults?.companies;
+  if(quarters&&Object.hasOwn(quarters,id))claims.push(["quarterResults",quarters[id]]);
+  if(claims.length!==1||claims[0][0]!==rule.feed)return null;
+  const doc=d[rule.feed], r=claims[0][1], quarter=rule.feed==="quarterResults";
+  if(!publicRelease(doc)||doc.schemaVersion!==1||!publicRelease(r)||!r.metrics||
+     (r.listingId!=null&&r.listingId!==id)||(r.ticker!=null&&r.ticker!==id)||
+     (quarter?r.sourceUrl:r.source)!==rule.url||(quarter?r.sourceName:r.scope)!==rule.scope||
+     (quarter?r.asOf:r.end)!==rule.end||r.period!==rule.period||(r.published??null)!==rule.published||
+     !day(rule.end)||Date.parse(rule.end)>Date.now()||
+     (rule.published&&(!day(rule.published)||rule.published<rule.end||Date.parse(rule.published)>Date.now())))return null;
+  if(quarter?(typeof r.metrics!=="object"||Array.isArray(r.metrics)):
+     (!Array.isArray(r.metrics)||typeof r.note!=="string"||!r.note.trim()))return null;
+  const raw=quarter?Object.entries(r.metrics).map(([key,value])=>
+    [key,value,["eps","dividendPerShare"].includes(key)?r.currency+"/share":r.currency]):r.metrics;
+  const seen=new Set(), metrics=[];
+  for(const item of raw){
+    if(!Array.isArray(item)||item.length!==3)return null;
+    const [key,value,unit]=item;
+    if(typeof key!=="string"||!Object.hasOwn(rule.units,key)||unit!==rule.units[key]||seen.has(key)||
+       (value!==null&&!Number.isFinite(value)))return null;
+    seen.add(key);
+    metrics.push({label:quarter?quarterLabels[key]:key,value,unit});
+  }
+  if(!metrics.some(m=>m.value!==null))return null;
+  return {metrics,url:rule.url,period:rule.period,end:rule.end,published:rule.published,
+    scope:quarter?"Issuer results · consolidation scope unspecified":rule.scope,note:quarter?null:r.note,
+    source:quarter?r.sourceName:id==="grid:XKRX:267260"?"Yonhap · secondary source":"Original release"};
+}
+
 // Retained Stockwatch evidence. Market values stay attached to their own listing.
 export function unlistedNews(d) {
   const out=[];
