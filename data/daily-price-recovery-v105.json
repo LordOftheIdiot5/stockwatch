@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T11:27:36+00:00",
+  "generated": "2026-12-30T11:52:40+00:00",
   "comparisonDate": "2026-12-29",
   "totalListings": 500,
   "candidates": [
@@ -6127,24 +6127,6 @@
       ]
     },
     {
-      "id": "CDLR.OL",
-      "name": "Cadeler",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-30",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
       "id": "BLUE.ST",
       "name": "Bluelake Mineral",
       "venue": "Stockholm",
@@ -6864,6 +6846,23 @@
     {
       "id": "BONHR.OL",
       "name": "Bonheur",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-30",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "CDLR.OL",
+      "name": "Cadeler",
       "venue": "Oslo",
       "group": "monitored",
       "lastSavedDate": "2026-12-30",
@@ -8573,7 +8572,24 @@
         "scanned": true,
         "otherClassPriced": false,
         "venueStatus": "source_selection_required",
-        "next": "review_venue_source"
+        "next": "review_venue_source",
+        "figi": null,
+        "isin": "NO0010816473",
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "venue",
+          "registryChecked": null,
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "ELT.XWAR",
@@ -8582,7 +8598,24 @@
         "scanned": true,
         "otherClassPriced": false,
         "venueStatus": "source_selection_required",
-        "next": "review_venue_source"
+        "next": "review_venue_source",
+        "figi": null,
+        "isin": "PLELEKT00016",
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "venue",
+          "registryChecked": null,
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "RMDX.XNGM",
@@ -8591,7 +8624,24 @@
         "scanned": true,
         "otherClassPriced": false,
         "venueStatus": "source_selection_required",
-        "next": "review_venue_source"
+        "next": "review_venue_source",
+        "figi": null,
+        "isin": "SE0011451921",
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "venue",
+          "registryChecked": null,
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "grid:XIST:ASTOR",
@@ -8600,7 +8650,24 @@
         "scanned": false,
         "otherClassPriced": false,
         "venueStatus": "source_selection_required",
-        "next": "review_venue_source"
+        "next": "review_venue_source",
+        "figi": null,
+        "isin": "TREASTR00013",
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "venue",
+          "registryChecked": null,
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "registry:XCSE:BBG000BML0M0",
@@ -8609,7 +8676,24 @@
         "scanned": false,
         "otherClassPriced": false,
         "venueStatus": "private_analysis_confirmed_report_access_unverified",
-        "next": "verify_listing_identity"
+        "next": "verify_listing_identity",
+        "figi": "BBG000BML0M0",
+        "isin": null,
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "identity",
+          "registryChecked": "2026-12-20",
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "registry:XHEL:BBG02101XZH0",
@@ -8618,7 +8702,24 @@
         "scanned": false,
         "otherClassPriced": false,
         "venueStatus": "private_analysis_confirmed_report_access_unverified",
-        "next": "review_mapping_and_rights"
+        "next": "review_mapping_and_rights",
+        "figi": "BBG02101XZH0",
+        "isin": "FI4000586409",
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "mapping",
+          "registryChecked": "2026-12-20",
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "registry:XOSL:BBG00Z5NB325",
@@ -8627,7 +8728,28 @@
         "scanned": false,
         "otherClassPriced": false,
         "venueStatus": "public_distribution_not_confirmed",
-        "next": "verify_listing_identity"
+        "next": "verify_listing_identity",
+        "figi": "BBG00Z5NB325",
+        "isin": null,
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "segment",
+          "registryChecked": "2026-12-20",
+          "segment": {
+            "mic": "MERK",
+            "isin": "NO0010927288",
+            "reviewed": "2026-12-04"
+          },
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "registry:XSTO:BBG000BC0YZ7",
@@ -8636,7 +8758,24 @@
         "scanned": false,
         "otherClassPriced": true,
         "venueStatus": "private_analysis_confirmed_report_access_unverified",
-        "next": "verify_listing_identity"
+        "next": "verify_listing_identity",
+        "figi": "BBG000BC0YZ7",
+        "isin": null,
+        "classHint": "A",
+        "multipleListings": true,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "shareClass",
+          "registryChecked": "2026-12-20",
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "registry:XSTO:BBG0035ZSQZ4",
@@ -8645,7 +8784,24 @@
         "scanned": false,
         "otherClassPriced": false,
         "venueStatus": "private_analysis_confirmed_report_access_unverified",
-        "next": "verify_listing_identity"
+        "next": "verify_listing_identity",
+        "figi": "BBG0035ZSQZ4",
+        "isin": null,
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "identity",
+          "registryChecked": "2026-12-20",
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "registry:XSTO:BBG008GYC6L0",
@@ -8654,7 +8810,24 @@
         "scanned": false,
         "otherClassPriced": false,
         "venueStatus": "private_analysis_confirmed_report_access_unverified",
-        "next": "verify_listing_identity"
+        "next": "verify_listing_identity",
+        "figi": "BBG008GYC6L0",
+        "isin": null,
+        "classHint": null,
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "identity",
+          "registryChecked": "2026-12-20",
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       },
       {
         "id": "registry:XSTO:BBG012Q9GH92",
@@ -8663,7 +8836,24 @@
         "scanned": false,
         "otherClassPriced": false,
         "venueStatus": "private_analysis_confirmed_report_access_unverified",
-        "next": "verify_listing_identity"
+        "next": "verify_listing_identity",
+        "figi": "BBG012Q9GH92",
+        "isin": null,
+        "classHint": "B",
+        "multipleListings": false,
+        "conflict": false,
+        "observedAt": "2026-12-30T11:52:40+00:00",
+        "review": {
+          "action": "shareClass",
+          "registryChecked": "2026-12-20",
+          "segment": null,
+          "rights": {
+            "collection": "unverified",
+            "display": "unverified",
+            "retention": "unverified",
+            "export": "unverified"
+          }
+        }
       }
     ],
     "excluded": [
@@ -8683,18 +8873,6 @@
         "id": "BLUE.ST",
         "issuer": "BLUE.ST",
         "date": "2026-11-19",
-        "source": "Scan"
-      },
-      {
-        "id": "CDLR.OL",
-        "issuer": "CDLR.OL",
-        "date": "2026-12-30",
-        "source": "Scan"
-      },
-      {
-        "id": "LMGAB.ST",
-        "issuer": "LMGAB.ST",
-        "date": "2026-12-30",
         "source": "Scan"
       },
       {
@@ -9537,9 +9715,10 @@
         "grid:XZAG:KOEI"
       ]
     },
+    "reviewStatus": "review",
     "status": "reconciled",
     "generation": 52,
-    "scannedAt": "2026-12-30T11:27:36+00:00",
+    "scannedAt": "2026-12-30T11:52:40+00:00",
     "listings": 560,
     "dated": 548,
     "notice": "Listing gaps after fallback. Exclusions are retired. History reflects the baseline inventory only. No collection or display rights granted."
