@@ -100,10 +100,92 @@ class UnlistedPublicationTests(unittest.TestCase):
         return {"company":company,"title":name+" announcement "+suffix,"url":"https://news.google.com/rss/articles/"+suffix,
                 "publisher":"Fixture publisher","date":day+"T12:00:00+00:00","tier":"named reference","id":"fixture"}
     def doc(self, at, rows, status):
-        return {"schema":1,"attemptedAt":at,"items":rows,"coverage":{c["id"]:{"status":status,"freshNamedReferences":0,"retainedReferences":0} for c in self.registry["companies"]}}
+        from unlisted_news_n41 import news_identity
+        return {"schema":1,"attemptedAt":at,"items":rows,"coverage":{c["id"]:{"identity":news_identity(c),"status":status,"freshNamedReferences":0,"retainedReferences":0} for c in self.registry["companies"]}}
     def merge(self,new,old):
         enc=lambda x:json.dumps(x).encode()
         return json.loads(publish_data.merge_unlisted_news(enc(new),enc(old),enc(self.registry)))
+    def scan(self, hour, titles=(), day=25, seed=None):
+        from unlisted_news_n41 import collect
+        from datetime import datetime, timezone
+        from email.utils import format_datetime
+        def fetch(alias, **kwargs):
+            if alias == "Mistral AI":
+                return []
+            return [dict(title=alias+" update "+str(number),
+                         url="https://news.google.com/rss/articles/"+str(number),
+                         published=format_datetime(datetime(2026,11,day,12,tzinfo=timezone.utc)),
+                         publisher="Fixture") for number in titles]
+        return collect(seed or self.registry, {}, fetch,
+                       datetime(2026,11,26,hour,tzinfo=timezone.utc))
+
+    def test_reassigned_id_and_changed_alias_cannot_inherit_success(self):
+        prior = self.scan(4, [1])
+        incoming = self.scan(5, [2])
+        for change in (dict(onboarding={"identity":"replacement"}),
+                       dict(aliases=["Unrelated"]), dict(aliases=["NEURA Robotics","New alias"])):
+            with self.subTest(change=change):
+                self.registry["companies"][0] = {"id":"neura","aliases":["NEURA Robotics"], **change}
+                result = self.merge(incoming, prior)
+                state = result["coverage"]["neura"]
+                self.assertEqual(result["items"], [])
+                self.assertEqual((state["status"], state["freshNamedReferences"]), ("queued", 0))
+                self.assertTrue({"lastAttempt","lastSuccess","lastOutcome"}.isdisjoint(state))
+                self.assertNotEqual(state["identity"],prior["coverage"]["neura"]["identity"])
+                self.assertEqual(result["rotation"],incoming["rotation"])
+
+    def test_retained_rows_cannot_replace_newer_empty_success(self):
+        old = self.scan(2, [1])
+        current = self.scan(4)
+        result = self.merge(old, current)
+        status = result["coverage"]["neura"]
+        self.assertEqual(status["lastSuccess"], current["attemptedAt"])
+        self.assertEqual(status["status"], "no_usable_results_or_unconfirmed")
+        self.assertEqual((status["freshNamedReferences"], status["retainedReferences"]), (0,1))
+        self.assertEqual(result["attemptedAt"],current["attemptedAt"])
+
+    def test_only_latest_survivors_count_after_replay(self):
+        prior = self.scan(2, range(15))
+        incoming = self.scan(4, [21], day=24)
+        result = self.merge(incoming, prior)
+        s = result["coverage"]["neura"]
+        self.assertEqual((s["retainedReferences"], s["freshNamedReferences"]), (15,0))
+        self.assertEqual(s["freshReferenceIds"], [])
+        self.assertEqual(self.merge(prior,result),result)
+        mixed = self.merge(self.scan(4, [21,22], day=24), self.scan(2,range(14)))
+        row = mixed["coverage"]["neura"]
+        self.assertEqual(row["freshNamedReferences"], 1)
+        self.assertEqual(row["freshReferenceIds"], [mixed["items"][-1]["id"]])
+
+    def test_newer_deadline_and_rotation_survive_older_runner(self):
+        old = self.scan(1, [1])
+        latest = self.scan(2, [2])
+        latest["rotation"].reverse()
+        latest["provider"].update(status="partial", failures=1, resumeAfter="2026-11-26T02:30:00+00:00")
+        result = self.merge(old, latest)
+        self.assertEqual(result["provider"],latest["provider"])
+        self.assertEqual(result["rotation"],latest["rotation"])
+        self.assertEqual(result["attemptedAt"],latest["attemptedAt"])
+        self.assertEqual(result["coverage"]["neura"]["freshNamedReferences"],1)
+
+    def test_legacy_count_requires_unchanged_eligible_rows(self):
+        incoming = self.scan(4, [2], day=24)
+        state = incoming["coverage"]["neura"]
+        state.pop("freshReferenceIds")
+        self.assertEqual(self.merge(incoming,self.scan(1))["coverage"]["neura"]["freshNamedReferences"],1)
+        self.assertEqual(self.merge(incoming,self.scan(1,range(15)))["coverage"]["neura"]["freshNamedReferences"],0)
+        state.pop("identity")
+        current = self.merge(incoming,self.scan(1))["coverage"]["neura"]
+        self.assertNotIn("lastSuccess",current)
+        self.assertEqual(current["freshNamedReferences"],0)
+
+    def test_invalid_or_displaced_latest_item_does_not_become_fresh(self):
+        old = self.scan(2, [1])
+        new = self.scan(4, [1], day=24)
+        self.assertEqual(self.merge(new,old)["coverage"]["neura"]["freshNamedReferences"],0)
+        new["items"][0]["title"] = "Different company"
+        self.assertEqual(self.merge(new,old)["coverage"]["neura"]["freshNamedReferences"],0)
+
     def test_failed_newer_scan_retains_remote_news(self):
         a=self.row("neura","NEURA Robotics","one")
         b=self.row("mistral","Mistral AI","two")

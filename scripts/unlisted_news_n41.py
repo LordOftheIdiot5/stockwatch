@@ -49,6 +49,10 @@ def candidate(company, raw, now):
             "tier": "named reference", "dateType": "reported publication time"}
 
 
+def news_identity(company):
+    return hashlib.sha256(json.dumps([company.get("onboarding"), company["aliases"]]).encode()).hexdigest()
+
+
 def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield_turn=False):
     items, status = [], {}
     from news_universe import rotate_ids, pending_until, retry_time
@@ -75,12 +79,12 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
             by_company.setdefault(item.get("company"), []).append(item)
     for ident in order:
         company = companies[ident]
-        identity = hashlib.sha256(json.dumps([company.get("onboarding"), company["aliases"]]).encode()).hexdigest()
+        identity = news_identity(company)
         previous = prior.get("coverage", {}).get(ident, {})
         old = by_company.get(ident, [])
-        if "identity" not in previous:
+        if "identity" not in previous and not company.get("onboarding"):
             old = [x for x in old if any(has_phrase(x.get("title",""), a) for a in company["aliases"])]
-        elif previous["identity"] != identity:
+        elif previous.get("identity") != identity:
             old = []
         rows = []
         error = None
@@ -108,8 +112,10 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
             except Exception:
                 state = "unconfirmed"
         seen, seen_ids = set(), set()
-        fresh_ids = {row["id"] for row in rows}
-        for item in sorted(rows+old,key=lambda x:x["date"],reverse=True):
+        # Track the version that actually survives date ordering and deduplication.
+        fresh_ids = []
+        candidates = [(row, True) for row in rows] + [(row, False) for row in old]
+        for item, fresh in sorted(candidates, key=lambda pair: pair[0]["date"], reverse=True):
             try:
                 stamp=datetime.fromisoformat(item["date"])
                 if stamp.tzinfo is None or not now-timedelta(days=DAYS)<=stamp<=now:
@@ -120,11 +126,14 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
                 seen.add(key)
                 seen_ids.add(item["id"])
                 items.append(item)
+                if fresh:
+                    fresh_ids.append(item["id"])
                 if len(seen)>=LIMIT:
                     break
             except (KeyError, ValueError, TypeError):
                 continue
-        status[ident]={"identity":identity,"status":state,"freshNamedReferences":len(seen_ids & fresh_ids),
+        status[ident]={"identity":identity,"status":state,"freshNamedReferences":len(fresh_ids),
+                       "freshReferenceIds":fresh_ids,
                        "retainedReferences":len(seen)}
         if state not in ("queued", "provider_skipped_after_error"):
             status[ident].update(lastAttempt=now.isoformat(), lastOutcome=state)
