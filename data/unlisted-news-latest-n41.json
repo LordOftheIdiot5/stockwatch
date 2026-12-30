@@ -2,14 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 2,
-    "succeeded": 2,
-    "deferred": 31
+    "attempted": 3,
+    "succeeded": 3,
+    "deferred": 30
   },
   "rotation": [
-    "rocsys",
-    "lely",
-    "reetec",
     "lkab",
     "sykehusbygg-hf",
     "bane-nor-sf",
@@ -39,9 +36,12 @@
     "everllence",
     "breker-verification-systems",
     "quantum-systems",
-    "alice-bob"
+    "alice-bob",
+    "rocsys",
+    "lely",
+    "reetec"
   ],
-  "attemptedAt": "2026-12-30T19:55:37.287012+00:00",
+  "attemptedAt": "2026-12-30T20:00:47.626924+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1330,14 +1330,9 @@
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "freshReferenceIds": [
-        "web-cf80b3e1695680e84ae2ec1db5db035b7d6255f65db04b0629abce3147f09d5e",
-        "web-2868125cb8d89433832ae7d2cd6d2a5ab6cba705f1ae3d0d494390a47dab4eeb",
-        "web-a22d08115372c4401fb81561a6441b495d98f84d3e772650a619fba3ef757668",
-        "web-b8a6d076a60ca8f36fb98c304b3cf24204afc2f96df9e5070bf574f588044cf6"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 15,
       "lastAttempt": "2026-12-30T19:55:37.287012+00:00",
       "lastOutcome": "named_references_observed",
@@ -1345,14 +1340,9 @@
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "freshReferenceIds": [
-        "web-2de7022c313e011a2ac56087ada19f5a3f8aa8b34578959da7326df04ecb72a6",
-        "web-51da980531dc883b97c1a80df71046195f7932f8004ecfda8d16f71d3ef7761f",
-        "web-617089de9623ef13d7ad99a9ad9428227ef1c0312160c77593a6414fee613d16",
-        "web-cee85e13871a2c28d03b77b0e995f036e3a8c2fc55c6dc642cc96f4b6a279634"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 15,
       "lastAttempt": "2026-12-30T19:55:37.287012+00:00",
       "lastOutcome": "named_references_observed",
@@ -1360,33 +1350,33 @@
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T13:59:43.673787+00:00",
+      "lastAttempt": "2026-12-30T20:00:47.626924+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T13:59:43.673787+00:00"
+      "lastSuccess": "2026-12-30T20:00:47.626924+00:00"
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T13:59:43.673787+00:00",
+      "lastAttempt": "2026-12-30T20:00:47.626924+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T13:59:43.673787+00:00"
+      "lastSuccess": "2026-12-30T20:00:47.626924+00:00"
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T13:59:43.673787+00:00",
+      "lastAttempt": "2026-12-30T20:00:47.626924+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T13:59:43.673787+00:00"
+      "lastSuccess": "2026-12-30T20:00:47.626924+00:00"
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
