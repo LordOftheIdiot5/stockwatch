@@ -3,10 +3,51 @@ import assert from 'node:assert/strict';
 import {readFileSync as file} from 'node:fs';
 import {createRequire} from 'node:module';
 import {universe,companyIndex} from '../sw2/common-v2.js';
-import {coverageRows,evidence,annualReports} from '../sw2/issuer-v1.js';
+import {coverageRows,evidence,annualReports,reportedFigures} from '../sw2/issuer-v1.js';
 const engine=createRequire(import.meta.url)('../brand/global-search.js');
 const read=f=>JSON.parse(file(new URL('../data/'+f+'.json',import.meta.url)));
 const d={issuersV1:read('company-directory-v1'),onboard:read('onboarding-registry'),listing:read('listing-coverage-v1'),grid:read('grid-listing-expansion-v1'),signals:read('signals'),fund:read('fundamentals-esef-v1'),sec:read('fundamentals-sec-v1')};
+
+const feeds={gridResults:read('grid-financial-evidence-n55c'),extraResults:read('grid-company-updates-n57d'),quarterResults:read('fundamentals')};
+const figures=(id,override={})=>reportedFigures({...d,...feeds,...override},id);
+test('reported releases stay on their exact listing, separate from annual statements',()=>{
+ const ids=[...feeds.gridResults.rows,...feeds.extraResults.additionalFinancials].map(x=>x.listingId)
+   .concat(Object.keys(feeds.quarterResults.companies));
+ assert.equal(new Set(ids).size,12);
+ const annual=annualReports(d);
+ for(const id of ids){
+   assert.ok(figures(id)?.metrics.length,id);
+   assert.equal(annual.has(id),id==='grid:XNYS:CLF',id);
+ }
+ for(const id of ['registry:XSTO:BBG000BCH127','VOLV','NVDA','unlisted:1x','grid:XZAG:KODT'])assert.equal(figures(id),null);
+ for(const id of ['ref:XOSL:EQNR','grid:XKRX:298040'])assert.equal(figures(id).published,null);
+ assert.equal(figures('VOLV-B.ST').metrics.at(-1).unit,'SEK/share');
+ assert.equal(figures('grid:XKRX:267260').source,'Yonhap · secondary source');
+ assert.equal(figures('grid:XETR:ENR').scope,'Grid Technologies segment');
+ assert.equal(figures('NKT.CO').metrics.at(-1).value,-468);
+});
+test('reject conflicting releases, identity drift and unreviewed sources or units',()=>{
+ const doc=feeds.gridResults,row=doc.rows[0],id=row.listingId;
+ const change=(patch,other={})=>figures(id,{gridResults:{...doc,rows:[{...row,...patch}]},...other});
+ for(const patch of [{source:row.source+'?next=bad'},{source:doc.rows[1].source},{source:'javascript:alert(1)'},
+    {end:'2026-09-31'},{published:'2025-10-29'},{scope:'Segment'},{period:'Q3 2026'},{private:true},
+    {metrics:[['Revenue',true,'EURm']]},{metrics:[['Revenue',1,'USDm']]},{metrics:[...row.metrics,row.metrics[0]]}])
+   assert.equal(change(patch),null);
+ assert.equal(change({},{extraResults:{...feeds.extraResults,additionalFinancials:[row]}}),null);
+ assert.equal(change({},{gridResults:{...doc,rows:[row,row]}}),null);
+ assert.equal(change({},{gridResults:{...doc,restricted:true}}),null);
+ assert.equal(change({},{onboard:{...d.onboard,signed:false}}),null);
+ for(const patch of [{mic:'XABC'},{isin:null},{name:'Other issuer'},{listingIds:[id,id]}]){
+   const companies=d.issuersV1.companies.map(c=>c.id===id?{...c,...patch}:c);
+   assert.equal(change({},{issuersV1:{...d.issuersV1,companies}}),null);
+ }
+ const metrics=change({metrics:[['Revenue',0,'EURm'],['New orders',null,'EURm']]}).metrics;
+ assert.deepEqual(metrics.map(m=>m.value),[0,null]);
+ const q=feeds.quarterResults,key='VOLV-B.ST',r=q.companies[key];
+ for(const patch of [{sourceUrl:q.companies['NOVO-B.CO'].sourceUrl},{currency:'USD'},{metrics:{eps:'1'}},{metrics:{eps:Infinity}}])
+   assert.equal(figures(key,{quarterResults:{...q,companies:{[key]:{...r,...patch}}}}),null);
+});
+
 test('every retained annual report joins only to its reporting listings',()=>{
  const reports=annualReports(d);
  for(const [kind,doc] of [['esef',d.fund],['sec',d.sec]])for(const row of doc.companies){

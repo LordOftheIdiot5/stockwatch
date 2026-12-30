@@ -83,6 +83,24 @@ else (async()=>{
    await visit("company-preview.html?id="+encodeURIComponent(dir.companies.find(c=>c.kind==="unlisted").id));
    assert.match(await host.innerText(),/No verified US filing history/);
  }
+ // Missing results leave the existing annual card intact. Other profiles never fetch these inputs.
+ const reportPaths=["grid-financial-evidence-n55c","grid-company-updates-n57d","fundamentals"].map(k=>"**/data/"+k+".json");
+ const missing=[];
+ for(const path of reportPaths)await page.route(path,r=>{
+   missing.push(path);
+   return r.fulfill({status:404,body:""});
+ });
+ for(const id of ["NVDA","unlisted:1x","registry:XSTO:BBG000BCH127"]){
+   await visit("company-preview.html?id="+encodeURIComponent(id));
+   assert.equal(await page.locator("#cp-save").count(),1);
+   assert.equal(await page.locator("#cp-reported").count(),0);
+ }
+ assert.deepEqual(missing,[]);
+ await visit("company-preview.html?id=grid%3AXNYS%3ACLF");
+ assert.deepEqual(missing.sort(),reportPaths.slice().sort());
+ assert.equal(await page.locator("#cp-reported").count(),0);
+ assert.equal(await page.locator("#cp-annual").count(),1);
+ for(const path of reportPaths)await page.unroute(path);
  const docUrl="**/data/sec-companyfacts/0001045810.json";
  await page.route(docUrl,r=>r.fulfill({json:{...require("../data/sec-companyfacts/0001045810.json"),cik:"0000000000"}}));
  await visit("company-preview.html?id=NVDA");
@@ -253,7 +271,15 @@ else (async()=>{
  assert.equal(await page.locator('#cp-annual').count(),0);
  assert.equal(await page.locator('[data-capability="Financial statements"].yes').count(),0);
  await page.unroute('**/data/fundamentals-esef-v1.json');
- const auditProfiles=()=>page.evaluate(async ({rows,reports})=>{
+ const releases=[
+   ...require('../data/grid-financial-evidence-n55c.json').rows,
+   ...require('../data/grid-company-updates-n57d.json').additionalFinancials,
+   ...Object.entries(require('../data/fundamentals.json').companies).map(([listingId,r])=>
+     ({listingId,period:r.period,end:r.asOf,published:r.published,source:r.sourceUrl,
+       metrics:Object.entries(r.metrics).map(([key,v])=>[key,v,r.currency+(['eps','dividendPerShare'].includes(key)?'/share':'')])}))
+ ];
+ assert.equal(releases.length,12);
+ const auditProfiles=()=>page.evaluate(async ({rows,reports,releases})=>{
   const annual=new Map(reports.flatMap(report=>report.listingIds.map(key=>[key,report])));
   const cache=new Map(),request=window.fetch.bind(window);
   window.fetch=async (url,options)=>{
@@ -270,6 +296,17 @@ else (async()=>{
     await profile.profileReady;
     const q=s=>document.querySelector(s),caps=[...document.querySelectorAll("[data-capability]")],button=q("#cp-save");
     const filing=annual.get(id),card=q('#cp-annual');
+    const result=releases.find(r=>r.listingId===id),panel=q('#cp-reported');
+    if(!!result!==!!panel)throw Error('reported listing '+id);
+    if(result){
+      const text=panel.textContent,amounts=[...panel.querySelectorAll('dd')].map(el=>el.textContent);
+      if(panel.querySelector('a')?.href!==result.source||!text.includes(result.period)||!text.includes(result.end)||
+         !text.includes('Published '+(result.published??'unknown'))||!text.includes(result.scope??'consolidation scope unspecified')||
+         (id==='grid:XKRX:267260'&&!text.includes('Yonhap · secondary source'))||
+         result.metrics.length!==amounts.length||result.metrics.some(([,v,unit],i)=>
+           amounts[i]!==v.toLocaleString('en-US',{maximumSignificantDigits:17})+' '+unit)||
+         panel.scrollWidth>panel.clientWidth+1||!!card!==(id==='grid:XNYS:CLF'))throw Error('reported figures '+id);
+    }
     if(filing){
       if(!card||!card.textContent.includes(filing.issuerLei)||!card.textContent.includes(filing.currency)||
          !card.textContent.includes(filing.periodStart+' to '+filing.periodEnd)||
@@ -303,7 +340,7 @@ else (async()=>{
     out.push({id,primary:id===row.id,connected:!!q(".cp-branch li"),shared:!!q(".cp-shared li"),leads:!!q(".cp-leads li"),topics:!!q(".cp-topics span"),withBriefSource:!!q('#company-brief a[target="_blank"]'),available:caps.map(x=>x.classList.contains("yes")),na});
   }
   return out;
- },{rows:dir.companies,reports:annualRows});
+ },{rows:dir.companies,reports:annualRows,releases});
  const audit=await auditProfiles();
  await page.setViewportSize({width:320,height:840});
  // A new document resets both the module registry and the replay's fetch cache.
