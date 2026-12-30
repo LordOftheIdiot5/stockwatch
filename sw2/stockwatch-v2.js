@@ -445,6 +445,8 @@ function renderHero(d) {
     $("sw2-date").textContent = "Session unavailable";
     $("sw2-headline").textContent = "No comparable prices for this session";
     $("sw2-lede").textContent = "Check the latest company releases and market data below.";
+    $("sw2-breadth").replaceChildren();
+    fresh.dataset.fresh = "old";
     fresh.lastElementChild.textContent = "Price scan unavailable";
     return;
   }
@@ -1066,7 +1068,9 @@ function renderComm(d) {
 /* ---------- data and coverage ---------- */
 function renderData(d) {
   const h = d.health || {}, nq = h.newsQuality || {}, pf = h.priceFreshness || {};
-  $("sw2-coverage").insertAdjacentHTML("beforebegin", coverageNote(d));
+  const scope = $("sw2-price-coverage");
+  if (scope) scope.innerHTML = coverageNote(d);
+  else $("sw2-coverage").insertAdjacentHTML("beforebegin", coverageNote(d));
   const cov = [
     ["Coverage audit · " + (day(pf.comparisonDate) || "Date unknown"), `${nf(pf.equities?.comparable)}<small> / ${nf(pf.total)}</small>`, "Strict completed-session check · " + (pf.status === "coverage_ok" ? "coverage OK" : "see data health")],
     ["Articles in the archive", nf(nq.total), `${nf(nq.issuerLinked)} issuer-confirmed · ${nf(nq.duplicates)} duplicates removed`],
@@ -1093,14 +1097,87 @@ function setupDrawer() {
   drawer.addEventListener("click", (e) => { if (e.target.closest("a")) { drawer.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
 }
 
-async function main() {
-  setupDrawer();
+async function snapshot() {
   const keys = Object.keys(FILES);
   const vals = await Promise.all(keys.map((k) => load(FILES[k])));
-  const d = Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
+  return Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
+}
+
+// Published files can arrive at different times during a Pages deployment.
+// Do not swap a complete set of counters for a partial or older one.
+function consistentUpdate(current, next) {
+  const scope = priceScope(next);
+  if (!scope || trackedCompanies(next.onboard) !== scope.companies ||
+      scope.generation < current.onboard?.generation ||
+      (scope.generation === current.onboard?.generation && current.onboard.payloadHash &&
+       next.onboard.payloadHash !== current.onboard.payloadHash) ||
+      Date.parse(next.health?.latestScan) !== Date.parse(scope.scannedAt) ||
+      !Number.isSafeInteger(next.health?.newsQuality?.total) ||
+      ![next.sec?.items, next.nasdaq?.items, next.econ?.series, next.open?.series,
+        next.news?.items, next.catalog?.datasets].every(Array.isArray) ||
+      !next.catalog.datasets.every(item => item && typeof item.name === "string" &&
+        (item.license == null || typeof item.license === "string") &&
+        (item.records == null || Number.isFinite(item.records)))) return false;
+  return Object.keys(FILES).every(k => !current[k] || (next[k] &&
+    (!Number.isFinite(Date.parse(current[k].generated)) ||
+     Date.parse(next[k].generated) >= Date.parse(current[k].generated))));
+}
+
+function refreshCounters(current) {
+  let busy = false;
+  const status = $("sw2-refresh");
+  async function refresh() {
+    if (busy || document.hidden) return;
+    busy = true;
+    try {
+      const next = await snapshot();
+      if (document.hidden) return;
+      if (!consistentUpdate(current, next)) throw new Error("Incomplete overview");
+      const focus = document.activeElement;
+      const buttons = () => Array.from($("sw2-kpis").querySelectorAll("button"));
+      const index = buttons().indexOf(focus);
+      // Keep the map, search, filters and their event handlers mounted.
+      if (next.signals.generated !== current.signals?.generated) {
+        renderHero(next);
+        renderMovers(next);
+      } else {
+        overviewKpis(next, compared(next.signals), next.signals);
+      }
+      renderData(next);
+      current = next;
+      if (index >= 0) buttons()[index]?.focus({ preventScroll: true });
+      if (status) status.hidden = true;
+    } catch {
+      if (status) status.hidden = false;
+    } finally {
+      busy = false;
+    }
+  }
+  // A tab can alternate between hidden and visible many times in seconds.
+  let lastReturn = -Infinity, pending;
+  function onReturn() {
+    clearTimeout(pending);
+    if (document.hidden || busy) return;
+    const wait = 30000 - (performance.now() - lastReturn);
+    if (wait > 0) {
+      pending = setTimeout(onReturn, wait);
+      return;
+    }
+    lastReturn = performance.now();
+    refresh();
+  }
+  document.addEventListener("visibilitychange", onReturn);
+  window.addEventListener("pageshow", event => { if (event.persisted) onReturn(); });
+  window.setInterval(refresh, 5 * 60 * 1000);
+}
+
+async function main() {
+  setupDrawer();
+  const d = await snapshot();
   for (const [fn, f] of [["hero", renderHero], ["map", renderMap], ["news", renderNewsToday], ["heat", renderHeat], ["movers", renderMovers], ["filings", renderFilings], ["macro", renderMacro], ["comm", renderComm], ["data", renderData]]) {
     try { f(d); } catch (err) { console.error("Stockwatch overview section failed:", fn, err); }
   }
+  if ($("sw2-price-coverage")) refreshCounters(d);
   const target = document.getElementById(location.hash.slice(1));
   if (target && target.matches(".sw2-section, .sw2-map") && document.activeElement === document.body) target.scrollIntoView({behavior:"instant"});
 }
