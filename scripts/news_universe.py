@@ -199,6 +199,23 @@ def first_queue(index):
     return first if first in ("unlisted", "rotating") else "primary"
 
 
+# One shared recovery allowance. Count RSS requests, including each language,
+# and leave unused slots with their queue. The unlisted step already caps at 24.
+RECOVERY_PRIMARY = 40
+RECOVERY_ROTATING = 16
+
+
+def recovery_scan(index, root):
+    prior = index.get("primarySearch", {})
+    # An interrupted rotating step can leave the index behind the unlisted
+    # receipt. Check both sides of the handoff, including the first recovery.
+    unlisted = load(root / "data/unlisted-news-latest-n41.json", {}).get("provider", {})
+    return bool(unlisted.get("resumeAfter") or unlisted.get("status") in ("recovered", "unavailable")
+                or index.get("webResumeAfter") or first_queue(index) != "primary"
+                or prior.get("status") in ("cooldown", "queued", "unavailable")
+                or prior.get("throttled"))
+
+
 def primary_receipt_path():
     marker = _runner_pause_path()
     return marker.with_suffix(".primary.json") if marker else None
@@ -239,6 +256,7 @@ def attach_search_progress(index, previous, root, gate, *, rotated=False):
             if key in previous:
                 index[key] = previous[key]
         return
+    receipt.pop("limitRecovery", None)  # Only for this run, never published.
     index["primarySearch"] = receipt
     # The pause can end between processes. Prefer actual work in the
     # latest step over the primary step's earlier view of the deadline.
@@ -307,13 +325,17 @@ def disclosures(companies: list[dict], feeds: list[dict], now: datetime) -> list
     return out
 
 
-def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes=None, gate=None) -> list[dict]:
+def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes=None, gate=None, request_limit=None) -> list[dict]:
     """Open-web headlines for one batch: home language and English."""
     jobs = []
     gate = gate or NewsGate(now)
     if outcomes is None:
         outcomes = {}
+    full = False
     for c in batch:
+        if full:
+            outcomes[c["id"]] = "deferred"
+            continue
         phrase = search_name(c["name"])
         if len(phrase.replace(" ", "")) < 4:
             # Try the full registered name when stripping its suffix made it ambiguous.
@@ -321,8 +343,19 @@ def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes
         if len(norm(phrase).replace(" ", "")) < 4:
             outcomes[c["id"]] = "needs_search_alias"
             continue  # too short to search without collecting noise
+        languages = list(dict.fromkeys([HOME.get(c["venue"], "en"), "en"]))
         outcomes[c["id"]] = "complete"
-        for lang in dict.fromkeys([HOME.get(c["venue"], "en"), "en"]):
+        if request_limit is not None and len(jobs) + len(languages) > request_limit:
+            # Preserve FIFO order across the boundary. Only an isolated probe
+            # may split a bilingual issuer, and it cannot certify full coverage.
+            full = True
+            if request_limit == 1 and not jobs:
+                languages = languages[:1]
+                outcomes[c["id"]] = "retry"
+            else:
+                outcomes[c["id"]] = "deferred"
+                continue
+        for lang in languages:
             jobs.append((c, phrase, lang))
     out = []
 
@@ -1132,9 +1165,14 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
                    else "received" if any(v["count"] for v in providers.values()) else "empty")
     # The rotating queue may be first after a shared pause. Probe serially
     # so a new refusal stops the next scheduled web search immediately.
-    recovering = index.get("webResumeAfter") or first_queue(index) != "primary" or probing
+    # N41 overwrites its own snapshot between the two searches. A bounded
+    # primary receipt must still constrain this job if that clears the pause.
+    receipt = primary_receipt_path()
+    limited = receipt and load(receipt, {}).get("limitRecovery") is True
+    recovering = recovery_scan(index, root) or probing or limited
+    limit = 1 if probing else RECOVERY_ROTATING if recovering else None
     items = finish(feed_items + web_news(batch, fetch_web, now, workers=1 if recovering else 2,
-                                        outcomes=outcomes, gate=gate))
+                                        outcomes=outcomes, gate=gate, request_limit=limit))
     web_resume = gate.until or web_resume
     # Leave entirely skipped listings at the front without changing timestamps.
     batch = [c for c in batch if outcomes[c["id"]] != "deferred"]

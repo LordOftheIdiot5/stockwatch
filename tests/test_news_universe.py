@@ -578,6 +578,119 @@ class OfficialEvidenceTests(unittest.TestCase):
                 self.assertEqual((fresh["attempted"],fresh["deferred"]), (1,89))
                 self.assertTrue(fresh["throttled"])
 
+    def test_recovery_budget_all_queues_and_return_to_normal(self):
+        import os, sources, unlisted_news_n41 as un
+        from unittest.mock import patch, Mock
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"109","RUNNER_TEMP":d}):
+            root = repo(d)
+            index = root / "data/news-universe/index.json"
+            index.parent.mkdir()
+            index.write_text(json.dumps({"primarySearch":{"status":"cooldown"}}))
+            snap = root / "data/unlisted-news-latest-n41.json"
+            jobs = [(f"Issuer {i}", ["en"]) for i in range(100)]
+            unlisted = {"companies":[{"id":str(i), "aliases":[f"Unlisted {i}"]} for i in range(25)]}
+            companies = [dict(id=f"X{i:02d}", name=f"Listed {i}", venue="Oslo") for i in range(40)]
+            with patch.object(nu, "ROOT", root), patch.object(nu, "universe", return_value=companies),                     patch.object(sources, "news", return_value=[]) as primary:
+                sources.news_everywhere(jobs)
+                self.assertEqual(primary.call_count, 40)
+                at = datetime.now(timezone.utc)
+                private = Mock(return_value=[])
+                progress = un.collect(unlisted, {}, private, at)
+                snap.write_text(json.dumps(progress))
+                self.assertEqual(private.call_count, 24)
+                self.assertEqual(progress["rotation"][0], "24")
+                web_calls = Mock(return_value=[])
+                current = nu.run(at, root, web_calls, feeds, batch_size=40)["index"]
+                self.assertEqual(web_calls.call_count, 16)
+                self.assertEqual(current["checkedOnce"], 8)
+                self.assertEqual(current["rotation"][:32], [c["id"] for c in companies[8:]])
+                self.assertEqual(current["primarySearch"]["deferred"], 60)
+                self.assertEqual(current["exchangeFetch"], "received")
+
+                # The next healthy job can return to normal volume.
+                primary.reset_mock()
+                sources.news_everywhere(jobs)
+                self.assertEqual(primary.call_count, 100)
+                at = datetime.now(timezone.utc)
+                web_calls.reset_mock()
+                nu.run(at, root, web_calls, feeds, batch_size=40)
+                self.assertEqual(web_calls.call_count, 80)
+
+                # A repeat throttle on request 47 interrupts the unlisted step.
+                index.write_text(json.dumps(dict(nu.load(index, {}), webResumeAfter=(at-timedelta(hours=1)).isoformat())))
+                primary.reset_mock()
+                sources.news_everywhere(jobs)
+                self.assertEqual(primary.call_count, 40)
+                at = datetime.now(timezone.utc)
+                private.side_effect = [[] for _ in range(6)] + [HTTPError("",429,"pause",{"Retry-After":"1825"},None)]
+                latest = un.collect(unlisted, progress, private, at)
+                self.assertEqual(latest["provider"]["attempted"], 7)
+                self.assertEqual(latest["provider"]["succeeded"], 6)
+                self.assertEqual(latest["rotation"][0], "6")
+                snap.write_text(json.dumps(latest))
+                paused = nu.run(at, root, self.fail, feeds)["index"]
+                deadline = at + timedelta(seconds=1825)
+                self.assertEqual(paused["webResumeAfter"], deadline.isoformat())
+                self.assertEqual(paused["nextSearchQueue"], "rotating")
+                self.assertEqual(paused["exchangeFetch"], "received")
+                self.assertFalse(nu.run(deadline-timedelta(microseconds=1), root, self.fail, feeds)["batch"])
+                web_calls.reset_mock()
+                resumed = nu.run(deadline, root, web_calls, feeds)["index"]
+                self.assertEqual(web_calls.call_count, 16)
+                self.assertEqual(resumed["nextSearchQueue"], "primary")
+
+    def test_interrupted_rotating_step_leaves_recovery_limits_with_unlisted_receipt(self):
+        from datetime import timedelta
+        from unittest.mock import patch, Mock
+        import os, sources, unlisted_news_n41 as un
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"110","RUNNER_TEMP":d}):
+            root = repo(d)
+            snap = root / "data/unlisted-news-latest-n41.json"
+            expiry = datetime.now(timezone.utc) - timedelta(seconds=1)
+            prior = {"provider":{"status":"partial","resumeAfter":expiry.isoformat(),"failures":1}}
+            snap.write_text(json.dumps(prior))
+            jobs = [(f"Company {i}", ["en"]) for i in range(100)]
+            companies = [dict(id=str(i), name=f"Listed {i}", venue="Oslo") for i in range(20)]
+            with patch.object(nu, "ROOT", root), patch.object(nu, "universe", return_value=companies), \
+                    patch.object(sources, "news", return_value=[]) as primary:
+                sources.news_everywhere(jobs)
+                self.assertEqual(primary.call_count, 40)
+                at = datetime.now(timezone.utc)
+                registry = {"companies":[{"id":"test","aliases":["Example"]}]}
+                progress = un.collect(registry, prior, lambda *a, **k: [], at)
+                snap.write_text(json.dumps(progress))
+                self.assertEqual(progress["provider"]["status"], "recovered")
+                self.assertTrue(nu.recovery_scan({}, root))
+                # Even a replacement snapshot with no recovery marker cannot
+                # enlarge the contract agreed by the primary step.
+                progress["provider"] = {"status":"available","attempted":1,"succeeded":1}
+                snap.write_text(json.dumps(progress))
+                self.assertFalse(nu.recovery_scan({}, root))
+                web_calls = Mock(return_value=[])
+                end = nu.run(at, root, web_calls, feeds, batch_size=20)
+                self.assertEqual(web_calls.call_count, 16)
+                self.assertNotIn("limitRecovery", end["index"]["primarySearch"])
+
+    def test_recovery_language_limit_preserves_whole_issuers_and_single_probe(self):
+        from unittest.mock import Mock
+        rows = [dict(id=str(i), name=f"Business {i}", venue="Oslo") for i in range(10)]
+        rows[0]["venue"] = rows[9]["venue"] = "London"
+        outcomes = {}
+        mock = Mock(return_value=[])
+        nu.web_news(rows, mock, NOW, workers=1, outcomes=outcomes, request_limit=16)
+        self.assertEqual(mock.call_count, 15)
+        self.assertEqual([k for k,v in outcomes.items() if v == "deferred"], ["8","9"])
+        mock.reset_mock()
+        outcomes.clear()
+        nu.web_news(rows[1:], mock, NOW, workers=1, outcomes=outcomes, request_limit=1)
+        mock.assert_called_once()
+        self.assertEqual(outcomes["1"], "retry")
+        self.assertTrue(all(outcomes[str(i)] == "deferred" for i in range(2,10)))
+
     def test_scheduled_search_fairness_and_real_attempt_counts(self):
         from unittest.mock import patch
         from urllib.error import HTTPError
@@ -596,13 +709,13 @@ class OfficialEvidenceTests(unittest.TestCase):
                 sources.news_everywhere(jobs,workers=1)
                 result = nu.run(now,root,web,lambda:[])["index"]
                 p = result["primarySearch"]
-                self.assertEqual((p["attempted"],p["deferred"],p["empty"]),(80,100,80))
-                self.assertEqual(len({x.args[0] for x in provider.call_args_list}),80)
+                self.assertEqual((p["attempted"],p["deferred"],p["empty"]),(40,140,40))
+                self.assertEqual(len({x.args[0] for x in provider.call_args_list}),40)
                 self.assertNotIn("Issuer",json.dumps(p))
                 provider.reset_mock()
                 provider.side_effect = HTTPError("",429,"busy",{},None)
                 sources.news_everywhere(jobs,workers=1)
-                self.assertEqual(provider.call_args.args[0],"Issuer 80")
+                self.assertEqual(provider.call_args.args[0],"Issuer 40")
                 first = nu.run(now,root,self.fail,lambda:[])["index"]
                 self.assertEqual(first["nextSearchQueue"],"unlisted")
                 self.assertEqual(first["primarySearch"]["attempted"],1)
@@ -632,7 +745,7 @@ class OfficialEvidenceTests(unittest.TestCase):
                 self.assertEqual(provider.call_count,1)
                 provider.side_effect=None
                 sources.news_everywhere(jobs,workers=1)
-                self.assertEqual(provider.call_args_list[1].args[0],"Issuer 81")
+                self.assertEqual(provider.call_args_list[1].args[0],"Issuer 41")
                 nu.run(now,root,web,lambda:[])
                 provider.reset_mock()
                 sources.news_everywhere(jobs,workers=1)

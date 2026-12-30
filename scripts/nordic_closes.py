@@ -191,6 +191,78 @@ def _cache_ok(entry, target, saved, today):
     return entry.get("mic") == target["mic"] and entry.get("currency") == target["currency"]
 
 
+def review_symbol_leads(leads, as_of: date, root=ROOT):
+    """Offline diagnostics only. Accept private hypotheses in memory, return no quotes or usable targets."""
+    from registry_isin import review_registry_lead
+
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate key in review evidence")
+        return obj
+
+    def read(name):
+        try:
+            return json.loads((root / "data" / name).read_text(encoding="utf-8"), object_pairs_hook=unique)
+        except (OSError, ValueError):
+            return None
+
+    inventory = read("listing-coverage-v1.json")
+    registry = read("registry-isin-v1.json")
+    cache = read("eodhd-symbols-v1.json")
+    if not isinstance(leads, list) or not all(isinstance(row, dict) for row in leads):
+        raise ValueError("Expected an array of private listing leads")
+    results = []
+    for row in leads:
+        lid = row.get("listingId")
+        identity = review_registry_lead(row, inventory, registry, as_of)
+        venue = EXCHANGES.get(row.get("mic")) if isinstance(row.get("mic"), str) else None
+        if not venue:
+            identity = "unsupported_venue"
+        elif row.get("currency") != venue[1]:
+            identity = "currency_conflict"
+        elif identity != "invalid_lead" and sum(
+                r.get("listingId") == lid or r.get("figi") == row["figi"] or
+                (r.get("mic"), r.get("isin")) == (row["mic"], row["isin"]) for r in leads) > 1:
+            identity = "ambiguous_leads"
+        symbol = "identity_required"
+        if identity == "identity_matched":
+            symbol = _review_cached_symbol(row, cache, as_of)
+        results.append({"listingId": lid, "identity": identity, "symbol": symbol,
+                        "collectionAllowed": False, "pricePublicationAllowed": False})
+    return results
+
+
+def _review_cached_symbol(lead, cache, as_of):
+    """Check the current exchange-list snapshot only. A reference ticker cannot fill a gap."""
+    if (not isinstance(cache, dict) or cache.get("schemaVersion") != 1
+            or cache.get("source") != "EODHD exchange symbol lists, matched by ISIN"
+            or not isinstance(cache.get("symbols"), dict) or not isinstance(cache.get("exchanges"), dict)):
+        return "missing_snapshot"
+    lid = lead["listingId"]
+    ex = EXCHANGES[lead["mic"]][0]
+    checked = _day(cache["exchanges"].get(ex))
+    if not checked or not 0 <= (as_of - checked).days < LIST_EVERY_DAYS:
+        return "list_review_due"
+    symbols = cache["symbols"]
+    if lid not in symbols:
+        return "no_confirmed_symbol"
+    entry = symbols[lid]
+    if (not _cache_ok(entry, dict(lead, exchange=ex), None, as_of)
+            or entry.get("matched") != checked.isoformat() or entry.get("unconfirmed", False) is not False
+            or any(key in entry and entry[key] != lead.get(key) for key in ("figi", "shareClass", "listingId"))
+            or ("symbol" in lead and lead["symbol"] != entry["code"])):
+        return "symbol_conflict"
+    for other, candidate in symbols.items():
+        if other == lid:
+            continue
+        if (not isinstance(candidate, dict) or candidate.get("code") == entry["code"]
+                or candidate.get("figi") == lead["figi"]
+                or (candidate.get("isin"), candidate.get("mic")) == (lead["isin"], lead["mic"])):
+            return "ambiguous_symbol"
+    return "symbol_matched"
+
+
 def run(want: list[dict], symbols: dict, previous: dict | None, key: str, today: date,
         get_list=fetch_list, get_bars=fetch_bars, pause: float = 1.0) -> tuple[list[dict], dict, dict]:
     """Rotate oldest first. Count attempts, including failed and rate-limited requests."""
