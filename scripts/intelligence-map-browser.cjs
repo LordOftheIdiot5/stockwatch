@@ -326,7 +326,12 @@ async function checkVertiv(page, root) {
   await page.goto(url.href);
   await page.waitForFunction(() => window.NORDL_MAP_READY === true);
   assert.equal(await page.evaluate(() => state.selected), listing);
-  const profile = new URL(await page.locator('#detail a[href*="company-preview"]').evaluate(a => a.href));
+  const profile = new URL(await page.locator('#detail a[href*="company-preview"]:not([href*="#"])').evaluate(a => a.href));
+  const annual = page.locator('#detail a[href$="#cp-annual"]');
+  assert.equal(await annual.evaluate(a=>a.href),profile.href+'#cp-annual');
+  assert.ok(await annual.evaluate(a=>a.getBoundingClientRect().height>=44));
+  await annual.focus();
+  assert.ok(await annual.evaluate(a=>a===document.activeElement));
   assert.equal(profile.origin, "https://stocks.nordl.dev");
   assert.equal(profile.searchParams.get("id"), listing);
   await page.locator("#cnOpen").press("Enter");
