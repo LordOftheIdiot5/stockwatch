@@ -96,3 +96,13 @@ class VenueReviewTests(unittest.TestCase):
         historical = self.review([frankfurt], priceDiagnostics={})
         self.assertEqual(historical["covered"], 0)
         self.assertEqual(historical["rows"][0]["sessionDate"], "2026-12-29")
+
+    def test_explicit_negative_status_beats_numeric_price(self):
+        for status in ("unavailable", "unknown", None, "retained"):
+            with self.subTest(status=status):
+                self.assertEqual(self.review([dict(self.closed, priceStatus=status)])["covered"], 0)
+                previous = dict(self.open["previous"], priceStatus=status)
+                self.assertEqual(self.review([dict(self.open, previous=previous)])["covered"], 0)
+        legacy = self.closed.copy()
+        del legacy["priceStatus"]
+        self.assertEqual(self.review([legacy])["covered"], 1)

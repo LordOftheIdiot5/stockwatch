@@ -299,6 +299,8 @@ def review_venue_coverage(snapshot, watchlist, context, now):
             reason = "unknown_venue"
         elif row.get("priceStatus") == "retained":
             reason = "older" if comparison == "older" else "retained"
+        elif row.get("priceStatus", "reported") != "reported":
+            reason = "unavailable" if row.get("priceStatus") == "unavailable" else "unconfirmed"
         else:
             reason = completed_quality(row, day, at, calendar=version)
             if reason == "comparable":
@@ -309,7 +311,7 @@ def review_venue_coverage(snapshot, watchlist, context, now):
                     # extra negative evidence if present on the embedded bar.
                     prior = row["previous"]
                     blocked = (prior.get("sessionComplete") is False
-                               or prior.get("priceStatus") == "retained"
+                               or prior.get("priceStatus", "reported") != "reported"
                                or prior.get("comparisonEligible") is False
                                or prior.get("unavailable")
                                or ("volume" in prior and (not number(prior["volume"]) or prior["volume"] <= 0))
