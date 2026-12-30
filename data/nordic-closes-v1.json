@@ -3,8 +3,8 @@
  "source": "EODHD",
  "sourceUrl": "https://eodhd.com/",
  "notice": "End-of-day close for the date shown, from EODHD (source: EODHD). Collected once a day for Nasdaq Nordic listings with missing or overdue coverage. Not a live quote.",
- "generated": "2026-12-29T23:55:31Z",
- "session": "2026-12-28",
+ "generated": "2026-12-30T18:51:27Z",
+ "session": "2026-12-30",
  "rows": [
   {
    "listingId": "registry:XCSE:BBG000BF7FM8",
@@ -27,64 +27,80 @@
    "priceStatus": "retained"
   },
   {
-   "listingId": "registry:XCSE:BBG000BMC7B7",
-   "mic": "XCSE",
-   "isin": "DK0010201102",
-   "symbol": "KBHL.CO",
-   "currency": "DKK",
-   "date": "2026-12-28",
-   "open": 5620.0,
-   "high": 5660.0,
-   "low": 5620.0,
-   "close": 5660.0,
-   "volume": 10,
-   "sourceUrl": "https://eodhd.com/financial-summary/KBHL.CO",
-   "previous": {
-    "date": "2026-12-23",
-    "close": 5680.0
-   },
-   "changePct": -0.35,
-   "priceStatus": "retained"
-  },
-  {
    "listingId": "registry:XCSE:BBG000BPKNV4",
    "mic": "XCSE",
    "isin": "DK0010158500",
    "symbol": "PARKST-A.CO",
    "currency": "DKK",
-   "date": "2026-12-28",
+   "date": "2026-12-30",
    "open": 14.9,
-   "high": 15.0,
-   "low": 14.8,
-   "close": 14.8,
-   "volume": 92,
+   "high": 14.9,
+   "low": 14.9,
+   "close": 14.9,
+   "volume": 17,
    "sourceUrl": "https://eodhd.com/financial-summary/PARKST-A.CO",
    "previous": {
-    "date": "2026-12-23",
-    "close": 14.7
+    "date": "2026-12-29",
+    "close": 14.8
    },
-   "changePct": 0.68,
-   "priceStatus": "retained"
+   "changePct": 0.68
   },
   {
-   "listingId": "registry:XCSE:BBG000BQLJC1",
+   "listingId": "registry:XCSE:BBG000BPT4R2",
    "mic": "XCSE",
-   "isin": "DK0060485019",
-   "symbol": "RBLN-B.CO",
+   "isin": "DK0060014751",
+   "symbol": "HARB-B.CO",
    "currency": "DKK",
-   "date": "2026-12-28",
-   "open": 96.0,
-   "high": 97.0,
-   "low": 94.8,
-   "close": 97.0,
-   "volume": 3101,
-   "sourceUrl": "https://eodhd.com/financial-summary/RBLN-B.CO",
+   "date": "2026-12-30",
+   "open": 109.8,
+   "high": 110.2,
+   "low": 107.0,
+   "close": 107.6,
+   "volume": 10348,
+   "sourceUrl": "https://eodhd.com/financial-summary/HARB-B.CO",
    "previous": {
-    "date": "2026-12-23",
-    "close": 98.8
+    "date": "2026-12-29",
+    "close": 109.8
    },
-   "changePct": -1.82,
-   "priceStatus": "retained"
+   "changePct": -2.0
+  },
+  {
+   "listingId": "registry:XCSE:BBG000BSFT05",
+   "mic": "XCSE",
+   "isin": "DK0010218429",
+   "symbol": "BO.CO",
+   "currency": "DKK",
+   "date": "2026-12-30",
+   "open": 11.2,
+   "high": 11.4,
+   "low": 11.0,
+   "close": 11.16,
+   "volume": 195047,
+   "sourceUrl": "https://eodhd.com/financial-summary/BO.CO",
+   "previous": {
+    "date": "2026-12-29",
+    "close": 11.36
+   },
+   "changePct": -1.76
+  },
+  {
+   "listingId": "registry:XCSE:BBG000BTV3M8",
+   "mic": "XCSE",
+   "isin": "DK0010305077",
+   "symbol": "ESG.CO",
+   "currency": "DKK",
+   "date": "2026-12-30",
+   "open": 1.805,
+   "high": 1.84,
+   "low": 1.71,
+   "close": 1.78,
+   "volume": 79410,
+   "sourceUrl": "https://eodhd.com/financial-summary/ESG.CO",
+   "previous": {
+    "date": "2026-12-29",
+    "close": 1.8
+   },
+   "changePct": -1.11
   },
   {
    "listingId": "registry:XCSE:BBG000C7VJK2",
@@ -92,19 +108,18 @@
    "isin": "DK0060868966",
    "symbol": "AAB.CO",
    "currency": "DKK",
-   "date": "2026-12-28",
-   "open": 25.6,
+   "date": "2026-12-30",
+   "open": 25.8,
    "high": 25.8,
-   "low": 24.8,
-   "close": 25.6,
-   "volume": 1225,
+   "low": 24.4,
+   "close": 25.8,
+   "volume": 470,
    "sourceUrl": "https://eodhd.com/financial-summary/AAB.CO",
    "previous": {
-    "date": "2026-12-23",
-    "close": 25.0
+    "date": "2026-12-29",
+    "close": 25.6
    },
-   "changePct": 2.4,
-   "priceStatus": "retained"
+   "changePct": 0.78
   },
   {
    "listingId": "registry:XCSE:BBG000RWJ6F9",
@@ -112,19 +127,75 @@
    "isin": "DK0060093524",
    "symbol": "GERHSP.CO",
    "currency": "DKK",
-   "date": "2026-12-28",
+   "date": "2026-12-30",
    "open": 61.5,
-   "high": 65.0,
-   "low": 61.5,
-   "close": 65.0,
-   "volume": 599,
+   "high": 61.5,
+   "low": 61.0,
+   "close": 61.0,
+   "volume": 812,
    "sourceUrl": "https://eodhd.com/financial-summary/GERHSP.CO",
    "previous": {
-    "date": "2026-12-23",
-    "close": 60.0
+    "date": "2026-12-29",
+    "close": 65.0
    },
-   "changePct": 8.33,
-   "priceStatus": "retained"
+   "changePct": -6.15
+  },
+  {
+   "listingId": "registry:XHEL:BBG000BG9FS8",
+   "mic": "XHEL",
+   "isin": "FI0009007900",
+   "symbol": "KESKOA.HE",
+   "currency": "EUR",
+   "date": "2026-12-29",
+   "open": 25.85,
+   "high": 25.85,
+   "low": 25.6,
+   "close": 25.8,
+   "volume": 15976,
+   "sourceUrl": "https://eodhd.com/financial-summary/KESKOA.HE",
+   "previous": {
+    "date": "2026-12-28",
+    "close": 25.9
+   },
+   "changePct": -0.39
+  },
+  {
+   "listingId": "registry:XHEL:BBG000BRP553",
+   "mic": "XHEL",
+   "isin": "FI4000369947",
+   "symbol": "CTY1S.HE",
+   "currency": "EUR",
+   "date": "2026-12-29",
+   "open": 3.05,
+   "high": 3.05,
+   "low": 3.05,
+   "close": 3.05,
+   "volume": 29385,
+   "sourceUrl": "https://eodhd.com/financial-summary/CTY1S.HE",
+   "previous": {
+    "date": "2026-12-28",
+    "close": 3.05
+   },
+   "changePct": 0.0
+  },
+  {
+   "listingId": "registry:XHEL:BBG000BVTV99",
+   "mic": "XHEL",
+   "isin": "FI0009000665",
+   "symbol": "METSB.HE",
+   "currency": "EUR",
+   "date": "2026-12-29",
+   "open": 2.648,
+   "high": 2.694,
+   "low": 2.648,
+   "close": 2.682,
+   "volume": 472172,
+   "sourceUrl": "https://eodhd.com/financial-summary/METSB.HE",
+   "previous": {
+    "date": "2026-12-28",
+    "close": 2.648
+   },
+   "changePct": 1.28
   },
   {
    "listingId": "registry:XHEL:BBG000HC1YX2",
@@ -132,39 +203,18 @@
    "isin": "FI0009900468",
    "symbol": "REBL.HE",
    "currency": "EUR",
-   "date": "2026-12-28",
-   "open": 0.815,
-   "high": 0.84,
-   "low": 0.81,
-   "close": 0.84,
-   "volume": 13974,
+   "date": "2026-12-29",
+   "open": 0.85,
+   "high": 0.85,
+   "low": 0.82,
+   "close": 0.83,
+   "volume": 10657,
    "sourceUrl": "https://eodhd.com/financial-summary/REBL.HE",
    "previous": {
-    "date": "2026-12-23",
-    "close": 0.835
+    "date": "2026-12-28",
+    "close": 0.84
    },
-   "changePct": 0.6,
-   "priceStatus": "retained"
-  },
-  {
-   "listingId": "registry:XHEL:BBG000KGTCV9",
-   "mic": "XHEL",
-   "isin": "FI0009010862",
-   "symbol": "SUY1V.HE",
-   "currency": "EUR",
-   "date": "2026-12-28",
-   "open": 0.402,
-   "high": 0.405,
-   "low": 0.39,
-   "close": 0.39,
-   "volume": 29682,
-   "sourceUrl": "https://eodhd.com/financial-summary/SUY1V.HE",
-   "previous": {
-    "date": "2026-12-23",
-    "close": 0.402
-   },
-   "changePct": -2.99,
-   "priceStatus": "retained"
+   "changePct": -1.19
   },
   {
    "listingId": "registry:XHEL:BBG007FHQVZ5",
@@ -172,19 +222,18 @@
    "isin": "FI4000081427",
    "symbol": "UNITED.HE",
    "currency": "EUR",
-   "date": "2026-12-28",
-   "open": 20.3,
-   "high": 20.3,
-   "low": 19.9,
-   "close": 20.2,
-   "volume": 1412,
+   "date": "2026-12-29",
+   "open": 20.2,
+   "high": 20.8,
+   "low": 20.2,
+   "close": 20.7,
+   "volume": 1457,
    "sourceUrl": "https://eodhd.com/financial-summary/UNITED.HE",
    "previous": {
-    "date": "2026-12-23",
-    "close": 20.3
+    "date": "2026-12-28",
+    "close": 20.2
    },
-   "changePct": -0.49,
-   "priceStatus": "retained"
+   "changePct": 2.48
   },
   {
    "listingId": "registry:XHEL:BBG00ZKTRNY9",
@@ -192,19 +241,18 @@
    "isin": "FI4000490875",
    "symbol": "HEALTH.HE",
    "currency": "EUR",
-   "date": "2026-12-28",
-   "open": 1.665,
-   "high": 1.675,
-   "low": 1.6,
+   "date": "2026-12-29",
+   "open": 1.62,
+   "high": 1.665,
+   "low": 1.595,
    "close": 1.625,
-   "volume": 125533,
+   "volume": 187151,
    "sourceUrl": "https://eodhd.com/financial-summary/HEALTH.HE",
    "previous": {
-    "date": "2026-12-23",
-    "close": 1.67
+    "date": "2026-12-28",
+    "close": 1.625
    },
-   "changePct": -2.69,
-   "priceStatus": "retained"
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XHEL:BBG0113LH864",
@@ -212,19 +260,18 @@
    "isin": "FI4000496716",
    "symbol": "TOIVO.HE",
    "currency": "EUR",
-   "date": "2026-12-28",
-   "open": 0.752,
-   "high": 0.754,
-   "low": 0.718,
-   "close": 0.734,
-   "volume": 53490,
+   "date": "2026-12-29",
+   "open": 0.732,
+   "high": 0.74,
+   "low": 0.724,
+   "close": 0.73,
+   "volume": 28070,
    "sourceUrl": "https://eodhd.com/financial-summary/TOIVO.HE",
    "previous": {
-    "date": "2026-12-23",
-    "close": 0.756
+    "date": "2026-12-28",
+    "close": 0.734
    },
-   "changePct": -2.91,
-   "priceStatus": "retained"
+   "changePct": -0.54
   },
   {
    "listingId": "registry:XHEL:BBG013YQWRR3",
@@ -232,19 +279,18 @@
    "isin": "FI4000512488",
    "symbol": "LAMOR.HE",
    "currency": "EUR",
-   "date": "2026-12-28",
-   "open": 0.676,
+   "date": "2026-12-29",
+   "open": 0.678,
    "high": 0.68,
    "low": 0.66,
-   "close": 0.678,
-   "volume": 28015,
+   "close": 0.66,
+   "volume": 20855,
    "sourceUrl": "https://eodhd.com/financial-summary/LAMOR.HE",
    "previous": {
-    "date": "2026-12-23",
+    "date": "2026-12-28",
     "close": 0.678
    },
-   "changePct": 0.0,
-   "priceStatus": "retained"
+   "changePct": -2.65
   },
   {
    "listingId": "registry:XSTO:BBG000BHRPV0",
@@ -252,19 +298,18 @@
    "isin": "SE0000191090",
    "symbol": "RATO-A.ST",
    "currency": "SEK",
-   "date": "2026-12-28",
-   "open": 48.3,
-   "high": 48.3,
-   "low": 47.2,
-   "close": 47.5,
-   "volume": 4672,
+   "date": "2026-12-30",
+   "open": 47.9,
+   "high": 47.9,
+   "low": 47.7,
+   "close": 47.9,
+   "volume": 1437,
    "sourceUrl": "https://eodhd.com/financial-summary/RATO-A.ST",
    "previous": {
-    "date": "2026-12-23",
-    "close": 47.8
+    "date": "2026-12-29",
+    "close": 47.9
    },
-   "changePct": -0.63,
-   "priceStatus": "retained"
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XSTO:BBG000BHRWB7",
@@ -272,39 +317,18 @@
    "isin": "SE0000122657",
    "symbol": "HAKI-A.ST",
    "currency": "SEK",
-   "date": "2026-12-28",
-   "open": 19.1,
-   "high": 19.1,
-   "low": 18.3,
-   "close": 18.8,
-   "volume": 1517,
+   "date": "2026-12-30",
+   "open": 20.0,
+   "high": 20.0,
+   "low": 19.6,
+   "close": 19.6,
+   "volume": 277,
    "sourceUrl": "https://eodhd.com/financial-summary/HAKI-A.ST",
    "previous": {
-    "date": "2026-12-23",
-    "close": 19.0
+    "date": "2026-12-29",
+    "close": 20.0
    },
-   "changePct": -1.05,
-   "priceStatus": "retained"
-  },
-  {
-   "listingId": "registry:XSTO:BBG00MJLWLZ4",
-   "mic": "XSTO",
-   "isin": "SE0025420714",
-   "symbol": "QLINEA.ST",
-   "currency": "SEK",
-   "date": "2026-12-28",
-   "open": 12.0,
-   "high": 12.0,
-   "low": 11.7,
-   "close": 12.0,
-   "volume": 6359,
-   "sourceUrl": "https://eodhd.com/financial-summary/QLINEA.ST",
-   "previous": {
-    "date": "2026-12-23",
-    "close": 12.0
-   },
-   "changePct": 0.0,
-   "priceStatus": "retained"
+   "changePct": -2.0
   },
   {
    "listingId": "registry:XSTO:BBG00NKG5HL5",
@@ -312,19 +336,18 @@
    "isin": "SE0012324226",
    "symbol": "VPLAY-A.ST",
    "currency": "SEK",
-   "date": "2026-12-28",
-   "open": 2.22,
-   "high": 2.24,
-   "low": 2.22,
-   "close": 2.24,
-   "volume": 284,
+   "date": "2026-12-29",
+   "open": 2.28,
+   "high": 2.3,
+   "low": 2.28,
+   "close": 2.3,
+   "volume": 21,
    "sourceUrl": "https://eodhd.com/financial-summary/VPLAY-A.ST",
    "previous": {
-    "date": "2026-12-23",
-    "close": 2.2
+    "date": "2026-12-28",
+    "close": 2.24
    },
-   "changePct": 1.82,
-   "priceStatus": "retained"
+   "changePct": 2.68
   },
   {
    "listingId": "registry:XSTO:BBG0118K5KK1",
@@ -332,23 +355,22 @@
    "isin": "SE0015961404",
    "symbol": "SLEEP.ST",
    "currency": "SEK",
-   "date": "2026-12-28",
+   "date": "2026-12-30",
    "open": 24.45,
    "high": 24.85,
    "low": 24.4,
-   "close": 24.5,
-   "volume": 6363,
+   "close": 24.75,
+   "volume": 13240,
    "sourceUrl": "https://eodhd.com/financial-summary/SLEEP.ST",
    "previous": {
-    "date": "2026-12-23",
-    "close": 24.75
+    "date": "2026-12-29",
+    "close": 24.5
    },
-   "changePct": -1.01,
-   "priceStatus": "retained"
+   "changePct": 1.02
   }
  ],
  "coverage": {
-  "listings": 17,
-  "retained": 17
+  "listings": 19,
+  "retained": 1
  }
 }
