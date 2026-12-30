@@ -4,6 +4,54 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),N=require('../company-network-v84.js');
 const load=p=>JSON.parse(fs.readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
+test('Nordic group disclosures resolve once in both directions with exact registry identities',async()=>{
+ const {connectionIndex}=await import('../sw2/company-intelligence.js');
+ const links=load('company-relationships.json'), g=N.graph(links);
+ const endur='registry:XOSL:BBG000GZMBS5', sleep='registry:XSTO:BBG0118K5KK1';
+ const additions=[
+  ['notech','entity:NO:957503365','completed_at_disclosure','2026-12-10',/BMO Entreprenør/],
+  ['f15-anlaggning','entity:SE:5593660896','completed_at_disclosure','2026-12-15',/BMO Fjell/],
+  ['f15-bergteknik','entity:SE:5592843683','completed_at_disclosure','2026-12-15',/BMO Fjell/],
+  ['backstrom-anlaggning','entity:SE:5566712872','signed_pending_close','2026-12-18',/competition clearance/],
+  ['audiowell','entity:SE:5593361529','reported_ownership','2026-12-22',/81\.8% of Sleep Cycle shares and votes/]
+ ];
+ // The pinned directory predates admission. Supply only the five signed keys in memory.
+ const ids=additions.map(([slug])=>'unlisted:'+slug);
+ const companies=load('company-directory-v1.json').companies.filter(c=>!ids.includes(c.id));
+ for(const [slug,member] of additions)companies.push({id:'unlisted:'+slug,members:[member],listingIds:[],kind:'unlisted'});
+ const index=rows=>connectionIndex(rows,{links},g);
+ const network=index(companies);
+ for(const [slug,member,status,date,role] of additions){
+  const company='unlisted:'+slug,offer=slug==='audiowell';
+  const [from,to]=offer?[company,sleep]:[endur,company];
+  const node=offer?'audiowell-group':slug;
+  assert.equal(g.nodes.get(node).memberId,member);
+  assert.equal(g.nodes.get(node).profileId,company);
+  const hits=g.edges.filter(e=>e.from===(offer?node:'endur')&&e.to===(offer?'sleep-cycle':node));
+  assert.equal(hits.length,1);
+  const [edge]=hits;
+  assert.equal(edge.status,status);
+  assert.equal(edge.disclosedOn,date);
+  assert.equal(edge.amount,null);
+  assert.equal(edge.actualCashFlow,false);
+  assert.equal(edge.ownershipPercent,undefined);
+  assert.match(edge.subject+' '+edge.conditions,role);
+  if(offer)assert.match(edge.conditions,/SEK 24\.50.*recommended rejection/);
+  for(const [id,other,outgoing] of [[from,to,true],[to,from,false]]){
+   const rows=network.get(id).filter(e=>e.id===other);
+   assert.equal(rows.length,1);
+   assert.equal(rows[0].outgoing,outgoing);
+   assert.equal(rows[0].url,edge.sourceUrl);
+   assert.equal(rows[0].locator,edge.sourceLocator);
+   assert.equal(rows[0].at,date);
+  }
+  const conflict=index([...companies,{id:'unlisted:collision',members:[member],listingIds:[]}]);
+  assert.ok(!conflict.get(from).some(e=>e.id===to));
+  assert.ok(!conflict.get(to).some(e=>e.id===from));
+ }
+ const wrong=index(companies.map(c=>c.id===endur?{...c,isin:'NO0000000000'}:c));
+ assert.ok(!wrong.get(ids[0]).some(e=>e.id===endur));
+});
 test('Four unlisted counterparties resolve once and keep their documented roles',()=>{
  const g=N.graph(load('company-relationships.json'));
  const expected=[
