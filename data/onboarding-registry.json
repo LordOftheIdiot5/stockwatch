@@ -2,18 +2,18 @@
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
   "signed": true,
-  "payloadHash": "54418e1ca60ced42f1fd9331176d35c89b1effb0ba3fe2676d52df4d62e8bfcf",
+  "payloadHash": "596145a12ff1250ba31390205df36a66bbebea90be377a8edd5176752160857a",
   "kid": "f9c2368b09dafece",
   "proof": {
     "fields": {
       "schema": "stockwatch-company-registry/v1",
-      "registryDigest": "f201cfafe715a1911be981987aa65ee156b2d7d382eec2b5ebcc386ecac6c8d7",
+      "registryDigest": "d2091ae25dcee0caba7e555ab8dcdc03ad77bfd9919164eb8928426a59ca998e",
       "note": "Baseline = frozen 521 benchmark listings. \"added\" lists companies enabled after it; unknown fields are null."
     },
     "signature": {
       "alg": "Ed25519",
       "kid": "f9c2368b09dafece",
-      "value": "n7lR5rw_hnL2CScjWkMkoC38sp17Yp7OIyN5vKqQI5et7OyRbqcQ3OgN89EBfOOnPbckm3BRdMmGi-dF2PiYBA",
+      "value": "nzXBUALHi_3dtSP1VbPgT7JtCt0PV4Io-HRWW2Tl8aQ9ZkECCAWaZK8fv30t0uZd67aOUsLu5s-1QAIUErwuAw",
       "signs": "canonical JSON of payload (sorted keys)"
     }
   },
@@ -37,7 +37,7 @@
       }
     ]
   },
-  "generation": 65,
+  "generation": 70,
   "added": [
     {
       "id": "entity:CH:CHE193138454",
@@ -232,6 +232,18 @@
       "admittedGeneration": 59
     },
     {
+      "id": "entity:NO:957503365",
+      "kind": "unlisted",
+      "name": "Notech AS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Industry & defence",
+      "status": "enabled",
+      "admittedGeneration": 66
+    },
+    {
       "id": "entity:NO:995754606",
       "kind": "unlisted",
       "name": "Consto AS",
@@ -242,6 +254,54 @@
       "sector": "Construction",
       "status": "enabled",
       "admittedGeneration": 35
+    },
+    {
+      "id": "entity:SE:5566712872",
+      "kind": "unlisted",
+      "name": "Bäckström Anläggning AB",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "SE",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 69
+    },
+    {
+      "id": "entity:SE:5592843683",
+      "kind": "unlisted",
+      "name": "F15 Bergteknik AB",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "SE",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 68
+    },
+    {
+      "id": "entity:SE:5593361529",
+      "kind": "unlisted",
+      "name": "Audiowell Group AB",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "SE",
+      "sector": "Media & entertainment",
+      "status": "enabled",
+      "admittedGeneration": 70
+    },
+    {
+      "id": "entity:SE:5593660896",
+      "kind": "unlisted",
+      "name": "F15 Anläggning AB",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "SE",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 67
     },
     {
       "id": "entity:SE:5594914367",
@@ -832,9 +892,9 @@
   },
   "companyCoverage": {
     "schema": 1,
-    "generation": 65,
+    "generation": 70,
     "listed": 541,
-    "unlisted": 33,
-    "total": 574
+    "unlisted": 38,
+    "total": 579
   }
 }
