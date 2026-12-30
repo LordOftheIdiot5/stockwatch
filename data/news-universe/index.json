@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T08:07:11Z",
+ "generated": "2026-12-30T09:06:48Z",
  "listings": 382,
  "batchSize": 40,
  "checkedOnce": 374,
@@ -2681,7 +2681,7 @@
  "exchangeSources": {
   "newsweb": {
    "status": "received",
-   "count": 6
+   "count": 7
   },
   "mfn": {
    "status": "received",
@@ -3078,18 +3078,14 @@
   "Google News RSS search"
  ],
  "primarySearch": {
-  "status": "queued",
-  "at": "2026-12-30T08:06:32.821505+00:00",
-  "throttled": false,
-  "attempted": 0,
-  "succeeded": 0,
+  "status": "partial",
+  "at": "2026-12-30T09:06:39.632469+00:00",
+  "throttled": true,
+  "attempted": 4,
+  "succeeded": 3,
   "empty": 0,
-  "deferred": 763,
+  "deferred": 759,
   "rotation": [
-   "817d2587b0ffe2d0620039214caa2bca853b4af6e6f0c7bf42f3d6222b4d2c0e",
-   "5ae6623d06dd8d5c1e18eaec43ada9457b6c137f7af1b1ffbd2972019ee04275",
-   "e79a50b1a3d1d0ab84e03b61e7c9136f9c9bcf73722da6d96c3452c39af70c52",
-   "6a332331469b44ef71abbfe519a7626cc1d3f69c09d819a7be51146fd42c6061",
    "7c8388d110a2b40290865359685816b987d145100aeac4b300e79300190a819c",
    "4f2f65db3ce9d64bbba68a8e435dd8711da06342302565bb4f2144d17b623e68",
    "6dff7b6bb02fb7733342b26e1b10ee32cf22020f1b9e4b220fd431045fff8c30",
@@ -3848,11 +3844,16 @@
    "a0f06986213fd9bdd8ea299b17a53c7f43f46ed6735f7cb7afa6d55056e212bc",
    "1e6c3012ebf734fc995f339a560509e85364f710e4b83dd82b600116254c9926",
    "94a610c7646d2b5e33befeba54c801f38e52d08be81b5f26d535444ba17dc0ac",
-   "e3afa786a1898a287c6753f4631af6e2b48a75d6ab5280f77e9cce8ad1ce4a73"
+   "e3afa786a1898a287c6753f4631af6e2b48a75d6ab5280f77e9cce8ad1ce4a73",
+   "817d2587b0ffe2d0620039214caa2bca853b4af6e6f0c7bf42f3d6222b4d2c0e",
+   "5ae6623d06dd8d5c1e18eaec43ada9457b6c137f7af1b1ffbd2972019ee04275",
+   "e79a50b1a3d1d0ab84e03b61e7c9136f9c9bcf73722da6d96c3452c39af70c52",
+   "6a332331469b44ef71abbfe519a7626cc1d3f69c09d819a7be51146fd42c6061"
   ],
-  "lastSuccess": "2026-12-30T07:09:17.072386+00:00"
+  "lastSuccess": "2026-12-30T09:06:39.632469+00:00"
  },
- "nextSearchQueue": "primary",
+ "nextSearchQueue": "unlisted",
+ "webResumeAfter": "2026-12-30T09:21:41.604512+00:00",
  "official": {
   "records": {
    "000660.KS": {
@@ -4894,27 +4895,27 @@
    "ref:XETR:BMW": {
     "identity": "957004aa6c3262cf5a2af42264a3f5d796e258475ca78336246b28514fcb1fea",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XETR:DBK": {
     "identity": "9546a0e22dda881b0bf3f3b949523f0ed9505316f026de05eaa119a2572e57b8",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XETR:MBG": {
     "identity": "04c7d3257befd259c7fd62ebb81423f5a9f1bef2a854167c50bcb9e71761fabc",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XETR:RHM": {
     "identity": "874fc13e6f98ac52a589f8e0a1725c1edf22b76ccfde7e78d4d14e6755c583a8",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XETR:RWE": {
     "identity": "cf1725725a575a4f662bd17b2e80b43996c4f1a5d3499318d82686b4ad607748",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XHEL:FORTUM": {
     "identity": "6f25f9b3c5f80e9a412fa7851c840daafc15a327fb5a41073ac0d9e644eb974c",
@@ -4939,7 +4940,7 @@
    "ref:XHEL:STE A": {
     "identity": "b90b25150a9d04789c2e9e9db8d51f438a69a5b4eb549a78082229e704cabbe9",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XHEL:UPM": {
     "identity": "c5b2e017fa8f9689e14e3906cc969be1c28d3de39f8b0be8fa740af329f593d1",
@@ -4961,12 +4962,12 @@
    "ref:XLON:BP/": {
     "identity": "42acc4bd87e767d1b38e2f1a7a87fb5eff763b8d01e2240ca2463648a689d319",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XLON:HSBA": {
     "identity": "8f8db07309268ae0a64454f9a62ec4cfc1d8d9bd1e4ce0e52e22649c5b19e966",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XLON:RIO": {
     "identity": "2e7958a519e98a93b6111b5cffe5b09c34be824d8ac943da02b49d2ecdffdb8d",
@@ -4980,7 +4981,7 @@
    "ref:XLON:RR/": {
     "identity": "bbc90b84ba8c31aec7f3dfcd2d9b853d60eff9374e3f4d4fd907a3c49fa58d11",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XLON:SHEL": {
     "identity": "9c93b4a5537cb30c21f5b257fa8abf81791669912f05edfb506c8c11c54adc26",
@@ -5012,7 +5013,7 @@
    "ref:XOSL:BWLPG": {
     "identity": "2cb7174dddefc5ce73c602d405090ef5b1f78369e7707f29d6e9ae381f8e2a12",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-29T00:56:11.557970+00:00"
+    "attempted": "2026-12-30T09:06:48.854370+00:00"
    },
    "ref:XOSL:DNB": {
     "identity": "618965cf7b141b0188c6d6ca4e4849664991c863388e6b0ff11e49da31860366",
@@ -7245,16 +7246,6 @@
    }
   },
   "rotation": [
-   "ref:XETR:BMW",
-   "ref:XETR:DBK",
-   "ref:XETR:MBG",
-   "ref:XETR:RHM",
-   "ref:XETR:RWE",
-   "ref:XHEL:STE A",
-   "ref:XLON:BP/",
-   "ref:XLON:HSBA",
-   "ref:XLON:RR/",
-   "ref:XOSL:BWLPG",
    "ref:XPAR:MC",
    "ref:XSWX:ROP",
    "ref:XSWX:UBSG",
@@ -7480,7 +7471,18 @@
    "registry:XSTO:BBG01R0WBNP8",
    "registry:XSTO:BBG01SNLMLD0"
   ],
-  "retryTail": [],
+  "retryTail": [
+   "ref:XETR:BMW",
+   "ref:XETR:DBK",
+   "ref:XETR:MBG",
+   "ref:XETR:RHM",
+   "ref:XETR:RWE",
+   "ref:XHEL:STE A",
+   "ref:XLON:BP/",
+   "ref:XLON:HSBA",
+   "ref:XLON:RR/",
+   "ref:XOSL:BWLPG"
+  ],
   "providerResume": {},
   "nextKind": "unlisted",
   "admissionKind": "listed",
