@@ -617,6 +617,10 @@ def detect_language(title: str, fallback: str, publisher: str = "") -> str:
 
 def news(query: str, count: int = 25, locale: str = "en", *, strict: bool = False) -> list[dict]:
     """Open-web coverage of a company in one locale."""
+    if strict:
+        # All three queues use this adapter. Pace the real I/O only.
+        from time import sleep
+        sleep(1)
     hl, gl, ceid = LOCALES.get(locale, LOCALES["en"])
     url = ("https://news.google.com/rss/search?q="
            + urllib.parse.quote(f'"{query}"')
@@ -661,7 +665,7 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
     from concurrent.futures import ThreadPoolExecutor
     from news_universe import (NewsGate, ROOT, shared_news_pause, _runner_pause_path,
                                first_queue, load, primary_receipt_path, rotate_ids, repeated_backpressure,
-                               recovery_scan, RECOVERY_PRIMARY)
+                               recovery_scan, rss_key, rss_share)
 
     now = datetime.now(timezone.utc)
     gate = NewsGate(now, lambda: datetime.now(timezone.utc))
@@ -675,6 +679,7 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
     path = primary_receipt_path()
     previous = load(ROOT / "data/news-universe/index.json", {}) if path else {}
     prior = previous.get("primarySearch", {})
+    share = rss_share(previous, ROOT, now) if path else None
     # Opaque keys keep search phrases out of the public progress record.
     lookup = {_job_key(job): job for job in jobs}
     order = rotate_ids(lookup, prior.get("rotation", []))
@@ -705,6 +710,7 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
             record["lastSuccess"] = prior["lastSuccess"]
         if recovering:
             record["limitRecovery"] = True
+        record["rssPlan"] = {"share": share, "seen": [rss_key(*lookup[k]) for k in attempted]}
         path.write_text(json.dumps(record), encoding="utf-8")
 
     probing = path and repeated_backpressure(ROOT)
@@ -733,12 +739,18 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
 
     # Keep a rolling window on scheduled scans. Do not retry a throttled feed
     # or rotate work that never reached the provider.
-    # No catalogue ceiling. Restrict only recovery runs after a provider pause.
-    # Keep a single primary probe ahead of the unlisted queue when
-    # repeated failures have persisted across scheduled scans.
-    selected = order[:1] if probing else order[:RECOVERY_PRIMARY] if recovering else order
-    # Avoid a second in-flight request when a recovery probe is refused.
-    with ThreadPoolExecutor(max_workers=1 if recovering else min(workers, 2)) as pool:
+    selected = order
+    if path:
+        selected = []
+        seen = set()
+        for key in order:
+            request = rss_key(*lookup[key])
+            if request not in seen:
+                seen.add(request)
+                selected.append(key)
+            if probing or len(selected) == 2 * share:
+                break
+    with ThreadPoolExecutor(max_workers=1 if path else min(workers, 2)) as pool:
         for key, items in zip(selected, pool.map(one, selected)):
             if items is None:
                 continue

@@ -26,6 +26,26 @@ class UnlistedNewsTests(unittest.TestCase):
             self.assertEqual(doc["coverage"]["sit"]["freshNamedReferences"],0)
             self.assertEqual(doc["items"],old["items"])
 
+    def test_duplicate_queue_work_is_deferred_with_retained_coverage(self):
+        import news_universe as nu
+        from unittest.mock import Mock
+        seed = {"companies":[COMP]+[{"id":str(i),"aliases":[f"Other {i}"]} for i in range(5)]}
+        first = n.collect({"companies":[COMP]}, {}, lambda *a,**kw:[raw()], NOW)
+        plan = {"share":2, "seen":[nu.rss_key("Swedish Implant Technology","en")]}
+        fetch = Mock(return_value=[])
+        result = n.collect(seed,first,fetch,NOW+timedelta(hours=1),plan=plan)
+        self.assertEqual(plan["collision"], "unlisted")
+        self.assertEqual([x.args[0] for x in fetch.call_args_list],["Other 0","Other 1"])
+        self.assertEqual(result["rotation"], ["sit","2","3","4","0","1"])
+        self.assertEqual(result["provider"]["deferred"],4)
+        self.assertEqual(result["items"], first["items"])
+        status=result["coverage"]["sit"]
+        self.assertEqual((status["lastAttempt"],status["freshNamedReferences"]),(NOW.isoformat(),0))
+        self.assertNotIn("rssPlan",json.dumps(result))
+        fetch.reset_mock()
+        n.collect(seed,result,fetch,NOW+timedelta(hours=2),plan={"share":2,"seen":[]})
+        self.assertEqual(fetch.call_args_list[0].args[0], COMP["aliases"][0])
+
     def test_first_onboarded_search_without_prior_coverage(self):
         seed = {"companies":[dict(COMP,onboarding={"identity":"new"})]}
         current = n.collect(seed, {}, lambda *a, **kw:[raw()], NOW)
