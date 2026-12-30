@@ -91,6 +91,20 @@ class PrivatePairTests(unittest.TestCase):
         self.assertEqual(original, (self.graph, doc))
         return result
 
+    def test_issuer_disclosures_resolve_pairs_without_promoting_news(self):
+        for a,b in (("subsea7","equinor"), ("asml","tsmc"), ("mistral-ai","airbus")):
+            with self.subTest(a=a,b=b):
+                result = self.assess(self.lead([a,b]), self.lead([b,a]))
+                self.assertEqual(result["unresolvedPairs"], [])
+                self.assertEqual(len(result["existingPairs"]), 1)
+                pair = result["existingPairs"][0]
+                self.assertEqual(pair["entityIds"], sorted([a,b]))
+                self.assertEqual(pair["sourceCount"], 1)
+        for a,b in (("nordex","vestas"), ("ge-vernova","sk-hynix")):
+            result = self.assess(self.lead([a,b]))
+            self.assertEqual(result["existingPairs"], [])
+            self.assertEqual(result["unresolvedPairs"][0]["entityIds"], sorted([a,b]))
+
     def test_context_and_dedup(self):
         one = self.lead()
         second = self.lead(url="https://example.org/a", item="two")

@@ -18,6 +18,69 @@ def read(path):
 
 
 class TestDailyPriceCoverageV105(unittest.TestCase):
+    def test_private_gap_reviews_show_only_reconciled_totals_in_public_score(self):
+        import daily_price_coverage_v105 as audit
+        score, queue = build(self.coverage, self.signals, self.health, self.rights,
+                             grid=read("data/grid-listing-expansion-v1.json"))
+        audit.attach_directory(score, queue)
+        rec = queue["directoryRecovery"]
+        d = score["directory"]
+        self.assertEqual(rec["reviewStatus"], "review")
+        counts = d["gapReview"]["counts"]
+        self.assertEqual(counts["retired"], len(rec["excluded"]))
+        self.assertEqual(sum(counts.values()), d["missing"])
+        rows = {r["id"]: r for r in rec["missing"]}
+        for r in rows.values():
+            self.assertNotIn(r["id"], json.dumps(d))
+            self.assertEqual(r["observedAt"], d["scannedAt"])
+            self.assertEqual(r["review"]["rights"], dict.fromkeys(
+                ("collection", "display", "retention", "export"), "unverified"))
+        if d["scannedAt"] == "2026-12-30T11:07:03+00:00":
+            self.assertEqual(counts, dict(retired=1, conflict=0, segment=1, shareClass=2,
+                                          identity=3, venue=4, mapping=1))
+            lumi = rows["registry:XOSL:BBG00Z5NB325"]
+            self.assertEqual(lumi["review"]["segment"]["mic"], "MERK")
+            self.assertIsNone(lumi["isin"])
+            self.assertEqual(rows["registry:XSTO:BBG000BC0YZ7"]["classHint"], "A")
+            self.assertEqual(rows["registry:XSTO:BBG012Q9GH92"]["classHint"], "B")
+
+    def test_ambiguous_or_future_evidence_never_advances_a_gap(self):
+        import daily_price_coverage_v105 as audit
+        from unittest.mock import patch
+        score, queue = build(self.coverage, self.signals, self.health, self.rights,
+                             grid=read("data/grid-listing-expansion-v1.json"))
+        anchor = "const decisions=recovery.missing.map"
+        for change in ("", "segment.registryFigi='BAD'",
+                       "oslo.reviewed='2099-01-01'", "segment.isin='bad'",
+                       "segment.registryMic='XPAR'", "gap.conflict=true"):
+            simulate = """
+            const gap={id:'registry:XOSL:BBG00Z5NB325',mic:'XOSL',figi:'BBG00Z5NB325',isin:null};
+            registry.byId.set(gap.id,{registryMic:gap.mic,figi:gap.figi,status:'unresolved',checkedAt:'2026-01-03'});
+            const segment={registryMic:'XOSL',registryFigi:gap.figi,identityStatus:'reviewed_exchange_issuer_match',
+                mic:'MERK',isin:'NO0010927288'};
+            oslo.byId.set(gap.id,segment);
+            oslo.reviewed='2026-01-04';
+            """
+            altered = audit._DIRECTORY_JS.replace(anchor, simulate + change + ";\n" + anchor)
+            altered = altered.replace("return {status:'review',counts};",
+                                      "return {status:'review',counts,mockAction:reviewGap(gap,registry,oslo).action};")
+            with self.subTest(change=change), patch.object(audit, "_DIRECTORY_JS", altered):
+                result = audit.directory_audit(score, queue)
+                self.assertEqual(result["gapReview"]["mockAction"], "conflict" if change else "segment")
+
+    def test_missing_reference_hides_decisions_without_erasing_coverage(self):
+        import daily_price_coverage_v105 as audit
+        from unittest.mock import patch
+        score, queue = build(self.coverage, self.signals, self.health, self.rights,
+                             grid=read("data/grid-listing-expansion-v1.json"))
+        for bad in ("data/missing-fixture.json", "data/signals.json"):
+            altered = audit._DIRECTORY_JS.replace("data/registry-isin-v1.json", bad)
+            with self.subTest(bad=bad), patch.object(audit, "_DIRECTORY_JS", altered):
+                d = audit.directory_audit(score, queue)
+                self.assertEqual(d["status"], "reconciled")
+                self.assertEqual(d["gapReview"], {"status": "unavailable"})
+                self.assertTrue(all("review" not in r for r in queue["directoryRecovery"]["missing"]))
+
     def test_directory_audit_includes_ui_sources_without_changing_baseline(self):
         import daily_price_coverage_v105 as audit
         score, queue = build(self.coverage, self.signals, self.health, self.rights,

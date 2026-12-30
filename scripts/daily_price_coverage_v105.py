@@ -318,7 +318,16 @@ for (const row of universe(d)) {
             const group=Object.values(policy.queues).find(q=>q.venues.includes(row.venue))||policy.queues.other;
             const next=!sourceQueue.validISIN(row.isin)?'verify_listing_identity':
                 group===policy.queues.other?'review_venue_source':'review_mapping_and_rights';
-            recovery.missing.push({...gap,venueStatus:group.status,next});
+            const evidence=[inputs.get(id),watch.get(id),scan.get(id)].filter(Boolean);
+            const values=k=>new Set(evidence.map(r=>r[k]).filter(Boolean));
+            const hint=inputs.get(id)?.name?.match(/-([AB])$/)?.[1];
+            const classes=values('shareClass');
+            if(hint)classes.add(hint);
+            recovery.missing.push({...gap,venueStatus:group.status,next,
+                figi:row.figi||null,isin:row.isin||null,
+                classHint:[...classes][0]||null,multipleListings:row.issuer.listingIds.length>1,
+                conflict:classes.size>1 || values('figi').size>1,
+                observedAt:a.scannedAt});
         }
         continue;
     }
@@ -330,8 +339,70 @@ for (const row of universe(d)) {
     const counts = sourceDates[source] ??= {};
     counts[quote.date] = (counts[quote.date] || 0) + 1;
 }
+
+// Use recorded evidence only. Never substitute a segment ISIN for the
+// registry's MIC, or infer a class from another listing of the issuer.
+function evidenceIndex(file) {
+    const doc=JSON.parse(readFileSync(file,'utf8'));
+    if(doc.schemaVersion!==1 || !Array.isArray(doc.records) || !doc.records.length)
+        throw Error('Missing identity reference');
+    const byId=new Map();
+    for(const r of doc.records) {
+        if(!r?.listingId || byId.has(r.listingId))throw Error('Ambiguous identity reference');
+        byId.set(r.listingId,r);
+    }
+    if(doc.verified!=null && doc.verified+doc.unresolved!==byId.size)throw Error('Partial registry');
+    return {byId,reviewed:doc.reviewed};
+}
+function asOf(date) {
+    return typeof date==='string' && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)
+        && date<=a.scannedAt.slice(0,10) && Number.isFinite(Date.parse(date))
+        && new Date(date).toISOString().slice(0,10)===date;
+}
+function reviewGap(gap,registry,oslo) {
+    const {id,mic,figi,isin}=gap;
+    const ref=registry.byId.get(id), segment=oslo.byId.get(id);
+    const matches=(doc,key)=>doc.registryMic===mic && doc[key]===figi && !!figi
+        && id==='registry:'+mic+':'+figi;
+    const verified=ref && matches(ref,'figi') && asOf(ref.checkedAt)
+        && ref.status==='verified' && sourceQueue.validISIN(ref.isin) && ref.isin===isin;
+    const reviewed=segment && matches(segment,'registryFigi') && asOf(oslo.reviewed)
+        && segment.identityStatus==='reviewed_exchange_issuer_match'
+        && sourceQueue.validISIN(segment.isin) && /^[A-Z0-9]{4}$/.test(segment.mic)
+        && (!isin || segment.isin===isin);
+    const unresolved=ref && matches(ref,'figi') && asOf(ref.checkedAt)
+        && ref.status==='unresolved' && !ref.isin && !isin;
+    const conflict=gap.conflict || (id.startsWith('registry:') && !ref) || (segment && !reviewed) || (ref && !verified && !unresolved);
+    let action;
+    if(conflict)action='conflict';
+    else if(reviewed && segment.mic!==mic)action='segment';
+    else if(gap.otherClassPriced || gap.classHint || gap.multipleListings)action='shareClass';
+    else if(!sourceQueue.validISIN(isin) || (id.startsWith('registry:') && !verified))action='identity';
+    else if(gap.next==='review_venue_source')action='venue';
+    else action='mapping';
+    return {
+        action, registryChecked:verified||unresolved?ref.checkedAt:null,
+        segment:reviewed?{mic:segment.mic,isin:segment.isin,reviewed:oslo.reviewed}:null,
+        // Product-level policy never establishes a grant for a listing.
+        rights:{collection:'unverified',display:'unverified',retention:'unverified',export:'unverified'}
+    };
+}
+function reviewGaps() {
+    const registry=evidenceIndex('data/registry-isin-v1.json');
+    const oslo=evidenceIndex('data/oslo-source-identities-n59c.json');
+    const counts={retired:recovery.excluded.length,conflict:0,segment:0,shareClass:0,identity:0,venue:0,mapping:0};
+    const decisions=recovery.missing.map(gap=>reviewGap(gap,registry,oslo));
+    decisions.forEach((review,i)=>{
+        recovery.missing[i].review=review;
+        counts[review.action]++;
+    });
+    return {status:'review',counts};
+}
+let gapReview;
+try { gapReview=reviewGaps(); }
+catch { gapReview={status:'unavailable'}; }
 console.log(JSON.stringify({
-    recovery, generation:a.generation, scannedAt:a.scannedAt, baseline:a.baseline,
+    gapReview, recovery, generation:a.generation, scannedAt:a.scannedAt, baseline:a.baseline,
     gridAdded:a.gridAdded, onboarded:a.onboarded, scanned:a.scanned,
     companies:a.companies, listed:a.listed, unlisted:a.unlisted,
     pricedCompanies:a.pricedCompanies, noPricedClass:a.noPricedClass.length,
@@ -393,6 +464,11 @@ def directory_audit(score, queue=None):
                 or any(not date_value(r["date"]) or r["date"] > a["scannedAt"][:10]
                        or r["date"] not in a["sourceDates"].get(r["source"], {}) for r in rows)):
             raise ValueError("Invalid selected observation")
+    if a["gapReview"]["status"] == "review":
+        counts = a["gapReview"]["counts"]
+        if sum(counts.values()) != a["missing"] or counts["retired"] != len(recovery["excluded"]):
+            raise ValueError("Price gap decisions disagree")
+    recovery["reviewStatus"] = a["gapReview"]["status"]
     a["status"] = "reconciled"
     a["missingInScannerAfterFallback"] = a["scanMissing"] - a["filledElsewhere"]
     a["missingOutsideScanner"] = a["missing"] - a["missingInScannerAfterFallback"]

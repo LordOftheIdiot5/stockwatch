@@ -148,6 +148,7 @@ async function mapPage(browser,options) {
       assert.equal(await frame.locator('#issuerSites').count(),0);
       assert.ok(await frame.locator('body').evaluate(()=>!performance.getEntriesByType('resource').some(e=>e.name.includes('company-economic-segments'))));
       await checkVertiv(map, BASE);
+      await checkReviewedPairs(map, BASE);
       await checkIssuerFocus(map, BASE);
       await checkOperations(map);
       await checkRoles(map);
@@ -475,6 +476,26 @@ async function checkNetwork(page) {
     await page.unroute(url);
   }
   console.log('MAP12_NETWORK',width,'ok');
+}
+
+async function checkReviewedPairs(page,root) {
+  for (const [company, disclosure, host] of [
+    ['SUBC.OL', 'subsea7-equinor-seven-viking-2026', 'www.subsea7.com'],
+    ['ASML.AS', 'asml-tsmc-photomasks-2026', 'investor.asml.com'],
+    ['AIR.PA', 'mistral-airbus-engineering-2026', 'mistral.ai'],
+  ]) {
+    const url = new URL('/intelligence-map/', root);
+    url.search = new URLSearchParams({company, disclosure});
+    await page.goto(url.href);
+    await page.waitForFunction(() => window.NORDL_MAP_READY === true);
+    const card = page.locator('#cnBody .cn-edge[aria-current="true"]');
+    await card.waitFor({state:'attached', timeout:7000});
+    assert.equal(await card.count(),1);
+    assert.equal(new URL(await card.locator('.cn-source').getAttribute('href')).hostname,host);
+    assert.equal(new URL(await card.locator('.cn-link').evaluate(a=>a.href)).searchParams.get('disclosure'),disclosure);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  console.log('MAP19 reviewed pairs',page.viewportSize().width,'passed');
 }
 
 async function checkIssuerFocus(page,root) {

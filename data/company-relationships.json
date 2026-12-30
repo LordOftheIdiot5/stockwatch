@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "compiledOn": "2026-12-16",
+  "compiledOn": "2026-12-30",
   "notice": "Manually reviewed factual issuer disclosures, not current verified cash movements, exposure weights or revenue forecasts. Unmapped entities have no invented ticker. Supply arrows represent goods/services, not payment direction. Rights for commercial bulk export must be assessed separately.",
   "entities": [
     {
@@ -3142,6 +3142,60 @@
       "actualCashFlow": false,
       "status": "signed_at_announcement",
       "conditions": "RWE described the final investment decision as pending at the announcement. The contract does not establish delivery or revenue."
+    },
+    {
+      "id": "subsea7-equinor-seven-viking-2026",
+      "from": "subsea7",
+      "to": "equinor",
+      "type": "service_contract",
+      "subject": "Seven Viking subsea inspection and maintenance extension",
+      "disclosedOn": "2026-11-26",
+      "sourceUrl": "https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Norway_Nov_26.html",
+      "sourceLocator": "Subsea7 announcement, opening paragraphs and size definition in footnote 1",
+      "amount": {
+        "currency": "USD",
+        "value": 50000000,
+        "upperValue": 150000000,
+        "comparison": "range",
+        "basis": "issuer_contract_size_category"
+      },
+      "status": "award_announced",
+      "conditions": "Equinor extended the existing agreement through 2028. Subsea7 reports a contract size category. The exact value and payments are undisclosed.",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "actualCashFlow": false
+    },
+    {
+      "id": "asml-tsmc-photomasks-2026",
+      "from": "asml",
+      "to": "tsmc",
+      "type": "partnership",
+      "subject": "Joint initiative for 12-inch photomasks in High NA EUV lithography",
+      "disclosedOn": "2026-09-08",
+      "sourceUrl": "https://investor.asml.com/news-releases/news-release-details/asml-and-tsmc-announce-initiative-pioneer-industry-transition-large-format-photomasks-high-na-euv",
+      "sourceLocator": "ASML and TSMC joint release, first highlight and opening paragraph",
+      "amount": null,
+      "status": "announced_collaboration",
+      "conditions": "The partners formed the initiative on 7 September. The link represents cooperation. No purchase commitment or financial amount is established.",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "actualCashFlow": false
+    },
+    {
+      "id": "mistral-airbus-engineering-2026",
+      "from": "mistral-ai",
+      "to": "airbus",
+      "type": "partnership",
+      "subject": "Industrial AI collaboration for Airbus engineering and operations",
+      "disclosedOn": "2026-05-28",
+      "sourceUrl": "https://mistral.ai/news/ai-now-summit-2026/",
+      "sourceLocator": "Mistral for Industrial Engineering, paragraph on Airbus",
+      "amount": null,
+      "status": "announced_collaboration",
+      "conditions": "Mistral describes a partnership with Airbus from design through onboard systems. Implementation milestones and financial terms remain unspecified.",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "actualCashFlow": false
     }
   ]
 }

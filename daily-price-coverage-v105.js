@@ -16,6 +16,32 @@ function card(label,number,note){
  append(item,text('small',label),text('strong',integer(number)),text('span',note,'sw-meta'));
  return item;
 }
+function gapReview(data){
+ const d=data.directory,c=d?.gapReview?.counts;
+ const labels={conflict:'Resolve conflicting records',segment:'Confirm exchange segment',
+  shareClass:'Check the exact share class',identity:'Verify listing identifiers',
+  venue:'Find an eligible venue source',mapping:'Check source mapping and permissions',retired:'Retired listings excluded'};
+ const safe=x=>Number.isSafeInteger(x)&&x>=0;
+ const box=document.createElement('section');
+ box.append(text('h3','Price gaps across the full directory'));
+ if(d?.status!=='reconciled'||d.gapReview?.status!=='review'||!c||
+    !data.generated||d.scannedAt!==data.generated||!safe(d.listings)||!safe(d.dated)||!safe(d.missing)||
+    d.listings!==data.populations?.expandedDirectory||d.dated+d.missing!==d.listings||
+    !Object.keys(labels).every(k=>safe(c[k]))||Object.keys(c).length!==Object.keys(labels).length||
+    Object.keys(labels).reduce((n,k)=>n+c[k],0)!==d.missing){
+  box.append(text('p','The full directory review is unavailable for this scan. The baseline audit follows.','sw-meta'));
+  return box;
+ }
+ const active=d.missing-c.retired;
+ box.append(text('p',integer(d.dated)+' of '+integer(d.listings)+' listings have a dated price after fallback checks. '+
+  integer(d.missing)+' have no price, including '+integer(c.retired)+' retired. '+integer(active)+' need review.'));
+ const list=document.createElement('ul');
+ for(const [key,label] of Object.entries(labels))if(c[key])list.append(text('li',label+' ('+integer(c[key])+')'));
+ if(list.childElementCount)box.append(list);
+ box.append(text('p','Each gap counts once by its first check. A price for another share class cannot fill it. '+
+  'Collection, display, retention and export each need separate permission. Dated prices may be stale.','sw-meta'));
+ return box;
+}
 function render(data){
  if(!data||data.schemaVersion!==1||!data.summary||!Array.isArray(data.byVenue))throw Error('Invalid coverage report');
  const s=data.summary;
@@ -66,7 +92,7 @@ function render(data){
  }
  append(table,header,body);wrap.append(table);
  const caveat=text('p',data.notice||'Source and licensing verification required.','sw-meta');
- append(root,status,grid,note,controls,wrap,caveat);
+ append(root,gapReview(data),text('h3','Baseline listing audit'),status,grid,note,controls,wrap,caveat);
 }
 fetch('data/daily-price-coverage-v105.json',{cache:'no-store'})
  .then(r=>{if(!r.ok)throw Error('Coverage audit not published');return r.json();})
