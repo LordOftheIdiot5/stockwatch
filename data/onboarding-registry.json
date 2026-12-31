@@ -2,18 +2,18 @@
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
   "signed": true,
-  "payloadHash": "596145a12ff1250ba31390205df36a66bbebea90be377a8edd5176752160857a",
+  "payloadHash": "966e24dea9a1fee06f3176cf70c28a0fe6fbed3166296228d50620dee1a490de",
   "kid": "f9c2368b09dafece",
   "proof": {
     "fields": {
       "schema": "stockwatch-company-registry/v1",
-      "registryDigest": "d2091ae25dcee0caba7e555ab8dcdc03ad77bfd9919164eb8928426a59ca998e",
+      "registryDigest": "a6606b467d1ca8ffe3c5df9d1dd97659e068de77e00346b80b51dca7977760cc",
       "note": "Baseline = frozen 521 benchmark listings. \"added\" lists companies enabled after it; unknown fields are null."
     },
     "signature": {
       "alg": "Ed25519",
       "kid": "f9c2368b09dafece",
-      "value": "nzXBUALHi_3dtSP1VbPgT7JtCt0PV4Io-HRWW2Tl8aQ9ZkECCAWaZK8fv30t0uZd67aOUsLu5s-1QAIUErwuAw",
+      "value": "VoFe1Z_GYsN01bORBSVLYGZ-YQF5Q-rZyjyzHPjYVZBwLL2oi6N9gf7xJl6-BuKJ2jakkpQlf80KSbMmxKyvBQ",
       "signs": "canonical JSON of payload (sorted keys)"
     }
   },
@@ -37,8 +37,20 @@
       }
     ]
   },
-  "generation": 70,
+  "generation": 78,
   "added": [
+    {
+      "id": "entity:CA:1311372",
+      "kind": "unlisted",
+      "name": "Deca Cables Inc.",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "CA",
+      "sector": "Energy & grid infrastructure",
+      "status": "enabled",
+      "admittedGeneration": 76
+    },
     {
       "id": "entity:CH:CHE193138454",
       "kind": "unlisted",
@@ -100,6 +112,18 @@
       "admittedGeneration": 5
     },
     {
+      "id": "entity:DK:37474592",
+      "kind": "unlisted",
+      "name": "NCT Offshore A/S",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "DK",
+      "sector": "Shipping & offshore",
+      "status": "enabled",
+      "admittedGeneration": 75
+    },
+    {
       "id": "entity:FI:1704468-3",
       "kind": "unlisted",
       "name": "Deltamarin Ltd",
@@ -110,6 +134,18 @@
       "sector": "Shipping & offshore",
       "status": "enabled",
       "admittedGeneration": 61
+    },
+    {
+      "id": "entity:FR:306138900",
+      "kind": "unlisted",
+      "name": "Decathlon",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "FR",
+      "sector": "Retail",
+      "status": "enabled",
+      "admittedGeneration": 77
     },
     {
       "id": "entity:FR:788627198",
@@ -136,6 +172,18 @@
       "admittedGeneration": 34
     },
     {
+      "id": "entity:GB:05975475",
+      "kind": "unlisted",
+      "name": "TAQA Bratani Limited",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "GB",
+      "sector": "Energy producers",
+      "status": "enabled",
+      "admittedGeneration": 73
+    },
+    {
       "id": "entity:GB:10924127",
       "kind": "unlisted",
       "name": "WAYVE TECHNOLOGIES LTD",
@@ -146,6 +194,30 @@
       "sector": "Automotive",
       "status": "enabled",
       "admittedGeneration": 52
+    },
+    {
+      "id": "entity:JP:3011101018084",
+      "kind": "unlisted",
+      "name": "Resonac Corporation",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "JP",
+      "sector": "Materials",
+      "status": "enabled",
+      "admittedGeneration": 72
+    },
+    {
+      "id": "entity:NL:30046259",
+      "kind": "unlisted",
+      "name": "Coöperatieve Rabobank U.A.",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NL",
+      "sector": "Banks & insurance",
+      "status": "enabled",
+      "admittedGeneration": 78
     },
     {
       "id": "entity:NL:83427007",
@@ -242,6 +314,18 @@
       "sector": "Industry & defence",
       "status": "enabled",
       "admittedGeneration": 66
+    },
+    {
+      "id": "entity:NO:980100820",
+      "kind": "unlisted",
+      "name": "VARD Group AS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Shipping & offshore",
+      "status": "enabled",
+      "admittedGeneration": 74
     },
     {
       "id": "entity:NO:995754606",
@@ -410,6 +494,18 @@
       "sector": "Pharma & medtech",
       "status": "enabled",
       "admittedGeneration": 16
+    },
+    {
+      "id": "listing:XETR:V6C",
+      "kind": "listed",
+      "name": "Viscom SE",
+      "mic": "XETR",
+      "symbol": "V6C",
+      "isin": "DE0007846867",
+      "country": "DE",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 71
     },
     {
       "id": "listing:XHEL:GRK",
@@ -892,9 +988,9 @@
   },
   "companyCoverage": {
     "schema": 1,
-    "generation": 70,
-    "listed": 541,
-    "unlisted": 38,
-    "total": 579
+    "generation": 78,
+    "listed": 542,
+    "unlisted": 45,
+    "total": 587
   }
 }
