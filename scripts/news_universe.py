@@ -199,14 +199,15 @@ def first_queue(index):
     return first if first in ("unlisted", "rotating") else "primary"
 
 
-# Reserve 2:1:1 shares of the scheduled RSS allowance. One slot is one
-# language request. Empty queues cannot donate their capacity to a burst.
-MIN_SHARE, MAX_SHARE = 2, 4
+# One slot is one language request. Keep the primary queue at four even
+# after clean scans, so it cannot consume the first eight calls on its own.
+PRIMARY_LIMIT = 4
+MIN_SHARE, MAX_SHARE = 2, 3
 RECOVERY_ROTATING = 16  # Existing limit for standalone collection.
 
 
 def rss_share(index, root, now):
-    """Grow by four requests only after a recent, clean, coordinated pass."""
+    """Only a clean coordinated pass can add one slot to each later queue."""
     primary = index.get("primarySearch", {})
     snapshot = load(root / "data/unlisted-news-latest-n41.json", {})
     unlisted = snapshot.get("provider", {})
@@ -226,10 +227,12 @@ def rss_share(index, root, now):
         if "complete" not in rotating or "retry" in rotating:
             return MIN_SHARE
     count = primary.get("attempted")
-    if (type(count) is not int or count not in (4, 6, 8) or primary.get("succeeded") != count
-            or unlisted.get("attempted") != count // 2 or unlisted.get("succeeded") != count // 2):
+    later = unlisted.get("attempted")
+    if (type(count) is not int or count != PRIMARY_LIMIT or primary.get("succeeded") != count
+            or type(later) is not int or not MIN_SHARE <= later <= MAX_SHARE
+            or unlisted.get("succeeded") != later):
         return MIN_SHARE
-    return min(MAX_SHARE, count // 2 + 1)
+    return MAX_SHARE
 
 
 def rss_key(phrase, lang):
@@ -242,8 +245,9 @@ def rss_plan(receipt):
     """Only the private, per-job receipt may carry a plan between steps."""
     plan = receipt.get("rssPlan", {})
     share = plan.get("share") if isinstance(plan, dict) else None
-    if type(share) is int and MIN_SHARE <= share <= MAX_SHARE and isinstance(plan.get("seen"), list):
-        return plan
+    if type(share) is int and MIN_SHARE <= share <= 4 and isinstance(plan.get("seen"), list):
+        # Old in-flight plans may still carry four. Preserve their duplicate keys.
+        return dict(plan, share=min(share, MAX_SHARE))
     return {"share": MIN_SHARE, "seen": []}
 
 

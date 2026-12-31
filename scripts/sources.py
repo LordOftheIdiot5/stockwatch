@@ -665,7 +665,7 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
     from concurrent.futures import ThreadPoolExecutor
     from news_universe import (NewsGate, ROOT, shared_news_pause, _runner_pause_path,
                                first_queue, load, primary_receipt_path, rotate_ids, repeated_backpressure,
-                               recovery_scan, rss_key, rss_share)
+                               recovery_scan, rss_key, rss_share, PRIMARY_LIMIT)
 
     now = datetime.now(timezone.utc)
     gate = NewsGate(now, lambda: datetime.now(timezone.utc))
@@ -748,7 +748,7 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
             if request not in seen:
                 seen.add(request)
                 selected.append(key)
-            if probing or len(selected) == 2 * share:
+            if probing or len(selected) == PRIMARY_LIMIT:
                 break
     with ThreadPoolExecutor(max_workers=1 if path else min(workers, 2)) as pool:
         for key, items in zip(selected, pool.map(one, selected)):
