@@ -163,6 +163,106 @@ class Recovery(unittest.TestCase):
 
 
 
+class LumiReview(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 31, 11, tzinfo=timezone.utc)
+        self.lid = "registry:XOSL:BBG00Z5NB325"
+        self.isin = "NO0010927288"
+        self.reference = "https://live.euronext.com/en/review/Oslo/MERK"
+        self.oslo = dict(schemaVersion=1, reviewed="2026-12-04", records=[dict(
+            listingId=self.lid, registryFigi="BBG00Z5NB325", registryMic="XOSL",
+            registryName="LUMI EDUCATION GROUP AS", identityStatus="reviewed_exchange_issuer_match",
+            quoteEligibility="segment_source_review_required", mic="MERK", isin=self.isin,
+            currency="NOK", symbol="LUMI", source=self.reference)])
+        stamp = "2026-12-31T10:00:00Z"
+        self.gap = dict(id=self.lid, issuer=self.lid, mic="XOSL", figi="BBG00Z5NB325",
+                        isin=None, observedAt=stamp, conflict=False, review=dict(
+                            action="segment", segment=dict(mic="MERK", isin=self.isin, reviewed="2026-12-04")))
+        self.recovery = dict(status="reconciled", reviewStatus="review", generation=3,
+                             scannedAt=stamp, listings=1, dated=0, missing=[self.gap], excluded=[])
+        # Fictional confirmations and bars. No provider data in the fixtures.
+        self.record = dict(listingId=self.lid, issuer="LUMI EDUCATION GROUP AS", isin=self.isin,
+                           mic="XOSL", segmentMic="MERK", exchangeSymbol="LUMI", currency="NOK",
+                           shareClass="ordinary", checkedAt="2026-12-31",
+                           source=self.reference, status="verified_current")
+        self.instrument = dict(self.record, instrumentId=self.isin+"-MERK",
+                               source=E.PAGE.format(isin=self.isin, mic="MERK"))
+        url = E.URL.format(isin=self.isin, mic="MERK", start="2026-12-17", end="2026-12-31")
+        self.line = "30/12/2026;95;105;90;98;100;21;2;2100;100\n"
+        self.header = CSV.replace(BYG, self.isin).split("17/12/2026;")[0]
+        self.download = dict(requestedUrl=url, responseUrl=url, redirected=False, status=200,
+                             retrievedAt=self.now, body=(self.header + self.line).encode())
+
+    def review(self, **patch):
+        return E.private_lumi_review(self.recovery, {}, {}, self.oslo, [self.record],
+                                     self.instrument, dict(self.download, **patch), now=self.now)
+
+    def test_exact_segment_only_and_no_new_targets_or_prices(self):
+        from unittest.mock import patch
+        from cboe_public import tracked
+        before = E.planned_targets(tracked(), R.isin_map(), E.priced_elsewhere(), self.now, E.targets)
+        with patch("urllib.request.urlopen", side_effect=AssertionError("network")):
+            result = self.review()
+        self.assertEqual(result, dict(listingId=self.lid, segmentMic="MERK", session="2026-12-30",
+                                     nextCheck="permission", rights=dict.fromkeys(
+                                         ("collection", "display", "retention", "export"), "unverified")))
+        self.assertEqual(E.planned_targets(tracked(), R.isin_map(), E.priced_elsewhere(), self.now, E.targets), before)
+        self.assertIsNone(self.gap["isin"])
+
+    def test_independent_currency_class_and_identity_required(self):
+        from unittest.mock import patch
+        for row in (self.record, self.instrument):
+            for bad in (dict(checkedAt="2026-12-30"), dict(issuer="Other"), dict(exchangeSymbol="OTHER"),
+                        dict(status="unverified"), dict(currency=None), dict(currency="EUR"),
+                        dict(shareClass=None), dict(shareClass="B"), dict(isin=BYG),
+                        dict(segmentMic="XOSL"), dict(segmentMic="XOAS")):
+                with self.subTest(bad=bad), patch.dict(row, bad), self.assertRaises(ValueError):
+                    self.review()
+        for bad in (dict(instrumentId=self.isin+"-XOSL"), dict(source=self.reference)):
+            with patch.dict(self.instrument, bad), self.assertRaises(ValueError):
+                self.review()
+        self.record["source"] = self.instrument["source"] + "?copy"
+        with self.assertRaises(ValueError):
+            self.review()
+
+    def test_requires_verified_price17_route_and_fresh_snapshot(self):
+        self.oslo["records"].append(self.oslo["records"][0])
+        with self.assertRaises(ValueError):
+            self.review()
+        self.oslo["records"].pop()
+        self.gap["observedAt"] = self.recovery["scannedAt"] = "2026-12-31T12:00:00Z"
+        with self.assertRaises(ValueError):
+            self.review()
+
+    def test_response_and_retrieval_guards(self):
+        url = self.download["requestedUrl"]
+        for bad in (dict(redirected=True), dict(status=302), dict(responseUrl=url.replace("MERK", "XOSL")),
+                    dict(requestedUrl=url.replace("MERK", "XOAS")), dict(requestedUrl=url+"&extra"),
+                    dict(retrievedAt=self.now.replace(day=30)), dict(retrievedAt=self.now.replace(hour=12)),
+                    dict(retrievedAt=self.now.replace(tzinfo=None)), dict(body=b" " * 524289)):
+            with self.subTest(bad=tuple(bad)), self.assertRaises(ValueError):
+                self.review(**bad)
+
+    def test_window_excludes_older_records_and_holiday_placeholders(self):
+        past = "02/01/2025;invalid-outside-window\n"
+        holiday = "24/12/2026;-;-;-;-;-;0;0;0;-\n"
+        result = self.review(body=(self.header + past + holiday + self.line).encode())
+        self.assertEqual(result["session"], "2026-12-30")
+
+    def test_duplicate_invalid_stale_and_nontrading_rows(self):
+        line = self.line
+        for data in (line + line, line + line.replace(";100;", ";101;"),
+                     line.replace("30/12", "29/12"), line.replace(";100;", ";120;"),
+                     line.replace(";21;", ";0;"), line.replace(";2;", ";0;"),
+                     line + line.replace("30/12", "24/12"), line + line.replace("30/12/2026", "01/01/2027"),
+                     line.replace(";21;", ";"), line.replace(";100;", ";NaN;")):
+            with self.assertRaises(ValueError):
+                self.review(body=(self.header + data).encode())
+        for wrong in (self.header.replace(self.isin, BYG), self.header.replace("Trades", "Orders")):
+            with self.assertRaises(ValueError):
+                self.review(body=(wrong + line).encode())
+
+
 class OsloHistory(unittest.TestCase):
     def setUp(self):
         from datetime import timedelta
