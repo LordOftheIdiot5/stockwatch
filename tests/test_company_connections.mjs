@@ -47,6 +47,25 @@ test('ownership uses only sourced incoming stakes, with no summing or latest-dat
 const {graph}=createRequire(import.meta.url)('../company-network-v84.js');
 const links=read('company-relationships'),owners=read('issuer-investments');
 
+test('Danske Bank and ChemoMetec show the same sourced service in opposite directions',()=>{
+  const bank='ref:XCSE:DANSKE',issuer='registry:XCSE:BBG000R59D46';
+  const g=graph(links);
+  const rows=(id,other,all=companies)=>connections(all.find(c=>c.id===id),all,{links},g)
+    .filter(r=>r.id===other&&r.at==='2026-10-08');
+  const sent=rows(bank,issuer),received=rows(issuer,bank);
+  assert.deepEqual(sent.map(r=>r.outgoing),[true]);
+  assert.deepEqual(received.map(r=>r.outgoing),[false]);
+  for(const [row] of [sent,received]){
+    assert.equal(row.kind,'service_contract');
+    assert.match(row.title,/Lead manager/);
+    assert.match(row.locator,/announcement 320/);
+    assert.equal(row.url,sent[0].url);
+    assert.deepEqual(holderRows([row]),[]);
+  }
+  const conflict=companies.map(c=>c.id===issuer?{...c,isin:'DK0000000000'}:c);
+  assert.deepEqual(rows(bank,issuer,conflict),[]);
+  assert.deepEqual(rows(issuer,bank,conflict),[]);
+});
 test('Nekkar disclosed full ownership of FiiZK, with exact issuer identities in both directions',()=>{
   const parent={id:'NKR.OL',name:'Nekkar ASA',members:['listing:XOSL:NKR'],listingIds:['NKR.OL'],isin:'NO0003049405'};
   const child={id:'unlisted:fiizk',name:'FiiZK AS',members:['entity:NO:929706633'],listingIds:[]};

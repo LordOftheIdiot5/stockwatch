@@ -949,6 +949,15 @@
       "listingId": "ref:XHEL:NDA FI"
     },
     {
+      "id": "chemometec",
+      "name": "ChemoMetec A/S",
+      "aliases": [
+        "ChemoMetec"
+      ],
+      "listingId": "registry:XCSE:BBG000R59D46",
+      "isin": "DK0060055861"
+    },
+    {
       "id": "danske",
       "name": "Danske Bank",
       "aliases": [
@@ -1449,6 +1458,23 @@
       "actualCashFlow": false,
       "status": "reported_signed_facility",
       "conditions": "Arctic Fish ehf., the wholly owned subsidiary, amended its facilities. The shared limit matures in December 2029 with two optional one-year extensions. Drawings were not disclosed."
+    },
+    {
+      "id": "danske-to-chemometec-2026-10-08",
+      "from": "danske",
+      "to": "chemometec",
+      "type": "service_contract",
+      "subject": "Lead manager for the ChemoMetec share buyback",
+      "disclosedOn": "2026-10-08",
+      "endOn": "2027-03-05",
+      "sourceUrl": "https://chemometec.gcs-web.com/news-releases/news-release-details/initiation-buy-back-programme-0",
+      "sourceLocator": "ChemoMetec announcement 320, programme dates and independent trading mandate",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "status": "reported_contract",
+      "amount": null,
+      "actualCashFlow": false,
+      "conditions": "Danske Bank A/S was appointed to execute trades independently from 12 October 2026 to 5 March 2027. The limits of 500,000 shares and DKK 100 million apply to this programme only. Actual purchases and bank fees are not stated in the announcement."
     },
     {
       "id": "danske-to-arctic-fish-2026-12-28",
