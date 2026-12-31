@@ -7,9 +7,6 @@
     "deferred": 42
   },
   "rotation": [
-    "lely",
-    "reetec",
-    "notech",
     "backstrom-anlaggning",
     "f15-bergteknik",
     "audiowell",
@@ -51,9 +48,12 @@
     "breker-verification-systems",
     "quantum-systems",
     "alice-bob",
-    "rocsys"
+    "rocsys",
+    "lely",
+    "reetec",
+    "notech"
   ],
-  "attemptedAt": "2026-12-31T11:47:37.989374+00:00",
+  "attemptedAt": "2026-12-31T12:08:51.567526+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -349,17 +349,6 @@
       "title": "GXO partners with Exotec to automate fashion fulfillment for Guess in the Netherlands",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRERaQ3dWYXRwaG4zN3VNTHotSVhSa3l3alQ2ZjRGZDRicFRyQzhZa0JIaVBwWk1NSDY1TXd4SzRIM2JHX1JHWDBLckVWUjVvbmRJRjBvRklGWlFZcHo4eVZvb0xvTkVCQzM3TkotVmJxX3g4dE1FSGI1VktocW9ZR0NIVldhNk1qdk1ZOVY5dG5rZFJVc2lRaEp3YWVLaXc?oc=5",
       "publisher": "The Robot Report",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-deff95a1de34909819f5c645b1c0f4fae23038cb6a0c6e8771b95c3f695cc42e",
-      "company": "exotec",
-      "date": "2026-12-01T12:00:00+00:00",
-      "category": "General",
-      "title": "Exotec and First Supply: How a 5PM Cutoff Became a Competitive Weapon",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWWZiWHNFUjFDM184MndGRHlPTE5vVXhwRTBjQk5jZjlUU3FDVEdRdVZ0VElmTV8zTnhyd0RDYjRxLXVvcmRtMVZQNzhEYndLYlYyNElMQmtjcU5vMHRCczNPTEl1VEFTUWdGeE1BTnZiUzBpdFB1Z1dPeTU5N3gwejNXRDNUdnQyUWJOdEtFR0NDZw?oc=5",
-      "publisher": "ARC Advisory",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1388,7 +1377,7 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 14,
+      "retainedReferences": 13,
       "lastAttempt": "2026-12-31T08:07:38.794329+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T08:07:38.794329+00:00"
@@ -1485,14 +1474,9 @@
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "freshReferenceIds": [
-        "web-20bac763e72fbbd6b60437990c21857827c10b559198ce558a0bb3163281a8ff",
-        "web-cf80b3e1695680e84ae2ec1db5db035b7d6255f65db04b0629abce3147f09d5e",
-        "web-2868125cb8d89433832ae7d2cd6d2a5ab6cba705f1ae3d0d494390a47dab4eeb",
-        "web-acd176538c550dac0126a8871804c8db7af62d9b689df0ded65569f1ed5aa4c2"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 15,
       "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
       "lastOutcome": "named_references_observed",
@@ -1500,13 +1484,9 @@
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
-      "freshReferenceIds": [
-        "web-10749dd6122d07c70a8ae2c721df59614059cc19da3f0a3b42be008137a211a6",
-        "web-2de7022c313e011a2ac56087ada19f5a3f8aa8b34578959da7326df04ecb72a6",
-        "web-a95dee27aab596216be1d210787c9ab6e11e63e7a57531b34577404eaa0ba3e2"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 15,
       "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
       "lastOutcome": "named_references_observed",
@@ -1514,7 +1494,7 @@
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1524,23 +1504,23 @@
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T20:00:47.626924+00:00",
+      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T20:00:47.626924+00:00"
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T20:00:47.626924+00:00",
+      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T20:00:47.626924+00:00"
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
@@ -1674,10 +1654,13 @@
     },
     "notech": {
       "identity": "b91162dfcbedf212c06af9e4cc8ead08b05c565007a170bc41ec340f5f863717",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
     },
     "backstrom-anlaggning": {
       "identity": "5620466bf403850cf7f1246c0b9de65811d678fc908bd62ab6fffdadcd06b58c",
