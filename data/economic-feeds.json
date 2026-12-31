@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T11:41:02Z",
+  "generated": "2026-12-31T13:04:24Z",
   "notice": "Official dated observations, not tradable quotes; per-series reuse rights apply.",
   "series": [
     {
@@ -1493,11 +1493,9 @@
           "value": 2.98
         }
       ],
-      "sourceUrl": "https://www.eia.gov/dnav/pet/hist/EER_EPD2F_PF4_Y35NY_DPGD.htm",
+      "sourceUrl": "https://www.eia.gov/opendata/",
       "license": "Source: U.S. Energy Information Administration (EIA); attribution required",
-      "observedAt": "2026-12-31T11:40:51Z",
-      "sourceReleaseDate": "2026-12-30",
-      "acquisition": "official_daily_history"
+      "observedAt": "2026-12-31T13:04:22Z"
     },
     {
       "key": "eia:EER_EPMRU_PF4_Y35NY_DPG",
@@ -2990,11 +2988,9 @@
           "value": 2.225
         }
       ],
-      "sourceUrl": "https://www.eia.gov/dnav/pet/hist/EER_EPMRU_PF4_Y35NY_DPGD.htm",
+      "sourceUrl": "https://www.eia.gov/opendata/",
       "license": "Source: U.S. Energy Information Administration (EIA); attribution required",
-      "observedAt": "2026-12-31T11:41:02Z",
-      "sourceReleaseDate": "2026-12-30",
-      "acquisition": "official_daily_history"
+      "observedAt": "2026-12-31T13:04:24Z"
     },
     {
       "key": "eia:RBRTE",
@@ -4487,11 +4483,9 @@
           "value": 88.09
         }
       ],
-      "sourceUrl": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "sourceUrl": "https://www.eia.gov/opendata/",
       "license": "Source: U.S. Energy Information Administration (EIA); attribution required",
-      "observedAt": "2026-12-31T11:38:52Z",
-      "sourceReleaseDate": "2026-12-30",
-      "acquisition": "official_daily_history"
+      "observedAt": "2026-12-31T13:04:16Z"
     },
     {
       "key": "eia:RNGWHHD",
@@ -4503,10 +4497,6 @@
       "period": "2026-12-29",
       "value": 2.62,
       "history": [
-        {
-          "date": "2025-07-07",
-          "value": 3.24
-        },
         {
           "date": "2025-07-08",
           "value": 3.2
@@ -4777,10 +4767,6 @@
         },
         {
           "date": "2025-10-10",
-          "value": 2.9
-        },
-        {
-          "date": "2025-10-13",
           "value": 2.9
         },
         {
@@ -5488,6 +5474,10 @@
           "value": 3.34
         },
         {
+          "date": "2026-07-03",
+          "value": 3.34
+        },
+        {
           "date": "2026-07-06",
           "value": 3.29
         },
@@ -5665,6 +5655,10 @@
         },
         {
           "date": "2026-09-04",
+          "value": 2.92
+        },
+        {
+          "date": "2026-09-07",
           "value": 2.92
         },
         {
@@ -5984,11 +5978,9 @@
           "value": 2.62
         }
       ],
-      "sourceUrl": "https://www.eia.gov/dnav/ng/hist/rngwhhdD.htm",
+      "sourceUrl": "https://www.eia.gov/opendata/",
       "license": "Source: U.S. Energy Information Administration (EIA); attribution required",
-      "observedAt": "2026-12-31T11:39:30Z",
-      "sourceReleaseDate": "2026-12-30",
-      "acquisition": "official_daily_history"
+      "observedAt": "2026-12-31T13:04:20Z"
     },
     {
       "key": "eia:RWTC",
@@ -6000,14 +5992,6 @@
       "period": "2026-12-29",
       "value": 80.9,
       "history": [
-        {
-          "date": "2025-07-09",
-          "value": 69.61
-        },
-        {
-          "date": "2025-07-10",
-          "value": 67.78
-        },
         {
           "date": "2025-07-11",
           "value": 69.63
@@ -6985,6 +6969,10 @@
           "value": 69.73
         },
         {
+          "date": "2026-07-03",
+          "value": 69.83
+        },
+        {
           "date": "2026-07-06",
           "value": 69.6
         },
@@ -7162,6 +7150,10 @@
         },
         {
           "date": "2026-09-04",
+          "value": 92.69
+        },
+        {
+          "date": "2026-09-07",
           "value": 92.69
         },
         {
@@ -7481,11 +7473,9 @@
           "value": 80.9
         }
       ],
-      "sourceUrl": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
+      "sourceUrl": "https://www.eia.gov/opendata/",
       "license": "Source: U.S. Energy Information Administration (EIA); attribution required",
-      "observedAt": "2026-12-31T11:39:13Z",
-      "sourceReleaseDate": "2026-12-30",
-      "acquisition": "official_daily_history"
+      "observedAt": "2026-12-31T13:04:18Z"
     },
     {
       "key": "fred:CPIAUCSL",
@@ -8788,7 +8778,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL",
       "license": "FRED: source US Treasury/Federal Reserve/BLS; attribute and verify per-series use rights",
-      "observedAt": "2026-12-31T11:38:31Z"
+      "observedAt": "2026-12-31T13:04:12Z"
     },
     {
       "key": "fred:DFF",
@@ -10283,7 +10273,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/DFF",
       "license": "FRED: source US Treasury/Federal Reserve/BLS; attribute and verify per-series use rights",
-      "observedAt": "2026-12-31T11:38:31Z"
+      "observedAt": "2026-12-31T13:04:12Z"
     },
     {
       "key": "fred:DGS10",
@@ -11714,7 +11704,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
       "license": "FRED: source US Treasury/Federal Reserve/BLS; attribute and verify per-series use rights",
-      "observedAt": "2026-12-31T11:38:30Z"
+      "observedAt": "2026-12-31T13:04:12Z"
     },
     {
       "key": "fred:DGS2",
@@ -13145,7 +13135,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
       "license": "FRED: source US Treasury/Federal Reserve/BLS; attribute and verify per-series use rights",
-      "observedAt": "2026-12-31T11:38:30Z"
+      "observedAt": "2026-12-31T13:04:12Z"
     },
     {
       "key": "fred:INDPRO",
@@ -14452,7 +14442,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/INDPRO",
       "license": "FRED: source US Treasury/Federal Reserve/BLS; attribute and verify per-series use rights",
-      "observedAt": "2026-12-31T11:38:31Z"
+      "observedAt": "2026-12-31T13:04:13Z"
     },
     {
       "key": "fred:M2SL",
@@ -15759,7 +15749,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/M2SL",
       "license": "FRED: source US Treasury/Federal Reserve/BLS; attribute and verify per-series use rights",
-      "observedAt": "2026-12-31T11:38:32Z"
+      "observedAt": "2026-12-31T13:04:13Z"
     },
     {
       "key": "fred:PCU483111483111",
@@ -17066,7 +17056,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/PCU483111483111",
       "license": "U.S. Bureau of Labor Statistics via FRED; public domain, citation requested",
-      "observedAt": "2026-12-31T11:38:30Z"
+      "observedAt": "2026-12-31T13:04:11Z"
     },
     {
       "key": "fred:UNRATE",
@@ -18369,7 +18359,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE",
       "license": "FRED: source US Treasury/Federal Reserve/BLS; attribute and verify per-series use rights",
-      "observedAt": "2026-12-31T11:38:31Z"
+      "observedAt": "2026-12-31T13:04:12Z"
     },
     {
       "key": "fred:WPU0652",
@@ -19676,7 +19666,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/WPU0652",
       "license": "U.S. Bureau of Labor Statistics via FRED; public domain, citation requested",
-      "observedAt": "2026-12-31T11:38:32Z"
+      "observedAt": "2026-12-31T13:04:14Z"
     },
     {
       "key": "fred:WPU1017",
@@ -20983,7 +20973,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/WPU1017",
       "license": "U.S. Bureau of Labor Statistics via FRED; public domain, citation requested",
-      "observedAt": "2026-12-31T11:38:32Z"
+      "observedAt": "2026-12-31T13:04:13Z"
     },
     {
       "key": "fred:WPU301301",
@@ -21862,7 +21852,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/WPU301301",
       "license": "U.S. Bureau of Labor Statistics via FRED; public domain, citation requested",
-      "observedAt": "2026-12-31T11:38:32Z"
+      "observedAt": "2026-12-31T13:04:13Z"
     },
     {
       "key": "fred:WPU301302",
@@ -22741,7 +22731,7 @@
       ],
       "sourceUrl": "https://fred.stlouisfed.org/series/WPU301302",
       "license": "U.S. Bureau of Labor Statistics via FRED; public domain, citation requested",
-      "observedAt": "2026-12-31T11:38:32Z"
+      "observedAt": "2026-12-31T13:04:13Z"
     }
   ],
   "sources": {
@@ -22751,7 +22741,7 @@
       "expected": 12,
       "errors": [],
       "sourceUrl": "https://fred.stlouisfed.org/",
-      "lastSuccessAt": "2026-12-31T11:38:32Z"
+      "lastSuccessAt": "2026-12-31T13:04:14Z"
     },
     "eia": {
       "status": "ok",
@@ -22759,7 +22749,7 @@
       "expected": 5,
       "errors": [],
       "sourceUrl": "https://www.eia.gov/opendata/",
-      "lastSuccessAt": "2026-12-31T11:41:02Z",
+      "lastSuccessAt": "2026-12-31T13:04:24Z",
       "staleSeries": []
     }
   }

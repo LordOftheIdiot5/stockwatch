@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T12:48:47Z",
+  "generated": "2026-12-31T13:07:10Z",
   "datasets": [
     {
       "name": "European issuer directory",
@@ -50,6 +50,30 @@
       "license": "Original scanner telemetry"
     },
     {
+      "name": "ENTSO-E power backup (Finland, Denmark)",
+      "path": "data/entsoe-power-v1.json",
+      "records": 3032,
+      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
+      "path": "data/entsoe-europe-v1.json",
+      "records": 12659,
+      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E day-ahead prices, European bidding zones",
+      "path": "data/entsoe-prices-v1.json",
+      "records": 3768,
+      "license": "Outside ENTSO-E's free re-use list; published with attribution under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E outages (plant units of 100 MW or more, main power lines)",
+      "path": "data/entsoe-outages-v1.json",
+      "records": 454,
+      "license": "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list, published with attribution under the owner's 19 Dec 2026 decision"
+    },
+    {
       "name": "Official macroeconomic and FX observations",
       "path": "data/open-data.json",
       "records": 34,
@@ -58,7 +82,7 @@
     {
       "name": "OpenFIGI instrument identity candidates",
       "path": "data/registered-source-status.json",
-      "records": 113,
+      "records": 114,
       "license": "OpenFIGI reference symbology only; matches unverified, ENTSO-E observations withheld"
     },
     {
@@ -76,7 +100,7 @@
     {
       "name": "ENTSO-E open energy reference series",
       "path": "data/entsoe-open.json",
-      "records": 3807,
+      "records": 3596,
       "license": "CC BY 4.0; selected load forecasts, physical flows, imbalance prices and transmission unavailability; ENTSO-E Transparency Platform"
     },
     {
@@ -100,32 +124,8 @@
     {
       "name": "Official industry, assets, filings and mineral research",
       "path": "data/free-research.json",
-      "records": 35495,
+      "records": 35496,
       "license": "Per-dataset source terms; Comtrade preview metadata only"
-    },
-    {
-      "name": "ENTSO-E power backup (Finland, Denmark)",
-      "path": "data/entsoe-power-v1.json",
-      "records": 3320,
-      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
-    },
-    {
-      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
-      "path": "data/entsoe-europe-v1.json",
-      "records": 12567,
-      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
-    },
-    {
-      "name": "ENTSO-E day-ahead prices, European bidding zones",
-      "path": "data/entsoe-prices-v1.json",
-      "records": 6096,
-      "license": "Outside ENTSO-E's free re-use list; published with attribution under the owner's 19 Dec 2026 decision"
-    },
-    {
-      "name": "ENTSO-E outages (plant units of 100 MW or more, main power lines)",
-      "path": "data/entsoe-outages-v1.json",
-      "records": 456,
-      "license": "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list, published with attribution under the owner's 19 Dec 2026 decision"
     }
   ]
 }
