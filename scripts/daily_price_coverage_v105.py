@@ -625,6 +625,172 @@ def review_directory_gaps(recovery, bindings=(), receipts=()):
             "rights": dict.fromkeys(("collection", "display", "retention", "export"), "unverified")}
 
 
+# Identity checks only. These are review routes, never quote endpoints.
+_VENUE_ROUTES = {
+    "XASX": ("AUD", ("www.asx.com.au", "announcements.asx.com.au")),
+    "NOTC": ("NOK", ("www.notc.no",)),
+    "XNGM": ("SEK", ("www.ngm.se",)),
+    "XWAR": ("PLN", ("www.gpw.pl",)),
+    "XIST": ("TRY", ("www.kap.org.tr", "kap.org.tr")),
+    "MERK": ("NOK", ("live.euronext.com",)),
+}
+
+
+def _official_reference(url, mic):
+    from urllib.parse import urlsplit
+    if not isinstance(url, str) or not url.isprintable() or any(c.isspace() or c == "\\" for c in url):
+        return False
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return False
+    return (parts.scheme == "https" and parts.netloc in _VENUE_ROUTES[mic][1]
+            and bool(parts.path.strip("/")))
+
+
+def _signed_listings(admissions, generation):
+    from sync_onboarding_registry import verify
+    try:
+        proof = admissions["proof"]
+        payload = dict(proof["fields"])
+        for key in ("generation", "added", "baseline", "listingRevision"):
+            payload[key] = admissions[key]
+        if (admissions.get("signed") is True and type(generation) is int
+                and admissions["generation"] == generation
+                and verify(dict(payload=payload, signature=proof["signature"]), admissions)
+                == {k: admissions[k] for k in ("generation", "payloadHash", "kid")}):
+            return [r for r in admissions["added"] if r["kind"] == "listed"]
+    except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError):
+        pass
+    return []
+
+
+def review_venue_routes(recovery, admissions, grid, oslo, records=()):
+    """Private, offline only. Supply normalized, independently reviewed exchange
+    records including competing assignments. checkedAt is the UTC verification
+    date, not the date of the listing. Historical evidence anchors identity only.
+    No provider symbol, permission, quote or public directory update is produced.
+    """
+    from exchange_identity import valid_isin
+
+    report = review_directory_gaps(recovery)
+    stamp = report["scannedAt"]
+    day = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(timezone.utc).date().isoformat()
+    holds = {row["id"]: row["hold"] for row in report["rows"]}
+    records = tuple(records)
+    listed = _signed_listings(admissions, recovery.get("generation"))
+
+    def dated(value):
+        return date_value(value) is not None and value <= day
+
+    def anchor(gap):
+        lid, mic = gap["id"], gap["mic"]
+        if holds[lid] == "segment":
+            segment = gap["review"].get("segment") or {}
+            if (mic != "XOSL" or segment.get("mic") != "MERK"
+                    or lid != f"registry:XOSL:{gap.get('figi')}" or not gap.get("figi")
+                    or oslo.get("schemaVersion") != 1 or not dated(oslo.get("reviewed"))
+                    or segment.get("reviewed") != oslo["reviewed"]
+                    or gap.get("isin") not in (None, segment.get("isin"))):
+                return "segment"
+            refs = [r for r in oslo.get("records", []) if r.get("listingId") == lid
+                    or r.get("registryFigi") == gap["figi"] or r.get("isin") == segment.get("isin")]
+            if len(refs) != 1:
+                return "ambiguous" if refs else "segment"
+            ref = refs[0]
+            if (ref.get("listingId") != lid or ref.get("registryFigi") != gap["figi"]
+                    or ref.get("registryMic") != mic or ref.get("mic") != "MERK"
+                    or ref.get("isin") != segment.get("isin") or ref.get("currency") != "NOK"
+                    or ref.get("identityStatus") != "reviewed_exchange_issuer_match"
+                    or ref.get("quoteEligibility") != "segment_source_review_required"
+                    or not _official_reference(ref.get("source"), "MERK")):
+                return "segment"
+            return ref, ref.get("registryName")
+        if mic == "XIST":
+            refs = [r for r in grid.get("records", []) if r.get("id") == lid
+                    or r.get("isin") == gap["isin"]]
+            if len(refs) != 1:
+                return "ambiguous" if refs else "grid"
+            ref = refs[0]
+            if (grid.get("schemaVersion") != 1 or not dated(grid.get("reviewed"))
+                    or not dated(ref.get("isinReviewed")) or ref["isinReviewed"] > grid["reviewed"]
+                    or ref.get("identityStatus") != "source_linked_listing_reference"
+                    or ref.get("isinEvidence") != "official_disclosure"
+                    or not all(_official_reference(ref.get(k), mic) for k in ("listingSource", "isinSource"))
+                    or ref.get("id") != lid or lid != f"grid:{mic}:{ref.get('symbol')}"):
+                return "grid"
+        elif mic in ("NOTC", "XASX", "XNGM", "XWAR"):
+            refs = [r for r in listed if r.get("isin") == gap["isin"]
+                    or f"{r.get('symbol')}.{r.get('mic')}" == lid]
+            if len(refs) != 1:
+                return "ambiguous" if refs else "admission"
+            ref = refs[0]
+            if (ref.get("status") != "enabled" or ref["id"] != f"listing:{mic}:{ref.get('symbol')}"
+                    or lid != f"{ref.get('symbol')}.{mic}"):
+                return "admission"
+        else:
+            return "venue"
+        if ref.get("mic") != mic or ref.get("isin") != gap["isin"]:
+            return "conflict"
+        return ref, ref.get("name")
+
+    def check(gap, row):
+        lid = gap["id"]
+        if holds[lid] not in ("venue", "segment"):
+            return holds[lid]
+        if gap.get("conflict") is not False:
+            return "conflict"
+        if gap.get("issuer") != lid or gap.get("otherClassPriced") or gap.get("multipleListings"):
+            return "issuer"
+        seed = anchor(gap)
+        if isinstance(seed, str):
+            return seed
+        ref, name = seed
+        mic, symbol, isin = ref["mic"], ref.get("symbol"), ref.get("isin")
+        if not valid_isin(isin) or not all(isinstance(s, str) and s.strip() for s in (name, symbol)):
+            return "identity"
+        currency, _ = _VENUE_ROUTES[mic]
+        if any(r.get("currency", currency) != currency for r in (ref, gap)):
+            return "currency"
+        if (ref.get("segmentMic", mic) != mic or gap.get("segmentMic", mic) != mic
+                or (holds[lid] == "venue" and gap["review"].get("segment") is not None)):
+            return "segment"
+        if (ref.get("status", "enabled") != "enabled"
+                or any(k in r for r in (ref, gap) for k in ("superseded", "suspended", "revoked", "expired"))):
+            return "conflict"
+        expected = dict(listingId=lid, issuer=name, isin=isin, mic=gap["mic"], segmentMic=mic,
+                        exchangeSymbol=symbol, currency=currency)
+        row["reference"] = expected
+        matches = [r for r in records if r.get("listingId") == lid or r.get("isin") == isin
+                   or (r.get("segmentMic") == mic and str(r.get("exchangeSymbol")).casefold() == symbol.casefold())]
+        if len(matches) != 1:
+            return "ambiguous" if matches else "exchangeRecord"
+        actual = matches[0]
+        if (actual.keys() != expected.keys() | {"checkedAt", "source", "shareClass", "status"}
+                or actual.get("status") != "verified_current"
+                or not _official_reference(actual.get("source"), mic)):
+            return "source"
+        if actual["checkedAt"] != day:
+            return "stale"
+        for field, value in expected.items():
+            if actual[field] != value:
+                return field
+        share = actual["shareClass"]
+        if (share not in ("ordinary", "A", "B") or share != (gap.get("classHint") or "ordinary")
+                or ref.get("shareClass", share) != share):
+            return "shareClass"
+        row["route"] = dict(expected, shareClass=share, source=actual["source"], checkedAt=day)
+        return "providerReview"
+
+    rows = []
+    for gap in recovery["missing"]:
+        if (gap.get("review") or {}).get("action") in ("venue", "segment"):
+            row = {"id": gap["id"]}
+            row["nextCheck"] = check(gap, row)
+            rows.append(row)
+    return {"scannedAt": stamp, "rows": rows, "rights": report["rights"]}
+
+
 def attach_directory(score, queue=None):
     try:
         score["directory"] = directory_audit(score, queue)

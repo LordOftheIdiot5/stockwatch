@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from daily_price_coverage_v105 import build, review_directory_gaps
+from daily_price_coverage_v105 import build, review_directory_gaps, review_venue_routes
 
 
 def read(path):
@@ -133,6 +133,90 @@ class TestGapEvidence(unittest.TestCase):
         self.recovery["missing"].pop()
         with self.assertRaises(ValueError):
             review_directory_gaps(self.recovery)
+
+
+class TestVenueRoutes(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+        self.day = "2026-12-31"
+        stamp = self.day + "T10:00:00Z"
+        self.lumi = "registry:XOSL:BBG00Z5NB325"
+        self.recovery = dict(status="reconciled", reviewStatus="review", generation=3, listings=6,
+                             dated=0, missing=[], excluded=[], scannedAt=stamp)
+        self.admissions = dict(signed=True, generation=3, added=[], baseline={}, listingRevision={},
+                               proof=dict(fields={}, signature={}), kid="test", payloadHash="test")
+        verifier = patch("sync_onboarding_registry.verify", return_value=dict(generation=3, kid="test", payloadHash="test"))
+        self.verify = verifier.start()
+        self.addCleanup(verifier.stop)
+        self.grid = dict(schemaVersion=1, reviewed="2026-12-04", records=[dict(
+            id="grid:XIST:ASTOR", mic="XIST", isin="TREASTR00013", name="Example", symbol="ASTOR",
+            isinReviewed="2026-12-04", identityStatus="source_linked_listing_reference",
+            isinEvidence="official_disclosure", listingSource="https://www.kap.org.tr/test",
+            isinSource="https://www.kap.org.tr/notice")])
+        self.oslo = dict(schemaVersion=1, reviewed="2026-12-04", records=[dict(
+            listingId=self.lumi, registryMic="XOSL", registryFigi=self.lumi.split(":")[-1],
+            registryName="Example", mic="MERK", isin="NO0010927288", currency="NOK", symbol="LUMI",
+            identityStatus="reviewed_exchange_issuer_match", quoteEligibility="segment_source_review_required",
+            source="https://live.euronext.com/test")])
+        for lid, mic, isin in (("AEL.XASX", "XASX", "AU0000361909"), ("APRILA.NOTC", "NOTC", "NO0010816473"),
+                               ("ELT.XWAR", "XWAR", "PLELEKT00016"), ("RMDX.XNGM", "XNGM", "SE0011451921"),
+                               ("grid:XIST:ASTOR", "XIST", "TREASTR00013"), (self.lumi, "XOSL", None)):
+            if "." in lid:
+                symbol = lid.split(".")[0]
+                self.admissions["added"].append(dict(id=f"listing:{mic}:{symbol}", name="Example", kind="listed",
+                                                     symbol=symbol, status="enabled", mic=mic, isin=isin))
+            self.recovery["missing"].append(dict(id=lid, issuer=lid, mic=mic, isin=isin, conflict=False,
+                figi=lid.split(":")[-1] if lid == self.lumi else None, observedAt=stamp,
+                review=dict(action="venue" if isin else "segment",
+                            segment=None if isin else dict(mic="MERK", isin="NO0010927288", reviewed="2026-12-04"))))
+        self.gaps = {r["id"]: r for r in self.recovery["missing"]}
+
+    def routes(self, *records):
+        result = review_venue_routes(self.recovery, self.admissions, self.grid, self.oslo, records)
+        self.assertEqual(set(result["rights"].values()), {"unverified"})
+        return {r["id"]: r for r in result["rows"]}
+
+    def test_exact_exchange_reference_remains_private_and_requires_provider_review(self):
+        rows = self.routes()
+        self.assertTrue(all(r["nextCheck"] == "exchangeRecord" for r in rows.values()))
+        self.assertEqual(set(rows), {"AEL.XASX", "APRILA.NOTC", "ELT.XWAR", "RMDX.XNGM",
+                                         "grid:XIST:ASTOR", self.lumi})
+        self.assertEqual(rows["ELT.XWAR"]["reference"]["exchangeSymbol"], "ELT")
+        self.assertEqual(rows["grid:XIST:ASTOR"]["reference"]["currency"], "TRY")
+        seed = rows[self.lumi]["reference"]
+        self.assertEqual((seed["mic"], seed["segmentMic"]), ("XOSL", "MERK"))
+        item = dict(seed, status="verified_current", checkedAt=self.day, shareClass="ordinary",
+                    source="https://live.euronext.com/test-record")
+        self.assertEqual(self.routes(item)[self.lumi]["nextCheck"], "providerReview")
+        for update in (dict(mic="MERK"), dict(segmentMic="XOSL"), dict(shareClass="B"), dict(currency="SEK"),
+                       dict(exchangeSymbol="OTHER"), dict(issuer="Other"), dict(isin="PLELEKT00016"),
+                       dict(status="superseded"), dict(superseded=True), dict(checkedAt="2026-01-01"),
+                       dict(checkedAt="2099-12-01"), dict(source=None), dict(source="https://live.euronext.com.evil/id")):
+            with self.subTest(update=update):
+                self.assertNotIn("route", self.routes(dict(item, **update))[self.lumi])
+        for duplicate in (item, dict(item, listingId="other", isin="PLELEKT00016", exchangeSymbol="lumi")):
+            self.assertEqual(self.routes(item, duplicate)[self.lumi]["nextCheck"], "ambiguous")
+
+    def test_anchors_require_signed_admissions_current_generation_and_dated_sources(self):
+        self.recovery["generation"] += 1
+        self.assertEqual(self.routes()["ELT.XWAR"]["nextCheck"], "admission")
+        self.recovery["generation"] -= 1
+        self.grid["records"][0]["currency"] = "EUR"
+        self.assertEqual(self.routes()["grid:XIST:ASTOR"]["nextCheck"], "currency")
+        self.grid["records"][0].pop("currency")
+        self.oslo["records"][0]["superseded"] = True
+        self.assertEqual(self.routes()[self.lumi]["nextCheck"], "conflict")
+        self.oslo["records"][0].pop("superseded")
+        self.verify.side_effect = ValueError("invalid signature")
+        self.grid["reviewed"] = "2099-10-10"
+        self.oslo["records"].append(copy.deepcopy(next(r for r in self.oslo["records"] if r["listingId"] == self.lumi)))
+        rows = self.routes()
+        self.assertEqual(rows[self.lumi]["nextCheck"], "ambiguous")
+        self.assertEqual(rows["ELT.XWAR"]["nextCheck"], "admission")
+        self.assertEqual(rows["grid:XIST:ASTOR"]["nextCheck"], "grid")
+        self.oslo["records"].pop()
+        self.gaps[self.lumi]["review"]["segment"]["mic"] = "XOSL"
+        self.assertEqual(self.routes()[self.lumi]["nextCheck"], "segment")
 
 
 class TestDailyPriceCoverageV105(unittest.TestCase):
