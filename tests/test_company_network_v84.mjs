@@ -4,6 +4,21 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),N=require('../company-network-v84.js');
 const load=p=>JSON.parse(fs.readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
+test('ChemoMetec buyback limits belong to the programme, with one execution mandate',()=>{
+ const g=N.graph(load('company-relationships.json'));
+ const mandates=g.edges.filter(e=>[e.from,e.to].includes('chemometec')&&[e.from,e.to].includes('danske')&&e.disclosedOn==='2026-10-08');
+ assert.equal(mandates.length,1);
+ const [e]=mandates;
+ assert.deepEqual([e.from,e.to,e.type,e.status],['danske','chemometec','service_contract','reported_contract']);
+ assert.equal(e.sourceUrl,'https://chemometec.gcs-web.com/news-releases/news-release-details/initiation-buy-back-programme-0');
+ assert.match(e.sourceLocator,/announcement 320/);
+ assert.equal(e.endOn,'2027-03-05');
+ assert.match(e.conditions,/12 October 2026 to 5 March 2027/);
+ assert.match(e.conditions,/limits of 500,000 shares and DKK 100 million/);
+ assert.equal(e.amount,null);
+ assert.equal(e.actualCashFlow,false);
+ assert.equal(e.ownershipPercent,undefined);
+});
 test('Nordic group disclosures resolve once in both directions with exact registry identities',async()=>{
  const {connectionIndex}=await import('../sw2/company-intelligence.js');
  const links=load('company-relationships.json'), g=N.graph(links);
