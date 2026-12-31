@@ -262,13 +262,42 @@ _HTML = "{http://www.w3.org/1999/xhtml}"
 _ISO = "http://www.xbrl.org/2003/iso4217"
 
 
-def _primary_document(payload):
+PRIVATE_REPORT_LIMIT = 48 * 1024 * 1024
+
+
+def _reviewed_member(archive, candidates, review):
+    """Only the separately reviewed package path can have paired sidecars."""
+    name = review["primaryMember"]
+    preview = review.get("previewMember")
+    if (not isinstance(name, str) or not re.fullmatch(r"(?:[^/]+/)?reports/[^/]+\.xhtml", name)
+            or name.endswith("_preview.xhtml") or name.split("/")[-1].startswith("._")
+            or ("previewMember" in review and preview != name[:-6]+"_preview.xhtml")):
+        raise ValueError("invalid pinned member")
+    allowed = {name}
+    if preview:
+        allowed.add(preview)
+    paired = {"__MACOSX/"+p.rsplit("/", 1)[0]+"/._"+p.rsplit("/", 1)[1] for p in allowed}
+    members = {}
+    for entry in candidates:
+        if entry.filename in allowed:
+            members[entry.filename] = entry
+        elif (entry.filename not in paired or not 26 <= entry.file_size <= 4096
+              or archive.read(entry)[:8] != b"\x00\x05\x16\x07\x00\x02\x00\x00"):
+            raise ValueError("unreviewed or ambiguous report member")
+    if members.keys() != allowed:
+        raise ValueError("pinned report member missing")
+    return members[name]
+
+
+def _primary_document(payload, *, review=None):
     import io
     import struct
     import zipfile
     import zlib
 
     if not payload.startswith(b"PK"):
+        if review is not None:
+            raise ValueError("review requires a pinned package")
         if len(payload) > REPORT_LIMIT:
             raise ValueError("report size")
         return payload
@@ -288,6 +317,9 @@ def _primary_document(payload):
             for entry in archive.infolist():
                 name = entry.filename.casefold()
                 parts = name.rstrip("/").split("/")
+                if review is not None and (not name.isprintable() or any(
+                        part.endswith((" ", ".")) for part in parts)):
+                    raise ValueError("unsafe reviewed package path")
                 if (name in seen or entry.orig_filename != entry.filename or "\\" in name
                         or ":" in name or any(p in ("", ".", "..") for p in parts)
                         or entry.flag_bits & 1 or entry.compress_type not in (0, 8)
@@ -298,19 +330,24 @@ def _primary_document(payload):
                 if len(seen) > 512 or total > LIMIT:
                     raise ValueError("package size")
                 if not entry.is_dir() and name.endswith((".xhtml", ".xht", ".htm", ".html")):
-                    if len(parts) == 1 or "reports" in parts[:-1]:
+                    if review is not None or len(parts) == 1 or "reports" in parts[:-1]:
                         primary.append(entry)
                     elif "meta-inf" not in parts[:-1]:
                         raise ValueError("ambiguous report location")
-            if len(primary) != 1:
+            if review is not None:
+                entry, limit = _reviewed_member(archive, primary, review), PRIVATE_REPORT_LIMIT
+            elif len(primary) == 1:
+                entry, limit = primary[0], REPORT_LIMIT
+            else:
                 raise ValueError("missing or ambiguous primary report")
-            entry = primary[0]
-            if entry.file_size > REPORT_LIMIT or entry.file_size > 200 * entry.compress_size:
+            if entry.file_size > limit or entry.file_size > 200 * entry.compress_size:
                 raise ValueError("report size")
             with archive.open(entry) as fp:
-                doc = fp.read(REPORT_LIMIT + 1)
+                doc = fp.read(limit + 1)
             if len(doc) != entry.file_size:
                 raise ValueError("report size mismatch")
+            if review is not None and hashlib.sha256(doc).hexdigest() != review["primarySha256"]:
+                raise ValueError("unverified primary report digest")
             return doc
     except (zipfile.BadZipFile, OSError, EOFError, RuntimeError, zlib.error, UnicodeError):
         raise ValueError("invalid report package") from None
@@ -375,7 +412,7 @@ def _group_period(context, review):
     raise ValueError("annual period mismatch")
 
 
-def _inline_amount(node, ns):
+def _inline_amount(node, ns, *, reviewed=False):
     if (len(node) or "continuedAt" in node.attrib or node.get("sign", "") not in ("", "-")
             or "{http://www.w3.org/2001/XMLSchema-instance}nil" in node.attrib
             or not re.fullmatch(r"-?[0-9]{1,2}", node.get("scale", "0"))
@@ -390,6 +427,11 @@ def _inline_amount(node, ns):
                                   "http://www.xbrl.org/inlineXBRL/transformation/2022-02-16"}
                 or fmt not in ("num-dot-decimal", "num-comma-decimal")):
             raise ValueError("unsupported amount format")
+        if reviewed and re.fullmatch(r"[0-9]{1,3}([ \u00a0\u202f])[0-9]{3}(?:\1[0-9]{3})*(?:[.,][0-9]+)?", text):
+            decimal_mark = "," if fmt == "num-comma-decimal" else "."
+            if any(ch in text and ch != decimal_mark for ch in ",."):
+                raise ValueError("mixed amount separators")
+            text = "".join(text.split())
         if fmt == "num-comma-decimal":
             text = text.translate(str.maketrans(",.", ".,"))
         if re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?", text):
@@ -401,6 +443,114 @@ def _inline_amount(node, ns):
     if amount.copy_abs() > Decimal("1e18"):
         raise ValueError("amount out of range")
     return amount
+
+
+_SHEET = {"assets", "equity", "liabilities", "cash"}
+_FLOW = {"operatingCashFlow"}
+_RESULT = {"revenue", "netIncome"}
+_STATEMENT_TITLES = {
+    "consolidatedfinancialstatements": _SHEET | _FLOW | _RESULT,
+    "consolidatedstatementoffinancialposition": _SHEET,
+    "consolidatedbalancesheet": _SHEET,
+    "groupbalancesheet": _SHEET,
+    "koncernensbalansr\u00e4kning": _SHEET,
+    "koncernrapport\u00f6verfinansiellst\u00e4llning": _SHEET,
+    "consolidatedincomestatement": _RESULT,
+    "groupincomestatement": _RESULT,
+    "consolidatedstatementofprofitorloss": _RESULT,
+    "koncernensresultatr\u00e4kning": _RESULT,
+    "koncernresultatr\u00e4kning": _RESULT,
+    "consolidatedcashflowstatement": _FLOW,
+    "consolidatedstatementofcashflows": _FLOW,
+    "groupcashflowstatement": _FLOW,
+    "koncernenskassafl\u00f6desanalys": _FLOW,
+}
+
+
+def _statement_anchors(root, claims):
+    """Match exact reviewed heading IDs or one-based body element ordinals.
+
+    Only explicitly linked facts in the same section can qualify. An intervening
+    heading, parent label or hidden subtree cannot establish group evidence.
+    """
+    if (not isinstance(claims, dict) or not 1 <= len(claims) <= 500
+            or any(not isinstance(s, str) or not re.fullmatch(r"[\w.:-]{1,72}|@[1-9]\d{0,5}", s)
+                   for pair in claims.items() for s in pair)):
+        raise ValueError("invalid statement locators")
+    body = root.find(_HTML+"body")
+    if body is None:
+        raise ValueError("statement body missing")
+    ordinals = {node: "@"+str(i) for i, node in enumerate(body.iter(), 1)}
+    anchors = {}
+    headings = {_HTML+"h"+str(i) for i in range(1, 7)}
+    labels = {_HTML+k for k in ("p", "span", "div", "strong", "th", "caption")}
+
+    def hidden(node):
+        style = "".join(node.get("style", "").casefold().split())
+        return (node.tag in (_IX+"header", _IX+"hidden", _HTML+"style", _HTML+"script", _HTML+"template")
+                or "hidden" in node.attrib or node.get("aria-hidden", "").casefold() == "true"
+                or "display:none" in style or "visibility:hidden" in style)
+
+    generation = 0
+
+    def visit(node, active):
+        nonlocal generation
+        if hidden(node):
+            return
+        if node.tag == _IX+"nonFraction":
+            fid = node.get("id")
+            if fid in claims:
+                if not active or claims[fid] not in active[0]:
+                    raise ValueError("missing reviewed consolidated heading")
+                anchors[node] = (claims[fid], active[1])
+            return
+        for child in node:
+            if hidden(child):
+                continue
+            heading = child.tag in headings or child.get("role") == "heading"
+            if heading or (child.tag in labels and len(child) <= 16
+                           and all(x.tag in (_HTML+"span", _HTML+"b", _HTML+"strong") for x in child)):
+                label = "".join("".join(child.itertext()).casefold().split())
+                # A non-group title can be a plain text block, including a
+                # suffix such as "income statement of the parent company".
+                boundary = any(word in label for word in (
+                    "parent", "separate", "standalone", "companyonly", "individualfinancial",
+                    "companyfinancialstatements", "companyincomestatement", "companybalancesheet",
+                    "companycashflow", "moderbolag", "moderselskab", "issueronly",
+                ))
+                if heading or boundary or label in _STATEMENT_TITLES:
+                    active = None
+                    generation += 1
+                if not boundary and label in _STATEMENT_TITLES and not any(hidden(e) for e in child.iter()):
+                    anchor = child.get("id", "")
+                    if anchor.startswith("@"):
+                        raise ValueError("ambiguous ordinal heading")
+                    active = ((anchor, ordinals[child]), _STATEMENT_TITLES[label])
+            before = generation
+            visit(child, active)
+            if generation != before:
+                # A nested section cannot export its heading or restore an older one.
+                active = None
+
+    visit(body, None)
+    if len(anchors) != len(claims):
+        raise ValueError("unresolved statement locator")
+    return anchors
+
+
+def review_issuer_lines(payload, review):
+    """Offline only. The reviewer pins both package and primary digests, exact
+    reviewed contexts and a map from each fact ID to its group heading locator.
+    No unreviewed metric is returned. Attach the exact roster identity in DATA36.
+    """
+    from decimal import Context, localcontext
+
+    required = {"sha256", "lei", "periodStart", "periodEnd", "currency", "scope",
+                "groupContexts", "primaryMember", "primarySha256", "lineHeadings"}
+    if not isinstance(review, dict) or review.keys() - {"previewMember"} != required:
+        raise ValueError("missing or unexpected review fields")
+    with localcontext(Context(prec=50)):
+        return _inspect_private(payload, review, reviewed=True)
 
 
 def inspect_issuer_package(payload, review):
@@ -416,7 +566,7 @@ def inspect_issuer_package(payload, review):
         return _inspect_private(payload, review)
 
 
-def _inspect_private(payload, review):
+def _inspect_private(payload, review, *, reviewed=False):
     if not isinstance(payload, bytes) or not 0 < len(payload) <= LIMIT:
         raise ValueError("package size")
     if not isinstance(review, dict) or hashlib.sha256(payload).hexdigest() != review.get("sha256"):
@@ -435,7 +585,9 @@ def _inspect_private(payload, review):
             or len(set(refs)) != len(refs)):
         raise ValueError("missing consolidated scope")
 
-    root, ns = _inline_tree(_primary_document(payload))
+    root, ns = _inline_tree(_primary_document(payload, review=review if reviewed else None))
+    anchors = _statement_anchors(root, review["lineHeadings"]) if reviewed else {}
+    lines, precision = [], {}
     resources = root.find(".//"+_IX+"resources")
     contexts = {c.get("id"): c for c in resources.findall(_X+"context")}
     if set(refs) - contexts.keys():
@@ -474,15 +626,39 @@ def _inspect_private(payload, review):
             raise ValueError("unexpected currency unit")
         used.add(ref)
         taxonomies.add(taxonomy)
-        amount = _inline_amount(node, ns)
+        amount = _inline_amount(node, ns, reviewed=reviewed)
         if values.setdefault(metric, amount) != amount:
             raise ValueError("conflicting duplicate fact")
+        if reviewed:
+            dec = node.get("decimals")
+            if precision.setdefault(metric, dec) != dec:
+                raise ValueError("conflicting precision")
+        if node in anchors:
+            heading, allowed = anchors[node]
+            scale = int(node.get("scale", "0"))
+            if (metric not in allowed or dec == "INF" or scale not in (0, 3, 6, 9)
+                    or -amount.as_tuple().exponent != int(dec)):
+                raise ValueError("unsupported statement heading or precision")
+            locator = f"#{heading} / #{node.get('id')} / {concept} / {ref}"
+            if len(locator) > 240 or not locator.isprintable():
+                raise ValueError("unsupported statement locator")
+            lines.append(dict(lei=review["lei"], sha256=review["sha256"], metric=metric,
+                              reported=format(amount.scaleb(-scale), "f"), scale=scale, decimals=int(dec),
+                              unit=currency, start=review["periodStart"] if kind == "duration" else None,
+                              end=review["periodEnd"], scope="consolidated", verified=True,
+                              basis="reported_total", locator=locator))
     if not {"assets", "equity", "netIncome"} <= values.keys() or values["assets"] <= 0:
         raise ValueError("missing or invalid group core")
     if used != set(refs) or len(taxonomies) != 1:
         raise ValueError("ambiguous consolidated scope")
     if "liabilities" in values and values["assets"] != values["equity"] + values["liabilities"]:
         raise ValueError("balance conflict")
+    if reviewed:
+        if len(lines) != len(anchors):
+            raise ValueError("unverified annual line context")
+        return {"lines": lines, "publication": "private_review_only",
+                "primarySha256": review["primarySha256"], "primaryMember": review["primaryMember"],
+                "metrics": {r["metric"]: format(values[r["metric"]], "f") for r in lines}}
     return {"issuerLei": review["lei"], "sha256": review["sha256"],
             "periodStart": start.isoformat(), "periodEnd": end.isoformat(),
             "currency": currency, "scope": "reviewed_consolidated_contexts",

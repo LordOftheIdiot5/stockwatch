@@ -463,4 +463,118 @@ class PrivatePackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "size"):
             self.inspect(self.package(("reports/a.html", body+" "*1200000)))
 
+    def reviewed_doc(self):
+        body = self.document().replace('decimals="-3"', 'decimals="-2"').replace("1.200,5", "1\u00a0200,5")
+        body = body.replace("</ix:header>", "</ix:header><h2 id='b'><span>Koncernens</span> balansr\u00e4kning</h2>")
+        for tag in ("Assets", "Equity", "Liabilities", "ProfitLoss", "Revenue"):
+            body = body.replace('name="ifrs:'+tag+'"', 'id="line'+tag+'" name="ifrs:'+tag+'"')
+        return body.replace('<ix:nonFraction contextRef="D"',
+                            '<h2 id="p">Consoli<span>dated </span>income statement</h2>'
+                            '<ix:nonFraction contextRef="D"', 1)
+
+    def reviewed(self, text=None, extra=(), **changes):
+        import hashlib
+        body = (text or self.reviewed_doc()).encode()
+        primary = "issuer/reports/main.xhtml"
+        payload = self.package((primary, body), *extra)
+        proof = dict(lei=LEI, periodStart="2024-04-01", periodEnd="2025-03-31", currency="DKK",
+                     scope="consolidated", groupContexts=["D", "I"], sha256=hashlib.sha256(payload).hexdigest(),
+                     primaryMember=primary, primarySha256=hashlib.sha256(body).hexdigest(),
+                     lineHeadings=dict(lineAssets="b", lineEquity="b", lineLiabilities="b",
+                                       lineRevenue="p", lineProfitLoss="p"))
+        return m.review_issuer_lines(payload, {**proof, **changes})
+
+    def test_pinned_private_primary_and_swedish_statement(self):
+        preview = "issuer/reports/main_preview.xhtml"
+        side = "__MACOSX/issuer/reports/._main.xhtml"
+        double = b"\x00\x05\x16\x07\x00\x02\x00\x00"+bytes(64)
+        extra = [(preview, "<html/>"), (side, double)]
+        with patch.object(m, "urlopen") as request, patch.object(m, "archive") as save:
+            with patch.object(m, "REPORT_LIMIT", 4):
+                result = self.reviewed(extra=extra, previewMember=preview)
+            request.assert_not_called()
+            save.assert_not_called()
+        self.assertEqual(result["publication"], "private_review_only")
+        self.assertEqual(len(result["lines"]), 5)
+        assets = next(r for r in result["lines"] if r["metric"] == "assets")
+        self.assertEqual((assets["reported"], assets["decimals"], assets["scale"]), ("1200.5", -2, 3))
+        self.assertIn("lineAssets", assets["locator"])
+        self.assertIn("#b", assets["locator"])
+        self.assertEqual(result["metrics"]["netIncome"], "-1200")
+        with self.assertRaises(ValueError):
+            self.inspect(self.package(("issuer/reports/main.xhtml", self.reviewed_doc()), *extra))
+        with patch.object(m, "PRIVATE_REPORT_LIMIT", 512), self.assertRaises(ValueError):
+            self.reviewed()
+
+    def test_private_primary_refuses_ambiguity_and_unpinned_preview(self):
+        preview = "issuer/reports/main_preview.xhtml"
+        for path in (preview, "issuer/reports/other.xhtml", "issuer/reports/MAIN.XHTML",
+                     "../other", "issuer/reports/._main.xhtml", "__MACOSX/issuer/reports/._main.xhtml"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.reviewed(extra=[(path, self.reviewed_doc())])
+        for updates in (dict(sha256="0"*64), dict(primarySha256="a"*64),
+                        dict(primaryMember="issuer/reports/main_preview.xhtml"), dict(previewMember=preview),
+                        dict(verified=False), dict(currency="USD"), dict(groupContexts=["D"])):
+            with self.subTest(updates=updates), self.assertRaises(ValueError):
+                self.reviewed(**updates)
+
+    def test_per_line_heading_and_precision_are_mandatory(self):
+        for old, new in [('Koncernens', 'Moderbolagets'), ('income statement', 'parent income statement'),
+                         ('<h2 id="p">', '<h2 hidden="" id="p">'),
+                         ('id="lineProfitLoss"', 'id="other"'), ('decimals="-2"', 'decimals="-3"'),
+                         ('1\u00a0200,5', '12 00,5'), ('decimals="0"', 'decimals="INF"'),
+                         ('id="lineRevenue"', 'id="lineAssets"'),
+                         ('</ix:header>', '</ix:header><h2>Parent</h2><p hidden="">')]:
+            with self.subTest(change=new), self.assertRaises(ValueError):
+                self.reviewed(self.reviewed_doc().replace(old, new))
+        for claims in ({}, {"lineRevenue":"b"}, {"lineAssets":"p"}, {"unknown":"b"}):
+            with self.subTest(claims=claims), self.assertRaises(ValueError):
+                self.reviewed(lineHeadings=claims)
+        held = self.reviewed(lineHeadings={"lineAssets":"b"})
+        self.assertEqual(held["metrics"], {"assets":"1200500"})
+        self.assertEqual(len(held["lines"]), 1)
+
+    def test_parent_section_or_conflicting_proof_cannot_inherit_heading(self):
+        doc = self.reviewed_doc()
+        marker = '<ix:nonFraction contextRef="D" id="lineRevenue"'
+        for parent in ('<h2>Parent company statement</h2>', '<p>Moderbolagets resultatr\u00e4kning</p>',
+                       '<div>Income statement of the parent company</div>',
+                       '<p>Company financial statements</p>', '<div>Standalone balance sheet</div>',
+                       '<p>Income statement - <span>company only</span></p>'):
+            with self.assertRaises(ValueError):
+                self.reviewed(doc.replace(marker, parent + marker))
+        dup = '<ix:nonFraction contextRef="D" name="ifrs:ProfitLoss" decimals="0" unitRef="money">88</ix:nonFraction>'
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            self.reviewed(doc.replace("</body>",dup+"</body>"))
+
+    def test_selected_lines_pass_the_annual_intake_without_reconstructing_missing_metrics(self):
+        from financial_history import review_annual_balance
+        proof = self.reviewed()
+        pin = dict(lei=LEI, listingId="ref:XCSE:EXAMPLE", mic="XCSE", isin="NO0010063308",
+                   currency="DKK", periodStart="2024-04-01", periodEnd="2025-03-31", verified=True)
+        doc = dict(pin, scope="consolidated", sha256=proof["lines"][0]["sha256"], kind="annual_report",
+                   published="2025-06-01", observed="2025-06-03", url="https://issuer.invalid/filing.zip")
+        from decimal import Decimal
+        facts = []
+        for line in proof["lines"]:
+            fact = {k:v for k, v in line.items() if k not in ("basis", "reported", "verified", "scale")}
+            amount = Decimal(line["reported"]).scaleb(line["scale"])
+            fact.update(isin=pin["isin"], listingId=pin["listingId"], mic=pin["mic"],
+                        amount=format(amount, "f"), scale=0)
+            facts.append(fact)
+        result = review_annual_balance(as_of="2025-06-03", document=doc, facts=facts)
+        self.assertEqual(result["metrics"], proof["metrics"])
+        self.assertNotIn("cash", result["metrics"])
+        self.assertFalse(result["publicPublication"])
+
+    def test_intervening_nested_parent_section_and_ordinal_collision_are_held(self):
+        doc = self.reviewed_doc()
+        marker = '<ix:nonFraction contextRef="D" id="lineRevenue"'
+        with self.assertRaises(ValueError):
+            self.reviewed(doc.replace(marker, '<div><h3>Parent company</h3></div>'+marker))
+        with self.assertRaises(ValueError):
+            self.reviewed(doc.replace('id="p"', 'id="@1"'), lineHeadings={"lineRevenue":"@1"})
+        with self.assertRaises(ValueError):
+            self.reviewed(doc.replace("1\u00a0200,5", "1\u00a0200.5"))
+
 if __name__=="__main__":unittest.main()

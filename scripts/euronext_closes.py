@@ -378,6 +378,92 @@ def _history_rows(payload, isin, sessions):
     return [{"date": b["date"], "close": b["close"]} for b in bars]
 
 
+def private_lumi_review(recovery, admissions, grid, oslo, records, instrument, download, *, now):
+    """Check supplied evidence only. No planner, downloader or publication hook.
+
+    Rebuild PRICE17 from the reviewed inputs, then require a separate verified
+    instrument record from the exact product page. A product URL or the CSV
+    alone cannot prove class, trading currency or permission. Return no bars.
+    """
+    from urllib.parse import urlsplit
+    from daily_price_coverage_v105 import review_venue_routes
+    from price_freshness import session_day, venue_completed_date
+
+    lid = "registry:XOSL:BBG00Z5NB325"
+    isin, mic = "NO0010927288", "MERK"
+    if not isinstance(now, datetime) or now.utcoffset() != timedelta(0):
+        raise ValueError("UTC review clock required")
+    today = now.date()
+    if not date(2026, 12, 15) <= today <= date(2027, 1, 31):
+        raise ValueError("review Oslo calendar before extending this check")
+    report = review_venue_routes(recovery, admissions, grid, oslo, records)
+    scanned = datetime.fromisoformat(report["scannedAt"].replace("Z", "+00:00"))
+    matches = [r for r in report["rows"] if r["id"] == lid]
+    if (scanned > now or scanned.astimezone(timezone.utc).date() != today
+            or len(matches) != 1 or matches[0]["nextCheck"] != "providerReview"):
+        raise ValueError("current PRICE17 segment review required")
+    route = matches[0]["route"]
+    identity = dict(listingId=lid, issuer="LUMI EDUCATION GROUP AS", isin=isin, mic="XOSL",
+                    segmentMic=mic, exchangeSymbol="LUMI", currency="NOK",
+                    shareClass="ordinary", checkedAt=today.isoformat())
+    page = PAGE.format(isin=isin, mic=mic)
+    if (route != dict(identity, source=route["source"])
+            or urlsplit(route["source"]).path.rstrip("/") == urlsplit(page).path
+            or instrument != dict(identity, instrumentId=isin+"-"+mic,
+                                  source=page, status="verified_current")):
+        raise ValueError("independent Lumi instrument evidence required")
+
+    start = today - timedelta(days=14)
+    url = URL.format(isin=isin, mic=mic, start=start.isoformat(), end=today.isoformat())
+    required = {"requestedUrl", "responseUrl", "redirected", "status", "retrievedAt", "body"}
+    if (not isinstance(download, dict) or set(download) != required
+            or download["requestedUrl"] != url or download["responseUrl"] != url
+            or download["status"] != 200 or download["redirected"] is not False):
+        raise ValueError("unexpected MERK response")
+    stamp = download["retrievedAt"]
+    through = venue_completed_date("Oslo", now)
+    if (not isinstance(stamp, datetime) or stamp.utcoffset() != timedelta(0)
+            or stamp.date() != today or stamp > now or venue_completed_date("Oslo", stamp) != through):
+        raise ValueError("stale or premature download")
+
+    # The provider can return years of rows for a two-week URL. Inspect only
+    # the dated window. Never substitute the preceding session for a missing close.
+    body = download["body"]
+    if type(body) is not bytes or not 0 < len(body) <= 512 * 1024:
+        raise ValueError("unexpected response size")
+    lines = [s.strip() for s in body.decode("utf-8-sig").splitlines() if s.strip()]
+    columns = ["Date", "Open", "High", "Low", "Last", "Close",
+               "Number of Shares", "Number of Trades", "Turnover", "vwap"]
+    if (len(lines) < 5 or lines[2].strip('"') != isin
+            or [x.strip('"') for x in lines[3].split(";")] != columns):
+        raise ValueError("unexpected MERK file")
+    seen = set()
+    selected = None
+    for line in lines[4:]:
+        cells = line.split(";")
+        day = datetime.strptime(cells[0], "%d/%m/%Y").date()
+        if day.strftime("%d/%m/%Y") != cells[0] or day > today:
+            raise ValueError("invalid or future day")
+        if day < start:
+            continue
+        if day in seen or len(cells) != len(columns):
+            raise ValueError("duplicate or misaligned session")
+        seen.add(day)
+        if not session_day("Oslo", day) or day.isoformat() > through:
+            if cells[6:8] != ["0", "0"]:
+                raise ValueError("trade outside completed sessions")
+            continue
+        if day.isoformat() == through:
+            if not all(re.fullmatch(r"[1-9][0-9]*", v) for v in cells[6:8]):
+                raise ValueError("missing volume or trade count")
+            selected = line
+    if selected is None:
+        raise ValueError("no close for the last completed Oslo session")
+    _history_rows(("\n".join(lines[:4] + [selected])).encode(), isin, [through])
+    return {"listingId": lid, "segmentMic": mic, "session": through,
+            "nextCheck": "permission", "rights": report["rights"]}
+
+
 def private_oslo_history(downloads, *, now):
     """Trusted in-memory responses keyed by listing. Return private input and
     a digest to convey separately. Never send these to the website or a log.
