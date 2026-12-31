@@ -1,6 +1,31 @@
 {
-  "generated": "2026-12-31T10:12:46Z",
+  "generated": "2026-12-31T10:49:31Z",
   "items": [
+    {
+      "id": "KLDVK.OL:e4e827d1d383da37bd9d8a424bdeb4210439efda040a555a875fab773335fb2e",
+      "ticker": "KLDVK.OL",
+      "name": "Kaldvik",
+      "sector": "Aquaculture",
+      "type": "disclosure",
+      "headline": "KALDVIK AS: EXTRAORDINARY GENERAL MEETING HELD",
+      "english": null,
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689972",
+      "published": "2026-12-31T10:15:15Z",
+      "lang": "no",
+      "regulatory": true,
+      "sourceIssuer": "KLDVK",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "normal"
+    },
     {
       "id": "SUBC.OL:26563d1003cde2d175196b4cc0f2bb3e77b62f2c0519a0bf5d2f7641292c7817",
       "ticker": "SUBC.OL",
@@ -2586,50 +2611,20 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "SAAB-B.ST:14c7d4e504683fd05d55615693ea5147c8e90634623149047ee78e66c49e3ac0",
-      "ticker": "SAAB-B.ST",
-      "name": "Saab",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "Embraer says it plans to build 16 more Gripen fighters in Brazil under renewed Saab agreement",
-      "english": null,
-      "publisher": "Defence Industry Europe",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQa2lTR0o4SW5UTU40S081ZEs5NzlSSV80ZE1YdlAwZktXR1Fldk1mdlM0OXd3RlRxWmFOdDAtOEQ2R1RJZVhPMm9tNDMwMFR1YmhrUC1GMzJubmtkQk81Y0lNaFhNemIwQ2h3VDJYZEdjNkhSVUJUX2NLc1RQNzRiWHZCZHh3SXk0N3lVTWFTNlAzd29mMGZQSEFodUZjWUwwM1FjSEtfUWJDeExCSFNQY2s2ZVFVb0o3aUM5R1cyVQ?oc=5",
-      "published": "2026-12-29T00:49:27Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Contracts",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "potential",
-          "basis": "headline category: Contracts"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 7335,
+  "totalStored": 7336,
   "limit": 100,
   "quality": {
-    "total": 7335,
-    "relevant": 4663,
+    "total": 7336,
+    "relevant": 4664,
     "review": 2350,
     "duplicates": 406,
-    "issuerLinked": 575,
+    "issuerLinked": 576,
     "namedReferences": 4410,
     "withheldFromIssuerEvents": 2350,
     "identityTiers": {
-      "issuer_verified": 575,
+      "issuer_verified": 576,
       "named_reference": 4410,
       "review_candidate": 2350
     },
@@ -2653,7 +2648,7 @@
       "Contracts": 803,
       "Capital & ownership": 31,
       "Management": 293,
-      "General": 5130
+      "General": 5131
     }
   }
 }

@@ -2,14 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 2,
-    "succeeded": 2,
-    "deferred": 43
+    "attempted": 3,
+    "succeeded": 3,
+    "deferred": 42
   },
   "rotation": [
-    "lovable",
-    "mistral",
-    "helsing",
     "monumental",
     "iceye",
     "china-merchants-heavy-industry-jiangsu",
@@ -51,9 +48,12 @@
     "saga",
     "wandercraft",
     "1x",
-    "robco"
+    "robco",
+    "lovable",
+    "mistral",
+    "helsing"
   ],
-  "attemptedAt": "2026-12-31T10:12:20.266567+00:00",
+  "attemptedAt": "2026-12-31T10:49:02.756161+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1338,11 +1338,9 @@
     },
     "1x": {
       "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "freshReferenceIds": [
-        "web-6eb39627838dbfed2192a07f962e5f8a1b46dfc13b5b539b77f0643fbd37284d"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 1,
       "lastAttempt": "2026-12-31T10:12:20.266567+00:00",
       "lastOutcome": "named_references_observed",
@@ -1350,7 +1348,7 @@
     },
     "robco": {
       "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "named_references_observed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
@@ -1360,33 +1358,43 @@
     },
     "lovable": {
       "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "freshReferenceIds": [
+        "web-d820d013a85aa4affe4a86cc0b9f60b0c98a9b12f2a3612c0ba467d1385b5b5a"
+      ],
       "retainedReferences": 2,
-      "lastAttempt": "2026-12-30T16:49:33.328928+00:00",
+      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-30T16:49:33.328928+00:00"
+      "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
     },
     "mistral": {
       "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 7,
+      "freshReferenceIds": [
+        "web-0ffa36e6069640fbc0e8f629abfc1de1d793673bd8e3d4b31f638d5728311882",
+        "web-4ccd39a7801375e2abb0efb4d7c0acc7e9c137abc72c3c26fb76becc85c47a91",
+        "web-5bf9262a843ae77a797c9cb60c736af83b51141df3a2f1b2bbb28a9fdb6e5446",
+        "web-af38991b802df15ad1f3124340c76352f05c450f696a7054ce3092d834f1f5b2",
+        "web-aa0c9b450dc460d0ab11768111e6ed50ddb4162c39c1f59332806cd681babdf4",
+        "web-f27dee853f7613e089a64e9a41ac9a69f4dc9fe842d6ade820bd508569fcaed3",
+        "web-e49f4e8abf7074c10b6a5c1a0c3a737cf1b11571c30f985a027d756f2082c460"
+      ],
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-30T19:00:12.587677+00:00",
+      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-30T19:00:12.587677+00:00"
+      "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
     },
     "helsing": {
       "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T19:00:12.587677+00:00",
+      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T19:00:12.587677+00:00"
+      "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
     },
     "monumental": {
       "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
