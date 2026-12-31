@@ -702,6 +702,9 @@ def build(root, db_path, reviewed=None, observed_at=None):
         return {t:db.execute("SELECT COUNT(*) FROM "+t).fetchone()[0] for t in ("financial_revision","filing_fact","identity_revision","corporate_action_evidence","corporate_event_revision")}
 
 
+_ANNUAL_CURRENCIES = frozenset(("NOK", "SEK", "DKK", "EUR", "USD", "GBP", "CHF", "CAD"))
+
+
 def review_annual_balance(*, as_of, document, facts):
     """Private offline review of one independently verified annual document.
 
@@ -721,7 +724,7 @@ def review_annual_balance(*, as_of, document, facts):
             or document["scope"] not in ("consolidated", "parent_only")
             or not _security(document) or not valid_isin(document["isin"])
             or not _lei(document["lei"]) or not valid_lei(document["lei"])
-            or document["currency"] not in ("NOK", "SEK", "DKK", "EUR", "USD", "GBP", "CHF", "CAD")
+            or not _text(document["currency"]) or document["currency"] not in _ANNUAL_CURRENCIES
             or not _source(document["url"]) or re.search(r"[\s\\#\x00-\x1f]", document["url"])
             or not _text(document["sha256"]) or not re.fullmatch("[a-f0-9]{64}", document["sha256"])):
         raise ValueError("Unverified annual document")
@@ -858,6 +861,160 @@ def review_annual_documents(*, as_of, records):
     return dict(identity=subject, documentCount=len(sources), sources=sources,
                 metrics=metrics, missing=sorted(missing), conflicts=conflicts,
                 holds=sorted(holds), reviewRequired=True, publicPublication=False)
+
+
+_INTAKE_METRICS = frozenset(("assets", "equity", "liabilities", "netIncome",
+                             "cash", "revenue", "operatingCashFlow"))
+_INTAKE_PIN = {"listingId", "isin", "mic", "lei", "verified", "periodStart", "periodEnd", "currency"}
+
+
+def _annual_intake_record(as_of, pin, record):
+    """Flat research rows describe observations only. Never infer proof from notes."""
+    structured = "document" in record
+    doc = record["document"] if structured else record
+    actions, observed = set(), set()
+    if not pin.get("listingId") or any(doc.get(k) != pin.get(k) for k in ("listingId", "isin", "mic", "lei")):
+        actions.add("verify_primary_security")
+    if doc.get("scope") != "consolidated":
+        actions.add("verify_scope")
+    if not pin.get("periodEnd") or any(doc.get(k) != pin.get(k) for k in ("periodStart", "periodEnd")):
+        actions.add("verify_period")
+    if not pin.get("currency") or doc.get("currency") != pin.get("currency"):
+        actions.add("verify_units")
+    if (doc.get("verified") is not True or doc.get("kind") != "annual_report"
+            or not _source(doc.get("url")) or not _text(doc.get("sha256"))
+            or not re.fullmatch("[a-f0-9]{64}", doc["sha256"])
+            or not day(doc.get("published")) or not day(doc.get("observed"))
+            or not doc["published"] <= doc["observed"] <= as_of
+            or (pin.get("periodEnd") and pin["periodEnd"] > doc["published"])):
+        actions.add("verify_source")
+
+    if not structured:
+        aliases = {"profit": "netIncome", "cfo": "operatingCashFlow"}
+        for k, amount in record.items():
+            tag = aliases.get(k, k)
+            if tag in _INTAKE_METRICS and amount is not None and amount != "":
+                observed.add(tag)
+        actions.add("provide_verified_extract")
+        if observed:
+            actions.update(("verify_units", "verify_precision", "locate_facts"))
+        return observed, actions
+
+    rows = record.get("facts")
+    if record.keys() != {"document", "facts"} or not isinstance(rows, (list, tuple)) or len(rows) > 500:
+        raise ValueError("Invalid extract envelope")
+    for row in rows:
+        if not isinstance(row, dict) or not _text(row.get("metric")):
+            raise ValueError("Missing fact identifier")
+        tag = row["metric"]
+        if tag in _INTAKE_METRICS and row.get("amount") not in (None, ""):
+            observed.add(tag)
+        if any(row.get(k) != doc.get(k) for k in ("listingId", "isin", "lei", "mic", "sha256")):
+            actions.add("verify_fact_identity")
+        instant = tag in ("assets", "equity", "liabilities", "cash", "parentEquity")
+        if (row.get("end") != doc.get("periodEnd")
+                or row.get("start") != (None if instant else doc.get("periodStart"))):
+            actions.add("verify_period")
+        if not _text(row.get("amount")) or not _number(row["amount"]):
+            actions.add("verify_amount")
+        if row.get("scope") != "consolidated":
+            actions.add("verify_scope")
+        if not _text(row.get("locator")):
+            actions.add("locate_facts")
+        if row.get("unit") != pin.get("currency") or type(row.get("scale")) is not int or row["scale"] != 0:
+            actions.add("verify_units")
+        precision = row.get("decimals")
+        if precision != "INF" and not (type(precision) is int and -9 <= precision <= 12):
+            actions.add("verify_precision")
+    if not actions:
+        try:
+            # DATA31 checks exact fields, including identity, locator, dimensions,
+            # dates, amount and precision on every line before DATA34 sees it.
+            review_annual_balance(as_of=as_of, **record)
+        except ValueError:
+            actions.add("verify_document_and_fact_proof")
+    return observed, actions
+
+
+def audit_annual_intake(*, as_of, roster, records):
+    """Private, offline audit. Supply independently checked primary securities and fiscal years.
+
+    A minimal ISIN / MIC / LEI roster routes observations only. An independently
+    verified pin and one consolidated statement must themselves
+    carry all seven values to count as complete. Ambiguous evidence holds the
+    case for review. No figures are returned from unverified research rows.
+    """
+    from exchange_identity import valid_isin
+    from gleif_isin_lei import valid_lei
+
+    if (not day(as_of) or not isinstance(roster, (list, tuple)) or not 1 <= len(roster) <= 500
+            or not isinstance(records, (list, tuple)) or len(records) > 32*len(roster)):
+        raise ValueError("Invalid intake batch")
+    pins, listings, issuers = {}, set(), set()
+    for pin in roster:
+        if (not isinstance(pin, dict) or not _isin(pin.get("isin")) or not valid_isin(pin["isin"])
+                or not _lei(pin.get("lei")) or not valid_lei(pin["lei"])
+                or not _text(pin.get("mic")) or not re.fullmatch(r"[A-Z0-9]{4}", pin["mic"])
+                or pin["isin"] in pins or pin["lei"] in issuers):
+            raise ValueError("Invalid or ambiguous annual roster")
+        if pin.keys() != {"isin", "mic", "lei"} and (
+                pin.keys() != _INTAKE_PIN or not _security(pin) or pin["listingId"] in listings
+                or pin["currency"] not in _ANNUAL_CURRENCIES
+                or not day(pin["periodStart"]) or not day(pin["periodEnd"]) or pin["periodEnd"] > as_of
+                or not 350 <= (date.fromisoformat(pin["periodEnd"]) -
+                               date.fromisoformat(pin["periodStart"])).days + 1 <= 380):
+            raise ValueError("Invalid or ambiguous annual roster")
+        pins[pin["isin"]] = pin
+        listings.add(pin.get("listingId"))
+        issuers.add(pin["lei"])
+
+    batches, owners = defaultdict(list), {}
+    for record in records:
+        doc = record.get("document", record) if isinstance(record, dict) else None
+        if not isinstance(doc, dict) or not _isin(doc.get("isin")) or doc["isin"] not in pins:
+            raise ValueError("Unmatched issuer evidence")
+        digest = doc.get("sha256")
+        if _text(digest) and owners.setdefault(digest, doc["isin"]) != doc["isin"]:
+            raise ValueError("Statement digest linked to multiple issuers")
+        batch = batches[doc["isin"]]
+        if len(batch) >= 32:
+            raise ValueError("Too many issuer records")
+        batch.append(record)
+
+    cases = []
+    for isin, pin in sorted(pins.items()):
+        observed, actions, validated = set(), set(), []
+        statement_tags = []
+        if not batches[isin]:
+            actions.add("obtain_annual_statement")
+        if pin.get("verified") is not True:
+            actions.add("verify_roster")
+        for record in batches[isin]:
+            tags, problems = _annual_intake_record(as_of, pin, record)
+            observed.update(tags)
+            actions.update(problems)
+            if not problems and pin.get("verified") is True:
+                validated.append(record)
+                statement_tags.append(tags)
+        review = review_annual_documents(as_of=as_of, records=validated) if validated else None
+        if review:
+            actions.update(review["holds"])
+        eligible = set()
+        if review and not actions:
+            verified = _INTAKE_METRICS.intersection(review["metrics"])
+            if verified in statement_tags:
+                eligible = verified
+            else:
+                actions.add("verify_single_statement")
+        missing = _INTAKE_METRICS - observed
+        if observed and missing:
+            actions.add("obtain_missing_lines")
+        cases.append(dict(isin=isin, observed=sorted(observed), eligible=sorted(eligible),
+                          held=sorted(observed - eligible), missing=sorted(missing),
+                          complete=eligible == _INTAKE_METRICS, actions=sorted(actions),
+                          reconciliation=review))
+    return dict(reviewRequired=True, publicPublication=False, issuers=cases,
+                complete=sum(c["complete"] for c in cases))
 
 
 def main():

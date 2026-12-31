@@ -484,6 +484,147 @@ def directory_audit(score, queue=None):
     return a
 
 
+_GAP_CHECKS = {
+    "retired": "Keep excluded. Check an official relisting before reopening.",
+    "conflict": "Reconcile the conflicting directory and registry records.",
+    "identity": "Confirm the instrument ISIN and listing identifier at this MIC.",
+    "segment": "Verify the trading segment separately from the registry MIC.",
+    "shareClass": "Verify this class and its own ISIN without using a sibling price.",
+    "venue": "Identify a source covering this venue and trading segment.",
+    "mapping": "Obtain the reviewed listing-to-provider symbol mapping.",
+    "source": "Check the provider's dated instrument receipt against the mapping.",
+    "stale": "Revalidate the mapping and source on the directory snapshot date.",
+    "ambiguous": "Resolve duplicate or competing instrument and symbol assignments.",
+    "reassigned": "Check instrument changes and the provider's symbol history.",
+    "permission": "Verify listing-specific collection, display, retention and export rights.",
+}
+
+
+def review_directory_gaps(recovery, bindings=(), receipts=()):
+    """Private, offline triage of directoryRecovery. Never invoked by the publisher.
+
+    Supply reviewed bindings and independent provider identity receipts, one
+    per listing each. Use only the normalized fields in allowed_fields. Set
+    verified=True only for a current, independently verified record with no
+    unresolved, revoked or superseded status. Any extra field, including a
+    competing status or a claimed grant, puts the source on hold. checkedAt is
+    the UTC date of identity verification, not the trade date. Require a check
+    on the snapshot day rather than invent a validity period for old symbols.
+    Include competing assignments across the provider universe when known.
+    No receipt, including an exact match, can establish permission.
+    """
+    import re
+    from exchange_identity import valid_isin
+
+    stamp = recovery.get("scannedAt")
+    if recovery.get("status") != "reconciled" or not isinstance(stamp, str):
+        raise ValueError("Unreconciled directory")
+    instant = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    if instant.tzinfo is None:
+        raise ValueError("Undated directory")
+    day = instant.astimezone(timezone.utc).date().isoformat()
+    gaps = recovery["missing"] + recovery["excluded"]
+    if len(distinct([g["id"] for g in gaps])) != recovery["listings"] - recovery["dated"]:
+        raise ValueError("Incomplete directory gaps")
+
+    def text(value):
+        return (isinstance(value, str) and value.isprintable() and value.strip() == value
+                and value.casefold() not in ("", "unknown", "unverified", "n/a", "none", "-"))
+
+    owners = defaultdict(set)
+
+    def index(rows):
+        by_id = defaultdict(list)
+        for row in rows:
+            if not isinstance(row, dict) or not text(row.get("listingId")):
+                raise ValueError("Unidentified evidence")
+            key = row["listingId"]
+            by_id[key].append(row)
+            # Other classes and currently priced listings may also claim a symbol.
+            for field in ("symbol", "instrumentId"):
+                if text(row.get("provider")) and text(row.get(field)):
+                    owners[row["provider"].casefold(), field, row[field].casefold()].add(key)
+        return by_id
+
+    mapped, observed = index(bindings), index(receipts)
+    allowed_fields = {"listingId", "issuer", "instrumentId", "figi", "isin", "mic",
+                      "segmentMic", "shareClass", "currency", "provider", "symbol",
+                      "checkedAt", "evidenceRef", "verified"}
+
+    def hold(gap):
+        key = gap["id"]
+        review = gap.get("review") or {}
+        action = review.get("action")
+        if (recovery.get("reviewStatus") != "review" or gap.get("conflict") is not False
+                or action not in ("mapping", "identity", "venue", "segment", "shareClass")):
+            return "conflict"
+        if gap.get("observedAt") != stamp:
+            return "stale"
+        if action in ("segment", "identity"):
+            return action
+        class_hint = gap.get("classHint")
+        if (action == "shareClass" or gap.get("multipleListings") or gap.get("otherClassPriced")) and not text(class_hint):
+            return "shareClass"
+        if not valid_isin(gap.get("isin")) or not text(gap.get("issuer")):
+            return "shareClass" if class_hint else "identity"
+        if not text(gap.get("mic")):
+            return "venue"
+        if key.startswith("registry:") and (not text(gap.get("figi")) or
+                key != f"registry:{gap['mic']}:{gap['figi']}"):
+            return "identity"
+
+        expected, actual = mapped[key], observed[key]
+        if len(expected) > 1 or len(actual) > 1:
+            return "ambiguous"
+        if not expected:
+            return action
+        mapping = expected[0]
+        if mapping.get("checkedAt") != day:
+            return "stale"
+        if not actual:
+            return "source"
+        receipt = actual[0]
+        if any(row.get("verified") is not True or not row.keys() <= allowed_fields
+               for row in (mapping, receipt)):
+            return "source"
+        if receipt.get("checkedAt") != day:
+            return "stale"
+        if (not all(text(row.get("evidenceRef")) for row in (mapping, receipt))
+                or mapping["evidenceRef"] == receipt["evidenceRef"]):
+            return "source"
+        for field in ("issuer", "isin", "mic", "figi"):
+            if mapping.get(field) != gap.get(field) or receipt.get(field) != gap.get(field):
+                return "reassigned"
+        for field in ("instrumentId", "provider", "symbol", "currency", "shareClass", "segmentMic"):
+            if not text(mapping.get(field)) or not text(receipt.get(field)):
+                return {"shareClass": "shareClass", "segmentMic": "segment"}.get(field, "source")
+            if mapping[field] != receipt[field]:
+                return "reassigned"
+        if class_hint and mapping["shareClass"] != class_hint:
+            return "shareClass"
+        if not all(re.fullmatch("[A-Z0-9]{4}", mapping[field]) for field in ("mic", "segmentMic")):
+            return "segment"
+        segment = review.get("segment")
+        if mapping["segmentMic"] != gap["mic"] and not segment:
+            return "segment"
+        if segment and (segment.get("mic") != mapping["segmentMic"] or segment.get("isin") != gap["isin"]):
+            return "segment"
+        if not re.fullmatch("[A-Z]{3}", mapping["currency"]):
+            return "source"
+        if any(len(owners[mapping["provider"].casefold(), field, mapping[field].casefold()]) != 1
+               for field in ("symbol", "instrumentId")):
+            return "ambiguous"
+        return "permission"
+
+    rows = []
+    for group in ("missing", "excluded"):
+        for gap in recovery[group]:
+            reason = "retired" if group == "excluded" else hold(gap)
+            rows.append({"id": gap["id"], "hold": reason, "nextCheck": _GAP_CHECKS[reason]})
+    return {"scannedAt": stamp, "rows": rows, "counts": dict(Counter(r["hold"] for r in rows)),
+            "rights": dict.fromkeys(("collection", "display", "retention", "export"), "unverified")}
+
+
 def attach_directory(score, queue=None):
     try:
         score["directory"] = directory_audit(score, queue)

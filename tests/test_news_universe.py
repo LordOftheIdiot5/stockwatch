@@ -604,7 +604,7 @@ class OfficialEvidenceTests(unittest.TestCase):
             with patch.object(nu, "ROOT", root), patch.object(nu, "universe", return_value=companies), \
                     patch.multiple(un, ROOT=root, SEED=seed, OUTPUT=snap), \
                     patch.object(sources, "news", return_value=[]) as primary:
-                for step, (a,b,c) in enumerate([(4,2,2),(6,3,2),(8,4,4),(8,4,4)]):
+                for step, (a,b,c) in enumerate([(4,2,2),(4,3,2),(4,3,2),(4,3,2)]):
                     primary.reset_mock()
                     sources.news_everywhere(jobs)
                     self.assertEqual(primary.call_count, a)
@@ -622,19 +622,19 @@ class OfficialEvidenceTests(unittest.TestCase):
                         self.assertEqual(current["rotation"][:-1], [c["id"] for c in companies[1:]])
                         self.assertEqual(nu.load(snap,{})["rotation"][0], "2")
 
-                # A refusal on request 10 stops the job before the rotating step.
+                # A refusal on request 6 stops the job before the rotating step.
                 primary.reset_mock()
-                primary.side_effect = [[] for _ in range(9)] + [HTTPError("",429,"pause",{"Retry-After":"1825"},None)]
+                primary.side_effect = [[] for _ in range(5)] + [HTTPError("",429,"pause",{"Retry-After":"1825"},None)]
                 sources.news_everywhere(jobs)
-                self.assertEqual(primary.call_count, 8)
+                self.assertEqual(primary.call_count, 4)
                 before = datetime.now(timezone.utc)
                 un.main()
                 at = datetime.now(timezone.utc)
                 latest = nu.load(snap,{})
-                self.assertEqual(primary.call_count, 10)
+                self.assertEqual(primary.call_count, 6)
                 self.assertEqual(latest["provider"]["attempted"], 2)
                 self.assertEqual(latest["provider"]["succeeded"], 1)
-                self.assertEqual(latest["rotation"][0], "15")
+                self.assertEqual(latest["rotation"][0], "13")
                 paused = nu.run(at, root, self.fail, feeds)["index"]
                 deadline = datetime.fromisoformat(latest["provider"]["resumeAfter"])
                 self.assertTrue(before+timedelta(seconds=1825) <= deadline <= at+timedelta(seconds=1825))
@@ -649,6 +649,59 @@ class OfficialEvidenceTests(unittest.TestCase):
                 resumed = nu.run(deadline, root, web_calls, feeds)["index"]
                 self.assertEqual(web_calls.call_count, 2)
                 self.assertEqual(resumed["nextSearchQueue"], "primary")
+
+    def test_primary_eighth_request_hold_yields_to_unlisted_at_exact_deadline(self):
+        from datetime import timedelta
+        from unittest.mock import patch
+        import os, sources, unlisted_news_n41 as un
+
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"117","RUNNER_TEMP":d}):
+            root = repo(d)
+            index = root / "data/news-universe/index.json"
+            index.parent.mkdir()
+            snap = root / "data/unlisted-news-latest-n41.json"
+            seed = root / "data/seed.json"
+            seed.write_text(json.dumps({"companies":[{"id":str(i), "aliases":[f"Private {i}"]} for i in range(38)]}))
+            jobs = [(f"Issuer {i}", ["en"]) for i in range(100)]
+            now = datetime.now(timezone.utc)
+            prior = (now - timedelta(minutes=5)).isoformat()
+            deadline = now + timedelta(minutes=15, microseconds=123)
+            with patch.object(nu, "ROOT", root), patch.multiple(un, ROOT=root, SEED=seed, OUTPUT=snap), \
+                    patch.object(sources, "news", return_value=[]) as provider:
+                # Replay published clean receipts from the former 2:1:1 ramp.
+                for count in (2, 3, 4):
+                    stats = {"status":"partial","at":prior,"attempted":2*count,"succeeded":2*count}
+                    last = {"generated":prior, "primarySearch":stats}
+                    index.write_text(json.dumps(last))
+                    snap.write_text(json.dumps({"attemptedAt":prior, "provider":{
+                        "status":"available", "attempted":count, "succeeded":count}}))
+                    provider.reset_mock()
+                    sources.news_everywhere(jobs)
+                    self.assertEqual(provider.call_count, 4)
+                # The older client hit a refusal on its eighth primary request.
+                failed = dict(stats, succeeded=7, throttled=True)
+                nu.primary_receipt_path().write_text(json.dumps(failed))
+                snap.write_text(json.dumps({"attemptedAt":now.isoformat(), "provider":{
+                    "status":"cooldown","attempted":0,"deferred":38,"resumeAfter":deadline.isoformat()}}))
+                handoff = {"webResumeAfter":deadline.isoformat()}
+                nu.attach_search_progress(handoff, last, root, nu.NewsGate(now))
+                self.assertEqual(handoff["nextSearchQueue"],"unlisted")
+                index.write_text(json.dumps(handoff))
+                provider.reset_mock()
+                sources.news_everywhere(jobs)
+                un.main()
+                provider.assert_not_called()
+                self.assertEqual(nu.shared_news_pause(root, deadline-timedelta(microseconds=1)), deadline)
+                self.assertIsNone(nu.shared_news_pause(root, deadline))
+                class AtDeadline(datetime):
+                    @classmethod
+                    def now(cls, tz=None):
+                        return deadline
+                with patch.object(un, "datetime", AtDeadline):
+                    un.main()
+                self.assertEqual(provider.call_count, 2)
+                self.assertEqual(nu.load(snap,{})["rotation"][0], "2")
 
     def test_sustained_rotation_and_shared_alias_handoff(self):
         import os, sources, unlisted_news_n41 as un
@@ -677,7 +730,7 @@ class OfficialEvidenceTests(unittest.TestCase):
                     requests = [nu.rss_key(c.args[0], c.kwargs.get("locale") or c.args[2])
                                 for c in provider.call_args_list]
                     self.assertEqual(len(requests), len(set(requests)))
-                    self.assertLessEqual(len(requests),16)
+                    self.assertLessEqual(len(requests),10)
                     for receipt in (path, snap):
                         self.assertNotIn("rssPlan", receipt.read_text())
                         self.assertNotIn("collision", receipt.read_text())
@@ -693,10 +746,12 @@ class OfficialEvidenceTests(unittest.TestCase):
             root = repo(d)
             snap = root / "data/unlisted-news-latest-n41.json"
             at = NOW.isoformat()
-            snap.write_text(json.dumps({"attemptedAt":at, "provider":{"status":"available","attempted":4,"succeeded":4}}))
-            primary = {"status":"partial","at":at,"attempted":8,"succeeded":8}
+            snap.write_text(json.dumps({"attemptedAt":at, "provider":{"status":"available","attempted":2,"succeeded":2}}))
+            primary = {"status":"partial","at":at,"attempted":4,"succeeded":4}
             index = {"generated":at, "primarySearch":primary}
-            self.assertEqual(nu.rss_share(index,root,NOW),4)
+            self.assertEqual(nu.rss_share(index,root,NOW),3)
+            plan = nu.rss_plan({"rssPlan":{"share":4,"seen":["prior"]}})
+            self.assertEqual(plan, {"share":3,"seen":["prior"]})
             partial = dict(index, listings=1, queries={"x":{"attempted":at,"status":"retry"}})
             self.assertEqual(nu.rss_share(partial,root,NOW),2)
             for check in (NOW+timedelta(hours=3),NOW-timedelta(seconds=1)):

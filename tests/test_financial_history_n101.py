@@ -197,4 +197,131 @@ class AnnualBalanceReviewTests(unittest.TestCase):
             self.assertEqual(r["conflicts"], ["assets"])
 
 
+
+    def intake(self, *records, pin=None):
+        from financial_history import audit_annual_intake
+        return audit_annual_intake(as_of="2026-12-30", roster=[pin or self.pin()], records=records)["issuers"][0]
+
+    def pin(self):
+        return {k: self.doc[k] for k in ("listingId", "isin", "mic", "lei", "verified",
+                                        "periodStart", "periodEnd", "currency")}
+
+    def full(self):
+        record = self.extract()
+        for tag in ("revenue", "operatingCashFlow", "cash"):
+            row = self.rows[0 if tag == "cash" else 3]
+            record["facts"].append(dict(row, metric=tag, amount="1000", locator="p. 7, "+tag))
+        return record
+
+    def test_intake_handles_realistic_partial_receipts_without_inference(self):
+        from unittest.mock import patch
+        flat = dict(isin=self.doc["isin"], assets="100000", equity="40000", profit=0,
+                    cfo=None, liabilities=None, notes="consolidated, currency and thousands")
+        with patch("financial_history.review_annual_documents") as reconcile:
+            case = self.intake(flat)
+            reconcile.assert_not_called()
+        self.assertEqual(case["observed"], ["assets", "equity", "netIncome"])
+        self.assertEqual(case["eligible"], [])
+        self.assertEqual(case["held"], case["observed"])
+        self.assertIn("liabilities", case["missing"])
+        self.assertIn("verify_scope", case["actions"])
+        self.assertIn("verify_source", case["actions"])
+        self.assertIn("verify_precision", case["actions"])
+        self.assertIn("locate_facts", case["actions"])
+        self.assertEqual(self.intake()["actions"], ["obtain_annual_statement"])
+        self.assertEqual(self.intake(self.full(), pin=dict(self.pin(), verified=False))["eligible"], [])
+
+    def test_intake_lead_roster_cannot_promote_even_validated_rows(self):
+        pin = {k:self.doc[k] for k in ("isin", "mic", "lei")}
+        case = self.intake(self.full(), pin=pin)
+        self.assertIn("verify_roster", case["actions"])
+        self.assertIsNone(case["reconciliation"])
+        self.assertEqual(len(case["held"]), 7)
+        from financial_history import audit_annual_intake
+        second = dict(pin, isin="NO0010263023", lei="529900T8BM49AURSDO55")
+        with self.assertRaisesRegex(ValueError, "multiple issuers"):
+            audit_annual_intake(as_of="2026-12-30", roster=[pin,second], records=[
+                dict(p, sha256="d"*64) for p in (pin,second)])
+
+    def test_intake_full_facts_and_zero(self):
+        import copy
+        full = self.full()
+        before = copy.deepcopy(full)
+        case = self.intake(full, full)
+        self.assertEqual(full, before)
+        self.assertTrue(case["complete"])
+        self.assertEqual(case["eligible"], case["observed"])
+        self.assertIn("netIncome", case["eligible"])
+        self.assertEqual(len(case["eligible"]), 7)
+        self.assertEqual(case["reconciliation"]["documentCount"], 1)
+        self.assertFalse(case["held"])
+        self.assertFalse(case["actions"])
+        core = self.intake(self.extract())
+        self.assertEqual(len(core["eligible"]), 4)
+        self.assertFalse(core["complete"])
+        self.assertEqual(core["missing"], ["cash", "operatingCashFlow", "revenue"])
+
+    def test_intake_requires_primary_identity_and_period(self):
+        from financial_history import audit_annual_intake
+        for change in (dict(lei="invalid"), dict(isin="NO0010063309"), dict(mic=""), dict(held=True), dict(currency="XXX")):
+            with self.assertRaises(ValueError):
+                self.intake(self.full(), pin=dict(self.pin(), **change))
+        for roster in ([], [self.pin()]*2):
+            with self.assertRaises(ValueError):
+                audit_annual_intake(as_of="2026-12-30", roster=roster, records=[])
+        with self.assertRaises(ValueError):
+            self.intake(dict(isin="NO0010263023", assets="0"))
+        for change in (dict(lei="invalid"), dict(mic="XSTO"), dict(listingId="OTHER"),
+                       dict(periodEnd="2025-12-30"), dict(currency="USD"),
+                       dict(verified=False), dict(observed="2027-01-01"), dict(held=True),
+                       dict(sha256=None), dict(url="http://bad.invalid"), dict(kind="summary")):
+            record = self.full()
+            record["document"].update(change)
+            case = self.intake(record)
+            self.assertFalse(case["eligible"])
+            self.assertIsNone(case["reconciliation"])
+
+    def test_intake_excludes_mixed_scopes_and_invalid_lines(self):
+        for change in (dict(scope="parent_only"), dict(unit="USD"), dict(decimals=None),
+                       dict(locator=" "), dict(amount=True), dict(derived=True),
+                       dict(scale=3), dict(scale=False), dict(dimensions=["parent"]),
+                       dict(amount="100001"), dict(sha256="b"*64)):
+            record = self.full()
+            record["facts"][0].update(change)
+            case = self.intake(record)
+            self.assertFalse(case["eligible"])
+            self.assertIsNone(case["reconciliation"])
+        for scope in ("issuer_only", "parent_only", "continuing_operations"):
+            record = self.full()
+            for item in [record["document"]]+record["facts"]:
+                item["scope"] = scope
+            self.assertIn("verify_scope", self.intake(record)["actions"])
+            self.assertFalse(self.intake(self.full(), record)["complete"])
+
+    def test_intake_never_combines_or_prefers_partial_evidence(self):
+        first, second = self.extract(), self.extract("b")
+        first["facts"] = first["facts"][:2]
+        second["facts"] = second["facts"][2:]
+        split = self.intake(first, second)
+        self.assertFalse(split["eligible"])
+        self.assertIn("split_statement", split["actions"])
+        self.assertEqual(split, self.intake(second, first))
+        first, second = self.full(), self.full()
+        first["facts"].pop()
+        second["facts"].pop(4)
+        second["document"]["sha256"] = "b"*64
+        for row in second["facts"]:
+            row["sha256"] = "b"*64
+        combined = self.intake(first, second)
+        self.assertFalse(combined["complete"])
+        self.assertFalse(combined["eligible"])
+        self.assertIn("verify_single_statement", combined["actions"])
+        other = self.full()
+        other["facts"][3]["amount"] = "-1000"
+        self.assertIn("conflict", self.intake(self.full(), other)["actions"])
+        self.assertFalse(self.intake(self.full(), other)["eligible"])
+        off = self.full()
+        off["facts"][0]["amount"] = "101000"
+        self.assertIn("possible_rounding", self.intake(off)["actions"])
+        self.assertFalse(self.intake(off)["eligible"])
 if __name__=="__main__":unittest.main()
