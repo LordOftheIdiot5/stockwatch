@@ -8,8 +8,8 @@
   "currentStateEstablished": false,
   "deltaReplayComplete": false,
   "eligiblePairs": 308,
-  "lastAttempt": "2026-12-30T00:03:46+00:00",
-  "lastSuccess": "2026-12-30T00:03:46+00:00",
+  "lastAttempt": "2026-12-31T02:56:50+00:00",
+  "lastSuccess": "2026-12-31T02:56:50+00:00",
   "matchedPairs": 286,
   "notice": "Selected and normalized ESMA FIRDS reference facts. Original data is available free of charge from ESMA; ESMA does not endorse Nordl. Third-party rights and any stated exceptions remain applicable. Weekly snapshot evidence only; subsequent modifications, cancellations and terminations not applied.",
   "pendingUpdateSets": [
@@ -43,6 +43,13 @@
     },
     {
       "complete": true,
+      "date": "2026-12-30",
+      "expectedParts": 4,
+      "foundParts": 4,
+      "type": "DLTINS"
+    },
+    {
+      "complete": true,
       "date": "2026-12-26",
       "expectedParts": 2,
       "foundParts": 2,
@@ -50,8 +57,8 @@
     }
   ],
   "schemaVersion": 1,
-  "snapshot": "data/esma-equity-history/2026-12-26-9451ce6f678dcb6806ad73281cdd22cb664b15995e719c71d696df63c24c73f1.json",
-  "snapshotSha256": "9451ce6f678dcb6806ad73281cdd22cb664b15995e719c71d696df63c24c73f1",
+  "snapshot": "data/esma-equity-history/2026-12-26-3d5312bd79b506b5feba34b40656aa1b34fdf24b66787d1258217d0d33564070.json",
+  "snapshotSha256": "3d5312bd79b506b5feba34b40656aa1b34fdf24b66787d1258217d0d33564070",
   "source": "ESMA FIRDS",
   "sourceDate": "2026-12-26",
   "sourceRights": "https://registers.esma.europa.eu/publication/legalNoticePage",
