@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from relationship_discovery import reviewable, supplemental_items  # noqa: E402
+from relationship_discovery import reviewable, safe_url, supplemental_items  # noqa: E402
 from sync_onboarding_registry import CARD_LEGAL, name_key as _name_key  # noqa: E402
 
 # Letters NFKD cannot split into ASCII (Ørsted would otherwise become RSTED).
@@ -81,6 +81,11 @@ def tracked_index():
         if k:
             keys.add(k)
             firsts.add(k.split()[0])
+            short = re.sub(r"^COOPERATIEVE (.+) U A$", r"\1", k)
+            short = re.sub(r" A S$", "", short)
+            if short != k and len(short) >= 5:
+                keys.add(short)
+                firsts.add(short.split()[0])
 
     for x in (read("watchlist.json", {}) or {}).get("tickers", []):
         ticker = str(x.get("ticker") or "").upper()
@@ -514,6 +519,79 @@ def review_batch(rows, previous, checked, official_leis, today):
     return [x for x in rows if x["key"] in selected], after
 
 
+# Candidate boundaries are roles, never a guess at a registered legal name.
+_PARTY = r"([A-Z][a-zA-Z0-9-]{3,39}|[A-Z]{2,8} [A-Z][a-z]{3,24})"
+_ROLE = re.compile(
+    r"(?i:\b(?:contract|order|supply|partnership|agreement|financing|facility|loan)\b)"
+    r"[^;:.!?]{0,80}?\b(?i:with|from|by|to)\s+" + _PARTY + r"(?=$|[,.:;]|\s+(?:for|in|to|on|and|under|worth)\b)")
+_PAIR = re.compile(r"^" + _PARTY + r"(?:, | and )(.{2,55}?) (?:Strike|Enter|Sign|Announce|Extend|Form)\b", re.I)
+_EVENT = re.compile(r"\b(?:contracts?|orders?|supply|partnership|agreement|financing|facility|loan|deployments?)\b", re.I)
+_GENERIC = {"INVESTING", "MALLORCA", "SLOVAKIA", "UNKNOWN", "UNDISCLOSED", "UNNAMED", "CUSTOMER", "CLIENT", "PARTNER", "EUROPE", "BANK",
+            "CONTRACT", "GROUP", "COMPANY", "GOVERNMENT", "CHINA", "JAPAN", "NORWAY", "SWEDEN", "FRANCE", "DENMARK", "ITALY", "ALBANIA", "GERMANY", "SWITZERLAND"}
+
+
+def named_parties(found, rows, idx, since, today):
+    """Review-only names from a known issuer's dated metadata. No extra lookups."""
+    blocked = {r["url"].partition("#")[0] for r in rows if isinstance(r, dict)
+               and isinstance(r.get("url"), str) and not reviewable(r)}
+    for row in rows:
+        if not reviewable(row) or row.get("identityTier") not in ("named_reference", "issuer_verified"):
+            continue
+        url = row.get("url")
+        title = row.get("english") or row.get("headline")
+        if not isinstance(title, str) or len(title) > 500 or not isinstance(url, str) or not safe_url(url):
+            continue
+        if url.partition("#")[0] in blocked or re.search(r"[\\\s]", url):
+            continue
+        title = title.strip()
+        if not _EVENT.search(title) or re.search(r"\b(?:rumou?rs?|unconfirmed|denies|reportedly|undisclosed|unnamed)\b", title, re.I):
+            continue
+        try:
+            stamp = datetime.fromisoformat(row["published"].replace("Z", "+00:00"))
+            if not stamp.tzinfo:
+                continue
+            stamp = stamp.astimezone(timezone.utc)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if not since <= stamp.date().isoformat() <= today.isoformat() or stamp > datetime.now(timezone.utc):
+            continue
+        own = name_key(row.get("name"))
+        ticker = str(row.get("ticker") or "").upper()
+        if not own or own not in idx["keys"] or (" " + own + " ") not in (" " + name_key(title) + " "):
+            continue
+        if ticker and own not in idx.get("issuer_names", {}).get(ticker, ()):
+            continue
+        if not ticker and not row.get("supplemental"):
+            continue
+        # "order from France" / "supply to London" frequently identify places.
+        # Require a multiword or distinctive mixed-case name in those slots.
+        hits = [m[1] for m in _ROLE.finditer(title)
+                if not re.search(r"\b(from|to)\s+$", title[:m.start(1)], re.I)
+                or " " in m[1] or any(c.isupper() for c in m[1][1:])]
+        pair = _PAIR.search(title)
+        if pair and name_key(pair[2]) == own:
+            hits.append(pair[1])
+        # Mixed deployment headlines can identify a company for review, not a buyer.
+        if row.get("supplemental") and re.search(r"\bdeployments?\b", title, re.I):
+            hits.extend(re.findall(r"\b(?:see|for) " + _PARTY + r"(?= added\b| in\b|$)", title))
+        for name in hits:
+            key = name_key(name)
+            if (not re.fullmatch(_PARTY, name) or not key or key in _GENERIC | STOP | BAD_KEYS
+                    or key in idx["roots"] or is_tracked(key, idx) or name.isupper()):
+                continue
+            lead = found.setdefault(key, dict(key=key, name=name, score=0.0, articles=set(), coMentioned=set(),
+                                              evidence=[], tagged=False, brandOnly=True, supplemental=True))
+            if not lead.get("supplemental") or url in lead["articles"]:
+                continue
+            lead["articles"].add(url)
+            lead["score"] += 1
+            if ticker:
+                lead["coMentioned"].add(ticker)
+            if len(lead["evidence"]) < 3:
+                lead["evidence"].append(dict(headline=title[:240], url=url, published=stamp.date().isoformat(),
+                                             ticker=ticker or None))
+
+
 def include_review_leads(found, rows, idx, since, today):
     """Supplemental mentions never spend lookup slots or replace primary evidence."""
     # Require an actual transaction cue. Routine renames, market-making
@@ -550,6 +628,7 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
             if len(f['evidence']) < 3:
                 f['evidence'].append({k:lead[k] for k in ('headline','url','published')})
     include_review_leads(found, items, idx, since, today)
+    named_parties(found, items, idx, since, today)
     ranked = sorted(found.values(), key=lambda f: (-f["score"], -len(f["articles"]), f["key"]))
     # Interleave new names with oldest retries. A failing top-ranked
     # lookup must not consume tomorrow's budget before untouched leads.

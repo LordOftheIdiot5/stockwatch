@@ -8,6 +8,33 @@ class RelationshipTests(unittest.TestCase):
         self.graph=json.loads((d.ROOT/d.REL).read_text(encoding="utf8"))
     def story(self,headline,**extra):
         return {"id":"test","headline":headline,"published":"2026-11-17T12:00:00Z","url":"https://example.com/test",**extra}
+    def test_syndication_keeps_source_and_separates_later_share_issue(self):
+        title = "Endúr ASA - Issuance of consideration shares in connection with the acquisition of Notech AS"
+        notice = self.story(title, url="https://newsweb.oslobors.no/message/689731",
+                            published="2026-12-23T11:02:18Z")
+        repeat = dict(notice, id="rss", url="https://news.google.com/rss/articles/x")
+        close = self.story("Endúr ASA - Successful completion of acquisition of Notech AS",
+                           published="2026-12-10T11:53:57Z", id="u:3c2b6eaf9074aae53b7563911a91c74f",
+                           url="https://newsweb.oslobors.no/message/688568")
+        for rows in ([notice, repeat, close], [close, repeat, notice]):
+            found = d.discover(self.graph, rows)
+            d.reconcile_reports(self.graph, found, rows)
+            by_id = {r["newsId"]: r for r in found}
+            self.assertEqual(by_id[close["id"]]["relatedRelationshipIds"], ["endur-group-notech"])
+            self.assertEqual(by_id["test"]["status"], "review_required")
+            self.assertEqual(by_id["rss"]["duplicateOf"], by_id["test"]["id"])
+            self.assertTrue(all(not r["relationshipVerified"] and r["amount"] is None for r in found))
+
+    def test_same_pair_or_conflicting_news_keys_do_not_suppress_review(self):
+        a = self.story("Endur acquires Notech in Norway", url="https://newsweb.oslobors.no/message/8")
+        b = dict(a, id="copy", url="https://news.google.com/rss/articles/x")
+        for rows in ([a, dict(b, headline="Endur signs supply agreement with Notech")],
+                     [a, dict(b, published="2026-11-18T12:00:00Z")],
+                     [a, b, dict(b, restricted=True)], [a,b,dict(a,id="other",url=a["url"]+"9")]):
+            found = d.discover(self.graph, rows)
+            d.reconcile_reports(self.graph, found, rows)
+            self.assertTrue(all(r["status"] == "review_required" for r in found))
+
     def test_nordic_discovery_keeps_group_deals_as_unverified_leads(self):
         for headline, expected in [
             ("Endúr ASA completes acquisition of Notech AS", ["endur", "notech"]),

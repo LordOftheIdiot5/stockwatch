@@ -399,3 +399,46 @@ class ExpandedDiscovery(unittest.TestCase):
         doc = self.build([item("DOF partners with " + name) for name in names])
         self.assertEqual({x["name"] for x in doc["items"]},set(names))
         self.assertTrue(all(x["resolution"]["status"]=="pending" for x in doc["items"]))
+
+
+class CounterpartyReview(unittest.TestCase):
+    def collect(self, rows):
+        idx = dict(IDX, keys={"INFINEON", "MYCRONIC", "FINCANTIERI", "EXOTEC", "ARCTIC FISH"},
+                   issuer_names={k: {v} for k, v in [("IFX.DE","INFINEON"), ("MYCR.ST","MYCRONIC"),
+                                 ("FCT.MI","FINCANTIERI"), ("AFISH.OL","ARCTIC FISH")]})
+        net = FakeNet({})
+        rows = [dict(r, published=r["published"] + "T12:00:00Z") for r in rows]
+        prior = {"resolutions": {"RESONAC": {"status": "listed"}}}
+        doc = f.build(rows, idx, prior, net, 30, 20, today=date(2026,12,30))
+        self.assertFalse(net.calls)
+        return {r["key"]: r for r in doc["items"]}
+
+    def test_role_names_need_review_and_never_resolve_from_a_cache(self):
+        rows = [item("Infineon Signs Supply Agreement with Resonac for 200mm SiC", "IFX.DE", "Infineon"),
+                item("Viscom, Mycronic Strike AOI System Partnership", "MYCR.ST", "Mycronic"),
+                item("Fincantieri unit Vard signs a contract with NCT Offshore for two vessels", "FCT.MI","Fincantieri"),
+                dict(item("Vusion and Exotec deployments and Ikea tie up see Decathlon added to series",
+                          None, "Exotec SAS"), supplemental=True),
+                item("Arctic Fish signs financing agreement with Rabobank", "AFISH.OL", "Arctic Fish")]
+        result = self.collect([*rows, rows[0]])
+        self.assertEqual(set(result), {"RESONAC", "VISCOM", "NCT OFFSHORE", "DECATHLON", "RABOBANK"})
+        self.assertTrue(all(r["resolution"]["status"] == "needs_human" and r["articles"] == 1 for r in result.values()))
+
+    def test_aliases_and_held_syndication_stay_out(self):
+        from unittest.mock import patch
+        rows = [{"name":"Coöperatieve Rabobank U.A."}, {"name":"NCT Offshore A/S"}]
+        with patch.object(f, "read", side_effect=lambda path, default: {"added":rows}):
+            index = f.tracked_index()
+        for key in ["RABOBANK", "NCT OFFSHORE"]:
+            self.assertTrue(f.is_tracked(key, index))
+        row = item("Infineon signs agreement with Resonac", "IFX.DE","Infineon")
+        self.assertFalse(self.collect([row, dict(row, held=True)]))
+        self.assertFalse(self.collect([item("Infineon wins order from France", "IFX.DE","Infineon")]))
+
+    def test_role_names_reject_conflicts_holds_and_unknowns(self):
+        r = item("Infineon signs supply agreement with Resonac", "IFX.DE","Infineon")
+        self.assertFalse(self.collect([dict(r, **change) for change in (
+            dict(ticker="MYCR.ST"), dict(private=True), dict(published="2027-01-02"),
+            dict(url="http://bad.test/"), dict(ambiguous=True),dict(identityTier="review_candidate"),
+            dict(headline="Infineon signs contract with undisclosed customer"),
+            dict(headline="Infineon signs supply agreement with Mycronic"))]))
