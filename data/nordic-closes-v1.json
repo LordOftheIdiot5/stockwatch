@@ -3,7 +3,7 @@
  "source": "EODHD",
  "sourceUrl": "https://eodhd.com/",
  "notice": "End-of-day close for the date shown, from EODHD (source: EODHD). Collected once a day for Nasdaq Nordic listings with missing or overdue coverage. Not a live quote.",
- "generated": "2026-12-31T18:51:18Z",
+ "generated": "2026-12-31T23:53:29Z",
  "session": "2026-12-30",
  "rows": [
   {
@@ -63,7 +63,8 @@
     "date": "2026-12-29",
     "close": 910.0
    },
-   "changePct": 0.22
+   "changePct": 0.22,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XCSE:BBG000BQXR76",
@@ -82,7 +83,8 @@
     "date": "2026-12-29",
     "close": 746.0
    },
-   "changePct": -0.4
+   "changePct": -0.4,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XCSE:BBG000C7VJK2",
@@ -347,6 +349,6 @@
  ],
  "coverage": {
   "listings": 17,
-  "retained": 15
+  "retained": 17
  }
 }
