@@ -748,3 +748,46 @@ test('a named mention is not a verified directory identity even with matching li
   assert.deepEqual(index.get(abb.id),[]);
   assert.ok(!index.get('INVE-B.ST').some(edge=>edge.id===abb.id));
 });
+
+test('Registry generation 78 links preserve each source in both directions and reject conflicting identities',()=>{
+  const keys={
+    'unlisted:resonac':'entity:JP:3011101018084','unlisted:taqa-bratani':'entity:GB:05975475',
+    'unlisted:vard':'entity:NO:980100820','unlisted:nct-offshore-a-s':'entity:DK:37474592',
+    'unlisted:deca-cables':'entity:CA:1311372','unlisted:decathlon':'entity:FR:306138900',
+    'unlisted:cooperatieve-rabobank-u-a':'entity:NL:30046259','V6C.DE':'listing:XETR:V6C'
+  };
+  // Supply only absent profiles on the pre-sync release branch. Use real directory rows after sync.
+  const rows=[...companies];
+  for(const [id,member] of Object.entries(keys)){
+    const listed=id==='V6C.DE';
+    if(!rows.some(c=>c.id===id))rows.push({id,members:[member],listingIds:listed?[id]:[],
+      isin:listed?'DE0007846867':null,kind:listed?'listed':'unlisted'});
+    assert.deepEqual(rows.find(c=>c.id===id).members,[member]);
+  }
+  const g=graph(links),index=cs=>maps.connectionIndex(cs,{links},g),net=index(rows);
+  const pairs=[
+    ['unlisted:resonac','IFX.DE','2026-12-21'],['MYCR.ST','V6C.DE','2026-12-22'],
+    ['DOFG.OL','unlisted:taqa-bratani','2026-12-21'],['FCT.MI','unlisted:vard','2026-12-22'],
+    ['unlisted:vard','unlisted:nct-offshore-a-s','2026-12-22'],['PRY.MI','unlisted:deca-cables','2026-11-30'],
+    ['unlisted:exotec','unlisted:decathlon','2026-03-24'],
+    ['registry:XOSL:BBG006FCV2Q6','ref:XOSL:EQNR','2026-12-28'],
+    ...['ref:XCSE:DANSKE','ref:XOSL:DNB','ref:XHEL:NDA FI','unlisted:cooperatieve-rabobank-u-a']
+      .map(id=>[id,'AFISH.OL','2026-12-28'])
+  ];
+  for(const [from,to,date] of pairs){
+    const hits=(idx,id,other)=>idx.get(id).filter(e=>e.id===other&&e.at===date);
+    const a=hits(net,from,to),b=hits(net,to,from);
+    assert.deepEqual([a.length,b.length],[1,1],from+' to '+to);
+    assert.equal(a[0].outgoing,true);
+    assert.equal(b[0].outgoing,false);
+    assert.ok(a[0].locator&&a[0].url.startsWith('https://'));
+    assert.equal(a[0].url,b[0].url);
+    assert.equal(a[0].locator,b[0].locator);
+    for(const id of [from,to].filter(id=>keys[id])){
+      const conflict=index([...rows,{id:'shadow',members:[keys[id]],listingIds:[]}]);
+      assert.equal(hits(conflict,from,to).length+hits(conflict,to,from).length,0);
+    }
+  }
+  const wrong=index(rows.map(c=>c.id==='V6C.DE'?{...c,isin:'DE0000000000'}:c));
+  assert.ok(!wrong.get('MYCR.ST').some(e=>e.id==='V6C.DE'));
+});

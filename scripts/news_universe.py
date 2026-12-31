@@ -186,6 +186,28 @@ def rotate_ids(ids, prior):
     return list(order)
 
 
+def unlisted_order(companies, prior):
+    """Preserve FIFO for incumbents. Give one new admission the second slot.
+
+    Never displace the next waiter, including when recovery permits one request.
+    A pause, collision or skipped turn must not consume this opportunity.
+    """
+    previous = prior.get("rotation", [])
+    order = rotate_ids(companies, previous)
+    known = set(previous)
+    # Do not let a stream of arrivals repeatedly jump unserved waiters.
+    waiting = prior.get("coverage", {})
+    if any(companies[key].get("onboarding") and not waiting.get(key, {}).get("lastAttempt")
+           for key in order if key in known):
+        return order
+    for key in order[2:]:
+        if key not in known and companies[key].get("onboarding"):
+            order.remove(key)
+            order.insert(1, key)
+            break
+    return order
+
+
 def repeated_backpressure(root):
     """An unresolved series of N41 throttles affects the same RSS endpoint."""
     prior = load(root / "data/unlisted-news-latest-n41.json", {}).get("provider", {})

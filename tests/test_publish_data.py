@@ -94,6 +94,39 @@ class SignalPublicationTests(unittest.TestCase):
 
 
 class UnlistedPublicationTests(unittest.TestCase):
+    def test_newer_shared_pause_retains_success_without_fresh_claims(self):
+        old = self.scan(2, [1])
+        new = self.scan(4)
+        new["coverage"]["neura"] = dict(identity=old["coverage"]["neura"]["identity"],
+                                         status="queued",deferredReason="shared_cooldown")
+        for a,b in [(new,old),(old,new)]:
+            merged = self.merge(a,b)
+            c = merged["coverage"]["neura"]
+            self.assertEqual(c["status"], "queued")
+            self.assertEqual(c["lastSuccess"], old["attemptedAt"])
+            self.assertEqual(c["lastAttempt"], old["attemptedAt"])
+            self.assertEqual((c["freshNamedReferences"],c["retainedReferences"]), (0,1))
+            self.assertEqual(merged["rotation"],new["rotation"])
+
+    def test_prior_receipts_cannot_cross_new_identity_or_arrive_from_future(self):
+        old,new = self.scan(1),self.scan(2)
+        new["coverage"]["neura"] = {"status":"queued","identity":"different"}
+        c = self.merge(new,old)["coverage"]["neura"]
+        self.assertNotIn("lastAttempt",c)
+        self.assertNotIn("lastSuccess",c)
+        new["coverage"]["neura"]["identity"] = old["coverage"]["neura"]["identity"]
+        old["coverage"]["neura"]["lastSuccess"] = "2030-01-01T04:00:00+00:00"
+        self.assertNotIn("lastSuccess",self.merge(new,old)["coverage"]["neura"])
+
+    def test_stale_merge_preserves_server_retry_and_latest_health(self):
+        old,new = self.scan(2),self.scan(4)
+        deadline = "2026-11-26T06:00:00+00:00"
+        old["provider"].update(resumeAfter=deadline, failures=2, httpStatus=429, status="partial")
+        result = self.merge(old,new)
+        self.assertEqual(result["provider"]["resumeAfter"],deadline)
+        self.assertEqual(result["provider"]["status"],new["provider"]["status"])
+        self.assertEqual(result["coverage"]["neura"]["lastSuccess"],new["attemptedAt"])
+
     def setUp(self):
         self.registry={"companies":[{"id":"neura","aliases":["NEURA Robotics"]},{"id":"mistral","aliases":["Mistral AI"]}]}
     def row(self, company, name, suffix, day="2026-11-25"):

@@ -396,6 +396,33 @@ def merge_unlisted_news(incoming, previous, registry):
         if c.get("identity") != identity:
             # Never carry attempts, successes or HTTP errors between owners of an ID.
             c = {"identity": identity, "status": "queued", "freshNamedReferences": 0}
+        # A newer runner can start from an older checkout. Recover the most
+        # recent same-identity attempt and success, never its freshness claims.
+        attempts, successes = [], []
+        same_identity = latest.get("coverage", {}).get(ident, {}).get("identity") == identity
+        for doc in ((latest, new if older else old) if same_identity else ()):
+            prev = doc.get("coverage", {}).get(ident, {})
+            if prev.get("identity") != identity:
+                continue
+            try:
+                at = stamp(prev["lastAttempt"])
+                if at > stamp(doc["attemptedAt"]):
+                    continue
+                outcome = prev.get("lastOutcome")
+                if outcome not in ("named_references_observed", "no_usable_results_or_unconfirmed",
+                                   "provider_http_error", "unconfirmed"):
+                    continue
+                attempts.append((at, prev["lastAttempt"], outcome))
+                success_at = stamp(prev["lastSuccess"])
+                if success_at < at or (success_at == at and outcome in (
+                        "named_references_observed", "no_usable_results_or_unconfirmed")):
+                    successes.append((success_at, prev["lastSuccess"]))
+            except (KeyError, AttributeError, TypeError, ValueError, OverflowError):
+                continue
+        if attempts:
+            _, c["lastAttempt"], c["lastOutcome"] = max(attempts, key=lambda a: a[0])
+        if successes:
+            c["lastSuccess"] = max(successes, key=lambda a: a[0])[1]
         eligible = []
         current_ids = set()
         for doc in (latest,new if older else old):
@@ -452,6 +479,21 @@ def merge_unlisted_news(incoming, previous, registry):
         c["retainedReferences"]=len(seen_ids)
         coverage[ident]=c
     result={**latest,"items":items,"coverage":coverage}
+    # A stale overlapping scan cannot shorten a provider's active Retry-After.
+    provider = dict(latest.get("provider", {}))
+    for doc in (old, new):
+        prior = doc.get("provider", {})
+        try:
+            until = stamp(prior["resumeAfter"])
+            if until > now and (not provider.get("resumeAfter") or until > stamp(provider["resumeAfter"])):
+                provider.update(resumeAfter=prior["resumeAfter"], pauseOrigin=prior.get("pauseOrigin", "unlisted"),
+                                httpStatus=prior.get("httpStatus"))
+            if until > now and type(prior.get("failures")) is int:
+                provider["failures"] = max(provider.get("failures", 0), prior["failures"])
+        except (KeyError, AttributeError, TypeError, ValueError, OverflowError):
+            continue
+    if provider:
+        result["provider"] = provider
     return (json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
 
 

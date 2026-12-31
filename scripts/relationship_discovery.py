@@ -209,7 +209,7 @@ def supplemental_items(root, primary, now, days=90):
 
 def discovery_event(headline):
     return EVENT_WORDS.search(headline) or re.search(
-        r"\b(?:acquire|acquired|takeover|call option|awarded|cooperation|underwriting|facility|supplies|supplied)\b",
+        r"\b(?:acquire|acquired|takeover|call option|awarded|cooperation|underwriting|facility|supplies|supplied|deployments?)\b",
         headline, re.I)
 
 
@@ -1108,22 +1108,51 @@ def holding_review_report(companies, notices, funds, evidence, as_of, *, listing
     return dict(asOf=as_of, publicPublication=False, records=accepted, issuers=summary, unassigned=unassigned)
 
 
+def reconcile_reports(graph, candidates, items):
+    """Keep provenance on each report. Only collapse exact syndication of a dated announcement."""
+    by_id, conflicts = {}, set()
+    for item in items:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            continue
+        key = item["id"]
+        claim = (item.get("url"), item.get("published"), item.get("headline"))
+        if not reviewable(item) or by_id.setdefault(key, claim) != claim:
+            conflicts.add(key)
+    reviewed = {}
+    for edge in graph["relationships"]:
+        if reviewable(edge) and edge.get("discoveryNewsId"):
+            reviewed.setdefault(edge["discoveryNewsId"], []).append(edge["id"])
+    groups = {}
+    for row in candidates:
+        key = row["newsId"]
+        if key in conflicts or key not in by_id:
+            continue
+        url, published, title = by_id[key]
+        if (url, published) != (row["sourceUrl"], row["published"]):
+            continue
+        if key in reviewed:
+            row.update(status="related_evidence_recorded", relatedRelationshipIds=sorted(reviewed[key]))
+        if (row["candidateType"] != "co_mention" or not isinstance(title, str) or len(title.strip()) < 24
+                or not re.search(r"T\d\d:\d\d:\d\d", published)):
+            continue
+        signature = (published, tuple(row["entityIds"]), row["issuerTicker"], " ".join(title.split()))
+        groups.setdefault(signature, []).append(row)
+    for group in groups.values():
+        originals = [r for r in group if re.fullmatch(r"https://newsweb\.oslobors\.no/message/\d+", r["sourceUrl"])]
+        if len(originals) != 1:
+            continue
+        original, = originals
+        for row in group:
+            if row["status"] == "review_required" and row["sourceUrl"].startswith("https://news.google.com/rss/articles/"):
+                row.update(status="repeat_report", duplicateOf=original["id"])
+
+
 def run(root=ROOT):
     graph=json.loads((root/REL).read_text(encoding="utf8"))
     items=list(archived_items(root))
     extra = list(supplemental_items(root, items, datetime.now(timezone.utc)))
     candidates=discover(graph,items + extra)
-    # A reviewed disclosure can establish a related, narrower fact than the
-    # headline. Link the fact, but do not mark the headline as verified.
-    reviewed={}
-    for e in graph["relationships"]:
-        if e.get("discoveryNewsId"):
-            reviewed.setdefault(e["discoveryNewsId"],[]).append(e["id"])
-    for row in candidates:
-        linked=reviewed.get(row["newsId"],[])
-        if linked:
-            row["status"]="related_evidence_recorded"
-            row["relatedRelationshipIds"]=sorted(linked)
+    reconcile_reports(graph, candidates, items + extra)
     out={"schemaVersion":1,"generated":datetime.now(timezone.utc).isoformat(),"newsRecordsScanned":len(items),"notice":"Metadata-only leads, not evidence-backed relationships. Source review required; no headlines or article text copied.","candidates":candidates,"relatedEvidenceLeadCount":sum(r["status"]=="related_evidence_recorded" for r in candidates)}
     out["supplementalRecordsScanned"] = len(extra)
     p=root/OUT;tmp=p.with_suffix(".tmp");tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf8");tmp.replace(p)
