@@ -1,26 +1,26 @@
 {
-  "generated": "2026-12-31T12:09:20Z",
-  "latestScan": "2026-12-31T12:08:07+00:00",
+  "generated": "2026-12-31T13:10:49Z",
+  "latestScan": "2026-12-31T13:09:29+00:00",
   "scanAgeHours": 0.02,
   "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-30",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 166,
+      "comparable": 162,
       "older": 1,
       "no_volume": 1,
-      "unconfirmed": 10,
+      "unconfirmed": 14,
       "unavailable": 6
     },
     "total": 184,
     "comparablePairs": 12,
     "reportedPairs": 12,
     "fromPriorSession": {
-      "equities": 21,
+      "equities": 17,
       "pairs": 0
     },
-    "status": "coverage_ok",
+    "status": "degraded",
     "calendarVersion": "cash-dec2026-jan2027-v3",
     "method": "Venue-majority comparison with limited December 2026 and January 2027 equity calendar exceptions. Unknown venues use 22:00 UTC. Prior bars count for coverage only."
   },
@@ -204,8 +204,8 @@
         "retainedTargetDate": 0,
         "micProvided": 0,
         "quality": {
-          "comparable": 1,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -256,8 +256,8 @@
         "retainedTargetDate": 0,
         "micProvided": 3,
         "quality": {
-          "comparable": 3,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 3,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -1656,7 +1656,7 @@
       "missing": 1
     }
   ],
-  "storedStories": 3,
+  "storedStories": 8,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
@@ -1670,62 +1670,62 @@
       "requests": 184,
       "succeeded": 178,
       "failed": 6,
-      "avgLatencyMs": 125.2,
+      "avgLatencyMs": 146.4,
       "errorTypes": {
         "HTTPError": 6
       },
-      "lastSuccessAt": "2026-12-31T12:08:31+00:00",
-      "lastFailureAt": "2026-12-31T12:08:30+00:00"
+      "lastSuccessAt": "2026-12-31T13:09:57+00:00",
+      "lastFailureAt": "2026-12-31T13:09:56+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 656.9,
+      "avgLatencyMs": 611.7,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-31T12:08:34+00:00",
+      "lastSuccessAt": "2026-12-31T13:09:59+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1280.8,
+      "avgLatencyMs": 985.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-31T12:08:35+00:00",
+      "lastSuccessAt": "2026-12-31T13:10:00+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 4,
       "succeeded": 4,
       "failed": 0,
-      "avgLatencyMs": 281.2,
+      "avgLatencyMs": 489.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-31T12:08:40+00:00",
+      "lastSuccessAt": "2026-12-31T13:10:06+00:00",
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2497.2,
+      "avgLatencyMs": 1861.3,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-31T12:08:33+00:00",
+      "lastSuccessAt": "2026-12-31T13:09:58+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 7336,
-    "relevant": 4664,
-    "review": 2350,
+    "total": 7341,
+    "relevant": 4665,
+    "review": 2354,
     "duplicates": 406,
-    "issuerLinked": 576,
+    "issuerLinked": 577,
     "namedReferences": 4410,
-    "withheldFromIssuerEvents": 2350,
+    "withheldFromIssuerEvents": 2354,
     "identityTiers": {
-      "issuer_verified": 576,
+      "issuer_verified": 577,
       "named_reference": 4410,
-      "review_candidate": 2350
+      "review_candidate": 2354
     },
     "driverClassification": {
       "version": 1,
@@ -1747,7 +1747,7 @@
       "Contracts": 803,
       "Capital & ownership": 31,
       "Management": 293,
-      "General": 5131
+      "General": 5136
     }
   },
   "secFilings": {
