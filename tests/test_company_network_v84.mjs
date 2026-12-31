@@ -154,8 +154,11 @@ test('V84 evidence graph preserves exact directions and amount bases',()=>{
 });
 test('V84 never displays review-only, fake cash-flow or malformed evidence',()=>{
  const data=load('company-relationships.json');
- for(const change of [{actualCashFlow:true},{evidenceStatus:'review_required'},{sourceUrl:'javascript:alert(1)'},{amount:{value:0,currency:'USD',comparison:'exact_reported',basis:'unknown'}},{disclosedOn:'2026-12-31'}]){
-  const clone=structuredClone(data);clone.relationships[0]={...clone.relationships[0],...change};assert.equal(N.graph(clone).edges.length,data.relationships.length-1);
+ const afterReview=new Date(Date.parse(data.relationships[0].reviewedOn)+86400000).toISOString().slice(0,10);
+ for(const change of [{actualCashFlow:true},{evidenceStatus:'review_required'},{sourceUrl:'javascript:alert(1)'},{amount:{value:0,currency:'USD',comparison:'exact_reported',basis:'unknown'}},{disclosedOn:afterReview}]){
+  const clone=structuredClone(data);clone.relationships[0]={...clone.relationships[0],...change};const accepted=N.graph(clone).edges;
+  assert.equal(accepted.length,data.relationships.length-1);
+  assert.ok(!accepted.some(e=>e.id===clone.relationships[0].id));
  }
 });
 test('V84 local photo attribution and exact listing matching',()=>{
@@ -238,4 +241,35 @@ test('dated historical stakes require a compatible type, share basis, source and
   assert.equal(N.graph({...d,relationships:[{...stake,...patch}]}).edges.length,0,JSON.stringify(patch));
  }
  assert.ok(N.graph(d).edges.some(e=>e.id==='lkab-to-reetec-2022-11-08'&&!e.ownershipPercent));
+});
+
+test('One Arctic Fish facility across four lenders and one threshold for both VARD ships',()=>{
+ const links=load('company-relationships.json'),g=N.graph(links);
+ assert.equal(g.edges.length,links.relationships.length);
+ const fish=N.neighborhood(g,'arctic-fish','financing',1).edges.filter(e=>e.sourceUrl.endsWith('/689832'));
+ assert.equal(fish.length,5);
+ assert.deepEqual(fish.filter(e=>e.amount).map(e=>[e.from,e.amount.currency,e.amount.value,e.amount.basis]),
+   [['arctic-fish-lenders-2026','EUR',200000000,'total_syndicated_facility']]);
+ assert.deepEqual(fish.filter(e=>!e.amount).map(e=>e.from).sort(),['danske','dnb','nordea','rabobank']);
+ assert.ok(fish.every(e=>e.to==='arctic-fish'&&e.conditions.includes('Arctic Fish ehf.')&&!e.actualCashFlow));
+ const ships=g.edges.filter(e=>e.sourceUrl.includes('vard.com/press-releases/vard-and-nct-offshore'));
+ assert.equal(ships.length,2);
+ const order=ships.find(e=>e.from==='vard'&&e.to==='nct-offshore');
+ assert.deepEqual(order.amount,{currency:'EUR',value:300000000,comparison:'greater_than',basis:'total_contract_value'});
+ assert.match(order.conditions,/subject to conditions/);
+ const group=ships.find(e=>e.from==='fincantieri'&&e.to==='vard');
+ assert.equal(group.amount,null);
+ assert.equal(group.ownershipPercent,undefined);
+ assert.ok(ships.every(e=>!e.actualCashFlow));
+});
+test('Commercial evidence preserves intermediaries, unexercised options and conditional closing',()=>{
+ const g=N.graph(load('company-relationships.json'));
+ const get=(from,to)=>g.edges.find(e=>e.from===from&&e.to===to);
+ assert.match(get('dof','taqa-bratani').conditions,/DOF Subsea UK Limited/);
+ assert.match(get('aker-solutions','equinor').conditions,/remains an option/);
+ assert.equal(get('prysmian','deca-cables').status,'signed_pending_close');
+ assert.equal(get('prysmian','deca-cables').ownershipPercent,undefined);
+ assert.match(get('exotec','decathlon').conditions,/seven sites/);
+ assert.equal(get('mycronic','viscom').type,'partnership');
+ assert.equal(get('resonac','infineon').type,'supply_contract');
 });

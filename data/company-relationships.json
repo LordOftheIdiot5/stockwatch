@@ -1,8 +1,131 @@
 {
   "schemaVersion": 1,
-  "compiledOn": "2026-12-30",
+  "compiledOn": "2026-12-31",
   "notice": "Manually reviewed factual issuer disclosures, not current verified cash movements, exposure weights or revenue forecasts. Unmapped entities have no invented ticker. Supply arrows represent goods/services, not payment direction. Rights for commercial bulk export must be assessed separately.",
   "entities": [
+    {
+      "id": "mycronic",
+      "name": "Mycronic AB",
+      "aliases": [
+        "Mycronic"
+      ],
+      "listingId": "MYCR.ST"
+    },
+    {
+      "id": "viscom",
+      "name": "Viscom SE",
+      "aliases": [
+        "Viscom"
+      ],
+      "listingId": "V6C.DE",
+      "memberId": "listing:XETR:V6C",
+      "isin": "DE0007846867"
+    },
+    {
+      "id": "fincantieri",
+      "name": "Fincantieri",
+      "aliases": [
+        "Fincantieri"
+      ],
+      "listingId": "FCT.MI"
+    },
+    {
+      "id": "prysmian",
+      "name": "Prysmian",
+      "aliases": [
+        "Prysmian"
+      ],
+      "listingId": "PRY.MI"
+    },
+    {
+      "id": "resonac",
+      "name": "Resonac Corporation",
+      "aliases": [
+        "Resonac"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:resonac",
+      "memberId": "entity:JP:3011101018084"
+    },
+    {
+      "id": "taqa-bratani",
+      "name": "TAQA Bratani Limited",
+      "aliases": [
+        "TAQA Bratani"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:taqa-bratani",
+      "memberId": "entity:GB:05975475"
+    },
+    {
+      "id": "vard",
+      "name": "VARD Group AS",
+      "aliases": [
+        "VARD"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:vard",
+      "memberId": "entity:NO:980100820"
+    },
+    {
+      "id": "nct-offshore",
+      "name": "NCT Offshore A/S",
+      "aliases": [
+        "NCT Offshore"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:nct-offshore-a-s",
+      "memberId": "entity:DK:37474592"
+    },
+    {
+      "id": "deca-cables",
+      "name": "Deca Cables Inc.",
+      "aliases": [
+        "Deca Cables"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:deca-cables",
+      "memberId": "entity:CA:1311372"
+    },
+    {
+      "id": "decathlon",
+      "name": "Decathlon",
+      "aliases": [
+        "Decathlon"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:decathlon",
+      "memberId": "entity:FR:306138900"
+    },
+    {
+      "id": "rabobank",
+      "name": "Coöperatieve Rabobank U.A.",
+      "aliases": [
+        "Rabobank"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:cooperatieve-rabobank-u-a",
+      "memberId": "entity:NL:30046259"
+    },
+    {
+      "id": "exotec",
+      "name": "Exotec SAS",
+      "aliases": [
+        "Exotec"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:exotec",
+      "memberId": "entity:FR:812878742"
+    },
+    {
+      "id": "arctic-fish-lenders-2026",
+      "name": "Arctic Fish 2026 lending syndicate",
+      "aliases": [
+        "Arctic Fish 2026 lending syndicate"
+      ],
+      "listingId": null,
+      "entityType": "financing_group"
+    },
     {
       "id": "endur",
       "name": "Endúr ASA",
@@ -1173,6 +1296,224 @@
     }
   ],
   "relationships": [
+    {
+      "id": "resonac-to-infineon-2026-12-21",
+      "from": "resonac",
+      "to": "infineon",
+      "type": "supply_contract",
+      "subject": "200 mm silicon carbide epitaxial materials",
+      "disclosedOn": "2026-12-21",
+      "sourceUrl": "https://www.infineon.com/press-release/2026/infpr202612-043",
+      "sourceLocator": "Infineon and Resonac, opening paragraphs and supply scope",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "Resonac Corporation will supply Infineon under a multi-year agreement. Forecast demand is not a guaranteed purchase volume."
+    },
+    {
+      "id": "mycronic-to-viscom-2026-12-22",
+      "from": "mycronic",
+      "to": "viscom",
+      "type": "partnership",
+      "subject": "GenI technology for optical inspection systems",
+      "disclosedOn": "2026-12-22",
+      "sourceUrl": "https://www.mycronic.com/product-areas/pcb-assembly/news-and-press-releases/press-releases/viscom-and-mycronic-partner-to-bring-state-of-the-art-inspection-to-high-mix-electronics-manufacturers/",
+      "sourceLocator": "Mycronic, partnership announcement, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "Mycronic will provide GenI technology for integration into Viscom inspection platforms. The arrow shows the technology transfer under the partnership."
+    },
+    {
+      "id": "dof-to-taqa-bratani-2026-12-21",
+      "from": "dof",
+      "to": "taqa-bratani",
+      "type": "service_contract",
+      "subject": "UK North Sea subsea infrastructure removal",
+      "disclosedOn": "2026-12-21",
+      "sourceUrl": "https://www.dof.com/news-company-disclosures/dof-group-asa---awarded-major-decommissioning-contract-by-taqa-in-the-uk-north-sea",
+      "sourceLocator": "DOF, opening paragraph and removal scope",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "award_announced",
+      "conditions": "TAQA Bratani appointed DOF Subsea UK Limited, a wholly owned DOF subsidiary. The group link identifies the service provider through that subsidiary."
+    },
+    {
+      "id": "fincantieri-to-vard-2026-12-22",
+      "from": "fincantieri",
+      "to": "vard",
+      "type": "equity_investment",
+      "subject": "VARD identified as a Norwegian subsidiary of the Fincantieri Group",
+      "disclosedOn": "2026-12-22",
+      "sourceUrl": "https://www.vard.com/press-releases/vard-and-nct-offshore-sign-contract-for-two-fiber-optic-cable-laying-vessels",
+      "sourceLocator": "VARD, opening description of the group relationship",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_ownership",
+      "conditions": "Group affiliation at disclosure. The announcement does not specify the direct shareholder or the ownership percentage."
+    },
+    {
+      "id": "vard-to-nct-offshore-2026-12-22",
+      "from": "vard",
+      "to": "nct-offshore",
+      "type": "supply_contract",
+      "subject": "Conditional order for two fibre-optic cable laying vessels",
+      "disclosedOn": "2026-12-22",
+      "sourceUrl": "https://www.vard.com/press-releases/vard-and-nct-offshore-sign-contract-for-two-fiber-optic-cable-laying-vessels",
+      "sourceLocator": "VARD, opening contract and value paragraphs",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": {
+        "currency": "EUR",
+        "value": 300000000,
+        "comparison": "greater_than",
+        "basis": "total_contract_value"
+      },
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "VARD will design and build two vessels for NCT Offshore, subject to conditions. The stated threshold covers both vessels together."
+    },
+    {
+      "id": "prysmian-to-deca-cables-2026-11-30",
+      "from": "prysmian",
+      "to": "deca-cables",
+      "type": "acquisition",
+      "subject": "Agreement to acquire Deca Cables",
+      "disclosedOn": "2026-11-30",
+      "sourceUrl": "https://www.prysmian.com/sites/www.prysmian.com/files/media/documents/PR_Prysmian%20to%20acquire%20electrification%20player%20Deca%20Cables%20to%20enhance%20its%20presence%20in%20Canada.pdf#page=1",
+      "sourceLocator": "Prysmian, page 1, agreement and expected closing paragraphs",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_pending_close",
+      "conditions": "Pending regulatory approvals and customary closing conditions. Closing was targeted for the first half of 2027. No completed transfer is established."
+    },
+    {
+      "id": "exotec-to-decathlon-2026-03-24",
+      "from": "exotec",
+      "to": "decathlon",
+      "type": "service_contract",
+      "subject": "Skyfleet warehouse automation deployment for Decathlon",
+      "disclosedOn": "2026-03-24",
+      "sourceUrl": "https://www.exotec.com/news/decathlon-scales-european-logistics-with-exotecs-skyfleet-multi-site-automation-program/",
+      "sourceLocator": "Exotec, LogiMAT announcement, opening programme description",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_contract",
+      "conditions": "Exotec announced a programme spanning seven sites in five European countries. The named customer is the Decathlon group. Individual contracting entities and site completion dates are unspecified."
+    },
+    {
+      "id": "aker-solutions-to-equinor-2026-12-28",
+      "from": "aker-solutions",
+      "to": "equinor",
+      "type": "service_contract",
+      "subject": "Åsgard B engineering for the Linnorm and Mistral Sør tie-back",
+      "disclosedOn": "2026-12-28",
+      "sourceUrl": "https://www.akersolutions.com/news/news-archive/2026/aker-solutions-wins-feed-contract-for-equinor-tie-back-project-to-asgard-b/",
+      "sourceLocator": "Aker Solutions, opening award and subsequent work option paragraphs",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "award_announced",
+      "conditions": "Equinor awarded front-end engineering and design. Subsequent engineering, procurement, construction, installation and commissioning assistance remains an option."
+    },
+    {
+      "id": "arctic-fish-lenders-2026-to-arctic-fish-2026-12-28",
+      "from": "arctic-fish-lenders-2026",
+      "to": "arctic-fish",
+      "type": "financing",
+      "subject": "Shared sustainability-linked revolving credit facility",
+      "disclosedOn": "2026-12-28",
+      "sourceUrl": "https://newsweb.oslobors.no/message/689832",
+      "sourceLocator": "Arctic Fish Holding, notice 689832, facility and maturity terms",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": {
+        "currency": "EUR",
+        "value": 200000000,
+        "comparison": "exact_reported",
+        "basis": "total_syndicated_facility"
+      },
+      "actualCashFlow": false,
+      "status": "reported_signed_facility",
+      "conditions": "Arctic Fish ehf., the wholly owned subsidiary, amended its facilities. The shared limit matures in December 2029 with two optional one-year extensions. Drawings were not disclosed."
+    },
+    {
+      "id": "danske-to-arctic-fish-2026-12-28",
+      "from": "danske",
+      "to": "arctic-fish",
+      "type": "financing",
+      "subject": "Lender in the Arctic Fish revolving credit facility",
+      "disclosedOn": "2026-12-28",
+      "sourceUrl": "https://newsweb.oslobors.no/message/689832",
+      "sourceLocator": "Arctic Fish Holding, notice 689832, first paragraph listing the four banks",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of four banks lending to Arctic Fish ehf., the wholly owned subsidiary of Arctic Fish Holding AS. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "dnb-to-arctic-fish-2026-12-28",
+      "from": "dnb",
+      "to": "arctic-fish",
+      "type": "financing",
+      "subject": "Lender in the Arctic Fish revolving credit facility",
+      "disclosedOn": "2026-12-28",
+      "sourceUrl": "https://newsweb.oslobors.no/message/689832",
+      "sourceLocator": "Arctic Fish Holding, notice 689832, first paragraph listing the four banks",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of four banks lending to Arctic Fish ehf., the wholly owned subsidiary of Arctic Fish Holding AS. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "nordea-to-arctic-fish-2026-12-28",
+      "from": "nordea",
+      "to": "arctic-fish",
+      "type": "financing",
+      "subject": "Lender in the Arctic Fish revolving credit facility",
+      "disclosedOn": "2026-12-28",
+      "sourceUrl": "https://newsweb.oslobors.no/message/689832",
+      "sourceLocator": "Arctic Fish Holding, notice 689832, first paragraph listing the four banks",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of four banks lending to Arctic Fish ehf., the wholly owned subsidiary of Arctic Fish Holding AS. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "rabobank-to-arctic-fish-2026-12-28",
+      "from": "rabobank",
+      "to": "arctic-fish",
+      "type": "financing",
+      "subject": "Lender in the Arctic Fish revolving credit facility",
+      "disclosedOn": "2026-12-28",
+      "sourceUrl": "https://newsweb.oslobors.no/message/689832",
+      "sourceLocator": "Arctic Fish Holding, notice 689832, first paragraph listing the four banks",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-31",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of four banks lending to Arctic Fish ehf., the wholly owned subsidiary of Arctic Fish Holding AS. Individual commitments and drawdowns are unspecified."
+    },
     {
       "id": "endur-group-notech",
       "from": "endur",
