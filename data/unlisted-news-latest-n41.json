@@ -2,14 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 2,
-    "succeeded": 2,
-    "deferred": 36
+    "attempted": 3,
+    "succeeded": 3,
+    "deferred": 35
   },
   "rotation": [
-    "sit",
-    "fiizk",
-    "deltamarin",
     "dnv",
     "kistefos",
     "anybotics",
@@ -44,9 +41,12 @@
     "neura",
     "wayve-technologies",
     "agile",
-    "sitegeist"
+    "sitegeist",
+    "sit",
+    "fiizk",
+    "deltamarin"
   ],
-  "attemptedAt": "2026-12-31T06:06:30.182623+00:00",
+  "attemptedAt": "2026-12-31T07:13:31.439656+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1180,6 +1180,28 @@
       "publisher": "Revelio Labs",
       "tier": "named reference",
       "dateType": "reported publication time"
+    },
+    {
+      "id": "web-2b4f19d3790d0b37dc132d823b74e905e0f970ba9ee20a4679133abf716aa247",
+      "company": "fiizk",
+      "date": "2026-12-09T08:00:00+00:00",
+      "category": "General",
+      "title": "Fiizk sells two more Protectus closed containment systems",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcjl1VFF4djFWQkhPR2JrWlVPUVcyTWJjbGt5SXU4ZnBXV0puUzB4SHMzWWlXTVktZ1dualU2eWJYN0tjNk52LUZXME5ON1ZqcmpYX2pGbUF1QmZjSlhMYVZmNXBwVjhYZDdmcWNhM0RxLUdEczRaelpVYWdfVkRpOVpJWEQ0eV9qV050cHliTnBJMGk2V0FrdGw4MFJhVXhI?oc=5",
+      "publisher": "Fishfarming expert",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-6d50e7dc62080a0f47dfa090c07557b3b2168222f0cb60de3b71a9bf8b5238bb",
+      "company": "fiizk",
+      "date": "2026-12-09T08:00:00+00:00",
+      "category": "Contracts",
+      "title": "FiiZK wins order for two closed salmon pens from new Norwegian customer",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVzRPZGpPaDBzdUx2UWR5OW02RUcyT0tJSzhSa3hGOE1qZmI0ZFpzMWRJY213dEpocTNXOUVLZkY1bzVxNi03R1lEdHhRMjB6NGtodUVXS3hzbUh1eWdLWl80NGpDV3hSVW9xbldQdHY4MHl0TmR4MTZDTTV5SjdpWktKYXczb0h6bjdOLTZCdjlJUTRsQUs4UktHbmc3ZXBLMVRJWXVB?oc=5",
+      "publisher": "Salmon Business",
+      "tier": "named reference",
+      "dateType": "reported publication time"
     }
   ],
   "coverage": {
@@ -1195,11 +1217,9 @@
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "freshReferenceIds": [
-        "web-6c87fd2407f3fad1d7cc33239ff5df7597460b3cb83deb10290bf2925ff56a3e"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 6,
       "lastAttempt": "2026-12-31T06:06:30.182623+00:00",
       "lastOutcome": "named_references_observed",
@@ -1207,7 +1227,7 @@
     },
     "sitegeist": {
       "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1217,13 +1237,13 @@
     },
     "sit": {
       "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T13:59:43.673787+00:00",
-      "lastOutcome": "provider_http_error",
-      "lastSuccess": "2026-12-30T12:36:40.720272+00:00"
+      "lastAttempt": "2026-12-31T07:13:31.439656+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T07:13:31.439656+00:00"
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
@@ -1437,17 +1457,26 @@
     },
     "fiizk": {
       "identity": "f60826677fe143edf3eda7d2e9fa05ef63fd9687fcb1cc2fcb1a8c5ba4d42f21",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "freshReferenceIds": [
+        "web-2b4f19d3790d0b37dc132d823b74e905e0f970ba9ee20a4679133abf716aa247",
+        "web-6d50e7dc62080a0f47dfa090c07557b3b2168222f0cb60de3b71a9bf8b5238bb"
+      ],
+      "retainedReferences": 2,
+      "lastAttempt": "2026-12-31T07:13:31.439656+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T07:13:31.439656+00:00"
     },
     "deltamarin": {
       "identity": "18a9bd634b79c4a0382a284cec3d01f8786b047e491db6bd6587043478c77083",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "lastAttempt": "2026-12-31T07:13:31.439656+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T07:13:31.439656+00:00"
     },
     "dnv": {
       "identity": "267bbb482c2b07e0c91abf4266ba4e1a91d1f3c425404fd1e234f41e82199d9c",

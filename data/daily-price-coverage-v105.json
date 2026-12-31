@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-31T06:06:02+00:00",
+  "generated": "2026-12-31T07:13:01+00:00",
   "comparisonDate": "2026-12-30",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -383,7 +383,7 @@
       }
     },
     "generation": 70,
-    "scannedAt": "2026-12-31T06:06:02+00:00",
+    "scannedAt": "2026-12-31T07:13:01+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 44,
@@ -396,13 +396,13 @@
     "listings": 565,
     "dated": 552,
     "missing": 13,
-    "retained": 189,
+    "retained": 203,
     "intradaySelected": 4,
     "scanMissing": 6,
     "scanSelected": 177,
     "scanRetained": 157,
     "otherSelected": 375,
-    "otherRetained": 32,
+    "otherRetained": 46,
     "filledElsewhere": 2,
     "sources": {
       "Scan": 177,
@@ -417,12 +417,12 @@
       "Euronext": 7
     },
     "dates": {
-      "2026-12-30": 223,
+      "2026-12-30": 518,
       "2026-12-31": 5,
       "2026-11-19": 1,
-      "2026-12-29": 314,
+      "2026-12-29": 23,
       "2026-12-23": 3,
-      "2026-12-28": 5,
+      "2026-12-28": 1,
       "2026-12-22": 1
     },
     "sourceDates": {
@@ -436,8 +436,9 @@
         "2026-12-30": 3
       },
       "Cboe Europe": {
-        "2026-12-29": 309,
-        "2026-12-28": 5,
+        "2026-12-30": 295,
+        "2026-12-29": 18,
+        "2026-12-28": 1,
         "2026-12-22": 1
       },
       "Naver Finance": {
