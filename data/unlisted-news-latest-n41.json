@@ -7,9 +7,6 @@
     "deferred": 42
   },
   "rotation": [
-    "f15-anlaggning",
-    "lkab",
-    "sykehusbygg-hf",
     "bane-nor-sf",
     "consto",
     "neura",
@@ -51,9 +48,12 @@
     "notech",
     "backstrom-anlaggning",
     "f15-bergteknik",
-    "audiowell"
+    "audiowell",
+    "f15-anlaggning",
+    "lkab",
+    "sykehusbygg-hf"
   ],
-  "attemptedAt": "2026-12-31T13:10:20.728231+00:00",
+  "attemptedAt": "2026-12-31T14:07:26.683716+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1601,23 +1601,23 @@
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
-      "lastAttempt": "2026-12-30T20:51:27.261159+00:00",
+      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T20:51:27.261159+00:00"
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T20:51:27.261159+00:00",
+      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T20:51:27.261159+00:00"
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
@@ -1741,11 +1741,9 @@
     },
     "backstrom-anlaggning": {
       "identity": "5620466bf403850cf7f1246c0b9de65811d678fc908bd62ab6fffdadcd06b58c",
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "freshReferenceIds": [
-        "web-4efd99e57aaf754de74680bd7115a1fc8b3d5ae70b49106564a2694952282a17"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 1,
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "named_references_observed",
@@ -1753,7 +1751,7 @@
     },
     "f15-bergteknik": {
       "identity": "b5eeabfcef1057eec035dd1af22f19d638d401c49c5b30095d4f3ade31b143f9",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1763,16 +1761,9 @@
     },
     "audiowell": {
       "identity": "eedc4fdda4ab1ade33713e8091ff53c8c89a6bf38b1455997e77972aeb8cd06e",
-      "status": "named_references_observed",
-      "freshNamedReferences": 6,
-      "freshReferenceIds": [
-        "web-4794004fb3a5b0be368a8a73c442bdf96b1f3879c3957cc7b4f4b1c403634d7c",
-        "web-62d3e259ce734963de92c80b3c1539d12e4df95967f05070e7b2a3c515ca6042",
-        "web-2589bd692e97b47352892e6dbfe7f0bb8dd91e351a0b4b71eb195914d7f8a47f",
-        "web-3a188e6e01093454431fa2b04d3da58fc54cf66746c63fb521de2bae2377b15d",
-        "web-eaec60b54428524754d4078fdb59e12c9ff13fdef422f51d793ab2c82969e871",
-        "web-856b852b8be456504f518c3ff55ece0dc44c3c71b7f9a6798e17395eda293f8d"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 6,
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "named_references_observed",
@@ -1780,10 +1771,13 @@
     },
     "f15-anlaggning": {
       "identity": "7590a42d1b028df0586a3b797007aee7788b1fe7645da7fdd8ba690af514dc56",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
     },
     "deca-cables": {
       "identity": "2dff4ea67fa0e9badb95904b9432f7ef0bbcc9d4adf6216dc9d4fbd34ebe3570",
