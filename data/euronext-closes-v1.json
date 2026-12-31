@@ -3,7 +3,7 @@
  "source": "Euronext",
  "sourceUrl": "https://live.euronext.com/",
  "notice": "Official closing price from Euronext for the date shown (source: Euronext). Collected once a day for missing or overdue listings. Not a live quote.",
- "generated": "2026-12-31T17:36:16Z",
+ "generated": "2026-12-31T22:47:42Z",
  "session": "2026-12-30",
  "rows": [
   {
@@ -21,7 +21,8 @@
     "date": "2026-12-29",
     "close": 192.0
    },
-   "changePct": 0.52
+   "changePct": 0.52,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG000CHFBZ9",
@@ -56,7 +57,8 @@
     "date": "2026-12-29",
     "close": 461.0
    },
-   "changePct": 0.42
+   "changePct": 0.42,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG000LW1W12",
@@ -144,7 +146,8 @@
     "date": "2026-12-29",
     "close": 4.0
    },
-   "changePct": 0.0
+   "changePct": 0.0,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG01BYCXZY9",
@@ -167,6 +170,6 @@
  ],
  "coverage": {
   "listings": 9,
-  "retained": 5
+  "retained": 8
  }
 }
