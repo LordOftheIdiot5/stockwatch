@@ -1017,6 +1017,87 @@ def audit_annual_intake(*, as_of, roster, records):
                 complete=sum(c["complete"] for c in cases))
 
 
+def _statement_locator(value):
+    """Reject missing-reference markers even when padded with punctuation."""
+    if not _text(value) or len(value) > 240 or not value.isprintable():
+        return False
+    token = "".join(ch for ch in value.casefold() if ch.isalnum())
+    return len(token) >= 2 and token not in {
+        "na", "nil", "none", "null", "unknown", "undefined", "unavailable",
+        "notavailable", "notapplicable", "notreported", "notprovided", "missing",
+        "pending", "placeholder", "tba", "tbc", "tbd", "todo",
+    }
+
+
+def review_reported_lines(*, as_of, pin, document, stored, lines):
+    """Privately reconcile one reviewed annual extract to an independent base-unit record.
+
+    'reported' is normalized signed decimal text, not an archival transcription.
+    'scale' is the stated power of ten and 'decimals' the declared base-unit
+    precision. Both must be supplied. Never guess either from the stored amount.
+    Pass only reviewed group totals. Leave unsupported lines out of the extract.
+    """
+    from decimal import localcontext
+
+    audit_annual_intake(as_of=as_of, roster=[pin], records=[])
+    review_annual_balance(as_of=as_of, document=document, facts=[])
+    if (pin.get("verified") is not True or document["scope"] != "consolidated"
+            or any(pin.get(field) != document[field] for field in _INTAKE_PIN)):
+        raise ValueError("Unverified statement roster or scope")
+    bound = {"isin", "periodStart", "periodEnd", "currency", "sha256", "url", "published"}
+    if (not isinstance(stored, dict) or stored.keys() != bound | {"amounts"}
+            or any(stored[k] != document[k] for k in bound)
+            or not isinstance(stored["amounts"], dict)
+            or not stored["amounts"].keys() <= _INTAKE_METRICS):
+        raise ValueError("Different or unverified retained document")
+
+    expected = {}
+    for tag, raw in stored["amounts"].items():
+        if raw is None:
+            continue
+        if not _text(raw) or not re.fullmatch(r"-?[0-9]{1,19}(?:\.[0-9]{1,12})?", raw):
+            raise ValueError("Expected a retained base-unit decimal string")
+        expected[tag] = Decimal(raw)
+
+    if not isinstance(lines, (list, tuple)) or not 1 <= len(lines) <= 500:
+        raise ValueError("Expected one to 500 reviewed statement lines")
+    identity = {"listingId", "isin", "mic", "lei", "scope", "sha256"}
+    fields = identity | {"metric", "unit", "reported", "scale", "decimals", "start",
+                         "end", "locator", "basis", "verified"}
+    facts, locators = [], {}
+    with localcontext() as ctx:
+        ctx.prec = 48
+        for line in lines:
+            if (not isinstance(line, dict) or line.keys() != fields
+                    or line["verified"] is not True or line["basis"] != "reported_total"
+                    or any(line[k] != document[k] for k in identity)
+                    or line["unit"] != document["currency"]
+                    or not _statement_locator(line["locator"])):
+                raise ValueError("Unverified or ambiguous annual statement line")
+            tag = line["metric"]
+            start = document["periodStart"] if tag in ("revenue", "netIncome", "operatingCashFlow") else None
+            if (not _text(tag) or tag not in expected or line["start"] != start
+                    or line["end"] != document["periodEnd"]
+                    or locators.setdefault(line["locator"], tag) != tag):
+                raise ValueError("Check retained metric, reporting period and locator")
+            raw, scale, decimals = line["reported"], line["scale"], line["decimals"]
+            if (not _text(raw) or not re.fullmatch(r"-?[0-9]{1,19}(?:\.[0-9]{1,12})?", raw)
+                    or type(scale) is not int or scale not in (0, 3, 6, 9)
+                    or type(decimals) is not int or len(raw.partition(".")[2]) != decimals + scale):
+                raise ValueError("Check the explicit reporting scale and precision")
+            amount = Decimal(raw) * (10 ** scale)
+            if amount != expected[tag]:
+                raise ValueError("Reported and retained amounts differ")
+            fact = {k:v for k, v in line.items() if k not in ("basis", "reported", "verified")}
+            facts.append(dict(fact, amount=format(amount, "f"), scale=0))
+
+    result = audit_annual_intake(as_of=as_of, roster=[pin],
+                                 records=[dict(document=document, facts=facts)])
+    case = result["issuers"][0]
+    case["storedWithoutProof"] = sorted(expected.keys() - set(case["observed"]))
+    return result
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--private-db",required=True);p.add_argument("--reviewed-filings")
     a=p.parse_args();batch=json.loads(Path(a.reviewed_filings).read_text(encoding="utf8")) if a.reviewed_filings else []

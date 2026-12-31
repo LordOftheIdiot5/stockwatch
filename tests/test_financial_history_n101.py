@@ -324,4 +324,108 @@ class AnnualBalanceReviewTests(unittest.TestCase):
         off["facts"][0]["amount"] = "101000"
         self.assertIn("possible_rounding", self.intake(off)["actions"])
         self.assertFalse(self.intake(off)["eligible"])
+
+    def statement(self):
+        record = self.full()
+        stored = {k:self.doc[k] for k in ("isin", "periodStart", "periodEnd", "currency",
+                                           "sha256", "url", "published")}
+        stored["amounts"] = {}
+        for row in record["facts"]:
+            amount = row.pop("amount")
+            stored["amounts"][row["metric"]] = amount
+            row.update(reported=str(int(amount)//1000), scale=3,
+                       verified=True, basis="reported_total")
+        return dict(as_of="2026-12-30", pin=self.pin(), document=record["document"],
+                    stored=stored, lines=record["facts"])
+
+    def test_statement_line_conversion_and_duplicate(self):
+        from financial_history import review_reported_lines
+        import copy
+        args = self.statement()
+        for row in args["lines"]:
+            if row["metric"] == "operatingCashFlow":
+                row.update(reported="-17.6", scale=6, decimals=-5)
+                args["stored"]["amounts"]["operatingCashFlow"] = "-17600000"
+        args["lines"].append(dict(args["lines"][0]))
+        before = copy.deepcopy(args)
+        result = review_reported_lines(**args)
+        self.assertEqual(args, before)
+        self.assertEqual(result["complete"], 1)
+        self.assertFalse(result["publicPublication"])
+        metrics = result["issuers"][0]["reconciliation"]["metrics"]
+        self.assertEqual(metrics["operatingCashFlow"]["variants"][0]["references"][0]["amount"],
+                         "-17600000.0")
+        self.assertEqual(metrics["netIncome"]["variants"][0]["references"][0]["amount"], "0")
+        self.assertEqual(len(metrics["assets"]["variants"][0]["references"]), 1)
+
+    def test_statement_lines_partial_and_missing_total(self):
+        from financial_history import review_reported_lines
+        args = self.statement()
+        args["lines"].pop()
+        case = review_reported_lines(**args)["issuers"][0]
+        self.assertEqual(case["missing"], ["cash"])
+        self.assertEqual(len(case["eligible"]), 6)
+        self.assertIn("cash", case["storedWithoutProof"])
+        args["lines"].pop(2)
+        case = review_reported_lines(**args)["issuers"][0]
+        self.assertIn("liabilities", case["missing"])
+        self.assertNotIn("liabilities", case["reconciliation"]["metrics"])
+        self.assertFalse(case["eligible"])
+
+    def test_statement_pin_and_source_bindings(self):
+        from financial_history import review_reported_lines
+        for where, change in (
+                ("pin", {"verified":False}), ("pin", {"mic":"XSTO"}),
+                ("document", {"observed":"2027-01-01"}), ("document", {"scope":"parent_only"}),
+                ("document", {"verified":False}), ("stored", {"url":"https://mirror.invalid/report"}),
+                ("stored", {"published":"2026-01-31"}), ("stored", {"currency":"USD"}),
+                ("stored", {"periodEnd":"2024-12-31"}), ("stored", {"sha256":"b"*64}),
+                ("stored", {"isin":"NO0010263023"}), ("stored", {"held":True})):
+            args = self.statement()
+            args[where].update(change)
+            with self.subTest(where=where, change=change), self.assertRaises(ValueError):
+                review_reported_lines(**args)
+
+    def test_statement_line_precision_and_provenance(self):
+        from financial_history import review_reported_lines
+        for change in (dict(verified=False), dict(reported="100000"), dict(reported=100),
+                       dict(reported="1e2"), dict(reported="100.00"), dict(scale=True),
+                       dict(scale=12), dict(decimals=None), dict(decimals=False),
+                       dict(locator=" "), dict(basis="derived"), dict(dimensions=["child"]),
+                       dict(start="2025-01-01"), dict(end="2025-12-30"), dict(lei="wrong"),
+                       dict(listingId="OTHER"), dict(scope="issuer_only"), dict(unit="USD"),
+                       dict(sha256="b"*64), dict(metric="parentEquity")):
+            args = self.statement()
+            args["lines"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                review_reported_lines(**args)
+        for value in (None, True, 100000.0, "100", "100001", "NaN"):
+            args = self.statement()
+            args["stored"]["amounts"]["assets"] = value
+            with self.assertRaises(ValueError):
+                review_reported_lines(**args)
+        args = self.statement()
+        args["lines"].append(dict(args["lines"][0], reported="99"))
+        with self.assertRaises(ValueError):
+            review_reported_lines(**args)
+
+    def test_statement_rejects_placeholder_and_hidden_locators(self):
+        from financial_history import review_reported_lines
+        for locator in ("unknown", "Unknown!", "N/A", "n.a.", "-", "\u200b",
+                        "p. 7\u200b", "not available", "..", "p.\t7", "?", "TBD"):
+            args = self.statement()
+            args["lines"][0]["locator"] = locator
+            with self.subTest(locator=locator), self.assertRaises(ValueError):
+                review_reported_lines(**args)
+
+    def test_statement_conflicting_declared_precision_never_selected(self):
+        from financial_history import review_reported_lines
+        args = self.statement()
+        args["lines"].append(dict(args["lines"][0], reported="100.0", decimals=-2,
+                                  locator="p. 10, assets"))
+        case = review_reported_lines(**args)["issuers"][0]
+        self.assertIn("conflict", case["actions"])
+        self.assertFalse(case["eligible"])
+        self.assertEqual(case["reconciliation"]["conflicts"], ["assets"])
+
 if __name__=="__main__":unittest.main()
