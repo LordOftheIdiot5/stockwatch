@@ -10,11 +10,129 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from daily_price_coverage_v105 import build
+from daily_price_coverage_v105 import build, review_directory_gaps
 
 
 def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+class TestGapEvidence(unittest.TestCase):
+    def setUp(self):
+        self.recovery = dict(
+            status="reconciled", reviewStatus="review", scannedAt="2026-12-30T12:15:00Z",
+            listings=1, dated=0, excluded=[], missing=[dict(
+                id="new", issuer="company", mic="XHEL", isin="FI4000586409",
+                observedAt="2026-12-30T12:15:00Z", conflict=False, review={"action": "mapping"})])
+        self.gap = self.recovery["missing"][0]
+        self.binding = dict(listingId="new", issuer="company", instrumentId="instrument-1",
+                            provider="example", symbol="EXAMPLE", mic="XHEL", segmentMic="XHEL",
+                            shareClass="ordinary", currency="EUR", isin="FI4000586409",
+                            checkedAt="2026-12-30", evidenceRef="listing-review", verified=True)
+        self.receipt = dict(self.binding, evidenceRef="provider-check")
+
+    def check_hold(self, expected, bindings=None, receipts=None):
+        result = review_directory_gaps(self.recovery,
+            [self.binding] if bindings is None else bindings,
+            [self.receipt] if receipts is None else receipts)
+        self.assertEqual(result["counts"], {expected: 1})
+        self.assertEqual(result["rows"][0]["hold"], expected)
+        self.assertTrue(result["rows"][0]["nextCheck"])
+
+    def test_existing_directory_and_new_arrivals(self):
+        recovery = read("data/daily-price-recovery-v105.json")["directoryRecovery"]
+        original = copy.deepcopy(recovery)
+        report = review_directory_gaps(recovery)
+        self.assertEqual(recovery, original)
+        gaps = recovery["missing"] + recovery["excluded"]
+        self.assertEqual([r["id"] for r in report["rows"]], [r["id"] for r in gaps])
+        self.assertTrue(all(r["nextCheck"] for r in report["rows"]))
+        self.assertEqual(sum(report["counts"].values()), recovery["listings"] - recovery["dated"])
+        summary = read("data/daily-price-coverage-v105.json")["directory"]
+        self.assertEqual(report["scannedAt"], summary["scannedAt"])
+        expected = {k: v for k, v in summary["gapReview"]["counts"].items() if v}
+        self.assertEqual(report["counts"], expected)
+        if recovery["scannedAt"] == "2026-12-30T20:50:49+00:00":
+            self.assertEqual(report["counts"], dict(identity=3, mapping=1, segment=1,
+                                                    shareClass=2, venue=5, retired=1))
+        recovery["missing"].append(dict(self.gap, observedAt=recovery["scannedAt"]))
+        recovery["listings"] += 1
+        updated = review_directory_gaps(recovery)
+        self.assertEqual(updated["rows"][-1-len(recovery["excluded"])]["id"], "new")
+        self.assertEqual(len(updated["rows"]), len(gaps)+1)
+
+    def test_match_can_only_request_a_rights_check(self):
+        self.check_hold("permission")
+        self.receipt.update(display=True, licensed=True, rawValue=12345, privateNote="secret")
+        result = review_directory_gaps(self.recovery, [self.binding], [self.receipt])
+        self.check_hold("source")
+        self.assertEqual(result["rights"], dict.fromkeys(
+            ("collection", "display", "retention", "export"), "unverified"))
+        for hidden in ("12345", "secret", "EXAMPLE", "provider-check"):
+            self.assertNotIn(hidden, json.dumps(result))
+
+    def test_unverified_revoked_and_superseded_evidence(self):
+        for row in (self.binding, self.receipt):
+            for change in (dict(verified=False), dict(verified=1), dict(status="unverified"),
+                           dict(revoked=True), dict(superseded=True), dict(status="revoked")):
+                with self.subTest(role=row["evidenceRef"], change=change):
+                    args = "bindings" if row is self.binding else "receipts"
+                    self.check_hold("source", **{args: [dict(row, **change)]})
+
+    def test_missing_source_and_unverified_venue(self):
+        self.check_hold("source", receipts=[])
+        self.check_hold("mapping", bindings=[])
+        self.gap["review"]["action"] = "venue"
+        self.check_hold("venue", bindings=[])
+        self.receipt["evidenceRef"] = self.binding["evidenceRef"]
+        self.check_hold("source")
+
+    def test_stale_and_future_evidence(self):
+        for evidence in (self.binding, self.receipt):
+            for bad in ("2026-12-29", "2026-12-31", "2026-02-30", None):
+                evidence["checkedAt"] = bad
+                self.check_hold("stale")
+            evidence["checkedAt"] = "2026-12-30"
+        self.gap["observedAt"] = "2026-12-29T12:15:00Z"
+        self.check_hold("stale")
+
+    def test_exact_identity_and_no_reassignments(self):
+        for field in ("issuer", "instrumentId", "isin", "mic", "segmentMic", "shareClass",
+                      "symbol", "provider", "currency", "figi"):
+            with self.subTest(field=field):
+                self.check_hold("reassigned", receipts=[dict(self.receipt, **{field: "OTHER"})])
+        self.check_hold("source", receipts=[dict(self.receipt, listingId="other", symbol="OTHER")])
+        self.gap["isin"] = None
+        self.check_hold("identity")
+
+    def test_duplicate_and_other_listing_claims(self):
+        self.check_hold("ambiguous", bindings=[self.binding] * 2)
+        self.check_hold("ambiguous", receipts=[self.receipt] * 2)
+        for override in ({"symbol": "other"}, {"instrumentId": "other"}):
+            sibling = dict(self.receipt, listingId="sibling", **override)
+            self.check_hold("ambiguous", receipts=[self.receipt, sibling])
+
+    def test_segment_and_class_evidence(self):
+        self.check_hold("segment", receipts=[dict(self.receipt, segmentMic="")])
+        self.check_hold("shareClass", receipts=[dict(self.receipt, shareClass="unknown")])
+        self.gap.update(classHint="A", otherClassPriced=True)
+        self.gap["review"]["action"] = "shareClass"
+        self.check_hold("shareClass")
+        self.binding["shareClass"] = self.receipt["shareClass"] = "A"
+        self.check_hold("permission")
+        self.binding["segmentMic"] = self.receipt["segmentMic"] = "MERK"
+        self.check_hold("segment")
+
+    def test_directory_conflicts_fail_closed(self):
+        self.gap["conflict"] = True
+        self.check_hold("conflict")
+        self.recovery["missing"].append(self.gap)
+        self.recovery["listings"] += 1
+        with self.assertRaises(ValueError):
+            review_directory_gaps(self.recovery)
+        self.recovery["missing"].pop()
+        with self.assertRaises(ValueError):
+            review_directory_gaps(self.recovery)
 
 
 class TestDailyPriceCoverageV105(unittest.TestCase):
