@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generated": "2026-12-30T20:32:08+00:00",
+ "generated": "2026-12-31T05:56:09+00:00",
  "windowDays": 90,
- "lookups": 0,
+ "lookups": 1,
  "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
  "items": [
   {
@@ -107,7 +107,7 @@
    "resolution": {
     "status": "needs_human",
     "reason": "No unique active legal match",
-    "checkedAt": "2026-12-28T05:56:08+00:00"
+    "checkedAt": "2026-12-31T05:56:08+00:00"
    }
   },
   {
@@ -460,6 +460,11 @@
   }
  ],
  "resolutions": {
+  "AURORA MINERALS": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-31T05:56:08+00:00"
+  },
   "DISCOVERY MINING": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
@@ -545,11 +550,6 @@
    "reason": "no single exact match in GLEIF",
    "checkedAt": "2026-12-28T05:56:09+00:00"
   },
-  "AURORA MINERALS": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-28T05:56:08+00:00"
-  },
   "TRAFIKVERKET": {
    "registrationStatus": "ISSUED",
    "lei": "549300SZWUZNW051EX70",
@@ -606,7 +606,7 @@
   }
  },
  "cycle": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "eligible": 17,
   "deferred": 0,
   "after": "",
