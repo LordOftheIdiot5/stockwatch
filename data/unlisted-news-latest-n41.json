@@ -7,9 +7,6 @@
     "deferred": 42
   },
   "rotation": [
-    "bane-nor-sf",
-    "consto",
-    "neura",
     "wayve-technologies",
     "agile",
     "sitegeist",
@@ -51,9 +48,12 @@
     "audiowell",
     "f15-anlaggning",
     "lkab",
-    "sykehusbygg-hf"
+    "sykehusbygg-hf",
+    "bane-nor-sf",
+    "consto",
+    "neura"
   ],
-  "attemptedAt": "2026-12-31T14:07:26.683716+00:00",
+  "attemptedAt": "2026-12-31T14:15:50.617800+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1401,13 +1401,15 @@
   "coverage": {
     "neura": {
       "identity": "416f12e5c96be810f2f7b310b53ebf68b7825652ac27d3d87ef53e55062ee5d5",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "freshReferenceIds": [
+        "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82"
+      ],
       "retainedReferences": 5,
-      "lastAttempt": "2026-12-31T02:52:19.747101+00:00",
+      "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T02:52:19.747101+00:00"
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
@@ -1601,7 +1603,7 @@
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
@@ -1611,7 +1613,7 @@
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1621,23 +1623,25 @@
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-30T22:27:04.012966+00:00",
+      "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-30T22:27:04.012966+00:00"
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "freshReferenceIds": [
+        "web-88130c8890fcd2ba1070117229442f0e6e0af91346c5ce1fb0ad61edda39cf1c"
+      ],
       "retainedReferences": 1,
-      "lastAttempt": "2026-12-30T22:27:04.012966+00:00",
+      "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-30T22:27:04.012966+00:00"
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
     },
     "wayve-technologies": {
       "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
@@ -1771,7 +1775,7 @@
     },
     "f15-anlaggning": {
       "identity": "7590a42d1b028df0586a3b797007aee7788b1fe7645da7fdd8ba690af514dc56",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
