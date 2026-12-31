@@ -1,6 +1,36 @@
 {
-  "generated": "2026-12-31T09:08:32Z",
+  "generated": "2026-12-31T10:04:49Z",
   "items": [
+    {
+      "id": "SUBC.OL:26563d1003cde2d175196b4cc0f2bb3e77b62f2c0519a0bf5d2f7641292c7817",
+      "ticker": "SUBC.OL",
+      "name": "Subsea 7",
+      "sector": "Original ten",
+      "type": "disclosure",
+      "headline": "Subsea7 awarded contract extension offshore Türkiye",
+      "english": "Subsea7 awarded a contract extension offshore Turkey",
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689969",
+      "published": "2026-12-31T09:48:50Z",
+      "lang": "no",
+      "regulatory": true,
+      "sourceIssuer": "SUBC",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "high"
+    },
     {
       "id": "HAUTO.OL:bebc3ddea02fe82cf2280738a3e2b488b732c1f0e7474af9d3c3fb899f5a0506",
       "ticker": "HAUTO.OL",
@@ -2586,61 +2616,31 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "ASML.AS:921e56574bfdab7efcd26fdbca928db5d8a3ddfe5f47584e8888c9e21315e775",
-      "ticker": "ASML.AS",
-      "name": "ASML",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "ASML Stock Price Forecast — ASML ($1,396.56) $1,590 Upside Target on Chip Law Relief and €15.2B Q4 Guide",
-      "english": null,
-      "publisher": "TradingNEWS",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSzUtUm5ETGo2WFNVSzVGdnBObnRWdXA5TzBpblhTTW9taGVnN3R0U0ZwOW90UDl5NEQtamlWRUhrOGRNbW5VbVJVdmNWQWRsNEt5VFdLeEl1amk1cnRDOWZIU0E5amRNMTJaVEpVcnZmSDRKYWVZVUphOUl1dWtBYW9IUnlQclpBNDFGUU1QZnpncHpGTDcyQzZxVHpLdWs2clFRQWF2VDlYMHJQQzJxRVg1dw?oc=5",
-      "published": "2026-12-28T21:13:26Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Earnings / results",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "numbers",
-          "basis": "headline category: Earnings / results"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 7334,
+  "totalStored": 7335,
   "limit": 100,
   "quality": {
-    "total": 7334,
-    "relevant": 4662,
+    "total": 7335,
+    "relevant": 4663,
     "review": 2350,
     "duplicates": 406,
-    "issuerLinked": 574,
+    "issuerLinked": 575,
     "namedReferences": 4410,
     "withheldFromIssuerEvents": 2350,
     "identityTiers": {
-      "issuer_verified": 574,
+      "issuer_verified": 575,
       "named_reference": 4410,
       "review_candidate": 2350
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1446,
+      "classified": 1447,
       "categories": {
         "numbers": 533,
         "prices": 22,
         "operations": 4,
-        "potential": 913,
+        "potential": 914,
         "risk": 20
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2650,7 +2650,7 @@
       "Dividends": 86,
       "M&A": 311,
       "Guidance": 140,
-      "Contracts": 802,
+      "Contracts": 803,
       "Capital & ownership": 31,
       "Management": 293,
       "General": 5130

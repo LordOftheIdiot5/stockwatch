@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-30T16:09:47Z",
+ "generated": "2026-12-31T10:04:53Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -1427,6 +1427,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "V6C.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
    "listingId": "VER.VI",
    "mic": "XWBO",
    "reason": "venue_not_in_directory"
@@ -1453,8 +1458,8 @@
   }
  ],
  "coverage": {
-  "listings": 183,
-  "mic": 183,
+  "listings": 184,
+  "mic": 184,
   "figi": 106
  }
 }
