@@ -20,12 +20,27 @@ LIMIT = 15
 DAYS = 30
 
 
+def relevant_name(company, title):
+    import re
+    # The museum and the investment company share a name and a founder.
+    if company.get("id") == "kistefos" and re.search(
+            r"\b(?:museum\w*|artistic|sculpture\w*|exhibitions?|kunstmuseum|skulptur\w*|utstilling\w*)\b",
+            title, re.I):
+        return False
+    return any(has_phrase(title, alias) for alias in [*company["aliases"], search_alias(company)])
+
+
 def search_alias(company):
     """Drop trailing company-form punctuation left by onboarding, never the distinctive name."""
     import re
     alias = company["aliases"][0]
     if not company.get("onboarding"):
         return alias
+    # Use a trading name only for the corresponding reviewed registry identity.
+    if company.get("onboarding") == "entity:NL:30046259" and norm(alias) == norm("Coöperatieve Rabobank U.A."):
+        return "Rabobank"
+    if company.get("onboarding") == "entity:DK:37474592" and norm(alias) == norm("NCT Offshore A/S"):
+        return "NCT Offshore"
     clean = re.sub(r"(?:\s+Co\.)?,$", "", alias, flags=re.I).strip()
     return clean if len(clean) >= 5 and len(clean.split()) >= 2 else alias
 
@@ -38,7 +53,7 @@ def candidate(company, raw, now):
         return None
     if raw.get("junk") or len(title)>500 or len(url)>4096 or len(publisher)>150:
         return None
-    if not any(has_phrase(title, alias) for alias in [*company["aliases"], search_alias(company)]):
+    if not relevant_name(company, title):
         return None
     try:
         u = urlsplit(url)
@@ -65,19 +80,22 @@ def news_identity(company):
 
 def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield_turn=False, plan=None):
     items, status = [], {}
-    from news_universe import rotate_ids, pending_until, retry_time, rss_key
+    from news_universe import unlisted_order, pending_until, retry_time, rss_key
     provider = prior.get("provider", {})
     resume = pending_until(provider.get("resumeAfter"), now)
+    shared = (provider.get("pauseOrigin") == "shared" or not resume)
     if shared_pause and shared_pause > now:
+        if resume and shared_pause > resume:
+            shared = True
         resume = max(resume or shared_pause, shared_pause)
     blocked = bool(resume)
     failures = provider.get("failures", 0)
     if type(failures) is not int or failures < 0:
         failures = 0
-    unavailable = provider.get("httpStatus") if blocked else None
+    unavailable = provider.get("httpStatus") if blocked and not shared else None
     successful = 0
     companies = {c["id"]: c for c in registry["companies"]}
-    order = rotate_ids(companies, prior.get("rotation", []))
+    order = unlisted_order(companies, prior)
     attempted = 0
     # After repeated backpressure, try one company before resuming the
     # normal batch on a later scan. Keep unattempted companies in order.
@@ -101,7 +119,9 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
         rows = []
         error = None
         if blocked:
-            state, error = "provider_skipped_after_error", unavailable
+            state = "queued" if shared else "provider_skipped_after_error"
+            if not shared:
+                error = unavailable
         elif yield_turn or attempted >= limit:
             state = "queued"
         elif plan and (key := rss_key(search_alias(company), "en")) in plan["seen"]:
@@ -125,6 +145,7 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
                 state, error = "provider_http_error", exc.code
                 if exc.code in (403, 429) or 500 <= exc.code < 600:
                     blocked = True
+                    shared = False
                     unavailable = exc.code
                     failures = min(failures + 1, 6)
                     delay = timedelta(minutes=15 * 2 ** (failures - 1))
@@ -139,6 +160,8 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
             try:
                 stamp=datetime.fromisoformat(item["date"])
                 if stamp.tzinfo is None or not now-timedelta(days=DAYS)<=stamp<=now:
+                    continue
+                if not isinstance(item.get("title"), str) or not relevant_name(company, item["title"]):
                     continue
                 key=norm(item["title"])
                 if not key or key in seen or item["id"] in seen_ids:
@@ -155,6 +178,8 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
         status[ident]={"identity":identity,"status":state,"freshNamedReferences":len(fresh_ids),
                        "freshReferenceIds":fresh_ids,
                        "retainedReferences":len(seen)}
+        if state in ("queued", "provider_skipped_after_error") and blocked:
+            status[ident]["deferredReason"] = "shared_cooldown" if shared else "provider_cooldown"
         if state not in ("queued", "provider_skipped_after_error"):
             status[ident].update(lastAttempt=now.isoformat(), lastOutcome=state)
         elif previous.get("identity") == identity and previous.get("lastAttempt"):
@@ -182,7 +207,8 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
     if not successful and failures:
         summary['failures'] = failures
     if blocked:
-        summary.update(httpStatus=unavailable, resumeAfter=resume.isoformat(), failures=failures)
+        summary.update(pauseOrigin="shared" if shared else "unlisted",
+                       httpStatus=unavailable, resumeAfter=resume.isoformat(), failures=failures)
     sent = set(submitted)
     remaining = [ident for ident in order if ident not in sent]
     return {"schema":1, "provider":summary, "rotation":remaining+submitted, "attemptedAt":now.isoformat(),"items":items,"coverage":status,

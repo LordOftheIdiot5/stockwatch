@@ -14,6 +14,49 @@ def raw(title="Swedish Implant Technology reports funding",url="https://news.goo
     return {"title":title,"url":url,"publisher":"Fixture publisher","published":published}
 
 class UnlistedNewsTests(unittest.TestCase):
+    def test_shared_hold_preserves_success_and_attempt_order(self):
+        seed = {"companies": [COMP]}
+        prior = n.collect(seed, {}, lambda *a, **k: [raw()], NOW)
+        deadline = NOW + timedelta(hours=2)
+        paused = n.collect(seed, prior, self.fail, NOW+timedelta(minutes=30), shared_pause=deadline)
+        again = n.collect(seed, paused, self.fail, NOW+timedelta(hours=1))
+        for doc in (paused, again):
+            c = doc["coverage"]["sit"]
+            self.assertEqual((c["status"], c["deferredReason"]), ("queued", "shared_cooldown"))
+            self.assertEqual(c["lastSuccess"], NOW.isoformat())
+            self.assertEqual(c["freshNamedReferences"], 0)
+            self.assertNotIn("httpStatus", c)
+            self.assertEqual(doc["provider"]["attempted"], 0)
+        resumed = n.collect(seed, again, lambda *a,**k:[], deadline)
+        self.assertEqual(resumed["provider"]["status"], "recovered")
+        self.assertEqual(resumed["coverage"]["sit"]["lastSuccess"], deadline.isoformat())
+
+    def test_new_registry_slot_and_budget(self):
+        reg = {"companies": [dict(id=str(i), aliases=["Company "+str(i)]) for i in range(5)]}
+        older = n.collect(reg, {}, self.fail, NOW, yield_turn=True)
+        reg["companies"].append(dict(id="new", aliases=["New arrival"], onboarding="entity:NO:1"))
+        calls = []
+        doc = n.collect(reg, older, lambda name,**kw:calls.append(name) or [], NOW, plan=dict(share=2,seen=[]))
+        self.assertEqual(calls, ["Company 0","New arrival"])
+        self.assertEqual(doc["rotation"], ["1","2","3","4","0","new"])
+
+    def test_search_aliases_do_not_transfer_across_identities(self):
+        for key, name, short in [("entity:NL:30046259","Coöperatieve Rabobank U.A.","Rabobank"),
+                                  ("entity:DK:37474592","NCT Offshore A/S","NCT Offshore")]:
+            co = dict(id="test", onboarding=key, aliases=[name])
+            self.assertTrue(n.candidate(co, raw(short+" signs financing agreement"), NOW))
+            self.assertFalse(n.candidate(dict(co,onboarding="other"),raw(short+" signs financing agreement"),NOW))
+
+    def test_museum_removed_from_fresh_and_retained_results(self):
+        company = dict(id="kistefos",aliases=["Kistefos","Kistefos AS"])
+        self.assertTrue(n.candidate(company,raw("Kistefos AS announces financing"),NOW))
+        self.assertTrue(n.candidate(dict(id="fiizk",aliases=["FiiZK"]),raw("FiiZK sells two systems"),NOW))
+        for title in ("Kistefos 2027: Artistic Programme","Kistefos Museum announces exhibition"):
+            self.assertFalse(n.candidate(company,raw(title),NOW))
+            prior = {"items":[dict(id="old", title=title, company="kistefos", date=NOW.isoformat(),
+                                   tier="named reference")]}
+            self.assertFalse(n.collect({"companies":[company]},prior,self.fail,NOW,yield_turn=True)["items"])
+
     def test_only_selected_current_rows_prove_freshness(self):
         seed = {"companies":[COMP]}
         old = n.collect(seed, {}, lambda *a,**kw:[raw()], NOW)
