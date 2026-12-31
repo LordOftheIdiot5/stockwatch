@@ -2,13 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 3,
-    "succeeded": 3,
-    "deferred": 42
+    "attempted": 2,
+    "succeeded": 2,
+    "deferred": 43
   },
   "rotation": [
-    "kistefos",
-    "anybotics",
     "exotec",
     "deca-cables",
     "nct-offshore-a-s",
@@ -51,9 +49,11 @@
     "sit",
     "fiizk",
     "deltamarin",
-    "dnv"
+    "dnv",
+    "kistefos",
+    "anybotics"
   ],
-  "attemptedAt": "2026-12-31T17:07:43.332434+00:00",
+  "attemptedAt": "2026-12-31T21:18:21.210636+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1222,6 +1222,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-48149d10d8c67ec20b6822c68e8bdc75d067e45065b1b96ac3c5961692304c8f",
+      "company": "kistefos",
+      "date": "2026-12-16T08:00:00+00:00",
+      "category": "General",
+      "title": "Kistefos Sold About 23.7% Of Outstanding Shares In Instabank",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObWxPTTE2WndkYTlDT3B4U2c2U2JTbUpLbFo1cmpPSlZGZWt2MjdZRUxReDZBXzUzb2ZyeWw1ZVdfR1dHVmlOLUptZnhSR3BGeWZTTGpCZFhPUVlKdHpocjBFRy1iOFpTa3dBNUhBdWU3QXVxdFpuczVnX293aUZBcHhxYmNGcFJTTmxueFgwakF4Z0FuM2VQT0NXQkxKQVJyaThST2hrVHpWYnA5TlA2WjlRU1N1VzE3N0pObjNZRFZTRjAxUFVaUg?oc=5",
+      "publisher": "TradingView",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-3df5aa0dbdb729fd5141b3aedee394c9aa47b46f4c6b5551055da38ed318f6ba",
       "company": "everllence",
       "date": "2026-12-29T19:31:01+00:00",
@@ -1441,13 +1452,15 @@
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "freshReferenceIds": [
+        "web-22997cb7ca8ef250d9e1ed0dd8a856b7e4a576a0fc4c7e37bdf8c489ba2346b6"
+      ],
       "retainedReferences": 3,
-      "lastAttempt": "2026-12-31T08:07:38.794329+00:00",
+      "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T08:07:38.794329+00:00"
+      "lastSuccess": "2026-12-31T21:18:21.210636+00:00"
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
@@ -1651,12 +1664,9 @@
     },
     "fiizk": {
       "identity": "f60826677fe143edf3eda7d2e9fa05ef63fd9687fcb1cc2fcb1a8c5ba4d42f21",
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "freshReferenceIds": [
-        "web-2b4f19d3790d0b37dc132d823b74e905e0f970ba9ee20a4679133abf716aa247",
-        "web-6d50e7dc62080a0f47dfa090c07557b3b2168222f0cb60de3b71a9bf8b5238bb"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 2,
       "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
       "lastOutcome": "named_references_observed",
@@ -1664,7 +1674,7 @@
     },
     "deltamarin": {
       "identity": "18a9bd634b79c4a0382a284cec3d01f8786b047e491db6bd6587043478c77083",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1674,7 +1684,7 @@
     },
     "dnv": {
       "identity": "267bbb482c2b07e0c91abf4266ba4e1a91d1f3c425404fd1e234f41e82199d9c",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -1684,13 +1694,17 @@
     },
     "kistefos": {
       "identity": "ba89e36bf04ad6007c050b030e78813a7def1205ecce3c698ed44b14189d86bb",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 2,
-      "lastAttempt": "2026-12-31T08:07:38.794329+00:00",
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "freshReferenceIds": [
+        "web-4c32ebac5ba87f350677f9dc9112df621a2fb08f502b9c53c1bc7c31a6e1597c",
+        "web-e47053264642ecc6ff00f07909da6fe06a41f6b1b40b25f11202537b0e2da08f",
+        "web-48149d10d8c67ec20b6822c68e8bdc75d067e45065b1b96ac3c5961692304c8f"
+      ],
+      "retainedReferences": 3,
+      "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T08:07:38.794329+00:00"
+      "lastSuccess": "2026-12-31T21:18:21.210636+00:00"
     },
     "china-merchants-heavy-industry-jiangsu": {
       "identity": "d9f80803da659f30069ea3bee69571b74bc2fce516378e3dbd24f4f6764e8031",
