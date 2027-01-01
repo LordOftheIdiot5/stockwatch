@@ -202,6 +202,51 @@
         drawer.hidden=true;button.setAttribute("aria-expanded","false");reset(drawer);button.focus();
       }
     });
+    // The page owns the toggle. Keep the two desk menus inside the visible
+    // viewport even when the phone keyboard opens or the header wraps.
+    if (button && drawer && drawer.closest(".desk-nav")) {
+      const close = (focus) => {
+        drawer.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+        reset(drawer);
+        if (focus) button.focus();
+      };
+      function fitTools() {
+        if (drawer.hidden) return;
+        const view = window.visualViewport;
+        const top = view ? view.offsetTop : 0;
+        const bottom = top + (view ? view.height : window.innerHeight);
+        const anchor = drawer.closest(".desk-nav").getBoundingClientRect().bottom;
+        // In landscape or with the on-screen keyboard, allow the panel to
+        // cover the header while keeping its own Close control in view.
+        const start = Math.max(top, Math.min(anchor, bottom - 220));
+        drawer.style.marginTop = (start - anchor) + "px";
+        drawer.style.setProperty("--tools-height", Math.max(0, Math.floor(bottom - start - 8)) + "px");
+      }
+      document.addEventListener("click", e => {
+        if (button.contains(e.target) && !drawer.hidden) {
+          const bar = drawer.querySelector(".menu-filter");
+          if (bar && !bar.querySelector(".tools-close")) {
+            const dismiss = document.createElement("button");
+            dismiss.type = "button";
+            dismiss.className = "tools-close";
+            dismiss.textContent = "Close";
+            dismiss.addEventListener("click", () => close(true));
+            bar.appendChild(dismiss);
+          }
+          drawer.scrollTop = 0;
+          fitTools();
+        } else if (!button.contains(e.target) && !drawer.contains(e.target)) {
+          if (!drawer.hidden) close(false);
+          else if (drawer.querySelector(".menu-filter input")?.value) reset(drawer);
+        }
+      });
+      document.addEventListener("focusin", e => {
+        if (!drawer.hidden && !drawer.contains(e.target) && !button.contains(e.target)) close(false);
+      });
+      window.addEventListener("resize", fitTools);
+      window.visualViewport?.addEventListener("resize", fitTools);
+    }
     // Page modules own opening and closing. Observe their completed toggle
     // without adding a second handler that would reverse it.
     if(button && drawer)document.addEventListener("click",function(e){

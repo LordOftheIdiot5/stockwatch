@@ -73,6 +73,56 @@ def run(browser, width):
 
 
 
+def desk_navigation(browser, width, path):
+    page = browser.new_page(viewport={"width": width, "height": 730}, reduced_motion="reduce",
+                            has_touch=width < 760, is_mobile=width < 760)
+    page.set_default_timeout(30000)
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.goto(ROOT + path, wait_until="domcontentloaded")
+    title = page.locator("#cp-title" if path else "#sw2-headline")
+    page.locator("#cp-view .cp-actions" if path else "#sw2-breadth .sw2-bar").first.wait_for()
+    button, drawer = page.locator(".sw2-menu"), page.locator("#sw2-drawer")
+    for theme in ("dark", "light"):
+        if theme == "light":
+            page.locator(".market-mode").click()
+            assert page.locator("html").get_attribute("data-theme") == theme
+        if path:
+            brief = page.locator(".cp-summary")
+            assert brief.is_visible()
+            assert not any(line.strip() == "\u00b7" for line in brief.inner_text().splitlines())
+        y = title.bounding_box()["y"]
+        button.press("Enter")
+        field = drawer.get_by_role("searchbox")
+        assert field.evaluate("el => document.activeElement === el")
+        assert abs(title.bounding_box()["y"] - y) <= 1
+        assert drawer.evaluate("el => el.getBoundingClientRect().bottom <= innerHeight")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        assert drawer.locator("a:visible").count() >= 34
+        assert drawer.locator("a:visible").evaluate_all("aa => aa.every(a => a.offsetHeight >= 44)")
+        field.fill("no-matching-tool")
+        assert drawer.locator("a:visible").count() == 0
+        field.press("Escape")
+        assert not field.input_value()
+        last = drawer.locator("a:visible").last
+        last.focus()
+        assert last.evaluate("a => a.getBoundingClientRect().bottom <= innerHeight + 1")
+        page.keyboard.press("Escape")
+        assert drawer.is_hidden() and button.evaluate("el => el === document.activeElement")
+        button.click()
+        field.fill("macro")
+        assert drawer.locator("a:visible").count() == 1
+        drawer.get_by_role("button", name="Close", exact=True).click()
+        assert drawer.is_hidden()
+        button.click()
+        assert not field.input_value()
+        page.locator(".sw2-top-logo").focus()
+        assert drawer.is_hidden()
+        print("PASS desk navigation", width, path or "overview", theme)
+    assert not errors, errors
+    page.close()
+
+
 def responsive_wire(browser):
     page = browser.new_page(viewport={"width": 390, "height": 960}, reduced_motion="reduce")
     errors = []
@@ -272,6 +322,9 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(args=["--enable-unsafe-swiftshader"])
         for width in (390, 1440):
             run(browser, width)
+        for width in (375, 1440):
+            for path in ("", "company-preview.html?id=ref%3AXOSL%3AEQNR"):
+                desk_navigation(browser, width, path)
         responsive_wire(browser)
         source_states(browser)
         for width in (320,390,1440):
