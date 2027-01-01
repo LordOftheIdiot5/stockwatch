@@ -552,6 +552,275 @@ def esef_history_coverage(*, as_of, statements):
     return counts
 
 
+def _dk_availability_row(row, cutoff, registry):
+    """Validate an availability-only Danish ESEF statement. Never synthesize publication."""
+    from exchange_identity import valid_isin
+    from gleif_isin_lei import valid_lei
+
+    lei, start, end = row["issuerLei"], row["periodStart"], row["periodEnd"]
+    ids, filings = row["listingIds"], row["filings"]
+    if (row.keys() != {"issuerLei", "listingIds", "periodStart", "periodEnd", "filings",
+                      "currency", "metrics", "identityMatch", "consolidationVerified"}
+            or not _lei(lei) or not valid_lei(lei)
+            or row["identityMatch"] != "exact_isin_mic_figi_to_lei_unreviewed"
+            or row["consolidationVerified"] is not False
+            or not isinstance(ids, list) or not ids or len(set(ids)) != len(ids)
+            or not day(start) or not day(end) or end > cutoff
+            or not 350 <= (date.fromisoformat(end) - date.fromisoformat(start)).days + 1 <= 380
+            or not isinstance(filings, list) or not filings):
+        return None
+    for key in ids:
+        ref = registry.get(key)
+        if (not ref or ref["lei"] != lei or ref["registryMic"] != "XCSE"
+                or key != "registry:XCSE:" + ref["figi"] or not valid_isin(ref["isin"])
+                or any(ref.get(k, False) is not False for k in ("held", "revoked", "withdrawn"))):
+            return None
+
+    prefix = f"https://filings.xbrl.org/filing/{lei}-{end}-ESEF-DK-"
+    receipts = {}
+    for f in filings:
+        if (not isinstance(f, dict) or f.keys() != {"url", "published", "available"}
+                or f["published"] is not None or not _text(f["url"])
+                or not re.fullmatch(re.escape(prefix) + r"(?:0|[1-9][0-9]{0,3})", f["url"])
+                or not day(f["available"]) or not end <= f["available"] <= cutoff
+                or f["url"] in receipts):
+            return None
+        receipts[f["url"]] = f["available"]
+    checked = _annual_facts(row)
+    if (not checked or checked[0] not in _ANNUAL_CURRENCIES or checked[1]["assets"] <= 0
+            or any(not isinstance(v, str) or not re.fullmatch(r"-?[0-9]{1,19}(?:\.[0-9]{1,12})?", v)
+                   for v in row["metrics"].values())):
+        return None
+    return start, tuple(sorted(ids)), checked, receipts
+
+
+def review_danish_availability(*, as_of, statements, coverage, registry):
+    """Private, undated-publication evidence. Excluded from history, publication and trading."""
+    from decimal import localcontext
+
+    if not day(as_of):
+        raise ValueError("Expected an ISO calendar date")
+    matched = dict(_registry_matches(coverage, registry, as_of))
+    claims, versions = defaultdict(set), defaultdict(list)
+    candidates = set()
+    for row in statements:
+        if not isinstance(row, dict):
+            continue
+        lei, end = row.get("issuerLei"), row.get("periodEnd")
+        ids = row.get("listingIds")
+        if isinstance(ids, list):
+            for key in ids:
+                if _text(key):
+                    claims[key].add(lei if _text(lei) else None)
+        if not _text(lei) or not _text(end):
+            continue
+        versions[lei, end].append(row)
+        if (isinstance(ids, list) and any(_text(k) and k.startswith("registry:XCSE:") for k in ids)
+                and isinstance(row.get("filings"), list)
+                and any(isinstance(f, dict) and f.get("published") is None for f in row["filings"])):
+            candidates.add((lei, end))
+
+    results, held = [], []
+    for lei, end in sorted(candidates):
+        if any(k not in matched for r in versions[lei, end] if isinstance(r.get("listingIds"), list)
+               for k in r["listingIds"] if _text(k)):
+            held.append(dict(issuerLei=lei, periodEnd=end, reason="no_verified_listing_match"))
+            continue
+        try:
+            parts = [_dk_availability_row(row, as_of, matched) for row in versions[lei, end]]
+        except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError):
+            parts = [None]
+        if None in parts:
+            held.append(dict(issuerLei=lei, periodEnd=end, reason="unverified_evidence"))
+            continue
+        start, ids, (currency, amounts), _ = parts[0]
+        receipts = {}
+        conflict = any(claims[key] != {lei} for key in ids)
+        for entry in parts:
+            if entry[:3] != parts[0][:3]:
+                conflict = True
+            for url, available in entry[3].items():
+                if receipts.setdefault(url, available) != available:
+                    conflict = True
+        sequence = sorted(receipts, key=lambda s: int(s.rsplit("-", 1)[1]))
+        if conflict or any(not url.endswith(f"-{i}") for i, url in enumerate(sequence)) or (
+                [receipts[url] for url in sequence] != sorted(receipts.values())):
+            held.append(dict(issuerLei=lei, periodEnd=end, reason="conflicting_evidence"))
+            continue
+        with localcontext() as ctx:
+            ctx.prec = 40
+            residual = cash_gap = None
+            if "liabilities" in amounts:
+                residual = amounts["assets"] - amounts["equity"] - amounts["liabilities"]
+            if {"netIncome", "operatingCashFlow"} <= amounts.keys():
+                cash_gap = amounts["operatingCashFlow"] - amounts["netIncome"]
+        results.append(dict(issuerLei=lei, listingIds=list(ids), periodStart=start, periodEnd=end,
+                            currency=currency, published=None, available=max(receipts.values()),
+                            receipts=[dict(url=url, available=receipts[url], published=None) for url in sequence],
+                            identityReviewed=False, consolidationVerified=False,
+                            reported={k: format(v, "f") for k, v in sorted(amounts.items())},
+                            balance="missing_liabilities" if residual is None else "residual" if residual else "ties",
+                            derived=dict(balanceResidual=None if residual is None else format(residual, "f"),
+                                         operatingCashLessNetIncome=None if cash_gap is None else format(cash_gap, "f"))))
+    counts = dict(issuers=len({r["issuerLei"] for r in results}), periods=len(results),
+                  receipts=sum(len(r["receipts"]) for r in results),
+                  facts=sum(len(r["reported"]) for r in results), heldPeriods=len(held))
+    return dict(asOf=as_of, counts=counts, basis="repository_availability_only", privateReviewOnly=True,
+                publicationEligible=False, backtestEligible=False, cases=results, held=held)
+
+
+def _eu_dated_period(rows, cutoff):
+    """Use only compatible, dated receipts for a single issuer-period."""
+    receipts, anchor = {}, None
+    for row in rows:
+        sources = _annual_receipts(row, cutoff)
+        if (not sources or len(sources) != len(row["filings"])
+                or row.keys() != {"issuerLei", "listingIds", "periodStart", "periodEnd", "currency",
+                                  "metrics", "filings", "consolidationVerified", "identityMatch"}
+                or row["identityMatch"] != "exact_isin_mic_figi_to_lei_unreviewed"
+                or row["consolidationVerified"] is not False
+                or row["currency"] not in _ANNUAL_CURRENCIES
+                or len(set(row["listingIds"])) != len(row["listingIds"])
+                or any(f.keys() != {"url", "published", "available"} for f in row["filings"])):
+            return None
+        checked = _annual_facts(row)
+        if (not checked or checked[1]["assets"] <= 0
+                or any(not isinstance(v, str) or not re.fullmatch(r"-?[0-9]{1,19}(?:\.[0-9]{1,12})?", v)
+                       for v in row["metrics"].values())):
+            return None
+        identity = row["periodStart"], sorted(row["listingIds"]), checked
+        if anchor is not None and anchor != identity:
+            return None
+        anchor = identity
+        for url, dates in sources.items():
+            if receipts.setdefault(url, dates) != dates:
+                return None
+
+    # Dual-country filings have independent revision numbers.
+    by_country = defaultdict(dict)
+    for url, dates in receipts.items():
+        _, country, revision = url.rsplit("-", 2)
+        if not re.fullmatch(r"0|[1-9][0-9]{0,3}", revision):
+            return None
+        by_country[country][int(revision)] = dates
+    for versions in by_country.values():
+        if sorted(versions) != list(range(len(versions))):
+            return None
+        for i in range(1, len(versions)):
+            if any(old > new for old, new in zip(versions[i-1], versions[i])):
+                return None
+    return [dict(url=url, published=pub, available=avail) for url, (pub, avail) in sorted(receipts.items())]
+
+
+def _eu_calculations(reported):
+    """Review arithmetic only. A residual is not evidence of erroneous accounts."""
+    from decimal import localcontext, ROUND_HALF_EVEN
+
+    values = {k: Decimal(v) for k, v in reported.items()}
+    derived, holds = {}, {}
+    with localcontext() as ctx:
+        ctx.prec = 80
+        ctx.rounding = ROUND_HALF_EVEN
+        if "liabilities" in values:
+            residual = values["assets"] - values["liabilities"] - values["equity"]
+            derived["balanceResidual"] = format(residual, "f")
+            if residual:
+                holds["balance"] = "residual"
+        else:
+            holds["balance"] = "missing_liabilities"
+        if "netIncome" not in values:
+            holds["operatingCashLessNetIncome"] = "missing_net_income"
+        elif "operatingCashFlow" not in values:
+            holds["operatingCashLessNetIncome"] = "missing_operating_cash_flow"
+        else:
+            derived["operatingCashLessNetIncome"] = format(values["operatingCashFlow"] - values["netIncome"], "f")
+        revenue = values.get("revenue")
+        if revenue is None:
+            holds["operatingMarginPct"] = "missing_total_revenue"
+        elif any(values.get(key, revenue) != revenue for key in ("revenueFromContracts", "insuranceRevenue")):
+            holds["operatingMarginPct"] = "competing_revenue"
+        elif revenue <= 0:
+            holds["operatingMarginPct"] = "nonpositive_revenue"
+        elif "operatingIncome" not in values:
+            holds["operatingMarginPct"] = "missing_operating_income"
+        else:
+            margin = 100 * values["operatingIncome"] / revenue
+            derived["operatingMarginPct"] = format(margin.quantize(Decimal("0.01")), "f")
+    return derived, holds
+
+
+def review_european_statements(*, as_of, statements, coverage, registry):
+    """Private diagnostics on tagged lines, never verified consolidated results.
+
+    The dated and availability-only lanes share neither publication dates nor
+    eligibility. Do not use these diagnostics for growth, trading or publication.
+    """
+    statements, coverage, registry = list(statements), list(coverage), list(registry)
+    known = defaultdict(set)
+    for ref in registry:
+        if (isinstance(ref, dict) and _text(ref.get('listingId')) and ref.get('status') == 'verified'
+                and day(ref.get('checkedAt')) and ref['checkedAt'] <= as_of):
+            known[ref['listingId']].add(ref.get('lei') if _text(ref.get('lei')) else None)
+    dk = review_danish_availability(as_of=as_of, statements=statements, coverage=coverage, registry=registry)
+    available = {(r["issuerLei"], r["periodEnd"]): r for r in dk["cases"]}
+    held = list(dk["held"])
+    blocked = {(r["issuerLei"], r["periodEnd"]) for r in held}
+    versions, claims, listings = defaultdict(list), defaultdict(set), defaultdict(list)
+    for item in coverage:
+        if isinstance(item, dict) and _text(item.get("id")):
+            listings[item["id"]].append(item.get("mic"))
+    for row in statements:
+        if not isinstance(row, dict):
+            raise ValueError("Malformed statement")
+        lei, end = row.get("issuerLei"), row.get("periodEnd")
+        if not _text(lei) or not _text(end):
+            raise ValueError("Missing issuer-period key")
+        versions[lei, end].append(row)
+        if isinstance(row.get("listingIds"), list):
+            for key in row["listingIds"]:
+                if _text(key):
+                    claims[key].add(lei)
+    cases = []
+    for key, rows in sorted(versions.items()):
+        if key in blocked:
+            continue
+        lei, end = key
+        row = rows[0]
+        ids = row.get("listingIds")
+        if (not isinstance(ids, list) or not ids
+                or any(not _text(k) or not re.fullmatch(r"(?:ref|registry):[A-Z0-9]{4}:[^:\s]+", k)
+                       or listings[k] != [k.split(":")[1]] or claims[k] != {lei}
+                       or (known[k] and known[k] != {lei}) for k in ids)):
+            held.append(dict(issuerLei=lei, periodEnd=end, reason="listing_conflict"))
+            continue
+        if key in available:
+            receipts = available[key]["receipts"]
+        else:
+            try:
+                receipts = _eu_dated_period(rows, as_of)
+            except (ValueError, KeyError, TypeError, InvalidOperation, OverflowError):
+                receipts = None
+        if not receipts:
+            held.append(dict(issuerLei=lei, periodEnd=end, reason="unverified_or_conflicting_statement"))
+            continue
+        reported = dict(row["metrics"])
+        derived, holds = _eu_calculations(reported)
+        cases.append(dict(issuerLei=lei, listingIds=sorted(ids), periodStart=row["periodStart"],
+                          periodEnd=end, currency=row["currency"], receipts=receipts,
+                          basis="availability_only" if key in available else "dated",
+                          available=max(r["available"] for r in receipts), reported=reported,
+                          derived=derived, holds=holds, identityReviewed=False, consolidationVerified=False))
+    counts = dict(issuers=len({r["issuerLei"] for r in cases}), periods=len(cases), heldPeriods=len(held),
+                  dated=sum(r["basis"] == "dated" for r in cases),
+                  availabilityOnly=sum(r["basis"] == "availability_only" for r in cases),
+                  receipts=sum(len(r["receipts"]) for r in cases), facts=sum(len(r["reported"]) for r in cases),
+                  balanceTies=sum("balance" not in r["holds"] for r in cases),
+                  cashGaps=sum("operatingCashLessNetIncome" in r["derived"] for r in cases),
+                  operatingMargins=sum("operatingMarginPct" in r["derived"] for r in cases))
+    return dict(asOf=as_of, counts=counts, cases=cases, held=held,
+                privateReviewOnly=True, publicationEligible=False, backtestEligible=False)
+
+
 def _sec_stamp(value):
     from datetime import datetime
     if not isinstance(value, str) or not re.fullmatch(

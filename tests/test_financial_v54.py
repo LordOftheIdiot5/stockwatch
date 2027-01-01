@@ -425,3 +425,172 @@ class V54(unittest.TestCase):
         self.assertNotIn("evidence",identity({"ticker":"X","name":"X","evidence":"javascript:bad"}))
     def test_repo_path_rejected(self):
         with self.assertRaises(ValueError):build(ROOT,ROOT/"private.sqlite")
+
+
+class DanishAvailabilityReviewTests(unittest.TestCase):
+    def setUp(self):
+        from financial_history import review_danish_availability
+        self.check = review_danish_availability
+        self.end = "2025-12-31"
+        lei = "213800VGJC18MRKMZC33"
+        key, figi = "registry:XCSE:BBG000BPKNV4", "BBG000BPKNV4"
+        self.line = dict(id=key, figi=figi, isin="DK0062498333", mic="XCSE")
+        self.ref = dict(listingId=key, registryMic="XCSE", figi=figi, isin=self.line["isin"],
+                        currency="DKK", lei=lei, status="verified", checkedAt="2026-04-05")
+        self.filing = dict(url=f"https://filings.xbrl.org/filing/{lei}-{self.end}-ESEF-DK-0",
+                           published=None, available="2026-04-29")
+        self.row = dict(listingIds=[key], issuerLei=lei, periodStart="2025-01-01", periodEnd=self.end,
+                        currency="EUR", filings=[self.filing], consolidationVerified=False,
+                        identityMatch="exact_isin_mic_figi_to_lei_unreviewed",
+                        metrics=dict(assets="100", equity="40", liabilities="60", netIncome="0",
+                                     operatingCashFlow="-3.25"))
+
+    def review(self, *rows, **kw):
+        args = dict(as_of="2026-06-01", statements=rows, coverage=[self.line], registry=[self.ref])
+        return self.check(**dict(args, **kw))
+
+    def test_no_publication_inference_or_chronology_change(self):
+        d = self.review(self.row)
+        self.assertFalse(d["publicationEligible"] or d["backtestEligible"])
+        case, = d["cases"]
+        self.assertEqual((case["published"], case["available"], case["currency"]), (None, "2026-04-29", "EUR"))
+        self.assertFalse(case["identityReviewed"] or case["consolidationVerified"])
+        self.assertEqual(case["derived"]["operatingCashLessNetIncome"], "-3.25")
+        self.assertEqual(case["balance"], "ties")
+        self.assertEqual(esef_history_coverage(as_of=d["asOf"], statements=[self.row])["issuers"], 0)
+        self.assertIsNone(self.filing["published"])
+
+    def test_conflicting_facts_or_identity_never_select_a_winner(self):
+        for change in (dict(metrics=dict(self.row["metrics"], assets="101")), dict(currency="DKK"), dict(unit="USD"), dict(currency="XXX"),
+                       dict(periodStart="2025-01-02"), dict(withdrawn=True), dict(dimensions=["region"]),
+                       dict(filings=[dict(self.filing, available="2026-05-01")]),
+                       dict(filings=[dict(self.filing, published="2026-04-28")]),
+                       dict(issuerLei="5299008W2A69WX355710")):
+            self.assertFalse(self.review(self.row, dict(self.row, **change))["cases"])
+        for change in (dict(lei="5299008W2A69WX355710"), dict(registryMic="XOSL"), dict(revoked=True),
+                       dict(isin="DK0062498334"), dict(figi="BBG000BP3TK2"), dict(checkedAt="2026-07-01")):
+            self.assertFalse(self.review(self.row, registry=[dict(self.ref, **change)])["cases"])
+
+    def test_receipt_guards_and_revision_order(self):
+        for change in (dict(available="2026-02-29"), dict(available="2025-12-30"), dict(available="2027-01-01"),
+                       dict(url=self.filing["url"]+"?x"), dict(url=self.filing["url"].replace("DK-", "NO-")),
+                       dict(url=self.filing["url"].replace(self.end, "2025-01-01")), dict(revoked=True)):
+            self.assertFalse(self.review(dict(self.row, filings=[dict(self.filing, **change)]))["cases"])
+        self.assertFalse(self.review(dict(self.row, filings=[{k:v for k,v in self.filing.items() if k!="published"}]))["cases"])
+        second = dict(self.filing, url=self.filing["url"][:-1]+"1", available="2026-05-16")
+        revised = dict(self.row, filings=[second, self.filing])
+        self.assertFalse(self.review(revised, as_of="2026-05-15")["cases"])
+        case, = self.review(revised, revised)["cases"]
+        self.assertEqual((case["available"], len(case["receipts"])), ("2026-05-16", 2))
+        self.assertFalse(self.review(dict(self.row, filings=[second]))["cases"])
+
+    def test_missing_liability_and_parent_income_not_plugged(self):
+        facts = dict(assets="100", equity="40", parentNetIncome="2", operatingCashFlow="4")
+        case, = self.review(dict(self.row, metrics=facts))["cases"]
+        self.assertEqual(case["balance"], "missing_liabilities")
+        self.assertNotIn("liabilities", case["reported"])
+        self.assertNotIn("netIncome", case["reported"])
+        self.assertIsNone(case["derived"]["operatingCashLessNetIncome"])
+        case, = self.review(dict(self.row, metrics=dict(facts, liabilities="61.01")))["cases"]
+        self.assertEqual((case["balance"], case["derived"]["balanceResidual"]), ("residual", "-1.01"))
+        for value in (False, "NaN", "1e999", "1e-9999999", None, "10,000"):
+            self.assertFalse(self.review(dict(self.row, metrics=dict(facts, assets=value)))["cases"])
+
+    def test_retained_danish_cohort_is_disjoint(self):
+        def load(name):
+            return json.loads((ROOT / "data" / (name+".json")).read_bytes())
+        doc = load("fundamentals-esef-v1")
+        result = self.review(*doc["companies"], coverage=load("listing-coverage-v1")["records"],
+                             registry=load("registry-isin-v1")["records"], as_of=doc["asOf"])
+        self.assertEqual(result["counts"]["issuers"], len({r["issuerLei"] for r in result["cases"]}))
+        self.assertEqual(result["counts"]["receipts"], sum(len(r["receipts"]) for r in result["cases"]))
+        for case in result["cases"]:
+            self.assertIsNone(case["published"])
+            self.assertLessEqual(case["available"], doc["asOf"])
+            self.assertTrue(all(r["published"] is None for r in case["receipts"]))
+            self.assertTrue(all(k.startswith("registry:XCSE:") for k in case["listingIds"]))
+        self.assertEqual(len({(r["issuerLei"],r["periodEnd"]) for r in result["cases"]}), len(result["cases"]))
+
+
+class EuropeanStatementReviewTests(unittest.TestCase):
+    def setUp(self):
+        from financial_history import review_european_statements
+        self.check = review_european_statements
+        self.lei = "7245001I22ND6ZFHX623"
+        self.link = dict(url=f"https://filings.xbrl.org/filing/{self.lei}-2025-12-31-ESEF-NL-0",
+                         published="2026-03-13", available="2026-03-14")
+        self.facts = dict(assets="12.25", liabilities="14.25", equity="-2", operatingCashFlow="-11",
+                          netIncome="-2.50", parentNetIncome="10", revenue="50", operatingIncome="-6")
+        self.row = dict(issuerLei=self.lei, listingIds=["ref:XAMS:ASM"], periodStart="2025-01-01",
+                        periodEnd="2025-12-31", currency="EUR", filings=[self.link], metrics=self.facts,
+                        identityMatch="exact_isin_mic_figi_to_lei_unreviewed", consolidationVerified=False)
+
+    def review(self, *rows):
+        return self.check(as_of="2026-06-01", statements=rows, registry=[],
+                          coverage=[dict(id="ref:XAMS:ASM", mic="XAMS")])
+
+    def test_reported_and_derived_values_are_distinct(self):
+        report = self.review(self.row, self.row)
+        self.assertEqual(report["counts"]["receipts"], 1)
+        case, = report["cases"]
+        self.assertEqual(case["reported"], self.facts)
+        self.assertEqual(case["derived"], dict(operatingMarginPct="-12.00", balanceResidual="0.00",
+                                               operatingCashLessNetIncome="-8.50"))
+        self.assertFalse(case["holds"])
+        self.assertFalse(case["identityReviewed"] or case["consolidationVerified"])
+        self.assertTrue(report["privateReviewOnly"])
+        self.assertFalse(report["publicationEligible"] or report["backtestEligible"])
+
+    def test_no_proxy_figures_and_no_division_by_zero(self):
+        facts = dict(assets="100", equity="40", parentNetIncome="10", operatingCashFlow="5",
+                     revenueFromContracts="90", operatingIncome="11")
+        case, = self.review(dict(self.row, metrics=facts))["cases"]
+        self.assertEqual(case["derived"], {})
+        self.assertEqual(case["holds"]["balance"], "missing_liabilities")
+        self.assertNotIn("liabilities", case["reported"])
+        for patch, reason in ((dict(revenue="0"), "nonpositive_revenue"),
+                              (dict(revenueFromContracts="49"), "competing_revenue")):
+            case, = self.review(dict(self.row, metrics=dict(self.facts, **patch)))["cases"]
+            self.assertEqual(case["holds"]["operatingMarginPct"], reason)
+            self.assertNotIn("operatingMarginPct", case["derived"])
+        case, = self.review(dict(self.row, metrics=dict(self.facts, equity="0", operatingIncome="0")))["cases"]
+        self.assertEqual(case["holds"]["balance"], "residual")
+        self.assertEqual(case["derived"]["operatingMarginPct"], "0.00")
+
+    def test_incompatible_or_untrusted_sources_hold_the_entire_period(self):
+        for change in (dict(metrics=dict(self.facts, assets="12.26")), dict(currency="DKK"),
+                       dict(consolidationVerified=True), dict(withdrawn=True), dict(unit="EUR"),
+                       dict(filings=[dict(self.link, published=None)]),
+                       dict(filings=[dict(self.link, available="2026-06-02")]),
+                       dict(filings=[dict(self.link, available="2026-03-15")]),
+                       dict(filings=[dict(self.link, url=self.link["url"]+"?x")]),
+                       dict(filings=[dict(self.link, revoked=True)])):
+            self.assertFalse(self.review(self.row, dict(self.row, **change))["cases"])
+        self.assertFalse(self.review(self.row, dict(self.row, issuerLei="213800VGJC18MRKMZC33"))["cases"])
+
+    def test_revision_chains_are_specific_to_each_filing_country(self):
+        first = self.link
+        next_one = dict(first, url=first["url"][:-1]+"1", available="2026-03-16")
+        other = dict(first, url=first["url"].replace("-NL-", "-NO-"))
+        case, = self.review(dict(self.row, filings=[other, next_one, first]))["cases"]
+        self.assertEqual((case["available"], len(case["receipts"])), ("2026-03-16", 3))
+        self.assertFalse(self.review(dict(self.row, filings=[other, next_one]))["cases"])
+        self.assertFalse(self.review(dict(self.row, filings=[first, dict(next_one, available="2026-03-13")]))["cases"])
+
+    def test_retained_review_does_not_change_history(self):
+        def load(name):
+            return json.loads((ROOT / "data" / (name+".json")).read_bytes())
+        doc = load("fundamentals-esef-v1")
+        args = dict(as_of=doc["asOf"], statements=doc["companies"])
+        before = esef_history_coverage(**args)
+        result = self.check(**args, coverage=load("listing-coverage-v1")["records"],
+                            registry=load("registry-isin-v1")["records"])
+        self.assertEqual(before, esef_history_coverage(**args))
+        counts = result["counts"]
+        self.assertLessEqual(counts["dated"], before["issuer_periods"])
+        self.assertEqual(counts["periods"], counts["dated"] + counts["availabilityOnly"])
+        self.assertEqual(counts["periods"] + counts["heldPeriods"],
+                         len({(r["issuerLei"], r["periodEnd"]) for r in doc["companies"]}))
+        for case in result["cases"]:
+            self.assertTrue(all((r["published"] is None) == (case["basis"] == "availability_only")
+                                for r in case["receipts"]))

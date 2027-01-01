@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v2/nordl-kit.css?v=2.1">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=brand9">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=design2">
 <style>
   #classic-pages {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px;margin-bottom:16px}
   #classic-pages h2 {font-size:0.875rem;margin:0 0 6px}
@@ -20,7 +20,7 @@
   @media (max-width: 640px) {#classic-pages a {min-height:44px}}
 </style>
 </head>
-<body class="market-home">
+<body class="market-home desk">
 <a class="sw2-skip" href="#main">Skip to content</a>
 <div class="sw2-shell">
   <aside class="sw2-side" aria-label="Stockwatch">
@@ -72,25 +72,28 @@
   </aside>
 
   <main id="main" class="sw2-main">
-    <header class="sw2-top">
-      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">All tools</button>
-      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
-      <nav class="market-primary" aria-label="Market shortcuts">
-        <a href="index.html" aria-current="page">Overview</a>
-        <a href="stocks-v2.html">Markets</a>
-        <a href="company-preview.html">Companies</a>
-        <a href="intelligence-map/">Intelligence map</a>
-        <a href="news-desk-v2.html">News &amp; filings</a>
-      </nav>
-      <button type="button" class="market-mode" hidden>Light</button>
-      <p class="sw2-preview"><a href="workspace-v2.html">Market workspace ↗</a></p>
+    <div class="desk-nav">
+      <header class="sw2-top">
+        <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">All tools</button>
+        <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+        <nav class="market-primary" aria-label="Market shortcuts">
+          <a href="index.html" aria-current="page">Overview</a>
+          <a href="stocks-v2.html">Markets</a>
+          <a href="company-preview.html">Companies</a>
+          <a href="intelligence-map/">Intelligence map</a>
+          <a href="news-desk-v2.html">News &amp; filings</a>
+        </nav>
+        <button type="button" class="market-mode" hidden>Light</button>
+        <p class="sw2-preview"><a href="workspace-v2.html">Market workspace ↗</a></p>
 
-    </header>
-    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="All research tools"></nav>
+      </header>
+      <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="All research tools"></nav>
+    </div>
 
     <section id="today" class="sw2-hero session-overview" aria-labelledby="sw2-headline">
       <div class="sw2-hero-grid">
         <div class="sw2-hero-text">
+          <span class="brief-label">Market briefing</span>
           <div class="market-session"><p class="nk-label" id="sw2-date">Market session</p>
             <span class="nk-fresh" data-fresh="archive" id="sw2-fresh"><span class="nk-dot"></span><span>Loading data…</span></span>
           </div>
@@ -112,6 +115,13 @@
         </nav>
         <figure class="sw2-map" id="sw2-map">
           <div class="sw2-views" role="group" aria-label="Map view">
+            <span class="atlas-label">
+              <svg aria-hidden="true" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 7l9 10L23 5M4 7l19-2M13 17l11 3"/>
+                <g fill="var(--nk-surface)"><circle cx="4" cy="7" r="3"/><circle cx="23" cy="5" r="3"/><circle cx="13" cy="17" r="4"/><circle cx="24" cy="20" r="2"/></g>
+              </svg>
+              Intelligence map
+            </span>
             <button type="button" data-view="globe" aria-pressed="true">Globe</button>
             <button type="button" data-view="moves" aria-pressed="false">Moves by exchange</button>
             <a class="sw2-views-more" href="intelligence-map/">Full Intelligence map →</a>
@@ -245,7 +255,7 @@
 var grid=g.closest(".sw2-hero-grid");function show(v){var moves=v==="moves";g.hidden=moves;m.hidden=!moves;if(grid)grid.classList.toggle("is-globe",!moves);bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.view===v))});try{localStorage.setItem("sw2-map-view",v)}catch(e){}if(moves)window.dispatchEvent(new Event("resize"))}
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});var saved=null;try{saved=localStorage.getItem("sw2-map-view")}catch(e){}show(location.hash==="#moves"?"moves":saved==="moves"?"moves":"globe");
 })();</script>
-<script src="sw2/menu-v2.js?v=brand3"></script>
+<script src="sw2/menu-v2.js?v=design2"></script>
 <script src="kit/v2/nordl-cards.js?v=2.1"></script>
 <script type="module" src="sw2/stockwatch-v2.js?v=brand9-news3-refresh1"></script>
 </body>
