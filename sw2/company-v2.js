@@ -1,7 +1,7 @@
-import { annualReports, hasReportedRelease, reportedFigures, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data33";
-import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data33";
+import { annualReports, hasReportedRelease, reportedFigures, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data3404";
+import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data3404";
 import { arrivals } from "./company-arrivals.js";
-import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
+import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, closePair, quoteNumber, validSession } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
 //   company-preview.html            -> searchable list of all tracked listings
 //   company-preview.html?id=<id>    -> one company: identity, price where we may show it, news, data we hold
@@ -41,12 +41,105 @@ function displayLink(u) {
   if (u.venue === "London") return DISPLAY + "lseg";
   return DISPLAY + "coverage-expanded";
 }
-function spark(values) {
-  const v = (values || []).filter((x) => num(x) !== null);
-  if (v.length < 2) return "";
-  const W = 320, H = 70, lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
-  const d = v.map((y, i) => `${i ? "L" : "M"}${(i / (v.length - 1) * W).toFixed(1)},${(H - 4 - (y - lo) / span * (H - 8)).toFixed(1)}`).join("");
-  return `<svg class="cp-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Chart preview, ${v.length} points, from ${lo} to ${hi}"><path d="${d}L${W},${H}L0,${H}Z" class="a"/><path d="${d}" class="l"/></svg>`;
+// The preview spark has no dates. A verified pair supports one interval only.
+function sessionComparison(u,d) {
+  const stamp=Date.parse(d.signals?.generated), counts=new Map();
+  const eligible=x=>confirmed(x) && !x.restricted && !x.stale && !x.held && !x.privateOnly &&
+    !x.blocked && !x.displayOnly && x.publicDisplay!==false && x.comparisonEligible!==false;
+  if(u.ms){
+    // Use only the selected end-of-day source's own nested prior, never
+    // substitute a scan or combine different provider observations.
+    const q=u.ms, prior=priorClose(q);
+    const file={"Naver Finance":d.as,"TMX Money":d.ca,"Zagreb Stock Exchange":d.hr,
+      NSE:d.ni,EODHD:d.no,Tiingo:d.us,Euronext:d.en,"Cboe Europe":d.cb,Marketstack:d.ms,
+      "Share class":d.context}[q.src];
+    if(!prior || !eligible(file) || !eligible(q) || !eligible(prior) || !eligible(u.issuer) ||
+       q.listingId!==u.id || !u.issuer.listingIds.includes(u.id) || q.isin && u.isin && q.isin!==u.isin ||
+       !(Date.parse(q.date)<=Date.parse(file.generated) && Date.parse(file.generated)<=Date.now()) ||
+       !q.reference && file.rows?.filter(x=>x.listingId===u.id && x.date===q.date).length!==1 ||
+       [q,prior].some(x=>x.sessionComplete===false || x.priceStatus!=null && x.priceStatus!=="reported"
+         || x.volume!=null && !(num(x.volume)>0)) ||
+       ["listingId","ticker","isin","mic","symbol","shareClass","source","src"].some(k=>prior[k]&&prior[k]!==q[k]) ||
+       Date.now()-Date.parse(q.date)>7*864e5 || Date.parse(q.date)-Date.parse(prior.date)>7*864e5)return null;
+    const change=(q.close/prior.close-1)*100;
+    if(!Number.isFinite(change) || !q.reference && (num(q.changePct)===null || Math.abs(change-q.changePct)>.00501))return null;
+    return {prev:prior,peers:null,change};
+  }
+  if(!u.c || !eligible(d.signals) || !(stamp<=Date.now()))return null;
+  for(const row of d.signals.companies)counts.set(row.ticker,(counts.get(row.ticker)||0)+1);
+  const pair=p=>{
+    const c=p.c, prev=c && closePair(c);
+    if(!prev || c.ticker!==p.id || c.listingId && c.listingId!==p.id || counts.get(p.id)!==1 || exitFor(p.issuer,p.id) ||
+       !eligible(c) || !eligible(prev) || !eligible(p.issuer) || !eligible(p) || c.comparisonEligible!==true || c.thin!==false ||
+       !Number.isFinite(c.volume) || c.volume<=0 ||
+       ("volume" in prev && !(Number.isFinite(prev.volume)&&prev.volume>0)) ||
+       Date.now()-Date.parse(c.date)>7*864e5 || Date.parse(c.date)-Date.parse(prev.date)>7*864e5 ||
+       !p.issuer.listingIds.includes(p.id) || ["isin","mic"].some(k=>p[k]&&c[k]&&p[k]!==c[k]) ||
+       !(Date.parse(c.date)<=Date.parse(c.priceObservedAt) && Date.parse(c.priceObservedAt)<=stamp))return null;
+    return prev;
+  };
+  const c=u.c, prev=pair(u);
+  if(!prev)return null;
+  const matches=new Map();
+  for(const p of d.securities){
+    const other=p.c, id=p.issuer.id;
+    if(!other || id===u.issuer.id || !c.sector || !c.exchange ||
+       !["sector","exchange","currency","date"].every(k=>other[k]===c[k]) ||
+       pair(p)?.date!==prev.date)continue;
+    // Ambiguous issuers contribute neither class to the median.
+    matches.set(id,matches.has(id)?null:p);
+  }
+  const peers=[...matches.values()].filter(Boolean).sort((a,b)=>a.c.changePct-b.c.changePct);
+  return {prev,peers,change:c.changePct};
+}
+
+function priceComparison(c,comparison) {
+  if(!comparison)return '<p class="nk-source">No verified two-close comparison for this listing.</p>';
+  const {prev,change}=comparison;
+  const point=record=>`<div><time datetime="${record.date}">${day(record.date)}</time>
+      <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="8" fill="var(--nk-line)"/>
+        <rect width="${100*(record.close/Math.max(c.close,prev.close))}" height="8" fill="currentColor"/>
+      </svg><b>${esc(quoteNumber(record.close))}</b></div>`;
+  const volume=num(c.rvol)!==null && c.rvol>=0 ? ` · Volume ${nf(c.rvol,2)}× usual`:"";
+  return `<p class="cp-move ${change>0?"up":change<0?"down":""}">${pct(change)}${volume}</p>
+    <figure class="cp-pair"><figcaption class="nk-source">Two closes · ${esc(c.currency)} · bars start at zero</figcaption>
+    ${point(prev)}${point(c)}</figure>`;
+}
+
+function peerPanel(c,comparison) {
+  if(!comparison?.peers)return "";
+  const {prev,peers}=comparison, n=peers.length;
+  if(n<3)return '<section class="nk-card cp-relative"><h2>Sector comparison</h2><p class="nk-meaning">Fewer than three eligible peers on the same exchange across both dates.</p></section>';
+  const median=(peers[Math.floor((n-1)/2)].c.changePct+peers[Math.floor(n/2)].c.changePct)/2;
+  const difference=Math.round((c.changePct-median)*1e3)/1e3;
+  const places=Number.isInteger(Math.round(median*1e3)/10)?2:3;
+  const scale=Math.max(Math.abs(c.changePct),Math.abs(median))||1;
+  const bar=(name,value)=>{
+    const size=50*(Math.abs(value)/scale);
+    return `<div class="cp-bar"><span>${esc(name)}</span><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="${value<0?50-size:50}" y="2" width="${size}" height="8" fill="currentColor"/>
+      <path d="M50 0v12" stroke="var(--nk-text)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg><b>${pct(value,places)}</b></div>`;
+  };
+  return `<section class="nk-card cp-relative"><p class="nk-label">Sector comparison · ${esc(c.exchange)}</p>
+    <h2>${difference===0?"In line with the median":nf(Math.abs(difference),places)+" percentage points "+(difference>0?"above":"below")+" the median"}</h2>
+    <p class="nk-source">${day(prev.date)} to ${day(c.date)} · ${esc(c.sector)} · ${esc(c.currency)}</p>
+    ${bar(c.ticker,c.changePct)}${bar("Peer median",median)}
+    <details><summary>View ${n} peers</summary>
+      <ul class="cp-peers">${peers.map(p=>`<li><a href="?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><span>${pct(p.c.changePct)}</span></li>`).join("")}</ul>
+      <p class="nk-source">Stockwatch scan · one eligible listing per other company with matching dates, exchange, sector and currency.</p>
+    </details></section>`;
+}
+
+function issuerDisclosure(x) {
+  if(!confirmed(x) || x.type!=="disclosure" || x.identityTier!=="issuer_verified" || x.dateType==="offer deadline" ||
+     typeof x.published!=="string" || !validSession(x.published.slice(0,10)) || !(Date.parse(x.published)<=Date.now()))return false;
+  const url=safeUrl(x.url);
+  try {
+    const source=new URL(url);
+    return source.protocol==="https:" && !source.username && !source.password;
+  }catch{return false;}
 }
 
 // ESEF annual figures, exactly as tagged in the filing.
@@ -255,15 +348,17 @@ function renderCompany(u, all, news, d) {
   $("cp-lede").textContent = [label, related.length>1?shareName(u):null, u.sector, u.description].filter(Boolean).join(" · ") || (unlisted?"Unlisted company":"Tracked listing");
   const facts = [["Status", label],["Country",u.issuer?.country],["Exchange", unlisted?null:u.venue], ["Market code (MIC)", u.mic], ["Ticker", c?.ticker || u.symbol], ["ISIN", u.isin], ["FIGI", u.figi], ["Sector", u.sector], ["Coverage", GROUP[u.group] || "Tracked"], ["Currency", c?.currency]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const comparison=exit || unlisted ? null : sessionComparison(u,d);
   const priceCard = exit ? `<div id="cp-price-detail" class="nk-card cp-price">
       <p class="nk-label">Delisted from Oslo Børs</p>
       <p class="nk-meaning">Trading ended on ${esc(day(exit.lastTradingDay))}. The delisting took effect on ${esc(day(exit.effective))}. Company research and earlier reports remain available.</p>
       <a class="sw2-more" href="${esc(exit.source)}" target="_blank" rel="noopener noreferrer">Oslo Børs delisting notice ↗</a></div>` : unlisted ? '<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">Unlisted company</p><p class="nk-meaning">Exchange prices and trading history do not apply. Follow issuer reports and listing developments below.</p></div>' : c
-    ? `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">${c.priceStatus === "retained" ? "Retained price" : c.sessionComplete ? "Close" : "Latest price"} · ${esc(day(c.date))}</p><p class="nk-value">${esc(quoteNumber(c.close))} <small>${esc(c.currency)}</small></p>
-       <p class="nk-source">${priorClose(c) ? "Previous close " + quoteNumber(c.previous.close) + " · " + esc(day(c.previous.date)) : "Previous close unavailable"}</p>
-       <p class="cp-move ${c.changePct >= 0 ? "up" : "down"}">${esc(pct(c.changePct))}${num(c.excessSigma ?? c.sigma) !== null ? ` · ${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move` : ""}${num(c.rvol) !== null ? ` · volume ${esc(nf(c.rvol, 1))}× usual` : ""}</p>
-       ${spark(c.spark)}<p class="nk-source">Hourly scan preview. <a href="company.html?ticker=${encodeURIComponent(c.ticker)}">Full research page →</a></p></div>`
-    : u.ms ? `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">${u.ms.reference ? (u.ms.priceStatus === "retained" ? "Retained price" : "Latest price") : u.ms.priceStatus === "retained" ? "Retained close" : "Last close"} · ${esc(day(u.ms.date))}</p><p class="nk-value">${esc(quoteNumber(u.ms.close))} <small>${esc(u.ms.currency || "")}</small></p><p class="nk-source">${u.ms.previous ? "Previous close " + quoteNumber(u.ms.previous.close) + " · " + esc(day(u.ms.previous.date)) : "Previous close unavailable"}</p>${u.ms.previous ? `<p class="cp-move ${u.ms.close >= u.ms.previous.close ? "up" : "down"}">${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}</p>` : ""}<p class="nk-source">${esc(eodNote(u.ms))}</p><a class="cp-out" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a></div>`
+    ? `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">${c.priceStatus === "retained" ? "Retained price" : c.stale || Date.now()-Date.parse(c.date)>7*864e5 ? "Earlier observation" : c.sessionComplete ? "Close" : "Session snapshot"} · ${esc(day(c.date))}</p><p class="nk-value">${esc(quoteNumber(c.close))} <small>${esc(c.currency)}</small></p>
+       ${priceComparison(c,comparison)}
+       <p class="nk-source">Stockwatch scan · ${esc(c.exchange)} · ${esc(c.ticker)}. <a href="company.html?ticker=${encodeURIComponent(c.ticker)}">Full research page →</a></p></div>`
+    : u.ms ? `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">${u.ms.priceStatus === "retained" ? "Retained price" : u.ms.reference ? "Price observation" : "Dated close"} · ${esc(day(u.ms.date))}</p><p class="nk-value">${esc(quoteNumber(u.ms.close))} <small>${esc(u.ms.currency || "")}</small></p>
+       ${priceComparison(u.ms,comparison)}
+       <p class="nk-source">${esc(eodNote(u.ms))}</p><a class="cp-out" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a></div>`
     : `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">Price</p><p class="nk-meaning">No eligible price is available here. ${quoteLink(u) ? `<a href="${esc(quoteLink(u))}" rel="noopener noreferrer" target="_blank">View ${esc(u.quoteSymbol)} on Yahoo Finance ↗</a>` : ""}</p>
        <a class="nk-button nk-button--ghost" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a>
        ${safeUrl(u.listingSource) ? `<a class="cp-out" href="${esc(u.listingSource)}" target="_blank" rel="noopener noreferrer">Listing on the exchange website ↗</a>` : ""}</div>`;
@@ -272,12 +367,10 @@ function renderCompany(u, all, news, d) {
   const econId=[u.issuer?.id,u.id].find(k=>k&&d.econ?.companies?.[k]), econ=econId&&d.econ.companies[econId];
   const econCard=econ?`<div class="nk-card cp-econ"><p class="nk-label">Industrial economics exposure</p>${econ.segments.length?econ.segments.map(x=>`<p class="nk-source">${esc(x.segment)}</p><p class="nk-meaning">${esc(x.label)}${x.status==="blocked"?" · waiting for data":""}</p>`).join(""):`<p class="nk-meaning">${esc(econ.gaps.join(" ")||"No benchmark model yet.")}</p>`}
     <p class="nk-source">${esc(d.econ.notice)}</p>${econ.segments.some(x=>x.status!=="blocked")?`<a class="sw2-more" href="${esc(d.econ.energy_link.replace("{id}",encodeURIComponent(econId)))}">Benchmark economics on Energy →</a>`:""}</div>`:"";
-  const peers = all.filter((x) => x.issuer?.id !== u.issuer?.id && x.sector && x.sector === u.sector).sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || a.name.localeCompare(b.name)).slice(0, 12);
   const {brief,map,highlight}=intelligence(u,all,d,extra,mine);
-  $("cp-view").innerHTML = `${highlight}${actions}<div class="cp-grid">
+  $("cp-view").innerHTML = `<div class="cp-opening">${priceCard}${peerPanel(c,comparison)}${highlight}</div>${actions}<div class="cp-grid">
       <div class="cp-main">
         ${brief}
-        ${priceCard}
         ${map}
         ${fundCard(u.fund)}
         ${reportedCard(u.reported)}
@@ -288,9 +381,12 @@ function renderCompany(u, all, news, d) {
           <p class="nk-source">No eligible annual figures are available here for ${esc(u.name)}. Check the original filings for other disclosures.</p></div>`:""}
         <section id="cp-filings" class="nk-card" aria-label="SEC financial history"><p class="nk-label">US filings · financial history</p></section>
         <section class="cp-news" aria-labelledby="cp-news-h"><div class="sw2-head"><h2 id="cp-news-h">News and filings</h2><a class="sw2-more" href="${newsHref}">All news for ${esc(u.name)} →</a></div>
+        <p class="nk-source">Issuer disclosures and named references are separate. Publication dates alone cannot explain a price move.</p>
           <ul class="sw2-news cp-newslist">${mine.slice(0, 15).map((x) => {
             const link = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
-            const cat = x.identityTier==="named_reference" ? "Named reference" : x.type === "disclosure" ? "Filing" : x.category && x.category !== "General" ? x.category.replace(" / results", "") : "";
+            const direct=issuerDisclosure(x);
+            const cat = direct ? "Issuer disclosure" : x.identityTier==="named_reference" ? "Named reference" :
+              x.identityTier==="reviewed" ? "Reviewed reference" : "News";
             return `<li><a class="hl" href="${esc(link || "#")}" target="_blank" rel="noopener noreferrer">${esc(text)}</a><span class="meta">${cat ? `<span class="nk-chip">${esc(cat)}</span>` : ""}${lang ? `<span class="lang">${esc(lang)}</span>` : ""}${esc(x.publisher || "")} · ${esc(day(x.published))}</span></li>`;
           }).join("") || `<li class="sw2-empty">No recent eligible news in the loaded sources.</li>`}</ul></section>
         ${archive}${research}
@@ -301,9 +397,20 @@ function renderCompany(u, all, news, d) {
         <div class="nk-card"><p class="nk-label">Research coverage</p><p class="nk-source">● Available here · ○ Unavailable · N/A Does not apply</p><ul class="cp-holds">${holds.map(([k, ok]) => `<li data-capability="${esc(k)}" class="${ok ? "yes" : "no"}"><span aria-hidden="true">${ok===null ? "N/A" : ok ? "●" : "○"}</span>${esc(k)}<span class="sw2-sr">${ok===null?" — not applicable":ok ? " — yes" : " — unavailable"}</span></li>`).join("")}</ul>
           ${unlisted?"":`<p class="nk-source" id="cp-series">${extra.priceSeries?`${extra.priceSeries.observations} dated prices · ${extra.priceSeries.first} to ${extra.priceSeries.last} · ${esc(extra.priceSeries.currency)} · ${esc(extra.priceSeries.adjustmentBasis.replaceAll("_"," "))} · ${esc(extra.priceSeries.source)}`:"No verified price series for this listing. Previous closes and chart previews are separate comparisons."}</p>`}
           <a class="sw2-more" href="data-products.html">Data products →</a></div>
-        ${peers.length ? `<div class="nk-card"><p class="nk-label">Same sector</p><ul class="cp-peers">${peers.map((p) => `<li><a href="?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><span>${esc(p.venue || "")}</span></li>`).join("")}</ul></div>` : ""}
       </aside>
     </div>`;
+  const quote=c||u.ms;
+  const briefLink=$("company-brief").querySelector('a[href="#cp-price-detail"]');
+  if(briefLink && quote)briefLink.textContent=quoteNumber(quote.close)+" "+quote.currency+" · Price details";
+  const update=$("cp-view").querySelector(".cp-spot h2 a");
+  const release=update && mine.find(x=>x.url===update.getAttribute("href") && issuerDisclosure(x));
+  if(release){
+    const note=document.createElement("p");
+    note.className="nk-source";
+    note.textContent=["Issuer disclosure",release.publisher,comparison && release.published.slice(0,10)>quote.date
+      ? "Published after the closing date." : comparison?"Timing alone cannot explain a price move.":""].filter(Boolean).join(" · ");
+    update.closest("div").append(note);
+  }
   const historyHost=$("cp-filings"), reader=globalThis.NordlFinancialHistory;
   const meta=reader?.resolveIssuer?.(d.secHistory,u.issuer,u.id,d.sec?.companies);
   if(meta)reader.mount(historyHost,meta);

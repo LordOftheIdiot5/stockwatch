@@ -14,6 +14,204 @@ from intelligence_context_n46 import research_context
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _brief_public(row, directory, review_date=None):
+    import company_history as h
+
+    return (isinstance(row, dict) and not h._excluded(row, review_date=review_date)
+            and not any(row.get(k, False) is not False
+                        for k in ('withdrawn', 'revoked', 'held', 'void', 'truncated', 'embargoed'))
+            and (not {'generation', 'payloadHash'}.intersection(row)
+                 or h.same_snapshot(directory, row)))
+
+
+def _brief_read(path, directory):
+    import company_history as h
+
+    raw = path.read_bytes()
+    doc = json.loads(raw, object_pairs_hook=h._daily_fields)
+    if not _brief_public(doc, directory):
+        raise ValueError("restricted or mismatched source")
+    return doc, hashlib.sha256(raw).hexdigest()
+
+
+def _brief_events(data, directory, now, briefs):
+    import company_history as h
+
+    feed = h.intelligence(data, directory, now)
+    daily = json.loads(h._issuer_daily(data, directory, feed, now))
+    if (not h.same_snapshot(directory, daily) or daily['truncated'] is not False
+            or daily['throughDate'] != now.date().isoformat()):
+        raise ValueError("disclosure snapshot mismatch")
+    # Revalidate the actual public row. Never pass article text, model output or
+    # named mentions through this interface, even when they have the same URL.
+    checked, events = {}, {}
+    for entry in daily['days']:
+        for group in ('listed', 'unlisted'):
+            section = entry[group]
+            if section['status'] != 'available':
+                continue
+            for item in section['items']:
+                rel, pos = item['file'], item['row']
+                meta = daily['inputs'][rel]
+                if rel not in checked:
+                    raw = (data / rel).read_bytes()
+                    doc = json.loads(raw, object_pairs_hook=h._daily_fields)
+                    if (hashlib.sha256(raw).hexdigest() != meta['sha256']
+                            or not _brief_public(doc, directory, now.date())):
+                        raise ValueError("restricted disclosure source")
+                    if group == 'listed':
+                        _brief_read((data / rel).with_name('index.json'), directory)
+                    source = h._daily_source(data, rel, meta, now)
+                    if not source or source[1] != meta:
+                        raise ValueError("disclosure input changed")
+                    checked[rel] = source[0]
+                row = checked[rel][pos]
+                cid, listing = item['companyId'], item['listingId']
+                url = row['url']
+                if (item['kind'] != 'issuer_disclosure' or not _brief_public(row, directory)
+                        or not h.valid_link(url) or not url.isprintable()
+                        or (group == 'listed' and listing not in briefs[cid]['listingIds'])
+                        or (group == 'unlisted' and listing is not None)):
+                    continue
+                key = cid, item['id']
+                events[key] = dict(companyId=cid, listingId=listing, published=item['published'],
+                                   topic=item['topic'], source=url, file=rel, row=pos,
+                                   sha256=meta['sha256'], capturedAt=meta['capturedAt'])
+    for (cid, _), event in events.items():
+        briefs[cid]['disclosures'].append(event)
+    for company in directory['companies']:
+        brief = briefs[company['id']]
+        brief['disclosures'].sort(key=lambda x: x['published'], reverse=True)
+        if any(d[company['kind']]['status'] != 'available' for d in daily['days']):
+            brief['holds'].append('incomplete_disclosure_window')
+        if not brief['disclosures']:
+            brief['holds'].append('no_eligible_disclosure')
+
+
+def _brief_sec(data, directory, row, cutoff):
+    import company_history as h
+    import sec_public_fundamentals as sec
+
+    cik = row['issuerCik']
+    if not isinstance(cik, str) or len(cik) != 10 or not cik.isascii() or not cik.isdecimal():
+        raise ValueError("invalid CIK")
+    folder = data / "sec-companyfacts"
+    index, _ = _brief_read(folder / "index.json", directory)
+    meta = index['issuers'][cik]
+    claims, competing = sec._claims(directory, index['issuers'])
+    captured = h._instant(meta['lastSuccess'])
+    if (meta['status'] != 'ok' or not _brief_public({k: v for k, v in meta.items() if k != 'status'}, directory)
+            or meta['path'] != f'data/sec-companyfacts/{cik}.json'
+            or sorted(claims[cik]) != row['listingIds'] or not captured or captured > cutoff
+            or any(competing[key] != {cik} for key in row['listingIds'])):
+        raise ValueError("ambiguous SEC identity")
+    doc, digest = _brief_read(folder / f'{cik}.json', directory)
+    records = doc['records']
+    if (doc['cik'] != cik or doc['taxonomy'] != 'us-gaap' or doc['lastSuccess'] != meta['lastSuccess']
+            or type(meta['records']) is not int or not 1 <= len(records) == meta['records'] <= 10000
+            or not all(_brief_public(r, directory) for r in records.values())):
+        raise ValueError("invalid SEC evidence")
+    profile = sec.annual_profile(records, cik=cik, as_of=captured.date())
+    if (not profile or any(row[k] != v for k, v in profile.items())
+            or row['identityMatch'] != 'sec_issuer_listing' or row['consolidationVerified'] is not True):
+        raise ValueError("annual evidence disagrees")
+    return dict(assets=profile['metrics']['assets'], currency='USD', recordsSha256=digest)
+
+
+def _brief_accounts(data, directory, now, briefs):
+    import re
+    import company_history as h
+
+    owners = {lid: c['id'] for c in directory['companies'] for lid in c['listingIds']}
+    candidates = {}
+    for source in ('sec', 'esef'):
+        path = data / f'fundamentals-{source}-v1.json'
+        if not path.exists():
+            continue
+        doc, digest = _brief_read(path, directory)
+        generated = h._instant(doc['generated'])
+        if (doc['dataset'] != f'{source}-annual-fundamentals' or not generated or generated > now):
+            raise ValueError("annual snapshot mismatch")
+        for row in doc['companies']:
+            ids = row['listingIds']
+            for cid in {owners[i] for i in ids if i in owners}:
+                candidates.setdefault(cid, []).append((source, row, digest, generated))
+    for cid, brief in briefs.items():
+        matches = candidates.get(cid, [])
+        if len(matches) != 1:
+            brief['holds'].append('conflicting_accounts' if matches else 'no_eligible_accounts')
+            continue
+        source, row, digest, generated = matches[0]
+        try:
+            start, end = day(row['periodStart']), day(row['periodEnd'])
+            ids = row['listingIds']
+            if (not _brief_public(row, directory) or not isinstance(ids, list)
+                    or len(set(ids)) != len(ids) or any(owners.get(i) != cid for i in ids)
+                    or row.get('companyId', cid) != cid or not 350 <= (end - start).days + 1 <= 380
+                    or not row['filings']):
+                raise ValueError("annual identity or period mismatch")
+            refs = []
+            for f in row['filings']:
+                published = day(f['published'])
+                if (not _brief_public(f, directory) or not end <= published <= generated.date()
+                        or not h.valid_link(f['url'])):
+                    raise ValueError("invalid annual source")
+                if source == 'esef':
+                    lei = row['issuerLei']
+                    if (row['identityMatch'] != 'exact_isin_mic_figi_to_lei_unreviewed'
+                            or row['consolidationVerified'] is not False
+                            or not re.fullmatch('[A-Z0-9]{18}[0-9]{2}', lei)
+                            or not published <= day(f['available']) <= generated.date()
+                            or not re.fullmatch(rf'https://filings\.xbrl\.org/filing/{lei}-{end}-ESEF-[A-Z]{{2}}-[0-9]+', f['url'])):
+                        raise ValueError("invalid ESEF reference")
+                ref = dict(source=f['url'], published=f['published'])
+                if ref not in refs:
+                    refs.append(ref)
+            evidence = dict(listingIds=ids, periodEnd=end.isoformat(), citations=refs, sha256=digest)
+            if source == 'sec':
+                brief['accounts'] = dict(evidence, **_brief_sec(data, directory, row, now))
+            else:
+                brief['unverifiedFiling'] = evidence
+                brief['holds'].append('unreviewed_identity_and_group_scope')
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
+            brief['holds'].append('invalid_annual_evidence')
+
+
+def ai5_briefs(data, as_of):
+    """Private in-memory review only. Public evidence as of an explicit UTC cutoff.
+    A disclosure is a dated source pointer, never a claim about price causation.
+    """
+    import company_history as h
+
+    now = h._instant(as_of)
+    if not now:
+        raise ValueError("missing review cutoff")
+    data = Path(data)
+    directory, registry = h._directory(data)
+    if (not h.same_snapshot(directory, registry) or not _brief_public(directory, directory)
+            or any(not _brief_public(c, directory) for c in directory['companies'])):
+        raise ValueError("invalid issuer directory")
+    briefs = {c['id']: dict(listingIds=c['listingIds'], disclosures=[], accounts=None, holds=[])
+              for c in directory['companies']}
+    if len(briefs) != len(directory['companies']):
+        raise ValueError("ambiguous company identifier")
+    listings = [lid for c in directory['companies'] for lid in c['listingIds']]
+    if len(listings) != len(set(listings)):
+        raise ValueError("ambiguous listing")
+    try:
+        _brief_events(data, directory, now, briefs)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError):
+        for brief in briefs.values():
+            brief['holds'].append('invalid_disclosure_snapshot')
+    try:
+        _brief_accounts(data, directory, now, briefs)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError):
+        for brief in briefs.values():
+            brief['holds'].append('invalid_annual_snapshot')
+    return dict(generation=directory['generation'], payloadHash=directory['payloadHash'],
+                asOf=as_of, companies=briefs)
+
+
 def positive(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0
 

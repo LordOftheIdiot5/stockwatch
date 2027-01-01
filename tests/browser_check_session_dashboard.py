@@ -201,6 +201,60 @@ def source_states(browser):
     print("PASS closed session, retained prices, missing dates and independent filings")
     page.close()
 
+
+def supply_spotlight(browser, width):
+    """Use a separate disclosed award, deliberately unrelated to the top move."""
+    page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce")
+    page.clock.set_fixed_time("2027-02-01T11:00:00Z")
+    page.set_default_timeout(20000)
+    # The map runs its own independent graph loader. Test the homepage
+    # with only the public graph and signed directory fixtures below.
+    page.route("**/intelligence-map/globe.html", lambda r: r.fulfill(body="<html></html>", content_type="text/html"))
+    page.route("**/data/**", lambda r: r.fulfill(json={}))
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    companies = [dict(id=t,name=t,kind="listed",aliases=[],listingIds=[t]) for t in ["ONE.OL","TWO.OL"]]
+    registry = dict(signed=True,generation=1,payloadHash="a"*64,
+                    companyCoverage=dict(generation=1,total=2,listed=2,unlisted=0))
+    page.route("**/data/company-directory-v1.json", lambda r: r.fulfill(json=dict(
+        schema=1,generation=1,payloadHash="a"*64,companies=companies)))
+    page.route("**/data/onboarding-registry.json", lambda r: r.fulfill(json=registry))
+    entities = [dict(id="one",name="Provider",listingId="ONE.OL"),dict(id="two",name="Operator",listingId="TWO.OL")]
+    award = dict(id="reviewed-comparison",type="service_contract",subject="Equipment maintenance",
+                 status="award_announced",evidenceStatus="issuer_disclosed",actualCashFlow=False,
+                 disclosedOn="2026-11-26",reviewedOn="2026-12-30",sourceLocator="Opening paragraph",
+                 sourceUrl="https://issuer.example/notice",**{"from":"one","to":"two"})
+    graph = dict(schemaVersion=1,compiledOn="2026-12-30",entities=entities,relationships=[award])
+    page.route("**/data/company-relationships.json", lambda r:r.fulfill(json=graph))
+    page.goto(ROOT, wait_until="domcontentloaded")
+    panel = page.locator("#brief-atlas")
+    panel.locator("a").first.wait_for()
+    assert "Provider → Operator" in panel.inner_text()
+    assert "2026-11-26" in panel.inner_text() and "Equipment maintenance" in panel.inner_text()
+    assert panel.locator("a").first.get_attribute("href") == "intelligence-map/?company=ONE.OL&disclosure=reviewed-comparison"
+    assert panel.locator("a").last.get_attribute("href") == award["sourceUrl"]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    if width == 375:
+        # Verify omission rather than displaying a weaker or ambiguous match.
+        for change in [
+            dict(private=True),
+            dict(relationships=[dict(award,actualCashFlow=True)]),
+            dict(relationships=[dict(award,restricted=True)]),
+            dict(relationships=[dict(award,disclosedOn="2027-02-02")]),
+            dict(relationships=[dict(award,sourceUrl="javascript:alert(1)")]),
+            dict(relationships=[award, award]),
+            dict(entities=[entities[0],dict(entities[1],listingId="TWO-B.OL")]),
+            dict(entities=[*entities,dict(entities[0],id="another")]),
+        ]:
+            assert page.evaluate("""async ([data, graph]) => {
+                const url = document.querySelector('script[src^="sw2/stockwatch-v2.js"]').src;
+                return !(await import(url)).atlasExample(data, graph);
+            }""", [dict(issuersV1=dict(schema=1,generation=1,payloadHash="a"*64,companies=companies),
+                         onboard=registry), {**graph, **change}]), change
+    assert not errors, errors
+    print("PASS independent supply spotlight", width)
+    page.close()
+
 def move_evidence(browser, width=390):
     """Use a fixed scan, independent of today's order, prices and archive."""
     page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
@@ -275,6 +329,10 @@ def move_evidence(browser, width=390):
     assert "No verified explanation" in page.inner_text("#sw2-lede")
     assert "1 incomplete reading excluded" in page.inner_text("#sw2-lede")
     assert "3.00×" in page.inner_text("#sw2-lede")
+    graphic = page.locator("#move-graphic")
+    assert "100 NOK" in graphic.inner_text() and "91 NOK" in graphic.inner_text()
+    assert "3.00×" in graphic.inner_text() and "Sector median" in graphic.inner_text()
+    assert graphic.locator(".loss").count() == 1 and graphic.locator(".gain").count() == 1
     assert not requests
     button.click()
     page.get_by_text("Oslo archive unavailable.").wait_for()
@@ -283,6 +341,8 @@ def move_evidence(browser, width=390):
     page.locator("#move-update a").wait_for()
     assert title.inner_text() == "B +5.00%"
     assert "Volume comparison unavailable" in page.inner_text("#sw2-lede")
+    assert "105 NOK" in graphic.inner_text() and "91 NOK" not in graphic.inner_text()
+    assert not graphic.locator(".brief-volume").count()
     assert "06:00 UTC" in page.inner_text("#move-update")
     assert page.locator("#move-update a").get_attribute("href") == valid["url"]
     button.click()
@@ -311,6 +371,7 @@ def move_evidence(browser, width=390):
     page.reload(wait_until="domcontentloaded")
     page.locator("#sw2-breadth .sw2-bar").wait_for()
     assert title.inner_text() == "Market breadth" and button.is_hidden()
+    assert not graphic.inner_text().strip()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert not errors, errors
     page.close()
@@ -327,6 +388,8 @@ if __name__ == "__main__":
                 desk_navigation(browser, width, path)
         responsive_wire(browser)
         source_states(browser)
+        for width in (375,1440):
+            supply_spotlight(browser,width)
         for width in (320,390,1440):
             move_evidence(browser,width)
         browser.close()

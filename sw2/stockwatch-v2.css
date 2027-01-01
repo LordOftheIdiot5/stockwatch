@@ -649,3 +649,47 @@ html .market-home.desk .session-side[data-side=down] :is(h2,b){color:var(--desk-
   .desk .sw2-menu::before{display:none}
   .desk #session-board{padding:12px}
 }
+
+.brief-rankings{grid-area:board;min-width:0}
+.brief-rankings .sw2-breadth{max-width:none}
+.brief-rankings .sw2-breadth .nk-label{color:var(--nk-muted)}
+/* Market brief. Lengths encode comparable returns from a common zero.
+   Reserve an independent reference mark for normal trading volume. */
+#move-graphic:not(:empty){
+  margin:16px 0;padding:12px 0;border-block:1px solid var(--nk-line);
+  display:grid;gap:7px;max-width:54rem;font:500 clamp(12px,.88vw,15px)/1.45 var(--nk-mono);
+  font-variant-numeric:tabular-nums;color:var(--nk-body)
+}
+.brief-pair{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.brief-pair time,.brief-pair>span:first-child{color:var(--nk-muted)}
+.brief-pair b,.brief-row b{color:var(--nk-text)}
+.brief-row{display:grid;grid-template-columns:minmax(0,14ch) minmax(0,1fr) minmax(8ch,max-content);align-items:center;gap:12px}
+.brief-row span{overflow-wrap:anywhere}
+.brief-row b{text-align:right}
+.brief-row>i{position:relative;display:block;height:8px;background:var(--nk-surface-2);border-radius:2px}
+.brief-row>i::after{content:"";position:absolute;left:var(--normal,50%);top:-3px;bottom:-3px;width:1px;background:var(--nk-muted)}
+.brief-row i i{position:absolute;inset-block:0;background:var(--brief);border-radius:2px}
+.brief-row i.gain{background:var(--desk-gain)}
+.brief-row i.loss{background:var(--desk-loss)}
+.brief-volume{border-top:1px dotted var(--nk-line-2);padding-top:8px}
+#brief-atlas:not(:empty){
+  display:flex;gap:10px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:linear-gradient(110deg,color-mix(in srgb,var(--atlas) 7%,var(--nk-surface)),var(--nk-surface));
+  background-color:var(--nk-surface);padding:14px var(--desk-space);
+  border-block:1px solid var(--nk-line);color:var(--nk-body);overflow-wrap:anywhere
+}
+#brief-atlas h2{font:500 clamp(21px,1.55vw,32px)/1.25 var(--nk-head);margin:6px 0;color:var(--nk-text)}
+#brief-atlas :is(.nk-label,h2 span){color:var(--atlas)}
+#brief-atlas p{margin:0;font-size:15px}
+#brief-atlas small{font-size:13px;color:var(--nk-muted)}
+#brief-atlas>div:last-child{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px}
+#brief-atlas a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px}
+#brief-atlas a:first-child{background:var(--atlas);color:var(--nk-ground);padding:0 12px;border-radius:7px}
+#brief-atlas a:hover{text-decoration:underline}
+@media(max-width:500px){
+  .brief-row{gap:7px}
+  .brief-pair{gap:6px}
+  .brief-pair>span:first-child{width:100%}
+  .brief-pair time{display:block}
+  #brief-atlas a{font-size:13px}
+}

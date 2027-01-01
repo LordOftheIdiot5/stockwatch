@@ -68,6 +68,123 @@ else (async()=>{
    return route.fulfill({status:404,body:""});
  });
  const visit=async url=>page.goto(origin+url,{waitUntil:"networkidle"});
+ // Use a synthetic two-session window so market holidays and thin scans do
+ // not decide whether the regression can exercise a peer comparison.
+ const profiles=async()=>{
+   const eod=/\/data\/[a-z-]+-closes-v1\.json$/;
+   const pattern="**/data/signals.json", feed="**/data/news-latest.json";
+   const tickers=["HAUTO.OL","ODF.OL","CMBTO.OL","KCC.OL","OET.OL"];
+   const now=new Date(), day=n=>new Date(now.getTime()-864e5*n).toISOString().slice(0,10);
+   const records=tickers.map((ticker,i)=>({
+     ticker,name:ticker,sector:"Shipping & offshore",exchange:"Oslo",currency:"NOK",
+     priceStatus:"reported",sessionComplete:true,comparisonEligible:true,priceObservedAt:now.toISOString(),
+     volume:200,thin:false,previous:{date:day(2),close:100},date:day(1),close:100+i-1,changePct:i-1,
+     spark:[1,5,99]
+   }));
+   const sample={generated:now.toISOString(),companies:records};
+   const headline={ticker:tickers[0],publisher:"Test issuer",type:"disclosure",published:now.toISOString()};
+   const news={items:[
+     {...headline,headline:"Review the report",url:"https://example.org/filing",identityTier:"issuer_verified"},
+     {...headline,headline:"Named only",url:"https://example.org/mention",identityTier:"named_reference"}
+   ]};
+   const show=async (rows=records,id=tickers[0],hash="")=>{
+     sample.companies=rows;
+     await visit("company-preview.html?id="+encodeURIComponent(id)+(hash?"&focus="+hash.slice(1):"")+hash);
+     await page.locator("#cp-price-detail").waitFor();
+   };
+   await page.route(eod,r=>r.fulfill({status:404,body:""}));
+   await page.route(pattern,r=>r.fulfill({json:sample}));
+   await page.route(feed,r=>r.fulfill({json:news}));
+   const chart=page.locator(".cp-pair"), peer=page.locator(".cp-relative");
+   try{
+     for(const width of [320,390,720,1024,1440,2560]){
+       await page.setViewportSize({width,height:840});
+       await show();
+       assert.deepEqual(await chart.locator("time").evaluateAll(es=>es.map(e=>e.dateTime)),[day(2),day(1)]);
+       assert.match(await chart.innerText(),/NOK/);
+       assert.match(await page.locator("#cp-price-detail").innerText(),/Stockwatch scan/);
+       assert.equal(await page.locator(".cp-spark").count(),0);
+       assert.match(await peer.locator("h2").innerText(),/2\.50 percentage points below/);
+       assert.match(await peer.locator("summary").innerText(),/4 peers/);
+       const chips=await page.locator(".cp-newslist li").evaluateAll(els=>els.slice(0,2).map(e=>e.textContent));
+       assert.match(chips.join(" "),/Issuer disclosure/);
+       assert.match(chips.join(" "),/Named reference/);
+       await peer.locator("summary").press("Enter");
+       assert.equal(await peer.locator("li a").count(),4);
+       assert.deepEqual((await peer.locator("li a").evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get("id")))).sort(),tickers.slice(1).sort());
+       for(const theme of ["light","dark"]){
+         if(await page.locator("html").getAttribute("data-theme")!==theme)await page.locator(".market-mode").click();
+         assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
+         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&
+           [...document.querySelectorAll(".cp-opening svg,.cp-opening a,.cp-opening summary")].every(el=>{
+             const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.height>0;
+           })),width+" "+theme);
+       }
+     }
+     for(const patch of [{priceStatus:"retained"},{sessionComplete:false},{stale:true},{comparisonEligible:false},
+       {date:day(9),previous:{close:100,date:day(10)}},{previous:{date:day(2),close:100,currency:"USD"}},
+       {previous:{date:day(2),close:100,ticker:tickers[1]}},{volume:0},{changePct:4},{listingId:tickers[1]}]){
+       await show([{...records[0],...patch},...records.slice(1)]);
+       assert.equal(await chart.count(),0,JSON.stringify(patch));
+       assert.equal(await peer.count(),0);
+       if(patch.priceStatus)assert.match(await page.locator("#cp-price-detail").innerText(),/Retained price/i);
+     }
+     const precise={...records[0],close:Math.fround(176.9),previous:{date:day(2),close:176.7},changePct:0.11};
+     await show([precise,...records.slice(1)]);
+     const details=page.locator('#company-brief a[href="#cp-price-detail"]');
+     assert.equal(await details.textContent(),"176.9 NOK · Price details");
+     assert.equal(await page.locator("#cp-price-detail .nk-value").textContent(),"176.9 NOK");
+     const classes=dir.companies.find(r=>r.id==="INVE-B.ST").listingIds;
+     await show([...records,...classes.map(ticker=>({...records[1],ticker}))]);
+     assert.equal(await peer.locator("li").count(),4);
+     await show([...records,records[0]]);
+     assert.equal(await chart.count(),0);
+     await show([records[0],{...records[1],previous:{date:day(3),close:100}},
+       {...records[2],exchange:"Stockholm"},...records.slice(3)]);
+     assert.match(await peer.innerText(),/Fewer than three/);
+     assert.equal(await peer.locator("svg").count(),0);
+     for(const [id,re] of [["unlisted:1x",/Unlisted/i],["registry:XOSL:BBG000QBN055",/Delisted/i],
+                          [tickers[0],/No eligible price/]]){
+       await show([],id);
+       assert.match(await page.locator("#cp-price-detail").innerText(),re);
+       assert.equal(await chart.count(),0);
+     }
+     const endpoint="**/data/euronext-closes-v1.json";
+     const row={listingId:tickers[0],currency:"NOK",close:99,changePct:-1,date:day(1),previous:{date:day(2),close:100}};
+     const endOfDay={generated:now.toISOString(),rows:[row]};
+     await page.route(endpoint,r=>r.fulfill({json:endOfDay}));
+     await show([]);
+     assert.equal(await chart.count(),1);
+     assert.equal(await peer.count(),0);
+     assert.match(await page.locator("#cp-price-detail").innerText(),/Euronext/);
+     for(const patch of [{priceStatus:"retained"},{previous:{date:day(2),close:100,src:"Other"}},{changePct:1}]){
+       endOfDay.rows=[{...row,...patch}];
+       await show([]);
+       assert.equal(await chart.count(),0);
+     }
+     await page.unroute(endpoint);
+     await show([{...records[0],ticker:"INVE-B.ST",exchange:"Stockholm",currency:"SEK"}],"INVE-B.ST");
+     assert.equal(await chart.count(),1);
+     const nav=page.getByRole("navigation",{name:"Company tools"});
+     await nav.getByText("Class A",{exact:false}).click();
+     await page.locator('a[aria-current="page"][href^="?id=registry"]').waitFor();
+     assert.equal(await chart.count(),0);
+     for(const hash of ["#company-brief","#cp-ownership","#intelligence-map"]){
+       await show(records,tickers[0],hash);
+       assert.equal(await page.locator(hash).count(),1);
+       assert.equal(await page.evaluate(()=>location.hash),hash);
+       assert.equal(await page.evaluate(()=>document.activeElement.id),hash.slice(1));
+     }
+   }finally{
+     await page.unroute(eod);
+     await page.unroute(pattern);
+     await page.unroute(feed);
+   }
+   assert.deepEqual(errors,[]);
+   console.log("DESIGN4 dated closes, independent peers, disclosures, held states and anchors passed");
+ };
+ if(!process.argv.includes("--history-only"))await profiles();
+ if(process.argv.includes("--design4-only"))return;
  for(const width of [320,390,1440]){
    await page.setViewportSize({width,height:840});
    for(const id of ["unlisted:china-merchants-heavy-industry-jiangsu","NVDA"]){

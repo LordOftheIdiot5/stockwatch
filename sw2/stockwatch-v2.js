@@ -1,5 +1,5 @@
 // Stockwatch overview v2 (preview). Reads the same public data files as the classic overview.
-import { universe, companyIndex, sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2h10";
+import { universe, companyIndex, sessionLabel, sessionDate, validSession, selectQuote, eodRows, quoteNumber, priceText, priced, companyUrl } from "./common-v2.js?v=2h10";
 const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
@@ -138,6 +138,91 @@ function moveDisclosure(movers, items, scannedAt) {
   return row ? {row, item:matches.get(row)} : null;
 }
 
+// Two observed closes, not a continuous price history. Returns share one
+// symmetric axis. Volume has its own scale and historical reference.
+function moveGraphic(c, peers, group, venue, volume) {
+  const panel = $("move-graphic");
+  if (!panel) return;
+  const bars = [[c.ticker, c.changePct]];
+  if (group.length >= 3) bars.push([group === peers ? "Sector median" : "Venue median", median(group.map(p => p.changePct))]);
+  if (group === peers && venue.length > peers.length) bars.push(["Venue median", median(venue.map(p => p.changePct))]);
+  const limit = Math.max(...bars.map(b => Math.abs(b[1])));
+  const pair = [c.previous,c].map(p => `<span><time datetime="${p.date}">${day(p.date)}</time> <b>${quoteNumber(p.close)} ${esc(c.currency)}</b></span>`);
+  panel.innerHTML = `<div class="brief-pair"><span>Closes</span>${pair.join('<span aria-hidden="true">→</span>')}</div>
+    ${bars.map(([label, value]) => {
+      const size = 50 * Math.abs(value / limit);
+      return `<div class="brief-row"><span>${esc(label)}</span>
+        <i aria-hidden="true"><i class="${value < 0 ? "loss" : "gain"}" style="left:${value < 0 ? 50-size : 50}%;width:${size}%"></i></i>
+        <b>${pct(value,2)}</b></div>`;
+    }).join("")}
+    ${volume ? `<div class="brief-row brief-volume"><span title="Reference mark at the 20-session median">Volume</span>
+      <i aria-hidden="true" style="--normal:${100/Math.max(2,c.rvol)}%"><i style="width:${100*(c.rvol/Math.max(2,c.rvol))}%"></i></i>
+      <b>${nf(c.rvol,2)}×</b></div>` : ""}`;
+}
+
+// A separate, dated map example. Never attribute the lead move to a
+// transaction. Follow only reviewed goods/services links between two
+// exact, distinct directory issuers. Both endpoints must resolve.
+export function atlasExample(d, graph) {
+  const ok = x => publicMoveRecord(x) && !Array.isArray(x) &&
+    ["duplicate","held","rejected","requiresVerification"].every(k => !(k in x) || x[k] === false) && !("duplicateOf" in x);
+  if (!ok(graph) || graph.schemaVersion !== 1 || !validSession(graph.compiledOn) ||
+      graph.compiledOn < "2026-11-18" || Date.parse(graph.compiledOn) > Date.now() ||
+      !Array.isArray(graph.entities) || !Array.isArray(graph.relationships) ||
+      !ok(d.issuersV1) || !ok(d.onboard) || d.onboard.signed !== true) return null;
+  const directory = new Map();
+  for (const issuer of companyIndex(d) || []) {
+    if (issuer.kind === "listed" && ok(issuer)) for (const listing of issuer.listingIds) directory.set(listing,issuer.id);
+  }
+  function endpoint(id) {
+    const rows = graph.entities.filter(x => x?.id === id);
+    const e = rows[0];
+    if (rows.length !== 1 || !ok(e) || typeof id !== "string" || !/^[a-z0-9-]+$/.test(id) ||
+        typeof e.name !== "string" || !e.name.trim() || !directory.has(e.listingId) ||
+        ["profileId","memberId"].some(k => e[k] && e[k] !== e.listingId) ||
+        graph.entities.some(x => x !== e && x?.listingId === e.listingId)) return null;
+    return e;
+  }
+  let selected;
+  for (const row of graph.relationships) {
+    if (!row || !["supplies","supply_contract","service_contract"].includes(row.type)) continue;
+    const {status, ...permissions} = row;
+    if (!ok(permissions) || !["award_announced","project_supply_award","reported_supplier","reported_contract","reported_order","announced_extension"].includes(status) ||
+        row.evidenceStatus !== "issuer_disclosed" || row.actualCashFlow !== false ||
+        ![row.id,row.subject,row.sourceLocator,row.sourceUrl].every(x => typeof x === "string" && x.trim()) ||
+        !/^[-A-Za-z0-9._:]{1,140}$/.test(row.id) || graph.relationships.filter(x => x?.id === row.id).length !== 1 ||
+        !validSession(row.disclosedOn) || !validSession(row.reviewedOn) ||
+        row.disclosedOn > row.reviewedOn || row.reviewedOn > graph.compiledOn ||
+        !/^https:\/\/[^/\\@\s]+\/[^\\\s]+$/.test(row.sourceUrl) || !URL.canParse(row.sourceUrl)) continue;
+    const from = endpoint(row.from), to = endpoint(row.to);
+    if (!from || !to || directory.get(from.listingId) !== from.listingId || directory.get(to.listingId) !== to.listingId || from.listingId === to.listingId) continue;
+    if (!selected || row.disclosedOn > selected.row.disclosedOn) selected = {from, to, row};
+  }
+  return selected;
+}
+
+let atlasVersion = 0;
+async function showAtlas(d) {
+  const target = $("brief-atlas");
+  if (!target) return;
+  const version = ++atlasVersion;
+  target.replaceChildren();
+  try {
+    const response = await fetch("data/company-relationships.json", {mode:"same-origin",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(4500)});
+    if (!response.ok) return;
+    const example = atlasExample(d, await response.json());
+    if (!example || version !== atlasVersion) return;
+    const {from, to, row} = example;
+    const params = new URLSearchParams({company:from.listingId,disclosure:row.id});
+    target.innerHTML = `<div><span class="nk-label">Supply spotlight · Disclosed ${esc(row.disclosedOn)}</span>
+      <h2>${esc(from.name)} <span>→</span> ${esc(to.name)}</h2>
+      <p>${esc(row.subject)} · ${esc(row.status.replaceAll("_"," "))}</p>
+      <small>Goods or services at disclosure. No payment or price impact inferred.</small></div>
+      <div><a href="intelligence-map/?${esc(params)}">Trace connection →</a>
+      <a href="${esc(row.sourceUrl)}" title="${esc(row.sourceLocator)}" target="_blank" rel="noopener noreferrer">Issuer source ↗</a></div>`;
+  } catch { /* Optional context must never block the session or the map. */ }
+}
+
 function renderMove(d, rows) {
   const byListing = new Map();
   if (d.onboard?.signed === true && Number.isSafeInteger(d.onboard.generation) &&
@@ -186,6 +271,7 @@ function renderMove(d, rows) {
       "Too few matching stocks for a local comparison (" + nf(group.length) + " other issuers).";
     const volume = [c.volume,c.medianVolume,c.rvol].every(x => Number.isFinite(x) && x > 0) &&
       Math.abs(c.volume / c.medianVolume - c.rvol) <= 0.01;
+    moveGraphic(c, peers, group, venue, volume);
     const volumeText = volume ? `Volume <b>${nf(c.rvol,2)}×</b> its 20-session median` : "Volume comparison unavailable";
     const market = group === peers ?
       `${esc(c.exchange)} sample (${venue.length} others) <b>${pct(median(venue.map(x => x.changePct)),2)}</b> · ` : "";
@@ -429,6 +515,8 @@ function coverageNote(d) {
 }
 
 function renderHero(d) {
+  $("move-graphic")?.replaceChildren();
+  showAtlas(d);
   const s = Array.isArray(d.signals?.companies) ? d.signals : null;
   const rows = s ? compared(s) : [];
   const session = sessionDate(s);
@@ -463,7 +551,7 @@ function renderHero(d) {
     $("sw2-lede").textContent = "Median change " + pct(median(rows.map(c => c.changePct)), 2) +
       " across " + nf(rows.length) + " readings. No completed move shown.";
   }
-  $("sw2-breadth").innerHTML = `<div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
+  $("sw2-breadth").innerHTML = `<span class="nk-label">Market breadth · ${nf(rows.length)} comparable changes</span><div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
     + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`
     + `<p class="nk-source">${retained ? rows.length+" of "+s.companies.length+" scanned · "+nf(retained)+" retained reading"+(retained === 1 ? "" : "s")+" · " : ""}<a href="#data">How we count →</a></p>`;
   kitFoot($("sw2-breadth"), { label: "Breadth", value: up, unit: "up of " + rows.length, digits: 0, observedAt: session, collectedAt: s.generated, fresh: { freshHours: 26, oldHours: 80 },
