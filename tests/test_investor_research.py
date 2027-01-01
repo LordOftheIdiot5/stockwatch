@@ -223,3 +223,53 @@ class DisclosureTests(unittest.TestCase):
             for rows in ((correction, self.row), (self.row, correction)):
                 with self.assertRaisesRegex(ValueError, "Correction"):
                     self.run_review(*rows)
+
+
+class PositionTimelineTests(unittest.TestCase):
+    def setUp(self):
+        self.a = dict(investorId="INV031", holderId="holder-1", role="reporting_entity",
+                      issuerId="issuer-2", securityId="security-1", shareClass="A",
+                      observationId="obs-1", revision=1, asOf="2026-01-01", published="2026-01-02",
+                      citation="https://example.org/one", shares=100, votesPpm=25000, basis="ordinary",
+                      status="reported", reviewed=True, expires="2028-01-01")
+        self.b = dict(self.a, asOf="2026-02-01", published="2026-02-02", shares=80, votesPpm=26000,
+                      observationId="obs-2", citation="https://example.org/two")
+
+    def timeline(self, *rows):
+        from investor_research import position_timeline
+        return position_timeline(observations=rows, as_of="2027-01-01")["positions"]
+
+    def test_ownership_and_vote_deltas_are_not_trades(self):
+        result = self.timeline(self.a, self.b)
+        self.assertEqual(result, self.timeline(self.b, self.b, self.a))
+        self.assertEqual((result[1]["sharesDelta"], result[1]["votesPpmDelta"]), (-20, 1000))
+        self.assertNotIn("side", result[1])
+
+    def test_absent_and_zero(self):
+        for shares, expected in [(0, -100), (None, None)]:
+            self.assertEqual(self.timeline(self.a, dict(self.b, shares=shares))[1]["sharesDelta"], expected)
+
+    def test_corporate_actions_and_identity(self):
+        for edit in [dict(basis="option_exercise"), dict(basis="split"), dict(basis="unknown"),
+                     dict(shareClass="B"), dict(role="direct_holder"), dict(investorId="INV001")]:
+            self.assertTrue(all(r["sharesDelta"] is None for r in self.timeline(self.a, dict(self.b, **edit))))
+
+    def test_lineage_and_withdrawal(self):
+        correction = dict(self.b, revision=2, shares=70)
+        last = self.timeline(correction, self.b, self.a)[1]
+        self.assertEqual((last["sharesDelta"], len(last["lineage"])), (-30, 2))
+        removed = self.timeline(self.b, self.a, dict(correction, status="withdrawn"))[1]
+        self.assertIsNone(removed["shares"])
+
+    def test_invalid_evidence_and_conflicts(self):
+        for change in (dict(revision=3), dict(shares=False), dict(votesPpm=1000001), dict(shares=3),
+                       dict(observationId="obs-3"), dict(reviewed=False), dict(expires="2027-01-01"),
+                       dict(revision=2, shareClass="B"), dict(citation="file:///C:/data")):
+            with self.assertRaises(ValueError):
+                self.timeline(self.a, self.b, dict(self.b, **change))
+
+    def test_same_invalid_identity_on_both_dates(self):
+        for edit in [dict(holderId="INV031"), dict(issuerId="id:inv001"), dict(securityId="INV009"),
+                     dict(holderId="ISSUER-2"), dict(investorId="INV000"), dict(citation="https://example.org/")]:
+            with self.assertRaises(ValueError):
+                self.timeline(dict(self.a, **edit), dict(self.b, **edit))

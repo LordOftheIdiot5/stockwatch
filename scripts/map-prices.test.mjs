@@ -358,6 +358,32 @@ if (fs.existsSync(model)) {
       await assert.rejects(validatePublicSnapshot({...directory,observations:packet.claims}));
     }
   });
+  test("activity binds the source, holder, class and day without converting balances into trades",()=>{
+    function activity(kind,role="direct_registered") {
+      const packet=sample(role),{source,page,holderId,listingId,asOf}=packet.claims[0];
+      packet.activity={source,page,holderId,listingId,kind,shares:800,on:asOf};
+      packet.activityReview={...packet.activity,status:"reviewed"};
+      return packet;
+    }
+    for(const kind of ["buy","sell","position"]){
+      const p=activity(kind);
+      assert.equal(preview(selected,p).activity.kind,kind);
+      assert.equal(preview(selected,p).publicationAllowed,false);
+      p.grants[0].status="revoked";
+      assert.equal(preview(selected,p),null);
+    }
+    for(const patch of [{shares:-1},{holderId:"fixture:holder-2"},{source:"fixture:document-1"},
+                       {on:"2026-04-01"},{listingId:"listing:XOSL:FIXTUREB"},{kind:"change"}]){
+      const p=activity("buy");
+      Object.assign(p.activity,patch);
+      Object.assign(p.activityReview,patch);
+      assert.equal(preview(selected,p),null);
+    }
+    assert.equal(preview(selected,activity("sell","reporting_manager")),null);
+    const p=activity("position");
+    p.activityReview.kind="buy";
+    assert.equal(preview(selected,p),null);
+  });
   test("map preview rejects sibling classes, reassignment and mismatched reviewed facts",()=>{
     for(const key of Object.keys(selected)) assert.equal(preview({...selected,[key]:"other"},sample()),null);
     for(const key of Object.keys(sample().claims[0])){

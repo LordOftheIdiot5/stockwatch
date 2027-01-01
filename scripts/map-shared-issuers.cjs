@@ -23,6 +23,9 @@ function injectFixture(file) {
   const packet={day:'2026-04-10',claims:[{...facts,status:'original'}],
     reviews:[{...facts,...dates,status:'reviewed',verifiedOn:'2026-04-08'}],
     grants:[{...dates,source:facts.source,status:'active',previewAllowed:true}]};
+  const {source,page,holderId,listingId,asOf}=facts;
+  packet.activity={source,page,holderId,listingId,kind:'position',shares:1200,on:asOf};
+  packet.activityReview={...packet.activity,status:'reviewed'};
   const script=fs.readFileSync(file,'utf8');
   assert.ok(script.includes('const investorMapFixture = null;'));
   return script.replace('const investorMapFixture = null;','const investorMapFixture = '+JSON.stringify(packet)+';')
@@ -126,6 +129,12 @@ async function check(browser,width){
     await title.press('Enter');
     await visibleFocus(title);
     assert.match(await title.innerText(),/Class A.*2026-03-31/);
+    assert.match(await panel.innerText(),/Mock Lantern Alpha.*Reported position.*1,200 shares/);
+    assert.match(await panel.innerText(),/do not confirm a purchase or sale/);
+    await title.press('Escape');
+    await visibleFocus(title);
+    assert.equal(await panel.getAttribute('open'),null);
+    await title.press('Enter');
     assert.match(await panel.innerText(),/Reporting manager.*holder-1/);
     assert.match(await panel.innerText(),/document-7, p\. 3/);
     assert.equal(await panel.locator('time').getAttribute('datetime'),'2026-04-03');
