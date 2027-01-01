@@ -2,14 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 2,
-    "succeeded": 2,
-    "deferred": 43
+    "attempted": 3,
+    "succeeded": 3,
+    "deferred": 42
   },
   "rotation": [
-    "nct-offshore-a-s",
-    "decathlon",
-    "taqa-bratani",
     "resonac",
     "cooperatieve-rabobank-u-a",
     "vard",
@@ -51,9 +48,12 @@
     "kistefos",
     "anybotics",
     "exotec",
-    "deca-cables"
+    "deca-cables",
+    "nct-offshore-a-s",
+    "decathlon",
+    "taqa-bratani"
   ],
-  "attemptedAt": "2027-01-01T20:04:22.015327+00:00",
+  "attemptedAt": "2027-01-01T20:44:20.250800+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1497,6 +1497,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-1d5c3a4105311aee92e6bd6e2480604e9b214de74a1115e0386533bc44e5dd01",
+      "company": "decathlon",
+      "date": "2027-01-01T18:00:00+00:00",
+      "category": "General",
+      "title": "Stars at School: Academic Decathlon",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPT2pGa201Wkg1LTAzTldOclVwWjJUQ2dMZ3ppYy1HV241M29ZS2h0b2FfeG9ka3lub1NkOVBTd3Y4X19IQ3JBeXFzaldYQ05GM3d5d3piUjF3eS1QVmhFdFJ6dzBFOVVqNmlxbkF2VHRhaTByZFY1a1U5dHUwUmZqTVluN01KQk5obHFGTk9YV2hMTHVTNlAySmRoUThBb1BabnloNVZGOVZnNUpXVGl1OWl2RE83OHlPQmY0dXdURWM2SkFyTnFWVi1CT0F0cVFzd2hQOFM1SGM?oc=5",
+      "publisher": "Mountain Democrat",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-dde396e65ee3bdbe99768d0b8b812b1b1ea5d72b27a4361db03bed179cc8c67f",
       "company": "decathlon",
       "date": "2026-12-31T14:04:00+00:00",
@@ -2056,12 +2067,9 @@
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "freshReferenceIds": [
-        "web-44d8bbe35535257a8163e1a750603611e9d1e140e52bf40195d49b9467b348cd",
-        "web-6750b51e20ea6390331e9abcf546889c538ffb3bec266af80c5a216a35dc9898"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 13,
       "lastAttempt": "2027-01-01T20:04:22.015327+00:00",
       "lastOutcome": "named_references_observed",
@@ -2389,7 +2397,7 @@
     },
     "deca-cables": {
       "identity": "2dff4ea67fa0e9badb95904b9432f7ef0bbcc9d4adf6216dc9d4fbd34ebe3570",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -2399,32 +2407,52 @@
     },
     "nct-offshore-a-s": {
       "identity": "000dd21b19a2f6c2bcec719e3418ec18ac4acde88f4cec01cd06574f596d1601",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 7,
+      "freshReferenceIds": [
+        "web-85af90c87381715b9161dd58aff817eaa06dd0cfeb9513b83c2804f8621d241f",
+        "web-9d1432d547f93f23661c8cdb0e473f4ee8375946675e742cc0247cdc5050b3ac",
+        "web-c274a6d3f0c2d4be859c8d2f25997169cf62d1aa1ded4e89d99d5382600b07d6",
+        "web-22fb9a69dc13d741eb0fab0f0e5d4d1b1d67d55dfb8ec6380505cba0fc8e67ff",
+        "web-a8c3b815afc200ab9eba59c2b4ff0bd8e986f18d3c8790cedc0678a141351213",
+        "web-15fd35e2fee475f22d1eeb9b82594bfd3e32e019ad9875c0a127503dacda4d5c",
+        "web-010143f0554ef9a5a485a7880fba5c0cc98ea2d6c0f1058199ec099e4ce097ce"
+      ],
       "retainedReferences": 9,
-      "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
+      "lastAttempt": "2027-01-01T20:44:20.250800+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
+      "lastSuccess": "2027-01-01T20:44:20.250800+00:00"
     },
     "decathlon": {
       "identity": "5c88622f540ce7afcc4993e81898970e37012ed42d67a08f0776bc53c48c652d",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 11,
-      "lastAttempt": "2027-01-01T02:55:54.939141+00:00",
+      "status": "named_references_observed",
+      "freshNamedReferences": 10,
+      "freshReferenceIds": [
+        "web-1d5c3a4105311aee92e6bd6e2480604e9b214de74a1115e0386533bc44e5dd01",
+        "web-dde396e65ee3bdbe99768d0b8b812b1b1ea5d72b27a4361db03bed179cc8c67f",
+        "web-d39d610899216af6abdb549965c9c63b8ebfcd7123b6478d1e8cc70a9b8b289f",
+        "web-6692ed27318fdc4c29173f6ca0ee0dc78a1341652c98d0644e71d5ad189451c0",
+        "web-b55adf49f4446d89197635013c4105169570582280a3ed7ab79de0b7dfa52fd0",
+        "web-7f8b52d08adaf54c263efe86a58a85276e6aab3947b24442ba771e2a1b9c1a77",
+        "web-915d59aab8f5c675259f9cf44a5a72791ae4cb59ff25d3a759f5bba482ae9781",
+        "web-96dfa193bb5771a1b6ca19b462a63a7bf08807733c8753ce79fab10ddcca11ad",
+        "web-da699cc35bba9483500f7f7a550984ef2fb27c704c5985a174f926ee40e6544b",
+        "web-48f0934955206b01f863425b9837adc1bbab4d16e8edf486cd6f54000bb0190b"
+      ],
+      "retainedReferences": 12,
+      "lastAttempt": "2027-01-01T20:44:20.250800+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T02:55:54.939141+00:00"
+      "lastSuccess": "2027-01-01T20:44:20.250800+00:00"
     },
     "taqa-bratani": {
       "identity": "ce88904868e068fd3e59ceec8053b9d32e6b6b72e5b6bb1926f346892192c27a",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2027-01-01T02:55:54.939141+00:00",
-      "lastOutcome": "provider_http_error"
+      "lastAttempt": "2027-01-01T20:44:20.250800+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2027-01-01T20:44:20.250800+00:00"
     },
     "resonac": {
       "identity": "d953d7927c6987bdf2e12e58859c71fb7b87374afc43522abfc98be6e193735b",
