@@ -304,6 +304,26 @@
         date:row.disclosedOn, url:row.sourceUrl, locator:row.sourceLocator,
         conditions:!held && typeof row.conditions === 'string' ? row.conditions : ''});
     }
+    // A common issuer is context for an existing link, never a new edge.
+    // Group by graph identity across the full review, before UI filters.
+    // Don't pick a favourite observation among repeats or ambiguous names.
+    const labels = new Map(), issuers = new Map();
+    const label = id => entities[id].name.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+    for (const id of Object.keys(entities)) labels.set(label(id),(labels.get(label(id))||0)+1);
+    for (const edge of edges) {
+      if (edge.status !== 'historical_holding') continue;
+      if (!issuers.has(edge.target)) issuers.set(edge.target,new Map());
+      const holders = issuers.get(edge.target);
+      holders.set(edge.source,holders.has(edge.source) ? null : edge);
+    }
+    for (const [issuer,holders] of issuers) {
+      if (labels.get(label(issuer)) !== 1) continue;
+      const eligible = [...holders.values()].filter(e =>
+        e?.capitalPct != null && labels.get(label(e.source)) === 1);
+      if (eligible.length < 2) continue;
+      const ids = eligible.map(e => e.id);
+      for (const e of eligible) e.sharedCapitalIds = ids;
+    }
     data.edges = edges;
     data.entities = entities;
     data.compiled = graph.compiledOn;
