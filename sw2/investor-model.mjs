@@ -53,3 +53,57 @@ export function matchInvestorKeys(row, bindings, asOf) {
     isoDay(binding.validFrom) && isoDay(binding.validUntil) &&
     binding.validFrom <= row.asOf && asOf <= binding.validUntil;
 }
+
+// Offline rehearsal. A matching set of synthetic identities establishes no
+// position, current ownership, permission to publish, or inferred transaction.
+const held = reason => ({status:"held",reason,publicationAllowed:false});
+const identifier = value => typeof value === "string" && /^[A-Za-z0-9_.:-]{1,120}$/.test(value);
+const synthetic = value => identifier(value) && /^fixture:[A-Za-z0-9]/.test(value);
+const group = ["investorId","groupName"];
+const manager = ["investorId","managerId","legalName"];
+const vehicle = ["managerId","vehicleId","holderId","role"];
+const security = ["companyId","listingId","shareClass","isin","mic","mapId"];
+
+export function reviewInvestorIdentity(row, evidence, reviewDay) {
+  const fields = [...new Set([...group,...manager,...vehicle,...security])];
+  if (!isoDay(reviewDay) || !exact(row,[...fields,"asOf","filedOn","accession","amendment"]) ||
+      !synthetic(row.accession) || !isoDay(row.asOf) || !isoDay(row.filedOn) ||
+      row.asOf > row.filedOn || row.filedOn > reviewDay) return held("filing");
+  if (row.amendment !== "original") return held("amendment");
+  if (!fields.filter(k => !["legalName","groupName"].includes(k)).every(k => identifier(row[k])) ||
+      !INVESTOR_ID.test(row.investorId) || ![row.groupName,row.legalName].every(n =>
+        typeof n === "string" && n.length && n === n.trim() && !/[\u0000-\u001f]/.test(n)) ||
+      !/^([A-Z]{2})[A-Z0-9]{9}[0-9]$/.test(row.isin) || !/^[A-Z0-9]{4}$/.test(row.mic) ||
+      !["direct_registered","beneficial_owner"].includes(row.role)) return held("identity");
+  if (!exact(evidence,["groups","managers","vehicles","securities","filings"])) return held("evidence");
+
+  // Resolve independently. Competing bindings cannot be filtered away by
+  // asking for the same class, role or name as the proposed row.
+  const checks = [
+    ["groups",group,b => b.investorId === row.investorId || b.groupName === row.groupName],
+    ["managers",manager,b => b.managerId === row.managerId || b.legalName === row.legalName],
+    ["vehicles",vehicle,b => b.vehicleId === row.vehicleId || b.holderId === row.holderId],
+    ["securities",security,b => b.listingId === row.listingId || b.mapId === row.mapId ||
+                              (b.isin === row.isin && b.mic === row.mic)],
+    ["filings",[...fields,"accession","asOf","filedOn","amendment"],b => b.accession === row.accession]
+  ];
+  for (const [kind,keys,candidate] of checks) {
+    const rows = evidence[kind];
+    if (Array.isArray(rows) && rows.some(b => b?.withdrawn === true && candidate(b))) return held(kind+"-withdrawn");
+    if (!Array.isArray(rows) || !rows.every(b => exact(b,[...keys,"source","validFrom","validUntil","verifiedOn","verified"]) &&
+        synthetic(b.source) && b.verified === true && isoDay(b.validFrom) && isoDay(b.validUntil) &&
+        b.validFrom <= b.validUntil && isoDay(b.verifiedOn) && b.validFrom <= b.verifiedOn &&
+        b.verifiedOn <= reviewDay)) return held(kind+"-unverified");
+    const matches = rows.filter(candidate);
+    if (!matches.length) return held(kind+"-missing");
+    const active = matches.filter(b => b.validFrom <= reviewDay && row.asOf <= b.validUntil);
+    if (!active.length) return held(kind+"-stale");
+    if (active.length !== 1) return held(kind+(active.every(b => keys.every(k => b[k] === row[k])) ? "-overlap" : "-ambiguous"));
+    const binding = active[0];
+    if (binding.validFrom > row.asOf || binding.validUntil < reviewDay) return held(kind+"-stale");
+    if (kind === "filings" && binding.amendment !== "original") return held("amendment");
+    if (kind === "filings" && binding.verifiedOn < row.filedOn) return held("filings-unverified");
+    if (!keys.every(k => binding[k] === row[k])) return held(kind+"-mismatch");
+  }
+  return {status:"matched",reason:"synthetic-identities-only",publicationAllowed:false};
+}

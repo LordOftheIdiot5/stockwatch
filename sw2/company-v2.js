@@ -313,6 +313,14 @@ function renderList(all, news, d) {
   draw();
 }
 
+function investorContext(u) {
+  const host = $("cp-investor-context"), map = $("cp-investor-map");
+  map.href = "intelligence-map/?company=" + encodeURIComponent(u.id);
+  import("./investors-v1.mjs?v=invest4").then(({showInvestorDirectory}) =>
+    showInvestorDirectory(host,"id",[u.id],id => { map.href += "&investor=" + id; })
+  ).catch(() => { host.textContent = "Holdings unpublished. Investor directory unavailable."; });
+}
+
 function renderCompany(u, all, news, d) {
   const unlisted=u.kind==="unlisted", extra=evidence(u,d);
   const related=u.issuer?.listingIds || [u.id];
@@ -325,6 +333,7 @@ function renderCompany(u, all, news, d) {
     <a class="sw2-more" href="#company-brief">Company brief</a>
     ${u.fund?'<a class="sw2-more" href="#cp-annual">Annual figures</a>':""}
     <a class="sw2-more" href="#intelligence-map">Connections</a> <a class="sw2-more" href="#cp-ownership">Ownership</a>
+    <a class="sw2-more" href="#cp-investors">Investors</a>
     <a class="sw2-more" href="workspace-v2.html">My watchlist</a>
     <a class="sw2-more" href="terminal-v2.html?tab=co&amp;c=${encodeURIComponent(u.id)}">Compare</a>
     <a class="sw2-more" href="briefings-v2.html">Briefings</a>
@@ -372,6 +381,11 @@ function renderCompany(u, all, news, d) {
       <div class="cp-main">
         ${brief}
         ${map}
+        <section id="cp-investors" class="nk-card" aria-label="Investor directory" tabindex="-1" style="scroll-margin-top:100px">
+          <p class="nk-label">Investor directory</p>
+          <p class="nk-source" id="cp-investor-context">Holdings unpublished.</p>
+          <a class="sw2-more" id="cp-investor-map">View this company on the map →</a>
+        </section>
         ${fundCard(u.fund)}
         ${reportedCard(u.reported)}
         ${u.reportClass?`<div id="cp-annual-status" class="nk-card"><p class="nk-label">Annual report on another share class</p>
@@ -399,6 +413,7 @@ function renderCompany(u, all, news, d) {
           <a class="sw2-more" href="data-products.html">Data products →</a></div>
       </aside>
     </div>`;
+  investorContext(u);
   const quote=c||u.ms;
   const briefLink=$("company-brief").querySelector('a[href="#cp-price-detail"]');
   if(briefLink && quote)briefLink.textContent=quoteNumber(quote.close)+" "+quote.currency+" · Price details";
@@ -437,7 +452,7 @@ function renderCompany(u, all, news, d) {
   if(location.hash==="#cp-annual" && annual){
     annual.focus({preventScroll:true});
     annual.scrollIntoView({block:"start",behavior:"instant"});
-  }else if(["#intelligence-map","#company-brief","#cp-ownership"].includes(location.hash)){
+  }else if(["#intelligence-map","#company-brief","#cp-ownership","#cp-investors"].includes(location.hash)){
     const section=$(location.hash.slice(1));
     section.focus({preventScroll:true});
     section.scrollIntoView({block:"start",behavior:"instant"});

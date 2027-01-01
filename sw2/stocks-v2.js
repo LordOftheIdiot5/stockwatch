@@ -1,6 +1,6 @@
 // Stocks & sectors (new design): one screener over every tracked listing.
 import {arrivals} from "./company-arrivals.js";
-import { companyIndex, quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, comparisonSample, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h10";
+import { SERIES_COLORS, companyIndex, quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, comparisonSample, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h10";
 
 const PAGE = 150;
 const state = { q: "", venue: "", sector: "", cov: "", quick: "", sort: "move", dir: "desc", shown: PAGE };
@@ -92,6 +92,77 @@ async function main() {
     fund: (u) => !!u.fund,
     fav: (u) => favorites.get().has(u.id),
   };
+  const limit = Math.min(4, SERIES_COLORS.length);
+  const byId = new Map(all.map(u => [u.id, u]));
+  const requested = [...new Set((params.get("c") || "").split(",").filter(Boolean))];
+  const selected = new Set(requested.filter(id => byId.has(id)).slice(0, limit));
+  const label = u => u.kind === "unlisted" ? u.name : u.name + " · " + (u.c?.ticker || u.symbol || u.id);
+  let warning = requested.length > selected.size ? "Some selections were unavailable or over the limit." : "";
+  function syncSelection() {
+    const url = new URL(location.href);
+    for (const key of ["q", "venue", "sector", "cov", "quick", "sort", "dir", "shown"]) {
+      const value = state[key];
+      if (value && !(key === "shown" && value === PAGE)) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (selected.size) url.searchParams.set("c", [...selected].join(","));
+    else url.searchParams.delete("c");
+    history.replaceState(null, "", url);
+    $("st-selected").innerHTML = [...selected].map(id => {
+      const name = esc(label(byId.get(id)));
+      return `<li><button type="button" data-drop="${esc(id)}" aria-label="Remove ${name}">${name} ×</button></li>`;
+    }).join("");
+    $("st-limit").textContent = warning || (selected.size < 2 ? `Choose 2 to ${limit} listings or companies`
+      : selected.size === limit ? "List full. Remove one to add another." : `${selected.size} of ${limit} selected`);
+    const open = $("st-open");
+    open.textContent = selected.size ? "Compare (" + selected.size + ")" : "Compare";
+    open.setAttribute("aria-disabled", String(selected.size < 2));
+    if (selected.size < 2) open.removeAttribute("href");
+    else {
+      const target = new URL("terminal-v2.html", location.href);
+      target.searchParams.set("tab", "co");
+      target.searchParams.set("from", "stocks");
+      for (const key of ["q", "venue", "sector", "cov", "quick", "sort", "dir", "shown", "c"])
+        if (url.searchParams.has(key)) target.searchParams.set(key, url.searchParams.get(key));
+      open.href = target.href;
+    }
+    $("st-rows").querySelectorAll("[data-compare]").forEach(button => {
+      const chosen = selected.has(button.dataset.compare);
+      button.setAttribute("aria-pressed", String(chosen));
+      button.textContent = chosen ? "✓ Selected" : "+ Compare";
+      button.disabled = !chosen && selected.size >= limit;
+    });
+  }
+  $("st-rows").addEventListener("click", e => {
+    const button = e.target.closest("[data-compare]");
+    if (!button) return;
+    const id = button.dataset.compare;
+    if (!selected.delete(id) && selected.size < limit) selected.add(id);
+    warning = "";
+    syncSelection();
+  });
+  $("st-selected").addEventListener("click", e => {
+    const button = e.target.closest("[data-drop]");
+    if (!button) return;
+    selected.delete(button.dataset.drop);
+    warning = "";
+    syncSelection();
+    ($("st-selected").querySelector("button") || $("st-q")).focus();
+  });
+
+  const valid = (key, choices, fallback = "") => choices.includes(params.get(key)) ? params.get(key) : fallback;
+  state.cov = valid("cov", ["scan","ms","none"]);
+  state.quick = valid("quick", Object.keys(quick).filter(k => k !== "new" || added));
+  const sorts = [...document.querySelectorAll(".st-table [data-sort]")].map(b => b.dataset.sort);
+  if (state.quick === "new") sorts.push("added");
+  state.sort = valid("sort", sorts, state.quick === "new" ? "added" : "move");
+  state.dir = valid("dir", ["asc","desc"], "desc");
+  const shown = Number(params.get("shown"));
+  if (Number.isSafeInteger(shown) && shown > PAGE && shown <= all.length + PAGE && shown % PAGE === 0)
+    state.shown = shown;
+  $("st-cov").value = state.cov;
+  $("st-quick").querySelectorAll("[data-q]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.q === state.quick)));
+
   function draw() {
     const q = norm(state.q);
     let rows = all.filter((u) => (!q || norm(u.name).includes(q) || norm(u.id).includes(q) || norm(u.isin).includes(q) || norm(u.symbol).includes(q) || norm(u.issuer.aliases.join(" ")).includes(q) || norm(u.issuer.name).includes(q))
@@ -121,7 +192,7 @@ async function main() {
         ? `<a href="${esc(quoteLink(u))}" target="_blank" rel="noopener noreferrer">View price ↗<small style="display:block">Yahoo · ${esc(u.quoteSymbol)}</small></a>`
         : priceCell(c || u.ms);
       return `<tr><td><button type="button" class="star${favs.has(u.id) ? " on" : ""}" data-fav="${esc(u.id)}" aria-pressed="${favs.has(u.id)}" aria-label="${favs.has(u.id) ? "Remove" : "Add"} ${esc(u.name)} ${favs.has(u.id) ? "from" : "to"} the watchlist">★</button></td>`
-        + `<td><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(c?.ticker || u.symbol || (u.kind==="unlisted"?"Unlisted":u.id))}</span>${added?.has(u.issuer.id)?`<span class="cp-added">New · ${esc(day(new Date(added.get(u.issuer.id)).toISOString()))}</span>`:""}</td><td>${esc(u.venue || "")}</td><td class="hide-s">${esc(u.sector || "")}</td>`
+        + `<td><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(c?.ticker || u.symbol || (u.kind==="unlisted"?"Unlisted":u.id))}</span>${added?.has(u.issuer.id)?`<span class="cp-added">New · ${esc(day(new Date(added.get(u.issuer.id)).toISOString()))}</span>`:""}<button class="st-pick" type="button" data-compare="${esc(u.id)}" aria-label="Compare ${esc(label(u))}"></button></td><td>${esc(u.venue || "")}</td><td class="hide-s">${esc(u.sector || "")}</td>`
         + `<td class="n">${price}</td><td class="n">${move !== null ? `<b class="${move >= 0 ? "up" : "down"}" style="background:${moveColor(move)};padding:2px 6px;border-radius:4px;color:#fff">${esc(pct(move, 2))}</b>` : `<span class="muted">${u.kind === "unlisted" ? "N/A" : "–"}</span>`}</td>`
         + `<td class="n hide-s">${live && num(c.excessSigma ?? c.sigma) !== null ? esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1)) : ""}</td>`
         + `<td class="n hide-s">${live && num(c.rvol) !== null ? esc(c.rvol.toFixed(1)) + "×" : ""}</td>`
@@ -137,9 +208,7 @@ async function main() {
       if (b.dataset.sort === state.sort) th.setAttribute("aria-sort", state.dir === "asc" ? "ascending" : "descending");
       else th.removeAttribute("aria-sort");
     });
-    const url = new URL(location.href);
-    for (const [k, v] of [["sector", state.sector], ["venue", state.venue], ["q", state.q]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
-    history.replaceState(null, "", url);
+    syncSelection();
     drawSectors();
   }
   let t = 0;

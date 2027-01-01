@@ -70,6 +70,86 @@ else (async()=>{
  const visit=async url=>page.goto(origin+url,{waitUntil:"networkidle"});
  // Use a synthetic two-session window so market holidays and thin scans do
  // not decide whether the regression can exercise a peer comparison.
+ const screening=async()=>{
+   const company=dir.companies.find(c=>c.id==="INVE-B.ST"), [a,b]=company.listingIds;
+   const privateId=dir.companies.find(c=>c.kind==="unlisted").id;
+   const ids=[a,b,"NVDA",privateId], now=new Date(), date=n=>new Date(now-864e5*n).toISOString().slice(0,10);
+   const stock=(ticker,currency,move)=>({ticker,name:ticker,currency,priceStatus:"reported",sessionComplete:true,
+      previous:{close:100,date:date(2)},close:100+move,changePct:move,date:date(1)});
+   const signals={generated:now.toISOString(),companies:[stock(a,"SEK",0),stock("NVDA","USD",4)]};
+   const other={listingId:b,date:date(3),currency:"SEK",close:37,priceStatus:"retained"};
+   const routes=[
+     ["**/data/signals.json",signals],["**/data/context.json",{}],
+     [/\/data\/[a-z-]+-closes-v1\.json$/, {rows:[]}],
+     ["**/data/nordic-closes-v1.json",{rows:[other]}],
+     ["**/data/fundamentals-sec-v1.json",{companies:[{listingIds:["NVDA"],periodEnd:"2025-12-31",currency:"USD",metrics:{revenue:"0"}}]}]
+   ];
+   for(const [pattern,json] of routes) await page.route(pattern,r=>r.fulfill({json}));
+   const selection=()=>page.locator("#st-selected [data-drop]").evaluateAll(els=>els.map(el=>el.dataset.drop));
+   const terminal=()=>page.locator("#tm-co-chips [data-rm]").evaluateAll(els=>els.map(el=>el.dataset.rm));
+   const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),page.url());
+   try{
+     for(const width of [320,390,1440]){
+       await page.setViewportSize({width,height:840});
+       const start=new URLSearchParams({c:ids.slice(0,3).join(","),q:privateId,sort:"name",dir:"asc"});
+       await visit("stocks-v2.html?"+start);
+       const pick=page.locator('[data-compare="'+privateId+'"]');
+       await pick.press("Space");
+       assert.deepEqual(await selection(),ids);
+       await fit();
+       await page.locator("#st-q").fill("");
+       await page.waitForFunction(()=>!new URL(location.href).searchParams.has("q"));
+       await page.locator("#st-cov").selectOption("scan");
+       await page.locator('#st-quick [data-q="move3"]').press("Enter");
+       const restored=new URL(page.url()).searchParams;
+       assert.deepEqual(["cov","quick","sort","dir"].map(k=>restored.get(k)),["scan","move3","name","asc"]);
+       await page.reload({waitUntil:"networkidle"});
+       assert.deepEqual(await selection(),ids);
+       assert.equal(await page.locator("#st-cov").inputValue(),"scan");
+       assert.equal(await page.locator('[data-q="move3"]').getAttribute("aria-pressed"),"true");
+       await page.locator("#st-open").press("Enter");
+       await page.locator("#tm-co-rows tr").first().waitFor();
+       assert.deepEqual(await terminal(),ids);
+       await fit();
+       const rows=page.locator("#tm-co-rows tr");
+       assert.match(await rows.nth(0).locator("td").nth(2).textContent(),/0\.00%/);
+       const alternate=await rows.nth(1).locator("td").nth(1).textContent();
+       for(const word of [date(3),"SEK","EODHD","Retained"])assert.ok(alternate.includes(word),alternate);
+       assert.ok((await rows.nth(2).locator("td").nth(1).textContent()).includes("USD"));
+       assert.match(await rows.nth(2).locator("td").last().textContent(),/^0/);
+       assert.match(await rows.nth(3).locator("td").nth(1).textContent(),/N\/A/);
+       assert.equal(await page.locator("#tm-co-chart svg").count(),0);
+       const picker=page.locator("#tm-co-add");
+       await picker.fill("Equinor");
+       await picker.press("Enter");
+       assert.deepEqual(await terminal(),ids);
+       assert.match(await page.locator("#tm-co-note").innerText(),/Remove/);
+       for(const id of [privateId,b])await page.locator('[data-rm="'+id+'"]').press("Enter");
+       assert.deepEqual(await terminal(),[a,"NVDA"]);
+       assert.equal(await page.locator("#tm-co-chart .ml").count(),2);
+       await page.locator("#tm-back").press("Enter");
+       await page.locator("#st-selected button").first().waitFor();
+       assert.deepEqual(await selection(),[a,"NVDA"]);
+       for(const key of ["cov","quick","sort","dir"])assert.equal(new URL(page.url()).searchParams.get(key),restored.get(key));
+       await page.locator("#st-selected button").first().press("Enter");
+       assert.equal(await page.locator("#st-open").getAttribute("href"),null);
+       await visit("terminal-v2.html?tab=co&c=unknown-id");
+       assert.deepEqual(await terminal(),[]);
+       await page.reload({waitUntil:"networkidle"});
+       assert.deepEqual(await terminal(),[]);
+     }
+     signals.companies[1].previous.date=date(4);
+     await visit("terminal-v2.html?tab=co&c="+encodeURIComponent([a,"NVDA"].join(",")));
+     assert.equal(await page.locator("#tm-co-chart svg").count(),0);
+   } finally {
+     for(const [pattern] of routes)await page.unroute(pattern);
+     await page.setViewportSize({width:1300,height:840});
+   }
+   assert.deepEqual(errors,[]);
+   console.log("SCREEN1 passed at 320, 390 and 1440 including class identity, filters, dates and unavailable quotes");
+ };
+ if(!process.argv.includes("--history-only")&&!process.argv.includes("--design4-only"))await screening();
+ if(process.argv.includes("--screen1-only"))return;
  const profiles=async()=>{
    const eod=/\/data\/[a-z-]+-closes-v1\.json$/;
    const pattern="**/data/signals.json", feed="**/data/news-latest.json";

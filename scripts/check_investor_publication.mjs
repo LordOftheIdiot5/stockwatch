@@ -28,5 +28,11 @@ for (const file of required) {
     throw Error('investor asset differs from the reviewed checkout: '+file);
   }
 }
-const snapshot=await validatePublicSnapshot(JSON.parse(readFileSync(join(root,'data/investors-public-v1.json'),'utf8')));
+const raw=readFileSync(join(root,'data/investors-public-v1.json'),'utf8');
+const snapshot=await validatePublicSnapshot(JSON.parse(raw));
+// A second observations key could hide records from JSON.parse while
+// leaving private data in the bytes served by the website.
+if (snapshot.observations.length || raw.replaceAll('\r\n','\n').trim() !== JSON.stringify(snapshot,null,2)) {
+  throw Error('expected the reviewed empty directory projection');
+}
 console.log('Investor public artifact boundary passed: '+snapshot.investors.length+' groups, '+snapshot.observations.length+' published observations. No private investor paths.');

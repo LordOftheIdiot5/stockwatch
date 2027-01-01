@@ -20,6 +20,19 @@ try:
             # The homepage globe loads scripts in sequence, even after window.load.
             page.wait_for_function("document.querySelector('#sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY === true")
             page.wait_for_selector(".sw2-nav a",state="attached")
+            shortcuts=page.locator("#research-links")
+            archive=page.locator(".archive-links")
+            assert not archive.locator("#classic-pages").is_visible()
+            modern=shortcuts.locator("a").evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")
+            tools=page.locator(".sw2-nav a").evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")
+            assert len(set(modern))==15 and set(modern)-set(tools)=={"price-history.html"}
+            assert "terminal-v2.html?tab=co" in modern
+            assert page.locator(".sw2-foot a[href='workspace-v2.html']:visible").count()==1
+            archive.locator("summary").press("Enter")
+            assert archive.locator("#classic-pages a:visible").count()==15
+            assert archive.locator("a[href='workspace.html']:visible").count()==1
+            archive.locator("summary").press("Enter")
+            page.evaluate("scrollTo(0,0)")
             for dest,classic in routes.items():
                 nav=page.locator(".sw2-nav")
                 assert nav.locator("a").count()==34

@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
 <link rel="stylesheet" href="sw2/news-v2.css?v=n01">
 <link rel="stylesheet" href="sw2/company-v2.css?v=c03">
-<link rel="stylesheet" href="sw2/stocks-v2.css?v=s02">
+<link rel="stylesheet" href="sw2/stocks-v2.css?v=screen1">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -88,6 +88,11 @@
     <div class="sw2-chips" id="st-quick" role="group" aria-label="Quick screens">
       <button type="button" data-q="" aria-pressed="true">All</button><button type="button" data-q="new">New companies · 30 days</button><button type="button" data-q="move3">Moves ≥ 3%</button><button type="button" data-q="sigma2">Unusual (2σ+)</button><button type="button" data-q="vol">Volume ≥ 2.5×</button><button type="button" data-q="news">News this week</button><button type="button" data-q="fund">Annual figures</button><button type="button" data-q="fav">★ My watchlist</button>
     </div>
+    <section id="st-compare" class="st-compare" aria-label="Comparison list">
+      <div><strong>Compare listings</strong><span id="st-limit" role="status">Choose two to four rows below</span></div>
+      <ul id="st-selected" aria-label="Selected listings"></ul>
+      <a id="st-open" class="nk-button" aria-disabled="true">Compare</a>
+    </section>
     <p class="nw-count" id="st-count" aria-live="polite">Loading…</p>
     <div class="cp-table-wrap"><table class="cp-table st-table"><thead><tr>
       <th scope="col"><span class="sw2-sr">Watchlist</span></th>
@@ -110,6 +115,6 @@
   </main>
 </div>
 <script src="sw2/menu-v2.js?v=intelmap01"></script>
-<script type="module" src="sw2/stocks-v2.js?v=2h10-intel591"></script>
+<script type="module" src="sw2/stocks-v2.js?v=screen1"></script>
 </body>
 </html>
