@@ -7,9 +7,6 @@
     "deferred": 42
   },
   "rotation": [
-    "robco",
-    "lovable",
-    "mistral",
     "helsing",
     "monumental",
     "iceye",
@@ -51,9 +48,12 @@
     "vard",
     "saga",
     "wandercraft",
-    "1x"
+    "1x",
+    "robco",
+    "lovable",
+    "mistral"
   ],
-  "attemptedAt": "2027-01-01T21:51:59.861929+00:00",
+  "attemptedAt": "2027-01-01T22:27:26.278253+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -2132,7 +2132,7 @@
     },
     "saga": {
       "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
-      "status": "named_references_observed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
@@ -2142,7 +2142,7 @@
     },
     "wandercraft": {
       "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
-      "status": "named_references_observed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
@@ -2152,11 +2152,9 @@
     },
     "1x": {
       "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "freshReferenceIds": [
-        "web-4f5dea5756fed037b42ba4e661dcef6f5d675b4770639269ee9a4806f379690c"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 2,
       "lastAttempt": "2027-01-01T21:51:59.861929+00:00",
       "lastOutcome": "named_references_observed",
@@ -2164,33 +2162,39 @@
     },
     "robco": {
       "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "queued",
+      "status": "named_references_observed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
-      "lastAttempt": "2027-01-01T11:06:59.082168+00:00",
+      "lastAttempt": "2027-01-01T22:27:26.278253+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T11:06:59.082168+00:00"
+      "lastSuccess": "2027-01-01T22:27:26.278253+00:00"
     },
     "lovable": {
       "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "queued",
+      "status": "named_references_observed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
-      "lastAttempt": "2027-01-01T11:06:59.082168+00:00",
-      "lastOutcome": "provider_http_error",
-      "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
+      "lastAttempt": "2027-01-01T22:27:26.278253+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2027-01-01T22:27:26.278253+00:00"
     },
     "mistral": {
       "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
+      "freshReferenceIds": [
+        "web-a83692e8f0a3d29d700c43a05d30a6cb4b3b2244ec5bb769541aa6e5448f11f2",
+        "web-4ccd39a7801375e2abb0efb4d7c0acc7e9c137abc72c3c26fb76becc85c47a91",
+        "web-5bf9262a843ae77a797c9cb60c736af83b51141df3a2f1b2bbb28a9fdb6e5446",
+        "web-aa0c9b450dc460d0ab11768111e6ed50ddb4162c39c1f59332806cd681babdf4",
+        "web-e49f4e8abf7074c10b6a5c1a0c3a737cf1b11571c30f985a027d756f2082c460"
+      ],
       "retainedReferences": 15,
-      "lastAttempt": "2027-01-01T13:07:32.263168+00:00",
+      "lastAttempt": "2027-01-01T22:27:26.278253+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T13:07:32.263168+00:00"
+      "lastSuccess": "2027-01-01T22:27:26.278253+00:00"
     },
     "helsing": {
       "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
