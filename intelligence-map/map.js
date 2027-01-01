@@ -98,6 +98,7 @@ function syncNetworkCompany(r){
    const url=new URL(location.href);
    url.searchParams.set('company',r.id);
    url.searchParams.delete('disclosure');
+   url.searchParams.delete('investor');
    url.searchParams.delete('focus');
    history.replaceState(history.state,'',url);
  }
@@ -552,6 +553,23 @@ function render(){
    const links=document.createElement('div');
    links.style.cssText='display:flex;flex-wrap:wrap;column-gap:18px';
    links.append(profile,annual);
+   if (!HOME && selected.listing && directory?.ids.get(selected.listing) === selected.id) {
+     const investors=profile.cloneNode(false), status=document.createElement('small');
+     investors.href=new URL('../company-preview.html?id='+encodeURIComponent(selected.listing)+'#cp-investors',location.href);
+     investors.textContent='Investor coverage';
+     investors.id='investorCoverage';
+     status.id='investorStatus';
+     status.style.cssText='width:100%;overflow-wrap:anywhere';
+     status.textContent='Holdings unpublished.';
+     links.append(investors,status);
+     import('../sw2/investors-v1.mjs?v=invest4').then(({showInvestorDirectory}) =>
+       showInvestorDirectory(status,'company',[selected.id,selected.listing],id=>{
+         const target=new URL(investors.href);
+         target.searchParams.set('investor',id);
+         investors.href=target;
+       })
+     ).catch(()=>{ status.textContent='Holdings unpublished. Investor directory unavailable.'; });
+   }
    $('detail').querySelector('.companytitle')?.after(links);
  }
  if(!HOME){renderNetwork();renderFeed();renderMaterials();}const a=$('openFull');a.href=pageLink('intel')+evidenceQuery(state.selected,selectedDisclosure);}

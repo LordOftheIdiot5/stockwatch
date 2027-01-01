@@ -444,6 +444,79 @@ def investor_unavailable(browser):
     print("PASS investor unavailable, altered and restricted inputs")
     page.close()
 
+def investor_profile(browser, width):
+    from urllib.parse import quote, parse_qs, urlsplit
+    page = browser.new_page(viewport={"width":width,"height":850}, reduced_motion="reduce",
+                            has_touch=width < 760, is_mobile=width < 760)
+    page.set_default_timeout(15000)
+    errors = []
+    page.on("pageerror",lambda exc: errors.append(str(exc)))
+    directory_data = page.request.get(ROOT+"data/company-directory-v1.json").json()
+    classes = next(c["listingIds"] for c in directory_data["companies"] if len(c["listingIds"]) > 1)
+    def visit(key,params):
+        page.goto(ROOT+"company-preview.html?id="+quote(key)+params+"#cp-investors",wait_until="domcontentloaded")
+        page.locator("#cp-investors").wait_for()
+    target = page.locator("#cp-investor-context")
+    link = target.locator("a")
+    for key in classes[:2]:
+        visit(key,"&investor=INV030")
+        link.wait_for()
+        assert "Norges Bank" in link.inner_text() and "unpublished" in target.inner_text()
+        assert link.get_attribute("href").endswith("/investors.html?investor=INV030")
+        assert page.evaluate("document.activeElement.id === 'cp-investors'")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        href = page.locator("#cp-investor-map").get_attribute("href")
+        assert parse_qs(urlsplit(href).query) == {"company":[key],"investor":["INV030"]}
+        assert page.locator("#cp-ownership").count() == 1
+        page.keyboard.press("Tab")
+        assert link.evaluate("el=>el===document.activeElement")
+        original = page.url
+        link.press("Enter")
+        directory = page.frame_locator("#iv-overlay iframe")
+        directory.locator("#iv-detail-title").filter(has_text="Norges Bank").wait_for()
+        assert page.evaluate("""() => {
+          const overlay=document.querySelector('#iv-overlay'), back=overlay.querySelector('button').getBoundingClientRect();
+          const frame=overlay.querySelector('iframe').contentDocument.documentElement;
+          return overlay.scrollWidth <= overlay.clientWidth+1 && back.left >= 0 && back.right <= innerWidth &&
+                 back.top >= 0 && back.bottom <= innerHeight && frame.scrollWidth <= frame.clientWidth+1;
+        }""")
+        directory.locator("#iv-country").select_option("NO")
+        assert directory.locator(".iv-pick").count() == 13
+        standalone = page.locator("#iv-overlay > a")
+        assert standalone.is_visible() and standalone.get_attribute("href") == link.get_attribute("href")
+        assert standalone.get_attribute("rel") == "noopener noreferrer"
+        if key == classes[0]:
+            directory.locator("#iv-search").press("Escape")
+        else:
+            page.locator("#iv-overlay button").press("Enter")
+        page.wait_for_function("!document.querySelector('#iv-overlay')")
+        assert page.url == original and link.evaluate("el=>el===document.activeElement")
+    for params in ("&investor=INV031","&investor=Norges","&investor=INV030&investor=INV030",
+                   "&id="+quote(classes[1])+"&investor=INV030"):
+        visit(classes[0],params)
+        link.wait_for()
+        assert "unavailable" in target.inner_text() and "investor=" not in link.get_attribute("href")
+        assert "investor=" not in page.locator("#cp-investor-map").get_attribute("href")
+    unlisted = next(c["id"] for c in directory_data["companies"] if c["kind"] == "unlisted")
+    visit(unlisted,"")
+    link.wait_for()
+    assert "Holdings unpublished" in target.inner_text()
+    assert "investor=" not in page.locator("#cp-investor-map").get_attribute("href")
+    page.route("**/investors.html",lambda r:r.fulfill(status=503,body="Offline"))
+    link.press("Enter")
+    assert page.locator("#iv-overlay > a").is_visible()
+    page.locator("#iv-overlay button").press("Enter")
+    page.wait_for_function("!document.querySelector('#iv-overlay')")
+    assert link.evaluate("el=>document.activeElement===el")
+    page.route("**/data/investors-public-v1.json",lambda r:r.fulfill(status=503))
+    visit(classes[0],"&investor=INV030")
+    target.filter(has_text="unavailable").wait_for()
+    page.locator('.cp-actions a[href="#cp-ownership"]').press("Enter")
+    assert page.url.endswith("#cp-ownership") and not errors, errors
+    print("PASS investor profile and class isolation",width)
+    page.close()
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(args=["--enable-unsafe-swiftshader"])
@@ -461,4 +534,6 @@ if __name__ == "__main__":
         for width in (320,390,1024,1440):
             investor_directory(browser,width)
         investor_unavailable(browser)
+        for width in (320,375,1440):
+            investor_profile(browser,width)
         browser.close()

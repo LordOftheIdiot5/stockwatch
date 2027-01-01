@@ -123,6 +123,43 @@ def check_market_comparisons(page, width):
         page.evaluate("localStorage.clear()")
     print(f"Markets, signed moves and dated comparison at {width}px passed",flush=True)
 
+def check_panel(page, width):
+    """Exercise the wrapped header at low height without moving the page."""
+    page.set_viewport_size({"width":width,"height":430})
+    page.goto(base+"stocks-v2.html?q=oil&sector=Energy")
+    toggle=page.locator(".sw2-menu")
+    panel=page.locator("#sw2-drawer")
+    page.locator("#st-rows tr").first.wait_for()
+    assert page.locator(".market-investors[href='investors.html']").is_visible()
+    anchor=page.locator("#pg-title")
+    toggle.focus()
+    before=anchor.evaluate("el=>[el.getBoundingClientRect().top,scrollY,location.search]")
+    toggle.press("Enter")
+    assert panel.is_visible()
+    assert panel.locator(".tools-close").is_visible()
+    assert before==anchor.evaluate("el=>[el.getBoundingClientRect().top,scrollY,location.search]")
+    assert panel.evaluate("el=>{const r=el.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1&&el.scrollWidth<=el.clientWidth+1}")
+    assert panel.locator("a").evaluate_all("links=>links.length===34&&links.every(a=>a.getBoundingClientRect().height>=44)")
+    # A slow update can wrap the header timestamp after the drawer opens.
+    frame=page.locator(".desk-nav")
+    frame.evaluate("el=>el.style.paddingBottom='52px'")
+    page.wait_for_function("document.getElementById('sw2-drawer').getBoundingClientRect().bottom <= innerHeight + 1",timeout=2000)
+    frame.evaluate("el=>el.style.removeProperty('padding-bottom')")
+    page.wait_for_function("document.getElementById('sw2-drawer').getBoundingClientRect().bottom >= innerHeight - 10",timeout=2000)
+    panel.evaluate("el=>el.scrollTop=el.scrollHeight")
+    assert panel.locator(".tools-close").evaluate("el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}")
+    field=panel.locator(".menu-filter input")
+    field.fill("compare companies")
+    assert panel.locator("a:visible").get_attribute("href")=="terminal-v2.html?tab=co"
+    panel.locator(".tools-close").tap()
+    assert panel.is_hidden() and toggle.evaluate("el=>el===document.activeElement")
+    assert before==anchor.evaluate("el=>[el.getBoundingClientRect().top,scrollY,location.search]")
+    toggle.click()
+    assert field.input_value()==""
+    page.keyboard.press("Escape")
+    assert panel.is_hidden()
+    print(f"Low height menu at {width}px passed",flush=True)
+
 def check_research_pages(page, width):
     pages={url.split("#")[0].split("?")[0] for url in expected
            if "-v2.html" in url or url=="news-preview.html"}
@@ -145,6 +182,10 @@ def check_research_pages(page, width):
             assert page.locator(f".research-context a[href='{href}']:visible").count()==1,(dest,href)
         toggle=page.locator(".sw2-menu")
         toggle.press("Enter")
+        assert page.locator("#sw2-drawer").evaluate("el=>getComputedStyle(el).position==='absolute' && el.getBoundingClientRect().bottom<=innerHeight+1"),dest
+        assert page.locator("#sw2-drawer .tools-close").is_visible(),dest
+        assert page.locator(".market-investors[href='investors.html']").is_visible(),dest
+        assert not page.locator("#sw2-drawer .market-investors").count(),dest
         field=page.locator("#sw2-drawer .menu-filter input")
         assert field.evaluate("e=>document.activeElement===e"),dest
         assert toggle.get_attribute("aria-expanded")=="true"
@@ -231,6 +272,11 @@ try:
                 assert response and response.status==200
                 for selector in (".sw-nav",".sw-mobile-drawer",".sw-brand-drawer"):
                     if page.locator(selector).count():menu(page,selector)
+            page.close()
+        for width in (320,375,430):
+            page=browser.new_page(reduced_motion="reduce",has_touch=True)
+            page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+            check_panel(page,width)
             page.close()
         # A03 local-only review pages: actual frontend, synthetic fixtures, no held source data.
         import runpy

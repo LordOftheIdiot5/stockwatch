@@ -79,6 +79,7 @@ async function mapPage(browser,options) {
         await checkDisclosureRoles(page,BASE);
         await checkRoles(page);
         await checkNetwork(page);
+        await checkInvestorContext(page);
         assert.deepEqual(errors,[]);
         await page.close();
       }
@@ -163,6 +164,7 @@ async function mapPage(browser,options) {
       await checkReviewedPairs(map, BASE);
       await checkDisclosureRoles(map,BASE);
       await checkIssuerFocus(map, BASE);
+      await checkInvestorContext(map);
       await checkOperations(map);
       await checkRoles(map);
       await checkNetwork(map);
@@ -576,6 +578,63 @@ async function checkReviewedPairs(page,root) {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
   console.log('MAP19 reviewed pairs',page.viewportSize().width,'passed');
+}
+
+async function checkInvestorContext(page) {
+  const pair = await page.request.get(BASE + '/data/company-directory-v1.json').then(r=>r.json())
+    .then(d=>d.companies.find(c=>c.listingIds.length>1).listingIds);
+  const status=page.locator('#investorStatus'),profile=page.locator('#investorCoverage');
+  async function visit(key,suffix) {
+    await page.goto(BASE+'/intelligence-map/?company='+encodeURIComponent(key)+suffix);
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+  }
+  for(const key of pair.slice(0,2)){
+    await visit(key,'&investor=INV030');
+    await status.locator('a').waitFor();
+    assert.match(await status.innerText(),/Holdings unpublished.*Norges Bank/s);
+    const target=new URL(await profile.getAttribute('href'));
+    assert.equal(target.searchParams.get('id'),key);
+    assert.equal(target.searchParams.get('investor'),'INV030');
+    assert.equal(target.hash,'#cp-investors');
+    assert.equal(await page.locator('#detail .companytitle').count(),1);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  await visit('listing:XNAS:NVDA','');
+  const key=await page.evaluate(()=>graphEdges(byId.get(state.selected)).find(e=>e.disclosureId).disclosureId);
+  await visit('listing:XNAS:NVDA','&disclosure='+encodeURIComponent(key)+'&investor=INV030');
+  const link=status.locator('a');
+  await link.waitFor();
+  const before=await page.evaluate(()=>[location.href,selectedDisclosure,state.role,state.selected,edges.length]);
+  assert.equal(before[1],key);
+  await link.press('Enter');
+  const roster=page.frameLocator('#iv-overlay iframe');
+  await roster.locator('#iv-detail-title').filter({hasText:'Norges Bank'}).waitFor();
+  await page.locator('#iv-overlay button').press('Escape');
+  await page.locator('#iv-overlay').waitFor({state:'detached'});
+  assert.ok(await link.evaluate(el=>document.activeElement===el));
+  assert.deepEqual(await page.evaluate(()=>[location.href,selectedDisclosure,state.role,state.selected,edges.length]),before);
+  await visit(pair[0],'&investor=INV030');
+  await page.fill('#search','NVDA');
+  await page.locator('#results button[data-select="listing:XNAS:NVDA"]').press('Enter');
+  await status.locator('a').waitFor();
+  assert.doesNotMatch(page.url(),/investor=/);
+  assert.doesNotMatch(await profile.getAttribute('href'),/investor=/);
+  assert.doesNotMatch(await status.innerText(),/Norges Bank/);
+  for(const suffix of ['&investor=INV030&investor=INV001','&investor=INV030&company=other','&investor=INVALID']) {
+    await visit(pair[0],suffix);
+    await status.locator('a').waitFor();
+    assert.match(await status.innerText(),/unavailable/);
+    assert.doesNotMatch(await profile.getAttribute('href'),/investor=/);
+  }
+  const pattern='**/data/investors-public-v1.json';
+  await page.route(pattern,r=>r.fulfill({status:503}));
+  try {
+    await visit(pair[0],'&investor=INV030');
+    await status.filter({hasText:'unavailable'}).waitFor();
+    assert.equal(await status.locator('a').count(),0);
+    assert.ok(await profile.isVisible());
+  } finally { await page.unroute(pattern); }
+  console.log('PASS map investor context and resets',page.viewportSize().width);
 }
 
 async function checkIssuerFocus(page,root) {

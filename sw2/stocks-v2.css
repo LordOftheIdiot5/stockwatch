@@ -12,3 +12,19 @@
 .st-table td small{color:var(--nk-faint);font-size:11px;margin-left:3px}
 
 #st-more[hidden]{display:none}
+
+.st-compare{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0;padding:14px;border:1px solid var(--nk-line);border-radius:12px;background:var(--nk-surface)}
+.st-compare strong{font:600 16px var(--nk-head);color:var(--nk-text)}
+#st-limit{display:block;color:var(--nk-muted);font:500 13px var(--nk-body-font);margin-top:4px}
+#st-selected{display:flex;flex:1 1 260px;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+#st-selected:empty{display:none}
+#st-selected li{max-width:100%}
+#st-selected button,.st-pick{font:600 13px var(--nk-head);cursor:pointer;border:1px solid var(--nk-line-2);border-radius:9px;min-height:40px;background:transparent;color:var(--nk-body);padding:6px 10px}
+#st-selected button{overflow-wrap:anywhere;text-align:left}
+.st-pick{display:block;margin-top:4px}
+.st-pick:disabled{color:var(--nk-muted);cursor:default}
+#st-selected button:hover,.st-pick:hover,.st-pick[aria-pressed=true]{color:var(--nk-accent);border-color:currentColor}
+.st-compare :focus-visible,.st-pick:focus-visible{outline:2px solid var(--nk-accent);outline-offset:2px}
+#st-open{margin-left:auto}
+#st-open[aria-disabled=true]{color:var(--nk-muted);background:transparent;border-color:var(--nk-line);cursor:default}
+@media(max-width:640px){#st-open{width:100%;justify-content:center}.st-pick,#st-selected button{min-height:44px}}

@@ -108,6 +108,88 @@ class BriefTests(unittest.TestCase):
     def brief(self):
         return m.ai5_briefs(self.data, self.stamp)['companies']['X']
 
+    def rotating_disclosure(self, number):
+        import hashlib
+        url = f'https://newsweb.oslobors.no/message/{number}'
+        return dict(self.event, sourceFeed='newsweb', match='source_issuer_name', url=url,
+                    id='u:' + hashlib.sha256(url.encode()).hexdigest()[:32])
+
+    def missing_month(self):
+        self.event = self.rotating_disclosure(42)
+        (self.data / 'news-store/2026-06.json').unlink()
+        self.write('news-store/index.json', dict(generated=self.stamp, months=[]))
+        self.write('news-universe/index.json', dict(generated=self.stamp,
+                                                  months=[dict(month='2026-06', count=1)]))
+        self.write('news-universe/2026-06.json', dict(month='2026-06', items=[self.event]))
+
+    def test_missing_sibling_is_a_pointer_only_and_full_pair_replaces_it(self):
+        self.missing_month()
+        result = self.brief()
+        self.assertEqual(result['disclosures'], [])
+        self.assertIn('incomplete_disclosure_window', result['holds'])
+        self.assertIn('no_eligible_disclosure', result['holds'])
+        pointer, = result['partialDisclosures']
+        self.assertEqual((pointer['status'], pointer['companyId'], pointer['listingId']),
+                         ('provisional', 'X', 'X'))
+        self.assertEqual((pointer['file'], pointer['row'], pointer['source']),
+                         ('news-universe/2026-06.json', 0, self.event['url']))
+        self.assertEqual(pointer['missingFile'], 'news-store/2026-06.json')
+        self.assertNotIn("secret copy", json.dumps(pointer))
+        self.write('news-store/index.json', dict(generated=self.stamp,
+                                                months=[dict(month='2026-06', count=0)]))
+        self.assertEqual(self.brief()['partialDisclosures'], [])
+        self.write('news-store/2026-06.json', dict(month='2026-06', items=[]))
+        refreshed = self.brief()
+        self.assertEqual(len(refreshed['disclosures']), 1)
+        self.assertEqual(refreshed['partialDisclosures'], [])
+
+    def test_no_unsafe_or_ambiguous_partial_sources(self):
+        self.missing_month()
+        for patch in (dict(identityTier='named_reference'), dict(private=True), dict(revoked=True),
+                      dict(listingId='Y'), dict(companyId='Y'), dict(routine=True),
+                      dict(published='2026-06-12T12:01:00Z'), dict(url='http://issuer.example/x'),
+                      dict(id='u:bad'), dict(sourceFeed='mfn'), dict(match='headline_search'),
+                      dict(retracted=True), dict(published='2026-06-10T20:00:00Z', duplicate=True)):
+            self.write('news-universe/2026-06.json', dict(month='2026-06', items=[dict(self.event, **patch)]))
+            self.assertEqual(self.brief()['partialDisclosures'], [], patch)
+        self.write('news-universe/index.json', dict(generated=self.stamp,
+                                                  months=[dict(month='2026-06', count=2)]))
+        for patch in (dict(ticker='Y'), dict(listingId='Y'), dict(published='2026-06-10'),
+                      dict(revoked=True), dict(withdrawn=True)):
+            other = dict(self.event, url=self.event['url']+'#copy', **patch)
+            self.write('news-universe/2026-06.json', dict(month='2026-06', items=[self.event, other]))
+            self.assertEqual(self.brief()['partialDisclosures'], [], patch)
+        self.write('news-universe/2026-06.json', dict(month='2026-06', items=[self.event]*2))
+        self.assertEqual(len(self.brief()['partialDisclosures']), 1)
+
+    def test_partial_requires_valid_recent_indexes_and_consistent_source(self):
+        self.missing_month()
+        for patch in (dict(generated='2026-06-09T00:00:00Z'), dict(generated='2026-07-01'),
+                      dict(restricted=True), dict(generation=8), dict(truncated=True), dict(months=None),
+                      dict(months=[dict(month='2026-13', count=1)]), dict(generated='2026-06-11')):
+            self.write('news-store/index.json', dict(dict(generated=self.stamp, months=[]), **patch))
+            self.assertEqual(self.brief()['partialDisclosures'], [], patch)
+        self.write('news-store/index.json', dict(generated=self.stamp, months=[]))
+        for patch in (dict(count=2), dict(count=True)):
+            self.write('news-universe/index.json', dict(generated=self.stamp,
+                                                       months=[dict(month='2026-06', **patch)]))
+            self.assertEqual(self.brief()['partialDisclosures'], [], patch)
+
+    def test_new_year_keeps_confirmed_december_separate(self):
+        self.stamp = '2027-01-01T12:00:00Z'
+        old = dict(self.event, published='2026-12-31')
+        new = dict(self.rotating_disclosure(7), published='2027-01-01')
+        for folder in ('news-store', 'news-universe'):
+            months = [dict(month='2026-12', count=1)]
+            self.write(folder+'/2026-12.json', dict(month='2026-12', items=[old]))
+            if folder == 'news-universe':
+                months.append(dict(month='2027-01', count=1))
+                self.write(folder+'/2027-01.json', dict(month='2027-01', items=[new]))
+            self.write(folder+'/index.json', dict(generated=self.stamp, months=months))
+        result = self.brief()
+        self.assertEqual([e['source'] for e in result['disclosures']], [old['url']])
+        self.assertEqual([e['source'] for e in result['partialDisclosures']], [new['url']])
+
     def test_exact_disclosures_deduplicated_no_text(self):
         first = self.brief()
         self.assertEqual(first, self.brief())

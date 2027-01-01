@@ -34,6 +34,111 @@ def _brief_read(path, directory):
     return doc, hashlib.sha256(raw).hexdigest()
 
 
+def _partial_disclosures(data, directory, now, feed, daily, briefs):
+    """One archive can locate a filing but cannot certify that day's coverage."""
+    import re
+    from urllib.parse import urlsplit
+    import company_history as h
+
+    def link(url):
+        if h.valid_link(url) and url.isprintable():
+            parsed = urlsplit(url)
+            return parsed._replace(netloc=parsed.hostname, fragment='').geturl()
+
+    def trusted(row, rel):
+        if any(row.get(k) for k in ('retracted', 'routine', 'duplicate', 'duplicateOf')):
+            return False
+        origin = row.get('sourceFeed')
+        path = {'newsweb': r'https://newsweb\.oslobors\.no/message/[0-9]+',
+                'mfn': r'https://mfn\.se/a/[a-z0-9-]+/[a-zA-Z0-9_-]+'}.get(origin)
+        if not path or not re.fullmatch(path, row['url']):
+            return False
+        if rel.startswith('news-universe/'):
+            return (row.get('match') == 'source_issuer_name'
+                    and row.get('id') == 'u:' + hashlib.sha256(row['url'].encode()).hexdigest()[:32])
+        return origin == 'newsweb' and row.get('match') == 'issuer_code'
+
+    def complete_index(index):
+        months = index.get('months')
+        return (isinstance(months, list) and len(index['generated']) > 10
+                and all(_brief_public(m, directory) and h.day(m['month'] + '-01', now.date())
+                        and type(m['count']) is int and m['count'] >= 0 for m in months)
+                and len({m['month'] for m in months}) == len(months))
+
+    partial = {}
+    folders = ('news-store', 'news-universe')
+    unavailable = {d['date'] for d in daily['days'] if d['listed']['status'] == 'unavailable'}
+    for month in {date_[:7] for date_ in unavailable}:
+        files = [f'{folder}/{month}.json' for folder in folders]
+        missing = [path for path in files if not (data / path).exists()]
+        if len(missing) != 1:
+            continue
+        absent, = missing
+        rel, = [path for path in files if path != absent]
+        meta = daily['inputs'].get(rel, {})
+        if meta.get('status') != 'available' or feed['inputs'][absent].get('status') != 'unavailable':
+            continue
+        # Require a healthy index that actually omits the month. A file
+        # promised by its index but unreadable is not an empty sibling.
+        index, index_hash = _brief_read((data / absent).with_name('index.json'), directory)
+        capture = h._instant(index.get('generated'))
+        if (not capture or capture > now or not complete_index(index)
+                or any(m['month'] == month for m in index['months'])):
+            continue
+        header, _ = _brief_read((data / rel).with_name('index.json'), directory)
+        doc, digest = _brief_read(data / rel, directory)
+        source = h._daily_source(data, rel, meta, now)
+        if (not source or source[1] != meta or digest != meta['sha256']
+                or doc.get('month') != month or not complete_index(header)):
+            continue
+        for item in feed['items']:
+            day = item['published'][:10]
+            if (item['kind'] != 'issuer_disclosure' or item['file'] != rel
+                    or day not in unavailable or day[:7] != month
+                    or day > capture.date().isoformat()):
+                continue
+            row = source[0][item['row']]
+            cid, lid = item['companyId'], row.get('ticker')
+            key = link(row.get('url'))
+            published = h._instant(row.get('published'))
+            if (not key or not trusted(row, rel) or lid not in briefs[cid]['listingIds']
+                    or not _brief_public(row, directory)
+                    or row.get('listingId', lid) != lid or row.get('companyId', cid) != cid
+                    or row.get('company', cid) != cid or not published or published > capture
+                    or published != h._instant(item['published']) or published > h._instant(meta['capturedAt'])):
+                continue
+            partial[key] = dict(companyId=cid, listingId=lid, status='provisional',
+                                sourceFeed=row['sourceFeed'],
+                                reason='missing_monthly_archive', missingFile=absent,
+                                missingIndexSha256=index_hash, missingIndexAt=index['generated'],
+                                source=row['url'], topic=item['topic'], published=item['published'],
+                                file=rel, row=item['row'], capturedAt=meta['capturedAt'], sha256=digest)
+    if not partial:
+        return []
+
+    # Never use a reduced-source view to escape conflicting attribution,
+    # withdrawals or an existing full-coverage citation for the same URL.
+    for rel, meta in feed['inputs'].items():
+        if rel == 'unlisted-news-latest-n41.json' or meta.get('status') != 'available':
+            continue
+        raw = (data / rel).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != meta['sha256']:
+            raise ValueError("changed disclosure source")
+        for row in json.loads(raw, object_pairs_hook=h._daily_fields)['items']:
+            key = link(row.get('url'))
+            if key not in partial:
+                continue
+            item = partial[key]
+            cid, lid = item['companyId'], item['listingId']
+            if (rel != item['file'] or not _brief_public(row, directory) or not trusted(row, rel)
+                    or h._kind(row, 'listed') != 'issuer_disclosure'
+                    or row.get('ticker') != lid or row.get('listingId', lid) != lid
+                    or row.get('company', cid) != cid or row.get('companyId', cid) != cid
+                    or h._instant(row.get('published')) != h._instant(item['published'])):
+                del partial[key]
+    return sorted(partial.values(), key=lambda event: event['published'], reverse=True)
+
+
 def _brief_events(data, directory, now, briefs):
     import company_history as h
 
@@ -77,6 +182,13 @@ def _brief_events(data, directory, now, briefs):
                 events[key] = dict(companyId=cid, listingId=listing, published=item['published'],
                                    topic=item['topic'], source=url, file=rel, row=pos,
                                    sha256=meta['sha256'], capturedAt=meta['capturedAt'])
+    # A broken optional index must never hide confirmed items from another day.
+    try:
+        partial = _partial_disclosures(data, directory, now, feed, daily, briefs)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError):
+        partial = []
+    for event in partial:
+        briefs[event['companyId']]['partialDisclosures'].append(event)
     for (cid, _), event in events.items():
         briefs[cid]['disclosures'].append(event)
     for company in directory['companies']:
@@ -191,7 +303,7 @@ def ai5_briefs(data, as_of):
     if (not h.same_snapshot(directory, registry) or not _brief_public(directory, directory)
             or any(not _brief_public(c, directory) for c in directory['companies'])):
         raise ValueError("invalid issuer directory")
-    briefs = {c['id']: dict(listingIds=c['listingIds'], disclosures=[], accounts=None, holds=[])
+    briefs = {c['id']: dict(listingIds=c['listingIds'], disclosures=[], partialDisclosures=[], accounts=None, holds=[])
               for c in directory['companies']}
     if len(briefs) != len(directory['companies']):
         raise ValueError("ambiguous company identifier")

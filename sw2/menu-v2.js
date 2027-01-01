@@ -73,6 +73,30 @@
     document.querySelectorAll(selector).forEach(function(a){var dest=successors[a.getAttribute("href")];if(dest)a.setAttribute("href",dest);});
     canonicalizeMenu();
   }
+  // Keep the archive crawlable and usable without scripts. Reuse the same
+  // destinations in the visible footer as in All tools and the phone drawer.
+  function researchFooter() {
+    const links = document.getElementById("research-links");
+    const archive = document.getElementById("classic-pages");
+    if (!links || !archive) return;
+    const routes = new Map(MENU.flatMap(group => group[1]).map(([label,href]) => [href,label]));
+    const aliases = {
+      "stocks.html":"stocks-v2.html",
+      "compare.html":"terminal-v2.html?tab=co",
+      "terminal.html":"terminal-v2.html"
+    };
+    const groups = archive.cloneNode(true);
+    groups.querySelectorAll("a").forEach(a => {
+      const old = a.getAttribute("href");
+      const href = successors[old] || classicRealEconomy[old] || aliases[old] || old;
+      // Price history has no equivalent in the modern tools.
+      if (routes.has(href)) {
+        a.setAttribute("href",href);
+        a.textContent = routes.get(href);
+      }
+    });
+    links.replaceChildren(...groups.children);
+  }
   function globalSearch(){
     var top=document.querySelector(".sw2-top");if(!top||top.querySelector(".sw2-global-search"))return;
     var form=document.createElement("form");form.className="sw2-global-search";form.action="search-v2.html";form.method="get";form.setAttribute("role","search");form.setAttribute("aria-label","Global research search");
@@ -88,6 +112,10 @@
     const toggle = top?.querySelector(".sw2-menu");
     if (!toggle || !drawer || top.querySelector(".market-mode")) return;
     document.body.classList.add("market-home", "research-page");
+    const frame = document.createElement("div");
+    frame.className = "desk-nav";
+    top.before(frame);
+    frame.append(top,drawer);
     toggle.textContent = "All tools";
     drawer.setAttribute("aria-label", "All research tools");
     const primary = document.createElement("nav");
@@ -129,6 +157,7 @@
     else if(MENU.some(function(g){return g[1].some(function(l){return l[1]===page;});}))current=page;
     globalSearch();
     researchHeader();
+    researchFooter();
     // Keep the 34 tools stable. Investors is a separate destination next
     // to Search, still reachable when the primary strip hides on phones.
     const search = document.querySelector(".sw2-top .sw2-global-search");
@@ -214,7 +243,7 @@
         drawer.hidden=true;button.setAttribute("aria-expanded","false");reset(drawer);button.focus();
       }
     });
-    // The page owns the toggle. Keep the two desk menus inside the visible
+    // Each page owns its toggle. Keep the shared overlay inside the visible
     // viewport even when the phone keyboard opens or the header wraps.
     if (button && drawer && drawer.closest(".desk-nav")) {
       const close = (focus) => {
@@ -256,6 +285,10 @@
       document.addEventListener("focusin", e => {
         if (!drawer.hidden && !drawer.contains(e.target) && !button.contains(e.target)) close(false);
       });
+      // A delayed timestamp or font change can wrap the header without a window resize.
+      if (window.ResizeObserver) {
+        new ResizeObserver(fitTools).observe(drawer.closest(".desk-nav"), {box:"border-box"});
+      }
       window.addEventListener("resize", fitTools);
       window.visualViewport?.addEventListener("resize", fitTools);
     }
@@ -264,7 +297,7 @@
     if(button && drawer)document.addEventListener("click",function(e){
       if(!button.contains(e.target))return;
       if(drawer.hidden)reset(drawer);
-      else if(e.detail===0)drawer.querySelector(".menu-filter input")?.focus();
+      else if(e.detail===0)drawer.querySelector(".menu-filter input")?.focus({preventScroll:true});
     });
     if(drawer)drawer.addEventListener("click",function(e){
       if(!e.target.closest("a"))return;

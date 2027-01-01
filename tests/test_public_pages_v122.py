@@ -290,5 +290,68 @@ class InvestorDirectoryTest(unittest.TestCase):
         """
         subprocess.run(["node","--input-type=module","-e",test],check=True,cwd=ROOT)
 
+
+    def test_synthetic_manager_vehicle_security_review(self):
+        import subprocess
+        test = r"""
+          import {reviewInvestorIdentity} from "./sw2/investor-model.mjs";
+          import assert from "node:assert/strict";
+          const confirmed = {validFrom:"2026-01-01",validUntil:"2026-12-31",verified:true,verifiedOn:"2026-04-04"};
+          const group = {investorId:"INV001",groupName:"Example Group"};
+          const manager = {investorId:"INV001",managerId:"manager-1",legalName:"Example Manager Ltd"};
+          const vehicle = {managerId:"manager-1",vehicleId:"fund-1",holderId:"holder-1",role:"direct_registered"};
+          const security = {companyId:"issuer-1",listingId:"stock-A",shareClass:"A",
+                            isin:"ZZ0000000001",mic:"XAAA",mapId:"ref:XAAA:DEMO"};
+          const row = {...group,...manager,...vehicle,...security,asOf:"2026-03-31",filedOn:"2026-04-02",
+                       accession:"fixture:report-1",amendment:"original"};
+          const evidence = {
+            filings:[{...row,...confirmed,source:"fixture:filing-proof"}],
+            groups:[{...group,...confirmed,source:"fixture:group"}],
+            managers:[{...manager,...confirmed,source:"fixture:manager"}],
+            vehicles:[{...vehicle,...confirmed,source:"fixture:vehicle"}],
+            securities:[{...security,...confirmed,source:"fixture:security"}]
+          };
+          const inspect = (r={},e={}) => reviewInvestorIdentity({...row,...r},{...evidence,...e},"2026-04-30");
+          assert.deepEqual(inspect(),{status:"matched",reason:"synthetic-identities-only",publicationAllowed:false});
+          function hold(r,e,why) {
+            const result = inspect(r,e);
+            assert.equal(result.status,"held");
+            assert.equal(result.publicationAllowed,false);
+            if (why) assert.equal(result.reason,why);
+          }
+          for (const key of Object.keys({...group,...manager,...vehicle,...security})) hold({[key]:"other"});
+          hold({role:"beneficial_owner"});
+          hold({amendment:"restatement"},{},"amendment");
+          hold({filedOn:"2026-03-02"},{},"filing");
+          hold({filedOn:"2026-05-01"},{},"filing");
+          hold({asOf:"2026-02-29"},{},"filing");
+          hold({accession:""},{},"filing");
+          hold({accession:"fixture:report-2"},{},"filings-missing");
+          hold({},{filings:[{...evidence.filings[0],amendment:"corrected"}]},"amendment");
+          hold({},{filings:[{...evidence.filings[0],verifiedOn:"2026-03-01"}]},"filings-unverified");
+          for (const [kind,[proof]] of Object.entries(evidence)) {
+            const check = (changed,why) => hold({}, {[kind]:changed},kind+"-"+why);
+            check([],"missing");
+            check([proof,proof],"overlap");
+            check([{...proof,withdrawn:true}],"withdrawn");
+            check([{...proof,verified:false}],"unverified");
+            check([{...proof,source:""}],"unverified");
+            check([{...proof,verifiedOn:"2026-05-01"}],"unverified");
+            check([{...proof,validUntil:"2026-04-12"}],"stale");
+            check([{...proof,validFrom:"2026-04-01"}],"stale");
+            check([{...proof,revoked:true}],"unverified");
+          }
+          const [listing] = evidence.securities;
+          hold({},{securities:[listing,{...listing,shareClass:"B"}]},"securities-ambiguous");
+          hold({},{securities:[listing,{...listing,listingId:"other",mapId:"other"}]},"securities-ambiguous");
+          hold({},{groups:[{...evidence.groups[0],groupName:"Trading alias"}]},"groups-mismatch");
+          hold({},{securities:[{...listing,companyId:"wrong-issuer"}]},"securities-mismatch");
+          hold({},{managers:[{...evidence.managers[0],legalName:"Similar alias"}]},"managers-mismatch");
+          hold({},{vehicles:[{...evidence.vehicles[0],managerId:"different"}]},"vehicles-mismatch");
+          hold({},{securities:[{...listing,isin:"ZZ0000000002"}]},"securities-mismatch");
+        """
+        subprocess.run(["node","--input-type=module","-e",test],check=True,cwd=ROOT)
+
+
 if __name__=="__main__":
     unittest.main()
