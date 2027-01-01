@@ -14,6 +14,53 @@ def raw(title="Swedish Implant Technology reports funding",url="https://news.goo
     return {"title":title,"url":url,"publisher":"Fixture publisher","published":published}
 
 class UnlistedNewsTests(unittest.TestCase):
+    def test_corrupt_prior_rows_cannot_erase_throttle_or_spend_next_turn(self):
+        registry = {"companies": [COMP, dict(id="other", aliases=["Other Company"])]}
+        prior = n.collect({"companies": [COMP]}, {}, lambda *a, **kw: [raw()], NOW)
+        good = prior["items"][0]
+        prior["items"].extend([None, {"tier": "named reference", "company": []},
+                               {k: v for k, v in good.items() if k != "date"}])
+        for patch in (dict(date=[]), dict(date="bad"), dict(url=raw()["url"]+"\ud800"), dict(date="2026-11-25T13:00:00"),
+                      dict(date="2026-11-28T14:00:00Z"), dict(title=42), dict(id=[]),
+                      dict(url="https://other.example/"), dict(company="other"),
+                      dict(private=True, date="2026-11-25T13:00:00Z")):
+            prior["items"].append(dict(good, **patch))
+        prior["provider"]["failures"] = 1
+        calls = []
+
+        def limited(name, **kw):
+            calls.append(name)
+            raise HTTPError("", 429, "rate", {"Retry-After": "3700"}, None)
+
+        failed = n.collect(registry, prior, limited, NOW)
+        due = NOW + timedelta(seconds=3700)
+        self.assertEqual(calls, [COMP["aliases"][0]])
+        self.assertEqual(failed["items"], [good])
+        self.assertEqual(failed["provider"]["resumeAfter"], due.isoformat())
+        self.assertEqual(failed["provider"]["failures"], 2)
+        self.assertEqual(failed["rotation"], ["other", "sit"])
+        paused = n.collect(registry, failed, limited, due - timedelta(microseconds=1))
+        self.assertEqual(paused["rotation"], failed["rotation"])
+        probe = n.collect(registry, paused, lambda name, **kw: calls.append(name) or [], due)
+        self.assertEqual(calls, [COMP["aliases"][0], "Other Company"])
+        self.assertTrue(probe["provider"]["recoveryProbe"])
+        self.assertEqual(probe["coverage"]["sit"]["freshReferenceIds"], [])
+        self.assertEqual(probe["items"], [good])
+
+    def test_duplicate_selection_uses_utc_and_fresh_wins_equal_instant(self):
+        registry = {"companies": [COMP]}
+        for stamp, fresh in (("2026-11-25T15:00:00+04:00", True),
+                             ("2026-11-25T08:00:00-04:00", True),
+                             ("2026-11-25T08:00:00-05:00", False)):
+            with self.subTest(stamp=stamp):
+                old = n.collect(registry, {}, lambda *a, **kw: [raw()], NOW)
+                old["items"][0].update(date=stamp, publisher="Retained")
+                result = n.collect(registry, old, lambda *a, **kw: [raw(), raw()], NOW)
+                item, = result["items"]
+                self.assertEqual(item["publisher"], "Fixture publisher" if fresh else "Retained")
+                self.assertEqual(result["coverage"]["sit"]["freshReferenceIds"],
+                                 [item["id"]] if fresh else [])
+
     def test_shared_hold_preserves_success_and_attempt_order(self):
         seed = {"companies": [COMP]}
         prior = n.collect(seed, {}, lambda *a, **k: [raw()], NOW)

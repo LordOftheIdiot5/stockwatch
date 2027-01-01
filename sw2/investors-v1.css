@@ -1,0 +1,49 @@
+/* Investor research uses the same palette and focus treatment as the market desk. */
+.iv-workspace {min-width:0;max-width:1740px;margin:0 auto;padding-block:clamp(22px,3vw,52px);overflow-wrap:anywhere}
+.iv-workspace [hidden] {display:none!important}
+.iv-header h1 {font:400 clamp(42px,4.3vw,78px)/1.05 var(--editorial);letter-spacing:-.04em;margin:0 0 12px}
+.iv-workspace p {color:var(--nk-body);font-size:16px;line-height:1.55;margin:0;max-width:69ch}
+.iv-workspace h2 {font-size:clamp(18px,1.4vw,24px);letter-spacing:-.025em;line-height:1.25;margin:0}
+.iv-workspace :is(button,input,select) {color:var(--nk-text);font:inherit;border:0;background:transparent;min-height:46px;cursor:pointer}
+.iv-workspace :focus-visible {outline:2px solid var(--nk-accent);outline-offset:2px}
+#iv-status {border-left:3px solid var(--brief);margin-top:24px;padding:12px}
+.iv-grid {display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:start;gap:var(--desk-space);margin-top:22px}
+.iv-directory,.iv-detail,.iv-coverage {min-width:0;border:1px solid var(--nk-line);border-radius:12px;padding:var(--desk-space);background:var(--nk-surface)}
+.iv-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.iv-filters {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-block:16px}
+.iv-filters label {display:grid;min-width:0;gap:6px;color:var(--nk-body);font-size:14px}
+.iv-filters :is(input,select) {border:1px solid var(--nk-line-2);border-radius:7px;padding:6px 10px;background:var(--nk-ground);min-width:0;width:100%;font-size:16px}
+.iv-filters input {cursor:text}
+.iv-list {margin:0;padding:3px;list-style:none;max-height:65vh;overflow:auto;scroll-padding:5px}
+.iv-list li {border-top:1px solid var(--nk-line)}
+.iv-list .iv-pick,#iv-chart button {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;align-items:center;min-height:54px;padding:8px}
+.iv-pick small,#iv-results {color:var(--nk-muted);font:500 12px/1.4 var(--nk-mono)}
+.iv-pick small:first-child {color:var(--nk-accent)}
+.iv-pick span {font-weight:600}
+.iv-workspace button:is(:hover,[aria-pressed=true]) {background:var(--nk-surface-2)}
+.iv-workspace button[aria-pressed=true] {box-shadow:inset 3px 0 var(--atlas)}
+.iv-inspector {display:grid;gap:var(--desk-space);min-width:0}
+.iv-detail {border-top:3px solid var(--atlas);background:linear-gradient(145deg,color-mix(in srgb,var(--atlas) 7%,var(--nk-surface)),var(--nk-surface))}
+#iv-caption {color:var(--atlas)}
+#iv-detail-title {font:400 clamp(26px,2.1vw,42px)/1.15 var(--editorial);margin:12px 0;scroll-margin-block:52px}
+#iv-clear {color:var(--nk-accent);font-weight:600;margin-top:10px;padding-inline:0}
+#iv-clear:hover {text-decoration:underline}
+.iv-coverage p {margin:8px 0;font-size:14px;color:var(--nk-muted)}
+#iv-chart button {grid-template-columns:8em minmax(0,1fr) 3ch;font-size:15px;min-height:48px}
+#iv-chart b {text-align:right;font-family:var(--nk-mono)}
+#iv-chart i {display:block;height:8px;background:var(--nk-line);border-radius:2px}
+#iv-chart i i {background:var(--atlas)}
+@media(max-width:820px) {
+  .iv-grid {grid-template-columns:minmax(0,1fr)}
+  .iv-inspector {display:contents}
+  .iv-detail {grid-row:1}
+  .iv-heading h2 {font-size:17px}
+  .iv-list .iv-pick {gap:6px 10px;grid-template-columns:auto minmax(0,1fr)}
+  .iv-pick small:last-child {grid-column:2}
+}
+@media(max-width:470px) {
+  .iv-filters {grid-template-columns:minmax(0,1fr)}
+  .iv-workspace p {font-size:15px}
+  .iv-header h1 {font-size:38px}
+  #iv-chart button {grid-template-columns:7em minmax(0,1fr) 2ch}
+}

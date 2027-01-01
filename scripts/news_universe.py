@@ -441,8 +441,7 @@ def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes
             reserved.update(keys)
         for lang in languages:
             jobs.append((c, phrase, lang))
-    out = []
-
+    newest = {}
     deferred = object()
     contacted = set()
 
@@ -471,18 +470,37 @@ def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes
                 outcomes[c["id"]] = "retry"
                 continue
             for i in items:
-                published = iso(i.get("published"))
-                if not published or i.get("junk"):
+                # Do not let malformed headline metadata abort a contacted batch
+                # and discard a later worker's cooldown or valid sibling rows.
+                if i.get("junk"):
                     continue
-                if not timedelta(0) <= now - datetime.fromisoformat(published.replace("Z", "+00:00")) <= timedelta(days=MAX_AGE_DAYS):
+                if (not all(isinstance(i.get(k), str) and i[k].strip() for k in ("title", "url"))
+                        or not all(i.get(k) is None or isinstance(i[k], str) for k in ("lang", "publisher"))
+                        or any(re.search(r"[\ud800-\udfff]", i.get(k) or "") for k in ("title", "url", "lang", "publisher"))):
+                    outcomes[c["id"]] = "retry"
                     continue
-                title = (i.get("title") or "").strip()
-                out.append({"id": item_id(i.get("url"), title), "ticker": c["id"], "name": c["name"], "venue": c["venue"],
+                try:
+                    stamp = _search_time(i.get("published"))
+                except (ValueError, OSError, OverflowError):
+                    stamp = None
+                if not stamp:
+                    outcomes[c["id"]] = "retry"
+                    continue
+                if not timedelta(0) <= now - stamp <= timedelta(days=MAX_AGE_DAYS):
+                    continue
+                title = i["title"].strip()
+                # A URL can recur across languages. Compare full UTC instants
+                # per listing before rounding to the archive's display precision.
+                key = (c["id"], item_id(i["url"], title))
+                if key in newest and newest[key][0] >= stamp:
+                    continue
+                published = stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
+                newest[key] = (stamp, {"id": key[1], "ticker": c["id"], "name": c["name"], "venue": c["venue"],
                             "sector": c.get("sector"), "type": "news", "headline": title, "english": None,
                             "lang": i.get("lang"), "publisher": i.get("publisher"), "url": i.get("url"),
                             "published": published, "sourceFeed": "google_news_rss", "match": "headline_search",
                             "routine": any(m in title.lower() for m in ROUTINE)})
-    return out
+    return [row for _, row in newest.values()]
 
 
 def finish(items: list[dict]) -> list[dict]:

@@ -54,6 +54,47 @@ class NewsUniverseTests(unittest.TestCase):
         from unittest.mock import patch
         self.enterContext(patch.object(nu, "primary_receipt_path", return_value=None))
 
+    def test_malformed_headline_does_not_lose_a_later_pause(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        batch = [dict(id=str(i), venue="New York", name=n)
+                 for i, n in enumerate(("Alpha", "Bravo", "Charlie"))]
+        calls, outcomes = [], {}
+        gate = nu.NewsGate(NOW)
+
+        def fetch(phrase, count, lang):
+            calls.append(phrase)
+            if phrase == "Bravo":
+                raise HTTPError("", 429, "stop", {"Retry-After": "3800"}, None)
+            good = web(phrase, count, lang)[0]
+            return [dict(good, title=[]), dict(good, title=7), dict(good, url={}),
+                    dict(good, publisher={}), dict(good, lang=[]), dict(good, url="\udc00"), good]
+
+        result = nu.web_news(batch, fetch, NOW, workers=1, outcomes=outcomes,
+                             gate=gate, request_limit=3, plan={"share": 3, "seen": []})
+        self.assertEqual(calls, ["Alpha", "Bravo"])
+        self.assertEqual(gate.until, NOW + timedelta(seconds=3800))
+        self.assertEqual(outcomes, {"0": "retry", "1": "retry", "2": "deferred"})
+        self.assertEqual([r["ticker"] for r in result], ["0"])
+
+    def test_rotating_latest_valid_duplicate_per_listing(self):
+        batch = [dict(id=str(i), venue="New York", name=name)
+                 for i, name in enumerate(("Alpha", "Bravo"))]
+        def fetch(phrase, count, lang):
+            row = dict(web(phrase, count, lang)[0], url="https://news.example/shared")
+            return [dict(row, published="2026-12-06T14:00:00+05:00", title="Older"),
+                    dict(row, published="2026-12-06T07:00:00-04:00", title="Rounded"),
+                    dict(row, published="2026-12-06T11:00:00.1Z"),
+                    dict(row, published="2026-12-20T10:00:00Z", title="Future"),
+                    dict(row, published="invalid", title="Invalid")]
+
+        outcomes = {}
+        result = nu.web_news(batch, fetch, NOW, workers=1, outcomes=outcomes)
+        self.assertEqual([(r["ticker"], r["published"]) for r in result],
+                         [("0", "2026-12-06T11:00:00Z"), ("1", "2026-12-06T11:00:00Z")])
+        self.assertEqual(outcomes, {"0": "retry", "1": "retry"})
+        self.assertEqual([r["headline"] for r in result], ["Alpha wins contract", "Bravo wins contract"])
+
     def test_universe_excludes_hourly_scan_companies(self):
         with tempfile.TemporaryDirectory() as d:
             ids = [c["id"] for c in nu.universe(repo(d))]

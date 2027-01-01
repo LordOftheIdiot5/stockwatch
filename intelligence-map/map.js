@@ -216,12 +216,12 @@ function companyLens(r){
  const latest=list[0],places={distinct:0,shared:0,missing:0};
  for(const e of list)places[locationPair(e).kind]++;
  const summary=latest?`<section class="lens-story">
-   <small>Latest in view · <time>${esc(latest.date)}</time></small>
-   <b>${esc(name(latest.source))} → ${esc(name(latest.target))}</b>
+   <small>Latest disclosure in view · <time>${esc(latest.date)}</time></small>
+   ${edgeContext(latest,r)}
    <span>${esc(latest.subject)}</span>
    <small>${esc(roleTitle(latest,r))} · ${esc(title(latest.status))}</small>
    ${qualifications(latest)}
-   <a href="${esc(latest.url)}" target="_blank" rel="noopener noreferrer">Read disclosure ↗</a></section>
+   <a href="${esc(latest.url)}" target="_blank" rel="noopener noreferrer">${esc(latest.locator||'Read disclosure')} ↗</a><small>${edgeReview(latest)}</small></section>
    <small class="lens-places">${places.distinct} between cities · ${places.shared} in one city · ${places.missing} missing location</small>
    <a class="lens-jump" href="#connections">Explore ${others.size} counterpart${others.size===1?'y':'ies'} ↓</a>`:
    `<span>${all.length?'No reported links match these filters.':DATA.groupEvidence?.has(r.id)?'No other reported links. Subsidiaries are shown separately.':'No commercial or investment links in this dataset.'}</span>`;
@@ -320,7 +320,48 @@ function drawMap(){
 function qualifications(e){
  return e.conditions?`<details class="terms"><summary>Terms &amp; limits</summary><p>${esc(e.conditions)}</p></details>`:'';
 }
-function edgeHTML(e,r){const incoming=e.target===r.graph,other=entities[incoming?e.source:e.target];return `<div class="edgecard ${finance(e)?'finance':supply(e)?'':'other'}"><button data-select="${esc(other.key)}">${esc(other.name)} ${incoming?'→ selected':'← selected'}</button><p>${esc(e.subject)}</p><small>${esc(roleTitle(e,r))} · ${esc(title(e.status))} · ${esc(e.date)}</small>${qualifications(e)}<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Issuer / filing evidence ↗</a></div>`}
+// Keep the disclosure direction invariant when the other endpoint is selected.
+// A conditional commitment does not establish that a transfer took place.
+function selectedRole(e,r){
+ const incoming=e.target===r.graph;
+ if(e.status==='historical_holding')return incoming?'Reported investee':'Historical holder';
+ if(supply(e))return (e.status==='conditional_commitment'?'Conditional ':'')+(incoming?'customer':'supplier');
+ const pair={
+   financing:['Financing provider','Financing recipient'],
+   debt_repayment:['Repaying party','Repayment counterparty'],
+   equity_investment:['Investing party','Investee'],
+   partnership:['Partner','Partner'],
+   acquisition:['Acquiring party','Acquisition target'],
+   arrangement:['Arranger','Arrangement counterparty'],
+   asset_transfer:['Transferor','Transferee']
+ }[e.type];
+ return pair?pair[Number(incoming)]:incoming?'Receiving side':'Originating side';
+}
+function edgeContext(e,r){
+ const holding=e.status==='historical_holding';
+ const date=holding?e.asOf:e.eventOn;
+ return `<span class="edge-context">
+   <b class="edge-path">${esc(name(e.source))} → ${esc(name(e.target))}</b>
+   <span class="edge-role">${esc(name(r.graph))} · ${esc(selectedRole(e,r))} · ${e.target===r.graph?'Incoming':'Outgoing'}</span>
+   <span class="edge-date">${date?(holding?'As of ':'Event ')+esc(date):holding?'As-of date unavailable':'Event date unavailable'}</span>
+   ${holding?'<span>Historical holding. Current stake unknown.</span>':''}
+ </span>`;
+}
+function edgeReview(e){
+ return DATA.compiled&&e.reviewedOn?'Reviewed '+esc(e.reviewedOn):'Review date unavailable';
+}
+function edgeHTML(e,r){
+ const other=entities[e.target===r.graph?e.source:e.target];
+ return `<div class="edgecard ${finance(e)?'finance':supply(e)?'':'other'}">
+   <button data-select="${esc(other.key)}">Explore ${esc(other.name)} →</button>
+   ${edgeContext(e,r)}
+   <p>${esc(e.subject)}</p><small>${esc(roleTitle(e,r))} · ${esc(title(e.status))}</small>
+   ${qualifications(e)}
+   <small>Disclosed ${esc(e.date)} · ${edgeReview(e)}</small>
+   <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.locator||'Issuer / filing evidence')} ↗</a>
+ </div>`;
+}
+
 function renderDetail(){const r=byId.get(state.selected),p=DATA.prices[r.id],es=HOME?graphEdges(r):selectedEdges(r);const inputs=[...new Set(es.filter(e=>e.target===r.graph&&supply(e)).map(e=>e.subject))];const outputs=[...new Set(es.filter(e=>e.source===r.graph&&supply(e)).map(e=>e.subject))];const peerRows=!comparableSector(r)?[]:records.filter(x=>x.id!==r.id&&x.sector===r.sector).slice(0,7);const matched=!!r.graph;const city=cityOf(r);const loc=cities[city]?(cityLabel[city]||city)+' exchange location':'Location not verified';$('inspectStatus').textContent=r.kind==='counterparty'?'COUNTERPARTY':directory?'DIRECTORY':r.cohort==='onboarding snapshot'?'SNAPSHOT':'RETAINED';
  if(HOME){
    const latest=[...es].sort((a,b)=>b.date.localeCompare(a.date))[0];
@@ -360,7 +401,8 @@ const center=[260,115],coreW=145,coreH=65;function drawGroup(group,incoming){con
 }
 function renderFeed(){const r=byId.get(state.selected),es=selectedEdges(r);
  if($('companyFeedTitle'))$('companyFeedTitle').textContent='Latest reported links · '+r.name;
- $('briefs').innerHTML=es.map(e=>`<article class="trace-row"><button type="button" class="brief" data-select="${esc(entities[e.source===r.graph?e.target:e.source].key)}"><small>${esc(e.date)} · ${esc(roleTitle(e,r))} · ${esc(title(e.status))}</small><b>${esc(short(name(e.source),32))} → ${esc(short(name(e.target),26))}</b><small>${esc(e.subject)}</small></button>
+ $('briefs').innerHTML=es.map(e=>`<article class="trace-row"><button type="button" class="brief" data-select="${esc(entities[e.source===r.graph?e.target:e.source].key)}">${edgeContext(e,r)}<small>Disclosed ${esc(e.date)} · ${esc(roleTitle(e,r))} · ${esc(title(e.status))}</small><small>${esc(e.subject)}</small></button>
+   <small>${edgeReview(e)}</small>
    ${qualifications(e)}
    <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.locator||'Read disclosure')} ↗</a></article>`).join('')||'<p class="muted">No reported links in this view.</p>'}
 // Explore the same filtered, immediate links as the inspector. Keep group
@@ -443,13 +485,14 @@ function companyNetwork(r){
    return `<article class="cn-edge"${active?' aria-current="true" tabindex="-1"':''}>
      <button type="button" data-peer="${esc(other.key)}">${esc(other.name)} <span aria-hidden="true">›</span></button>
      ${other.listing?'':'<small>Counterparty only · No linked listing</small>'}
-     <strong>${esc(label)}${e.asOf?' · as of '+esc(e.asOf):''}</strong>
+     <strong>${esc(label)}</strong>
+     ${edgeContext(e,r)}
      <p>${esc(e.subject)}</p>
-     ${e.status==='historical_holding'?'':'<small>'+esc(title(e.status))+'</small>'}
+     ${e.status==='historical_holding'?'':'<small>Status · '+esc(title(e.status))+'</small>'}
      ${e.conditions?'<small>'+esc(e.conditions)+'</small>':''}
      <a class="cn-source" target="_blank" rel="noopener noreferrer" href="${esc(e.url)}">Disclosed ${esc(e.date)} ↗</a>
      <small>${esc(e.locator||'Retained disclosure')}</small>
-     ${ref?`<small>${active?'Selected · ':''}Reviewed ${esc(e.reviewedOn)}</small>
+     ${ref?`<small>${active?'Selected · ':''}${edgeReview(e)}</small>
      <a class="cn-link" href="${link}">Link to this disclosure</a>
      <a class="cn-cross" href="https://nordl.dev/intelligence-map/${link}" rel="noopener noreferrer">Open on Nordl ↗</a>`:''}
    </article>`;

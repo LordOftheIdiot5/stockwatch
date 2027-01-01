@@ -72,6 +72,18 @@ async function mapPage(browser,options) {
   const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? {executablePath: process.env.PLAYWRIGHT_CHROMIUM} : {});
   const out = [];
   try {
+    if(process.env.MAP_OFFLINE==='1' && process.env.MAP20_ONLY==='1'){
+      for(const width of [1440,390]){
+        const page=await mapPage(browser,{viewport:{width,height:900}}),errors=[];
+        page.on('pageerror',err=>errors.push(err.message));
+        await checkDisclosureRoles(page,BASE);
+        await checkRoles(page);
+        await checkNetwork(page);
+        assert.deepEqual(errors,[]);
+        await page.close();
+      }
+      return;
+    }
     const reg = await (await fetch(BASE + "/data/onboarding-registry.json")).json();
     const newest = reg.added.filter(c => c.status === "enabled").sort((a, b) => b.admittedGeneration - a.admittedGeneration)[0];
     const signals = await (await fetch(BASE + "/data/signals.json")).json();
@@ -149,6 +161,7 @@ async function mapPage(browser,options) {
       assert.ok(await frame.locator('body').evaluate(()=>!performance.getEntriesByType('resource').some(e=>e.name.includes('company-economic-segments'))));
       await checkVertiv(map, BASE);
       await checkReviewedPairs(map, BASE);
+      await checkDisclosureRoles(map,BASE);
       await checkIssuerFocus(map, BASE);
       await checkOperations(map);
       await checkRoles(map);
@@ -365,6 +378,68 @@ async function checkVertiv(page, root) {
   }
 }
 
+async function checkDisclosureRoles(page,root) {
+  const width=page.viewportSize().width;
+  const graph=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/company-relationships.json'),'utf8'));
+  const names=new Map(graph.entities.map(x=>[x.id,x.name]));
+  const active=page.locator('#cnBody .cn-edge[aria-current="true"]');
+  async function open(company,key){
+    const url=new URL('/intelligence-map/',root);
+    url.search=new URLSearchParams({company:'graph:'+company,disclosure:key});
+    await page.goto(url.href);
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+    assert.equal(await active.count(),1,company+' · '+key+' · '+await page.locator('#cnSummary').textContent());
+    return graph.relationships.find(x=>x.id===key);
+  }
+  for(const [key,company,role] of [
+    ['singulus-triumph-liabilities','singulus','Repaying party · Outgoing'],
+    ['singulus-triumph-liabilities','triumph','Repayment counterparty · Incoming'],
+    ['coreweave-nvidia-residual','nvidia','Conditional customer · Incoming'],
+    ['coreweave-nvidia-residual','coreweave','Conditional supplier · Outgoing'],
+    ['lkab-to-reetec-2022-11-08','lkab','Historical holder · Outgoing'],
+    ['equinor-to-orsted-2024-12-23','orsted','Reported investee · Incoming'],
+    ['mowi-to-arctic-fish-2023-02-15','mowi','Investing party · Outgoing'],
+    ['infineon-vertiv-power','vertiv','Incoming']
+  ]){
+    const row=await open(company,key);
+    const path=names.get(row.from)+' → '+names.get(row.to);
+    const when=row.status==='historical_holding'?(row.eventOn?'As of '+row.eventOn:'As-of date unavailable'):
+      row.eventOn?'Event '+row.eventOn:'Event date unavailable';
+    assert.equal(await active.locator('.edge-path').textContent(),path);
+    assert.ok((await active.locator('.edge-role').textContent()).includes(role),key+' '+role);
+    assert.equal(await active.locator('.edge-date').textContent(),when);
+    const text=await active.textContent();
+    for(const label of ['Disclosed '+row.disclosedOn,'Reviewed '+row.reviewedOn,row.sourceLocator,row.conditions])
+      if(label)assert.ok(text.includes(label),key+' missing '+label);
+    if(row.status==='historical_holding')assert.match(text,/Current stake unknown/);
+    else assert.ok(text.includes(row.status.replaceAll('_',' ')));
+    assert.equal(await active.locator('.cn-source').getAttribute('href'),row.sourceUrl);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    if(company==='singulus'){
+      await page.selectOption('#cnRole','finance');
+      await page.selectOption('#cnDirection','outgoing');
+      for(const selector of ['.lens-story','#detail .edgecard','#briefs .trace-row']){
+        const card=page.locator(selector);
+        assert.equal(await card.locator('.edge-path').textContent(),path);
+        assert.equal(await card.locator('.edge-date').textContent(),when);
+        assert.equal(await card.locator('a').getAttribute('href'),row.sourceUrl);
+        assert.ok((await card.textContent()).includes('Reviewed '+row.reviewedOn));
+      }
+      await page.selectOption('#cnDirection','incoming');
+      assert.equal(await active.count(),0);
+      assert.match(await page.locator('#cnSummary').textContent(),/hidden by filters/);
+      await page.locator('#cnReset').press('Enter');
+      assert.equal(await active.locator('.edge-path').textContent(),path);
+    }
+  }
+  // Check every retained event independently of the selected endpoint.
+  const events=graph.relationships.filter(r=>r.status!=='historical_holding'&&r.eventOn);
+  assert.ok(events.length>=7);
+  const projected=await page.evaluate(()=>edges.filter(e=>e.eventOn).map(e=>[e.disclosureId,e.eventOn,e.asOf]));
+  assert.deepEqual(projected,events.map(e=>[e.id,e.eventOn,null]));
+  console.log('MAP20 direction, status, dates and filters',width,'passed');
+}
+
 async function checkNetwork(page) {
   const width=page.viewportSize().width;
   async function visit(id){
@@ -467,7 +542,7 @@ async function checkNetwork(page) {
   assert.match(history,/2026-10-16/);
   const url='**/data/company-relationships.json*';
   const doc=await (await page.request.get(BASE+'/data/company-relationships.json')).json();
-  for(const blocked of [{status:'rejected'},{status:'unknown'},{requiresReview:true},null]){
+  for(const blocked of [{status:'rejected'},{status:'unknown'},{requiresReview:true},{eventOn:'2026-02-30'},{eventOn:'2999-01-01'},null]){
     await page.route(url,r=>{
       if(!blocked)return r.abort();
       const json=structuredClone(doc);

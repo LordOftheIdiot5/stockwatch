@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Investors | Nordl Stockwatch</title>
+  <meta name="description" content="Browse Stockwatch’s investor research directory by name or country. Holdings are not published.">
+  <link rel="stylesheet" href="kit/v2/nordl-kit.css?v=2.1">
+  <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=design3">
+  <link rel="stylesheet" href="sw2/investors-v1.css?v=invest2">
+</head>
+<body class="market-home desk investors-page">
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu></nav>
+  </aside>
+  <main id="main" class="sw2-main">
+    <div class="desk-nav">
+      <header class="sw2-top">
+        <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">All tools</button>
+        <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+        <nav class="market-primary" aria-label="Market shortcuts">
+          <a href="index.html">Overview</a><a href="stocks-v2.html">Markets</a>
+          <a href="company-preview.html">Companies</a>
+          <a href="intelligence-map/">Intelligence map</a><a href="news-desk-v2.html">News &amp; filings</a>
+        </nav>
+        <button type="button" class="market-mode" hidden>Light</button>
+      </header>
+      <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="All research tools"></nav>
+    </div>
+    <div class="iv-workspace" id="investor-workspace">
+      <header class="iv-header">
+        <span class="brief-label">Ownership research</span>
+        <h1>Investors</h1>
+        <p>Explore the people, families and institutions on our research list. Inclusion does not confirm a legal identity or a holding.</p>
+      </header>
+      <p id="iv-status" role="status">Loading the directory…</p>
+      <noscript>Enable JavaScript to browse this directory.</noscript>
+      <div class="iv-grid" id="iv-content" hidden>
+        <section class="iv-directory" aria-labelledby="iv-dir-title">
+          <div class="iv-heading"><h2 id="iv-dir-title">Research directory</h2><span id="iv-results" role="status"></span></div>
+          <div class="iv-filters">
+            <label>Search investors<input type="search" id="iv-search" placeholder="Name or ID" maxlength="120" autocomplete="off"></label>
+            <label>Country<select id="iv-country"><option value="">All countries</option></select></label>
+          </div>
+          <ul id="iv-roster" class="iv-list"></ul>
+        </section>
+        <div class="iv-inspector">
+          <section class="iv-detail" aria-labelledby="iv-detail-title">
+            <span class="nk-label" id="iv-caption"></span>
+            <h2 tabindex="-1" id="iv-detail-title"></h2>
+            <p id="iv-detail-state"></p>
+            <button type="button" id="iv-clear">Back to directory</button>
+          </section>
+          <section class="iv-coverage" aria-labelledby="iv-cover-title">
+            <h2 id="iv-cover-title">Groups by country</h2>
+            <p>Choose a country to filter the full directory.</p>
+            <div id="iv-chart"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=invest2"></script>
+<script type="module" src="sw2/investors-v1.mjs?v=invest2"></script>
+</body>
+</html>

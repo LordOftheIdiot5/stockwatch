@@ -218,3 +218,13 @@ body.intel.nordl-simple .mapwrap.globe-mode{height:clamp(420px,55vh,700px)}
  .cn-switch{gap:8px}
  .cn-core,.cn-edge{padding:12px}
 }
+
+/* The names always follow the source, independent of selection and filters. */
+.edge-context{display:grid;gap:5px;min-width:0;max-width:100%;line-height:1.45;text-align:left;
+  margin-block:6px;padding-block:8px;border-block:1px solid var(--line);overflow-wrap:anywhere}
+.edge-context .edge-path{font-weight:650;font-size:14px;line-height:1.45;color:var(--ink)}
+.edge-context .edge-role{color:var(--cyan);font-size:13px}
+.edge-context .edge-date,.edge-context span{font-size:13px;font-variant-numeric:tabular-nums}
+.intel :is(.cn-edge,.lens-story,.edgecard,.trace-row){overflow-wrap:anywhere}
+.intel :is(.cn-edge,.lens-story,.edgecard,.trace-row) a{min-height:44px;align-items:center;display:inline-flex}
+.intel .cn-edge .edge-context{width:100%}
