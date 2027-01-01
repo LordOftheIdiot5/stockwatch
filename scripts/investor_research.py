@@ -296,3 +296,75 @@ def review_disclosures(*, records, proofs, seen, since, as_of):
                                disclosureLagDays=(published.date() - _day(row["transactionDate"])).days))
     return dict(privateReviewOnly=True, publicationEligible=False, candidates=candidates,
                 suppressed=dict(held), seen=history)
+
+
+def position_timeline(*, observations, as_of):
+    """Reconcile a complete, privately reviewed observation set, never infer executions.
+
+    Shares are whole units. Votes use millionths of the total voting rights.
+    Each source row has a stable observation id and consecutive revisions.
+    A gap or change of basis breaks comparisons until the next usable pair.
+    """
+    today = _day(as_of)
+    identity = ("investorId", "holderId", "role", "issuerId", "securityId", "shareClass")
+    expected = set(identity) | {"observationId", "revision", "asOf", "published", "citation",
+                                "shares", "votesPpm", "basis", "status", "reviewed", "expires"}
+    revisions = defaultdict(dict)
+    for row in observations:
+        if not isinstance(row, dict) or row.keys() != expected:
+            raise ValueError("Unexpected position fields")
+        if (row["reviewed"] is not True or _day(row["expires"]) <= today
+                or not _day(row["asOf"]) <= _day(row["published"]) <= today
+                or row["role"] not in ("direct_holder", "reporting_entity", "fund")
+                or not all(_reference(row[k]) for k in (*identity, "observationId"))
+                or not re.fullmatch(r"INV[0-9]{3,}", row["investorId"])
+                or not row["investorId"][3:].strip("0")
+                or row["holderId"].casefold() == row["issuerId"].casefold()
+                or any(re.search(r"(?:^|[._:-])INV[0-9]+(?:$|[._:-])", row[k], re.I)
+                       for k in ("holderId", "issuerId", "securityId"))
+                or row["status"] not in ("reported", "withdrawn")
+                or row["basis"] not in ("ordinary", "split", "option_exercise", "unknown")
+                or type(row["revision"]) is not int or not 1 <= row["revision"] <= 1000):
+            raise ValueError("Invalid position evidence")
+        for key, cap in (("shares", 10**18), ("votesPpm", 10**6)):
+            value = row[key]
+            if value is not None and (type(value) is not int or not 0 <= value <= cap):
+                raise ValueError("Invalid position unit")
+        if _document(row["citation"])[1] == "/":
+            raise ValueError("Missing source document")
+        versions = revisions[row["observationId"]]
+        if versions.setdefault(row["revision"], row) != row:
+            raise ValueError("Conflicting revision")
+
+    groups = defaultdict(dict)
+    for key, versions in sorted(revisions.items()):
+        chain = [versions[n] for n in sorted(versions)]
+        latest = chain[-1]
+        if (len(chain) != latest["revision"]
+                or any(r[k] != latest[k] for r in chain for k in (*identity, "asOf"))
+                or any(a["published"] > b["published"] or a["status"] == "withdrawn"
+                       for a, b in zip(chain, chain[1:]))):
+            raise ValueError("Broken correction chain")
+        by_day = groups[tuple(latest[k] for k in identity)]
+        day = latest["asOf"]
+        if day in by_day:
+            raise ValueError("Ambiguous same-day observations")
+        by_day[day] = dict(latest, lineage=[(r["revision"], r["published"], r["citation"]) for r in chain])
+
+    timeline = []
+    for _, days in sorted(groups.items()):
+        prior = None
+        for day, row in sorted(days.items()):
+            comparable = (prior is not None and row["status"] == prior["status"] == "reported"
+                          and row["basis"] == prior["basis"] == "ordinary")
+            entry = dict(row, kind="position", previousObservation=None)
+            if comparable:
+                entry["previousObservation"] = prior["observationId"]
+            for field in ("shares", "votesPpm"):
+                if row["status"] == "withdrawn":
+                    entry[field] = None
+                entry[field+"Delta"] = (row[field] - prior[field] if comparable and
+                                        None not in (row[field], prior[field]) else None)
+            timeline.append(entry)
+            prior = row
+    return dict(privateReviewOnly=True, publicationEligible=False, positions=timeline)

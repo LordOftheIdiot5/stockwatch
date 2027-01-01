@@ -119,6 +119,19 @@ export function reviewInvestorIdentity(row, evidence, reviewDay) {
 // Isolated MAP23 rehearsal. One synthetic claim, one independent review and
 // one explicit fixture-only grant. Never consume or alter the public roster.
 export function reviewInvestorMapFixture(selected, packet) {
+  // Activity needs independent evidence for this specific filing and row.
+  if (exact(packet,["day","claims","reviews","grants","activity","activityReview"])) {
+    const {activity:a,activityReview:r,...base}=packet;
+    const verified=reviewInvestorMapFixture(selected,base);
+    const keys=["source","page","holderId","listingId","kind","shares","on"];
+    if(!verified || !exact(a,keys) || !exact(r,[...keys,"status"]) || r.status!=="reviewed" ||
+       !keys.every(k=>r[k]===a[k]) || !keys.slice(0,4).every(k=>a[k]===base.claims[0][k]) ||
+       !isoDay(a.on) || a.on!==verified.asOf || !Number.isSafeInteger(a.shares))return null;
+    if(a.kind==="position"){
+      if(a.shares<0)return null;
+    } else if(!["buy","sell"].includes(a.kind) || a.shares<1 || verified.role!=="direct_registered")return null;
+    return {...verified,activity:{kind:a.kind,shares:a.shares,on:a.on}};
+  }
   const identity=["investorId","holderId","role",...security];
   const facts=[...identity,"asOf","filedOn","source","page"];
   if (!exact(packet,["day","claims","reviews","grants"]) || !isoDay(packet.day) ||

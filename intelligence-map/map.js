@@ -655,7 +655,22 @@ async function previewInvestorEvidence(links,selected,context) {
  filed.dateTime=data.filedOn;
  filed.textContent=data.filedOn;
  citation.append('Source · '+data.source+', p. '+data.page+' · Filed ',filed);
- card.append(title,role,citation);
+ const activity=document.createElement('p');
+ const event=data.activity;
+ const label=event?.kind==='buy'?'Reported purchase':event?.kind==='sell'?'Reported sale':'Reported position';
+ activity.textContent=selected.name+' · '+(event
+   ? label+' · '+event.shares.toLocaleString('en-US')+' shares · '+event.on
+   : 'No transaction evidence available.');
+ if(event?.kind==='position')activity.append(' Changes between reports do not confirm a purchase or sale.');
+ if(event && event.kind!=='position')role.textContent='Registered holder · '+data.holder+'. Only the disclosed transaction is shown.';
+ card.addEventListener('keydown',e=>{
+   if(e.key==='Escape' && card.open){
+     e.stopPropagation();
+     card.open=false;
+     title.focus();
+   }
+ });
+ card.append(title,role,activity,citation);
  links.append(card);
 }
 function render(){
