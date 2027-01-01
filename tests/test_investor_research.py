@@ -215,3 +215,11 @@ class DisclosureTests(unittest.TestCase):
                        dict(amendment=True, filingUrl=None)):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "Correction"):
                 self.run_review(self.row, dict(self.row, **change))
+
+    def test_unidentified_correction_cannot_leave_original_eligible(self):
+        revised = dict(self.row, form="4/A")
+        del revised["transactionId"]
+        for correction in (revised, dict(self.row, status="withdrawn", transactionId="id:pending")):
+            for rows in ((correction, self.row), (self.row, correction)):
+                with self.assertRaisesRegex(ValueError, "Correction"):
+                    self.run_review(*rows)

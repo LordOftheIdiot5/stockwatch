@@ -242,13 +242,16 @@ def review_disclosures(*, records, proofs, seen, since, as_of):
     # suppress the original regardless of input order.
     grouped, owners, held = defaultdict(list), defaultdict(set), Counter()
     for row in records:
+        correction = isinstance(row, dict) and (
+            row.get("amendment") is True or row.get("form") == "4/A"
+            or row.get("status") in ("correction", "withdrawn", "superseded"))
         if not isinstance(row, dict) or not _reference(row.get("transactionId")):
+            if correction:
+                raise ValueError("Correction without a valid transaction ID")
             held["transaction_id"] += 1
             continue
         key = row["transactionId"]
         grouped[key].append(row)
-        correction = (row.get("amendment") is True or row.get("form") == "4/A"
-                      or row.get("status") in ("correction", "withdrawn", "superseded"))
         try:
             location = _locator(row)
         except ValueError:
