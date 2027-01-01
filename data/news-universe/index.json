@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T12:07:41Z",
+ "generated": "2027-01-01T13:07:35Z",
  "listings": 382,
  "batchSize": 40,
  "checkedOnce": 374,
@@ -10,15 +10,15 @@
   },
   {
    "month": "2026-12",
-   "count": 22827
+   "count": 22828
   },
   {
    "month": "2026-11",
    "count": 3816
   }
  ],
- "total": 26644,
- "companiesWithNews7d": 180,
+ "total": 26645,
+ "companiesWithNews7d": 176,
  "checked": {
   "registry:XHEL:BBG000BR6NM6": "2026-12-28T09:07:38Z",
   "registry:XHEL:BBG000BR6Q58": "2026-12-28T09:07:38Z",
@@ -350,7 +350,7 @@
   "registry:XSTO:BBG00G6Q7WG5": "2027-01-01T09:07:59Z",
   "registry:XSTO:BBG00G90FCF5": "2027-01-01T10:07:10Z",
   "registry:XSTO:BBG00GBNWL72": "2026-12-28T04:09:34Z",
-  "registry:XSTO:BBG00GM92TM0": "2026-12-28T04:09:34Z",
+  "registry:XSTO:BBG00GM92TM0": "2027-01-01T13:07:35Z",
   "registry:XSTO:BBG00GNN0V81": "2026-12-28T04:09:34Z",
   "registry:XSTO:BBG00GV10D71": "2026-12-28T04:09:34Z",
   "registry:XSTO:BBG00GV10DH0": "2026-12-28T04:09:34Z",
@@ -2414,13 +2414,13 @@
   "registry:XSTO:BBG00GM92TM0": {
    "identity": "882e8a880edd45bb5d44b4525f591369d54aefe30660899843222c795d904b50",
    "status": "complete",
-   "attempted": "2026-12-28T04:09:34Z",
-   "success": "2026-12-28T04:09:34Z"
+   "attempted": "2027-01-01T13:07:35Z",
+   "success": "2027-01-01T13:07:35Z"
   },
   "ref:XSWX:UBSG": {
    "identity": "c7352ecde0b1f474d41803b5c837c619f196c76d3ba465bb11bc8217df05fd53",
    "status": "needs_search_alias",
-   "attempted": "2026-12-28T04:09:34Z"
+   "attempted": "2027-01-01T13:07:35Z"
   },
   "registry:XSTO:BBG00GNN0V81": {
    "identity": "f308c22716b63942332d8b86b308a1d1703e69d0fd023097e63cd1a466c6da5f",
@@ -2693,8 +2693,6 @@
   }
  },
  "rotation": [
-  "registry:XSTO:BBG00GM92TM0",
-  "ref:XSWX:UBSG",
   "registry:XSTO:BBG00GNN0V81",
   "registry:XSTO:BBG00GV10D71",
   "registry:XSTO:BBG00GV10DH0",
@@ -3074,7 +3072,9 @@
   "registry:XSTO:BBG00F6NXGJ7",
   "registry:XSTO:BBG00G6Q7WG5",
   "registry:XSTO:BBG00G90FCF5",
-  "registry:XSTO:BBG00GBNWL72"
+  "registry:XSTO:BBG00GBNWL72",
+  "registry:XSTO:BBG00GM92TM0",
+  "ref:XSWX:UBSG"
  ],
  "sources": [
   "Oslo NewsWeb",
@@ -3082,18 +3082,14 @@
   "Google News RSS search"
  ],
  "primarySearch": {
-  "status": "queued",
-  "at": "2027-01-01T12:07:35.955012+00:00",
+  "status": "partial",
+  "at": "2027-01-01T13:07:18.636028+00:00",
   "throttled": false,
-  "attempted": 0,
-  "succeeded": 0,
+  "attempted": 4,
+  "succeeded": 4,
   "empty": 0,
-  "deferred": 790,
+  "deferred": 786,
   "rotation": [
-   "4123a3a79c55fe6d5491e779d6e1fc878cf7a9151fd1053a6370f4b346b91a8d",
-   "fd219c96820782bfde74db37c1db9179da2d1d232205633c050fcd9f29fa4361",
-   "96db25610738fa7c80fd46d7363285fe334644c40c6bb8b80469ccaf7c49e778",
-   "40a0f844aee387b44a94c9a46420c020304aa66fe2e5ba7959858d879abe105c",
    "ff5c1199e3c37f3f89f79f531c79111f7600905ef38a2f84543a246f0d8f90bb",
    "8f06789d0ed9e00ecb3a6aefacab43d63b3ba660a8c9c290f835797e151f78ba",
    "1d2107847ee25261ab432a7be5329d5252fddd51623c279a50b93e82769f6360",
@@ -3879,12 +3875,15 @@
    "d106d62208fde7afa558afbaa70e5bd2c56e9f84738f693478cbe117635cba09",
    "bf730d490cba45f48890694f464dfc9324ee463e99f15b7f3dca09dd7714f9bd",
    "664a1d6deae713b3538f55e82c87b1cd7e35ce28d09b1641b8dbdd6f8c414599",
-   "2b20ed9ccb37b5a74977712f28bea673ea67b183164275ccc137979d64cc7da5"
+   "2b20ed9ccb37b5a74977712f28bea673ea67b183164275ccc137979d64cc7da5",
+   "4123a3a79c55fe6d5491e779d6e1fc878cf7a9151fd1053a6370f4b346b91a8d",
+   "fd219c96820782bfde74db37c1db9179da2d1d232205633c050fcd9f29fa4361",
+   "96db25610738fa7c80fd46d7363285fe334644c40c6bb8b80469ccaf7c49e778",
+   "40a0f844aee387b44a94c9a46420c020304aa66fe2e5ba7959858d879abe105c"
   ],
-  "lastSuccess": "2027-01-01T11:06:48.169894+00:00"
+  "lastSuccess": "2027-01-01T13:07:18.636028+00:00"
  },
  "nextSearchQueue": "primary",
- "webResumeAfter": "2027-01-01T12:22:50.316993+00:00",
  "official": {
   "records": {
    "000660.KS": {
@@ -6597,8 +6596,8 @@
    },
    "registry:XSTO:BBG000D22MJ9": {
     "identity": "64977c46778f8f57edbd17e5df043ee9b5b0cce92153c417a0f7b84cc86552b8",
-    "status": "queued",
-    "attempted": "2026-12-30T16:13:30.003450+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG000DBNNQ6": {
     "identity": "091ba87ef51f77b1aa99a1a1d69c2b3af89df927c783b45b2ac0b6df806bd6bf",
@@ -6626,8 +6625,8 @@
    },
    "registry:XSTO:BBG000GY6VC9": {
     "identity": "032670600c7a31139372821df02942db10ebbc13fcb041c9256205ad6489ba7c",
-    "status": "queued",
-    "attempted": "2026-12-30T16:13:30.003450+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG000HL0165": {
     "identity": "91b419a122129af514df4c635b6773eb939b222821948c7d44dcb26105a52c3e",
@@ -6636,8 +6635,8 @@
    },
    "registry:XSTO:BBG000LCKCM6": {
     "identity": "5bf4f793282bef6c2b25509139816364c9c07cb833ebcdab7da24b7b5b4fa53d",
-    "status": "queued",
-    "attempted": "2026-12-30T16:13:30.003450+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG000LKHWQ4": {
     "identity": "cf5fbc12b7966d3b6a634b3455eb651fc42eeb5c521c7630674d3869c09adf78",
@@ -6646,8 +6645,8 @@
    },
    "registry:XSTO:BBG000M3HZX6": {
     "identity": "fc1d652846be8f68818ca71333d33e6647fe8fa8ac4a921a72aa4b4c1ea26318",
-    "status": "queued",
-    "attempted": "2026-12-30T16:13:30.003450+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG000PKP8L9": {
     "identity": "e64d8fa706bf9f26f58cb5d37be57bb953d6462e2499488dc138379e6fb7dcad",
@@ -6661,8 +6660,8 @@
    },
    "registry:XSTO:BBG000QB05C1": {
     "identity": "13a86b125d199395a15b73d049b1dab4ceeb3db8b48beded75aedb2293a8eee2",
-    "status": "queued",
-    "attempted": "2026-12-30T16:13:30.003450+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG00193BR09": {
     "identity": "13aa5ba3e7d4d36d8e305a43e4d103b7b0c2d7d1fbd3e7f30e05e65d002c460d",
@@ -6676,8 +6675,8 @@
    },
    "registry:XSTO:BBG002HB9BH0": {
     "identity": "b9556722a882858592297d4013fe7b0f0aeee74272bb2e3210cc40fc8f71fa6c",
-    "status": "queued",
-    "attempted": "2026-12-30T16:13:30.003450+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG0035ZSQZ4": {
     "identity": "f5b56eea7f5acef596dc7faa7a097630b38a5fde7af62120bcf3abcd8974d141",
@@ -6739,8 +6738,8 @@
    },
    "registry:XSTO:BBG00CDXJ7Y3": {
     "identity": "ca5b1715c78ff789ed42ff692f56d89ebf2a5e6a6078d0609d3c7bed156849e3",
-    "status": "queued",
-    "attempted": "2026-12-30T16:49:37.831828+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG00CTZF2G6": {
     "identity": "d9de5729b6cd48179eecab016b725d63ae4201e3159d6b19666a5bd0247e7322",
@@ -6764,8 +6763,8 @@
    },
    "registry:XSTO:BBG00F6NXGJ7": {
     "identity": "978c83e834e14e82a8856f6d9f6aace3e375be10a9a30fcb73b2f83c3a6f93a0",
-    "status": "queued",
-    "attempted": "2026-12-30T16:49:37.831828+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG00G6Q7WG5": {
     "identity": "e297542261264dfe2433824f9a7acd0ad9ef23d4a417982058796b63659811f5",
@@ -6798,8 +6797,8 @@
    },
    "registry:XSTO:BBG00GVM2L02": {
     "identity": "3d057dc8acaca1e904c5d7fc27620094f68e139df99870214cdf32011a61e1a8",
-    "status": "queued",
-    "attempted": "2026-12-30T16:49:37.831828+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "registry:XSTO:BBG00HVQ6XD7": {
     "identity": "6921f4a4412bbf56375ab1511ab478afd03359c185bf675f630eb036b6de45c6",
@@ -6989,8 +6988,8 @@
    },
    "unlisted:deltamarin": {
     "identity": "710a89057954dfb7074bc51860107df5b40379bce1831bfa5eaeb293d66f6fb8",
-    "status": "queued",
-    "attempted": "2026-12-30T16:49:37.831828+00:00"
+    "status": "needs_evidence_review",
+    "attempted": "2027-01-01T13:07:35.262042+00:00"
    },
    "unlisted:dnv": {
     "identity": "ade2182bd19141ee97248259988983c2554a040272b9d79f9c254cb3af3c1678",
@@ -7165,16 +7164,6 @@
    }
   },
   "rotation": [
-   "registry:XSTO:BBG000D22MJ9",
-   "registry:XSTO:BBG000GY6VC9",
-   "registry:XSTO:BBG000LCKCM6",
-   "registry:XSTO:BBG000M3HZX6",
-   "registry:XSTO:BBG000QB05C1",
-   "registry:XSTO:BBG002HB9BH0",
-   "unlisted:deltamarin",
-   "registry:XSTO:BBG00CDXJ7Y3",
-   "registry:XSTO:BBG00F6NXGJ7",
-   "registry:XSTO:BBG00GVM2L02",
    "registry:XSTO:BBG00J6JF3J7",
    "registry:XSTO:BBG00K665G31",
    "unlisted:anybotics",
@@ -7411,9 +7400,7 @@
    "registry:XSTO:BBG000BGX3S8",
    "registry:XSTO:BBG000BHFT09",
    "registry:XSTO:BBG000BHRPV0",
-   "registry:XSTO:BBG000BHYWQ3"
-  ],
-  "retryTail": [
+   "registry:XSTO:BBG000BHYWQ3",
    "registry:XSTO:BBG000BQ6VS4",
    "registry:XSTO:BBG000BRF9X5",
    "registry:XSTO:BBG000BRX5Y2",
@@ -7424,6 +7411,18 @@
    "registry:XSTO:BBG000CBWT57",
    "registry:XSTO:BBG000CT59T6",
    "registry:XSTO:BBG000D22JB4"
+  ],
+  "retryTail": [
+   "registry:XSTO:BBG000D22MJ9",
+   "registry:XSTO:BBG000GY6VC9",
+   "registry:XSTO:BBG000LCKCM6",
+   "registry:XSTO:BBG000M3HZX6",
+   "registry:XSTO:BBG000QB05C1",
+   "registry:XSTO:BBG002HB9BH0",
+   "unlisted:deltamarin",
+   "registry:XSTO:BBG00CDXJ7Y3",
+   "registry:XSTO:BBG00F6NXGJ7",
+   "registry:XSTO:BBG00GVM2L02"
   ],
   "providerResume": {},
   "nextKind": "unlisted",
