@@ -1,10 +1,14 @@
 {
   "schema": 1,
   "provider": {
-    "status": "available",
-    "attempted": 2,
-    "succeeded": 2,
-    "deferred": 43
+    "status": "cooldown",
+    "attempted": 0,
+    "succeeded": 0,
+    "deferred": 45,
+    "pauseOrigin": "shared",
+    "httpStatus": null,
+    "resumeAfter": "2027-01-01T08:22:46.047302+00:00",
+    "failures": 0
   },
   "rotation": [
     "vard",
@@ -53,7 +57,7 @@
     "resonac",
     "cooperatieve-rabobank-u-a"
   ],
-  "attemptedAt": "2027-01-01T07:07:29.658514+00:00",
+  "attemptedAt": "2027-01-01T08:07:51.548801+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -155,17 +159,6 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-0c409ecf44c8071e1d150069a5a90cd1c1e98f170a3bfb98507cbb188c7788dc",
-      "company": "agile",
-      "date": "2026-12-02T08:04:55+00:00",
-      "category": "General",
-      "title": "AVENTOS Group secures a deal with Agile Robots SE for 13,000 square metres in Fürstenfeldbruck",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQWZxSG8zQTB5S0RCb1RCVDRZdjBUcFJrcm5WQTE1c0VHM1pEQlFUMmRPY0xLcEY4Y3h1QmpjYmt0dDVkRjQxT1JqaEdGSmdmZldSMU0xQnJUTk1YQkZzcW9WUlNWRFNIWkJNNnVXWG1BZUtQUlNMUmFaeEVPZG9IVE1LQlVrUnJJSlY0UGxVWUJDSW5nd19JY19JMF9qZ3ZEQVh1bC1aYlk5OUc3M3pBbG5PMHZxaWlfSVE?oc=5",
-      "publisher": "ASSETPHYSICS",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
       "id": "web-22997cb7ca8ef250d9e1ed0dd8a856b7e4a576a0fc4c7e37bdf8c489ba2346b6",
       "company": "anybotics",
       "date": "2026-12-27T07:58:04+00:00",
@@ -184,17 +177,6 @@
       "title": "Inpex Turns to ANYbotics' Robots for Autonomous LNG Terminal Inspections",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLURUbFNYN0N6YlRyZUNkemdEa01tV0Nhb3NnUVFTbzRvYjRIdS15YjFZVnJmOG9hMXJobEE3U2ExT3VVaTBmYWxZWXZSWUxTZ0ZjUUhBX2hKby1NWVg2aHBmclV0TnJoNmV0WWFUbXV2LWJ4S3hHX3VmRUphV0YzZEliVFExc1lqQjU4LTl4bzVxemlMLVF1aXIxXzc0Qkc3ekswT05LNndodw?oc=5",
       "publisher": "Asian Oil and Gas News",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-f30992ef2d97fe32af5ae6d5fe68941f616469e9b94b6c4d95c7eaac822256ba",
-      "company": "anybotics",
-      "date": "2026-12-02T08:00:00+00:00",
-      "category": "General",
-      "title": "Yokogawa and ANYbotics to integrate OpreX robot management",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQ3A5Sk1sWGo3TXVMWUJWX043MXZwZVZvOGFOUmRXNGhjdVFqVHotNkFXSkpXWGhLRDQ1S3Q4NGFjN0ZzSWVxbEd3VGRwa25ZSzJIRHM1WXBHamtOdjdNX2Fyc2tFUXlzTE9KWmpxNExKNkVQblVOaXdJbXp5bTJCS20tYW5FUTRBRnJMMVVwLWV2VGtZWE5GR1ZyTVZzRUNXcTJDTjAxM3Z4RmdHMkFqcy1kVnk0Njg?oc=5",
-      "publisher": "World Pipelines",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1387,61 +1369,6 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-856b852b8be456504f518c3ff55ece0dc44c3c71b7f9a6798e17395eda293f8d",
-      "company": "audiowell",
-      "date": "2026-12-02T08:00:00+00:00",
-      "category": "General",
-      "title": "Sleep Cycle: Prospectus lifts the lid on Audiowell; Apnea Alert clears US study",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxONl9rSnFsZWp6OG1jZ1BWSFZ4Ry10QnVVT2tfS0dlak5DSncwSzloOXFQQTZWNzRnS1dzR2x5NEV1OUk3el8yU2prdHU2VmhKRHgzTURjWk9QYUNWMnVWZmh0RTh4NGpBeHE3ZXFOc3BNMUJqeVZTRU1mSVkzWTdsaFk0aGhqQUtqZEVaLXlBajQ2NzE5eXNHQVdlU0VnektJdlJWb0t3YUJoSDhyX3E2VTVKZEhmNFlVdGQ2OHo3SGhGZGxFQlRtVV9UWUJ6LTNsQWM1cm1kNDB1eFU?oc=5",
-      "publisher": "TradingView",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-b483ccc99c63aeb122a0d3a7376bcc1d1a6c91e916acb66f005fe2629aaee23e",
-      "company": "deca-cables",
-      "date": "2026-12-02T08:00:00+00:00",
-      "category": "M&A",
-      "title": "Prysmian Announces Acquisition Of Deca Cables Inc.",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbEZZamU2UjE2clVZXzFMXzctcEhpdTlyaDdLOFFRSmoyajFPMW5sNW9acV9PcEJ4bDc2TFZHWVBSQjhUd3llaGFiVnJlWXpkTDVIalBIRnI3S0Z1OHU4RTJHQ3hDRHVMdlJUNldFdG8xX1BDdXlhX01XMVNiakJMRklhNFNMM3JxaEp6d3ljbC1lRGhhYXhnb2ZwdlIzdmhJUHdqcElxMEZwVzVVWVE?oc=5",
-      "publisher": "Canadian Manufacturing",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-14b2fa92ad8f8c588991c8b94924112b554f6bac009e0bcf52ba67f5d779fdfd",
-      "company": "deca-cables",
-      "date": "2026-12-02T08:00:00+00:00",
-      "category": "M&A",
-      "title": "Prysmian agrees to acquire Deca Cables",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMDA2TzNCYllfZzE1T0VfVnpqSHBKZ3RxblhwY3BaYWgyYWJvVUE5ZEpHZW83U3FxRFJLY1MyeHZpNFplT0kwcVJlWHBUTExPbVhweWlRbTBSME4yZlE0UHRrcUREdHJGVXZUWkZ6NWtodzV1QVAzWXVITjNmOXBBRFFIUDA?oc=5",
-      "publisher": "https://megaproject.com/",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-56fcadcb8acfe5fac869f4a9304ec62192ef1974f05de86cb1a39b0100ada63c",
-      "company": "deca-cables",
-      "date": "2026-12-02T08:00:00+00:00",
-      "category": "M&A",
-      "title": "Prysmian to Acquire Canada’s Deca Cables to Expand Local Manufacturing Presence",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5IUlBsLTRzVUF5ejJWb1JoVmpTRXFfTjJVcUE1TFhoWTc0MGpveUpqekpESENiNnVKOUdhdXV3aS1vX09oRDNTaGhQdVRSR0c3aU9zTW5qU3E?oc=5",
-      "publisher": "Wire & Cable India",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-64f0efd8f32d46c78ef31458fe9ccab4ddd4f277efa75545dcdbc69dad1ede44",
-      "company": "deca-cables",
-      "date": "2026-12-02T08:00:00+00:00",
-      "category": "M&A",
-      "title": "Prysmian to acquire Trenton, Ont.’s Deca Cables",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VejZfRlVzUHlxUVB6UXZwOU1SWEJXR3ZLYm9HcWtiYjJPM2VSOVB2OVItcnc4bS1IdTNVZzM0azdNN2N2THZwOTJQcFNWOWNacnY0ME5LZHhUOFJtbVpUb2U2WTgzTEtkNGdRSzk0Z25JZkU?oc=5",
-      "publisher": "Electrical Business Magazine",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
       "id": "web-85af90c87381715b9161dd58aff817eaa06dd0cfeb9513b83c2804f8621d241f",
       "company": "nct-offshore-a-s",
       "date": "2026-12-30T20:10:16+00:00",
@@ -1889,6 +1816,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
@@ -1898,7 +1826,8 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 5,
+      "retainedReferences": 4,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T15:07:58.869143+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T15:07:58.869143+00:00"
@@ -1909,6 +1838,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T16:06:59.952595+00:00"
@@ -1919,6 +1849,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T16:06:59.952595+00:00"
@@ -1928,7 +1859,8 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 3,
+      "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T21:18:21.210636+00:00"
@@ -1939,6 +1871,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 13,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
@@ -1949,6 +1882,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 3,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T10:04:25.060622+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T10:04:25.060622+00:00"
@@ -1959,6 +1893,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T10:04:25.060622+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T10:04:25.060622+00:00"
@@ -1969,6 +1904,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T10:12:20.266567+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T10:12:20.266567+00:00"
@@ -1979,6 +1915,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T10:12:20.266567+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T10:12:20.266567+00:00"
@@ -1989,6 +1926,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
@@ -1999,6 +1937,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
@@ -2009,6 +1948,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
@@ -2019,6 +1959,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T11:04:55.092168+00:00"
@@ -2029,6 +1970,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T11:04:55.092168+00:00"
@@ -2039,6 +1981,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
@@ -2049,6 +1992,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
@@ -2059,6 +2003,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
@@ -2069,6 +2014,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
@@ -2079,6 +2025,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
@@ -2089,6 +2036,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
@@ -2099,6 +2047,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
@@ -2109,6 +2058,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
@@ -2119,6 +2069,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
@@ -2129,6 +2080,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T15:07:58.869143+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T15:07:58.869143+00:00"
@@ -2139,6 +2091,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
@@ -2149,6 +2102,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
@@ -2159,6 +2113,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
@@ -2169,6 +2124,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 3,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T21:18:21.210636+00:00"
@@ -2179,6 +2135,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T11:04:55.092168+00:00"
@@ -2189,6 +2146,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T11:12:14.616565+00:00"
@@ -2199,6 +2157,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 9,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T11:12:14.616565+00:00"
@@ -2209,6 +2168,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T11:12:14.616565+00:00"
@@ -2219,6 +2179,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
@@ -2229,6 +2190,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
@@ -2239,6 +2201,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
@@ -2248,7 +2211,8 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 6,
+      "retainedReferences": 5,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
@@ -2259,6 +2223,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
@@ -2268,7 +2233,8 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 4,
+      "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
@@ -2279,6 +2245,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 9,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
@@ -2289,6 +2256,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 11,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T02:55:54.939141+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T02:55:54.939141+00:00"
@@ -2299,47 +2267,28 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T02:55:54.939141+00:00",
       "lastOutcome": "provider_http_error"
     },
     "resonac": {
       "identity": "d953d7927c6987bdf2e12e58859c71fb7b87374afc43522abfc98be6e193735b",
-      "status": "named_references_observed",
-      "freshNamedReferences": 10,
-      "freshReferenceIds": [
-        "web-82776abde4199e155bfc4d161cf5f2e03fd8dfaed879458e96f430e560b98a84",
-        "web-9043cb7b2a0a3f191dfec6d3d5324e0d69ab033f690a93bb5fa1211a5bfcd8e7",
-        "web-c67c9feff11b5b61d1145587db71b449e8671dcf37b6cfc701ed05a0f1c6b849",
-        "web-aa745b83dd6dc0c8d13fa266c09d8845ae11a98a9174e05e10e87ae91ae8edec",
-        "web-cd8b27223ce33bc91a48ef47df2a314c5d6517fe928c979330466f203285e3e2",
-        "web-2ec4e7eb0fc200df6d76d36e8b49341e40b74803bbaa6b3a8b2412662343c666",
-        "web-25d153ef86194077d9729ebfe894375bf7e09743fc23b4c2ce1d783d8ce5e191",
-        "web-e5af3ddabec90609ee4b52d4a502db94d882a290fca4813e152bad949838890b",
-        "web-f02b3fbb5de4718a22ed8e8a002e8704755e8fb07bd93d9c13a04a499f86c92f",
-        "web-95627944cf31c83dc3a5a46cc66ff31b57816be5ccc9dc38dd9fba6736244574"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 10,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T07:07:29.658514+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T07:07:29.658514+00:00"
     },
     "cooperatieve-rabobank-u-a": {
       "identity": "496dc58b45c1b5c91295e8acd9ad1c65397c0bb219a397278e021cad1d21d4f5",
-      "status": "named_references_observed",
-      "freshNamedReferences": 10,
-      "freshReferenceIds": [
-        "web-ce74649be0a7d9619117a41356909909345d0e2b18c6785227abebe664418198",
-        "web-8d356137c727a393046cee8f06a6f90fc59786c207a485f76c768d69e696fab6",
-        "web-5e0b547f0e8028a7465badecac96d45f43be52efba5a04345aba05a9e196c5c6",
-        "web-90867371e9ee1c6bc43a1047c44703e555cf7a44d429b9a08bfb1ddfeaffb456",
-        "web-e4399661270ca2ca08ee714476eafeee6894aa2a06098073d3d34961c4185a00",
-        "web-ec8af47e720c2a4291c04b6e191e1949c704d56e713e2a6e6e6e039c3b6df74b",
-        "web-ff5138be48cc5b4b2a93a0d7c25db1528bf775137148950f1cfa66aebb6be682",
-        "web-4434f8b837ccf31e16f73d2a8d5b03c225cbbc775ac45ffe7afc31b5a6d3f8b5",
-        "web-9220588c31c0992643fa57479c2a70bb2692568ff44ff014912359e1d2cf8c70",
-        "web-ac4c78ee93c267941f0cfc56a145a0745bd6bc918128079d05357b5017225f82"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 10,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T07:07:29.658514+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T07:07:29.658514+00:00"
@@ -2349,7 +2298,8 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "deferredReason": "shared_cooldown"
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
