@@ -2,13 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 3,
-    "succeeded": 3,
-    "deferred": 42
+    "attempted": 2,
+    "succeeded": 2,
+    "deferred": 43
   },
   "rotation": [
-    "agile",
-    "sitegeist",
     "sit",
     "fiizk",
     "deltamarin",
@@ -51,9 +49,11 @@
     "bane-nor-sf",
     "consto",
     "neura",
-    "wayve-technologies"
+    "wayve-technologies",
+    "agile",
+    "sitegeist"
   ],
-  "attemptedAt": "2027-01-01T16:20:59.132899+00:00",
+  "attemptedAt": "2027-01-01T16:50:44.747977+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -2006,7 +2006,7 @@
   "coverage": {
     "neura": {
       "identity": "416f12e5c96be810f2f7b310b53ebf68b7825652ac27d3d87ef53e55062ee5d5",
-      "status": "named_references_observed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
@@ -2016,23 +2016,23 @@
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 4,
-      "lastAttempt": "2026-12-31T15:07:58.869143+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T15:07:58.869143+00:00"
+      "lastAttempt": "2027-01-01T16:50:44.747977+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2027-01-01T16:50:44.747977+00:00"
     },
     "sitegeist": {
       "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
+      "lastAttempt": "2027-01-01T16:50:44.747977+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T16:06:59.952595+00:00"
+      "lastSuccess": "2027-01-01T16:50:44.747977+00:00"
     },
     "sit": {
       "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
@@ -2236,11 +2236,9 @@
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "freshReferenceIds": [
-        "web-88130c8890fcd2ba1070117229442f0e6e0af91346c5ce1fb0ad61edda39cf1c"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 1,
       "lastAttempt": "2027-01-01T16:20:59.132899+00:00",
       "lastOutcome": "named_references_observed",
@@ -2248,7 +2246,7 @@
     },
     "wayve-technologies": {
       "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
