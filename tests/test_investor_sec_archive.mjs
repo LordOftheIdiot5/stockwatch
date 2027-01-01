@@ -2,7 +2,8 @@ import test from 'node:test';
 import {spawnSync} from 'node:child_process';
 import {webcrypto} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {readSecCandidatePage as read} from '../worker/investors/sec-archive.js';
+import {DatabaseSync} from 'node:sqlite';
+import {readSecCandidatePage as read,investorEvidenceSchema,investorEvidenceJournal} from '../worker/investors/sec-archive.js';
 globalThis.crypto ??= webcrypto;
 const notice='As-filed candidates using a contemporary FIGI mapping; historical identity, amendments and manager overlap unresolved. No holdings totals or public redistribution.';
 const source='https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets';
@@ -112,6 +113,125 @@ test('missing object, wrong key, oversized receipt and truncated body fail close
    await assert.rejects(read({...f.args,bucket:{get:async()=>result}}),/size|integrity/);
  }
  assert.equal(f.reads(),4);
+});
+
+// D1 subset backed by real, isolated SQLite. Restart by reloading only table
+// rows into a new in-memory connection, never touching a local database file.
+function rehearsal(t, previous) {
+  const sql=new DatabaseSync(':memory:');
+  t.after(()=>sql.close());
+  for (const ddl of investorEvidenceSchema) sql.exec(ddl);
+  if (previous) {
+    for (const table of ['private_investor_evidence','private_investor_revocations']) {
+      for (const saved of previous.sql.prepare('SELECT * FROM '+table).all()) {
+        const args=Object.values(saved);
+        sql.prepare('INSERT INTO '+table+' VALUES ('+args.map(()=>'?').join(',')+')').run(...args);
+      }
+    }
+  }
+  const journal=investorEvidenceJournal({
+    prepare(query) {
+      const stmt=sql.prepare(query);
+      return {bind(...params) {
+        return {
+          async run(){return {meta:{changes:stmt.run(...params).changes}}},
+          async first(){return stmt.get(...params)??null}
+        };
+      }};
+    }
+  });
+  return {sql,journal};
+}
+const recorded='2026-06-07T01:02:03Z';
+const grant={sourceId:'source-1',rightsId:'grant-1',privateReview:true,retention:true,
+  validFrom:'2026-06-01T00:00:00Z',validUntil:'2026-07-01T00:00:00Z'};
+const position={evidenceId:'event-1',revision:1,previousDocument:null,documentId:'a'.repeat(64),rowNumber:3,
+  holderId:'holder-1',issuerId:'issuer-1',securityId:'security-1',role:'nominee_custodian',kind:'holding',
+  transactionId:null,shares:'123456789012345678.0001',eventDate:'2026-05-31',publishedAt:'2026-06-06T02:00:00Z',
+  review:'pending',sourceId:grant.sourceId,rightsId:grant.rightsId};
+const correction={...position,revision:2,documentId:'b'.repeat(64),previousDocument:position.documentId,
+  publishedAt:'2026-06-07T00:00:00Z',review:'reviewed',shares:'25'};
+const purchase={...position,evidenceId:'event-2',rowNumber:4,role:'direct_registered',kind:'buy',transactionId:'trade-1'};
+
+test('journal restarts preserve exact opaque citation, role, precision and replay keys',async t=>{
+  const first=rehearsal(t);
+  assert.equal(await first.journal.record(position,grant,recorded),'recorded');
+  const {journal,sql}=rehearsal(t,first);
+  assert.equal(await journal.record(position,grant,'2026-06-08T00:00:00Z'),'duplicate');
+  const restored=await journal.latest(position.evidenceId,grant,recorded);
+  assert.deepEqual({...restored},{...position,recordedAt:recorded,
+    validFrom:grant.validFrom,validUntil:grant.validUntil});
+  assert.equal(sql.prepare('SELECT count(*) n FROM private_investor_evidence').get().n,1);
+  assert.equal(await journal.latest('event-5',grant,recorded),null);
+});
+
+test('journal rejects conflicting versions and broken lineage and never resurrects withdrawals',async t=>{
+  const first=rehearsal(t);
+  const {journal}=first;
+  const put=e=>journal.record(e,grant,recorded);
+  await assert.rejects(put(correction),/conflicting/);
+  await put(position);
+  await assert.rejects(put({...position,shares:'666'}),/conflicting/);
+  await assert.rejects(put({...position,evidenceId:'event-15'}),/conflicting/);
+  for(const change of [{previousDocument:'f'.repeat(64)},{revision:3},{holderId:'holder-3'},
+    {issuerId:'issuer-2'},{securityId:'security-2'},{role:'manager'},
+    {publishedAt:'2026-06-05T02:00:00Z'},{role:'direct_registered',kind:'sale',transactionId:'trade-4'}]){
+    await assert.rejects(put({...correction,...change}),/conflicting/);
+  }
+  assert.equal(await put(correction),'recorded');
+  assert.equal((await journal.latest(position.evidenceId,grant,recorded)).shares,'25');
+  const withdrawn={...correction,revision:3,previousDocument:correction.documentId,
+    documentId:'c'.repeat(64),review:'withdrawn'};
+  await put(withdrawn);
+  const next=rehearsal(t,first).journal;
+  assert.equal(await next.record(position,grant,recorded),'duplicate');
+  assert.equal((await next.latest(position.evidenceId,grant,recorded)).review,'withdrawn');
+  await assert.rejects(next.record({...correction,revision:4,previousDocument:withdrawn.documentId,
+    documentId:'d'.repeat(64)},grant,recorded),/conflicting/);
+});
+
+test('journal expiry blocks reads and writes and revocation survives restart',async t=>{
+  const first=rehearsal(t);
+  const {journal}=first;
+  await journal.record(position,grant,recorded);
+  for(const g of [{...grant,privateReview:1},{...grant,retention:false},{...grant,rightsId:'grant-2'},
+    {...grant,sourceId:'source-9'},{...grant,validUntil:'2099-01-01T00:00:00Z'}]){
+    assert.equal(await journal.latest(position.evidenceId,g,recorded),null);
+    await assert.rejects(journal.record(purchase,g,recorded));
+  }
+  for(const at of [grant.validUntil,'2026-05-31T23:59:59Z']){
+    assert.equal(await journal.latest(position.evidenceId,grant,at),null);
+    await assert.rejects(journal.record(position,grant,at),/rights/);
+  }
+  await journal.revoke(grant.sourceId,grant.rightsId);
+  const next=rehearsal(t,first).journal;
+  await next.revoke(grant.sourceId,grant.rightsId);
+  assert.equal(await next.latest(position.evidenceId,grant,recorded),null);
+  for(const e of [position,correction,purchase]) await assert.rejects(next.record(e,grant,recorded),/revoked/);
+});
+
+test('journal keeps position, buy and sale separate, with no second transaction under another key',async t=>{
+  const {journal}=rehearsal(t);
+  const sale={...purchase,evidenceId:'event-3',transactionId:'trade-2',rowNumber:5,kind:'sale'};
+  for(const e of [position,purchase,sale]){
+    await journal.record(e,grant,recorded);
+    assert.equal((await journal.latest(e.evidenceId,grant,recorded)).kind,e.kind);
+  }
+  await assert.rejects(journal.record({...purchase,evidenceId:'event-4',rowNumber:6},grant,recorded),/conflicting/);
+  for(const change of [{transactionId:null},{role:'manager'},{shares:'0.0'},{kind:'holding'},{kind:'gift'}]){
+    await assert.rejects(journal.record({...purchase,...change},grant,recorded),/invalid/);
+  }
+});
+
+test('journal rejects unbounded, identifying or malformed inputs before persistence',async t=>{
+  const {journal,sql}=rehearsal(t);
+  for(const change of [{raw:'text'},{name:'placeholder'},{holderId:'INV001'},{securityId:'security-none'},
+    {issuerId:'issuer-0'},{shares:1},{shares:'-1'},{rowNumber:0},{review:'public'},
+    {eventDate:'2026-02-29'},{eventDate:'2026-06-07'},{publishedAt:'2026-06-08T00:00:00Z'},
+    {documentId:'https://example.org'},{previousDocument:position.documentId}]){
+    await assert.rejects(journal.record({...position,...change},grant,recorded),/invalid/);
+  }
+  assert.equal(sql.prepare('SELECT count(*) n FROM private_investor_evidence').get().n,0);
 });
 
 test('exact Python prepare() byte stream interoperates on two pages with multiple listings',async()=>{

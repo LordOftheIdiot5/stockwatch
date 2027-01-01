@@ -170,3 +170,125 @@ export async function readSecCandidatePage({db,bucket,flag,sourceId,receiptKey,l
  if(!await permitted(db,flag,sourceId))return {status:'blocked',candidates:[],next:null,verifiedHoldings:0};
  return {status:'candidate_page',candidates,next,verifiedHoldings:0};
 }
+
+// Isolated offline rehearsal. No migration, binding or registration. Only the
+// test harness installs these tables. The shared archive is never referenced.
+export const investorEvidenceSchema = Object.freeze([
+  `CREATE TABLE private_investor_revocations (
+    sourceId TEXT NOT NULL, rightsId TEXT NOT NULL, PRIMARY KEY(sourceId,rightsId)
+  )`,
+  `CREATE TABLE private_investor_evidence (
+    evidenceId TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>0),
+    previousDocument TEXT, documentId TEXT NOT NULL, rowNumber INTEGER NOT NULL,
+    holderId TEXT NOT NULL, issuerId TEXT NOT NULL, securityId TEXT NOT NULL,
+    role TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('holding','buy','sale')),
+    transactionId TEXT, shares TEXT NOT NULL, eventDate TEXT NOT NULL,
+    publishedAt TEXT NOT NULL, review TEXT NOT NULL, sourceId TEXT NOT NULL,
+    rightsId TEXT NOT NULL, validFrom TEXT NOT NULL, validUntil TEXT NOT NULL,
+    recordedAt TEXT NOT NULL,
+    PRIMARY KEY(evidenceId,revision), UNIQUE(sourceId,documentId,rowNumber),
+    UNIQUE(evidenceId,documentId),
+    CHECK((kind='holding')=(transactionId IS NULL))
+  )`
+]);
+
+const evidenceKeys = ['evidenceId','revision','previousDocument','documentId','rowNumber',
+  'holderId','issuerId','securityId','role','kind','transactionId','shares',
+  'eventDate','publishedAt','review','sourceId','rightsId'];
+const storedKeys = [...evidenceKeys,'validFrom','validUntil','recordedAt'];
+const grantKeys = ['sourceId','rightsId','validFrom','validUntil','privateReview','retention'];
+const instant = s => typeof s==='string' && s.length===20
+  && s.slice(0,4)!=='0000' && validDate(s.slice(0,10))
+  && /^T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\dZ$/.test(s.slice(10));
+const handle = (id,prefix) => typeof id==='string' && id.startsWith(prefix+'-')
+  && /^[1-9][0-9]{0,18}$/.test(id.slice(prefix.length+1));
+const documentKey = id => typeof id==='string' && /^[a-f0-9]{64}$/.test(id);
+const positive = n => Number.isSafeInteger(n) && n>0;
+
+function activeGrant(g,at) {
+  return exact(g,grantKeys) && handle(g.sourceId,'source') && handle(g.rightsId,'grant')
+    && g.privateReview===true && g.retention===true && instant(at)
+    && instant(g.validFrom) && instant(g.validUntil) && g.validFrom<=at && at<g.validUntil;
+}
+
+// A citation is the original document digest and a one-based source row.
+// All other identifiers are opaque typed keys. No URL, raw text or name field.
+function validEvidence(e,g,at) {
+  if (!exact(e,evidenceKeys) || !handle(e.evidenceId,'event') || !positive(e.revision)
+      || !documentKey(e.documentId) || !positive(e.rowNumber)
+      || !(e.revision===1 ? e.previousDocument===null :
+        documentKey(e.previousDocument) && e.previousDocument!==e.documentId)
+      || !handle(e.holderId,'holder') || !handle(e.issuerId,'issuer')
+      || !handle(e.securityId,'security') || g.sourceId!==e.sourceId || g.rightsId!==e.rightsId
+      || !['direct_registered','nominee_custodian','manager'].includes(e.role)
+      || !['pending','reviewed','withdrawn'].includes(e.review)
+      || !validDate(e.eventDate) || e.eventDate.startsWith('0000')
+      || !instant(e.publishedAt) || e.eventDate>e.publishedAt.slice(0,10)
+      || e.publishedAt>at || typeof e.shares!=='string'
+      || !/^(?:0|[1-9]\d{0,24})(?:\.\d{1,12})?$/.test(e.shares)) return false;
+  return e.kind==='holding' ? e.transactionId===null :
+    ['buy','sale'].includes(e.kind) && handle(e.transactionId,'trade')
+    && e.role==='direct_registered' && /[1-9]/.test(e.shares);
+}
+
+const notRevoked = `NOT EXISTS (SELECT 1 FROM private_investor_revocations
+  WHERE sourceId=? AND rightsId=?)`;
+// Insertion, predecessor check, deduplication and revocation share one SQL
+// statement. An old correction cannot silently attach to a different branch.
+const appendEvidence = `INSERT INTO private_investor_evidence (${storedKeys.join(',')})
+  SELECT ${storedKeys.map(()=>'?').join(',')}
+  WHERE ${notRevoked}
+    AND NOT EXISTS (SELECT 1 FROM private_investor_evidence
+      WHERE evidenceId<>? AND transactionId=?)
+    AND NOT EXISTS (SELECT 1 FROM private_investor_evidence
+      WHERE sourceId=? AND rightsId=? AND (validFrom<>? OR validUntil<>?))
+    AND (?=1 OR EXISTS (SELECT 1 FROM private_investor_evidence
+      WHERE evidenceId=? AND revision=? AND documentId=? AND review<>'withdrawn'
+        AND holderId=? AND issuerId=? AND securityId=? AND role=? AND kind=?
+        AND transactionId IS ? AND publishedAt<=? AND recordedAt<=?
+        AND sourceId=? AND rightsId=? AND validFrom=? AND validUntil=?))
+  ON CONFLICT DO NOTHING`;
+
+/** Caller supplies a trusted private grant and clock for each operation.
+ * A grant ID is immutable. Revoke it permanently when its terms change.
+ * Reads are for private recovery only, including pending and withdrawn states.
+ */
+export function investorEvidenceJournal(db) {
+  return {
+    async record(entry, grant, at) {
+      if (!activeGrant(grant,at)) throw Error('private rights unavailable');
+      if (!validEvidence(entry,grant,at)) throw Error('invalid private evidence');
+      const e={...entry,validFrom:grant.validFrom,validUntil:grant.validUntil,recordedAt:at};
+      const result=await db.prepare(appendEvidence).bind(...storedKeys.map(k=>e[k]),
+        e.sourceId,e.rightsId,e.evidenceId,e.transactionId,
+        e.sourceId,e.rightsId,e.validFrom,e.validUntil,e.revision,
+        e.evidenceId,e.revision-1,e.previousDocument,e.holderId,e.issuerId,
+        e.securityId,e.role,e.kind,e.transactionId,e.publishedAt,at,
+        e.sourceId,e.rightsId,e.validFrom,e.validUntil).run();
+      if (result.meta.changes===1) return 'recorded';
+      const old=await db.prepare(`SELECT * FROM private_investor_evidence
+        WHERE evidenceId=? AND revision=? AND recordedAt<=? AND ${notRevoked}`)
+        .bind(e.evidenceId,e.revision,at,e.sourceId,e.rightsId).first();
+      if (old && storedKeys.every(k=>k==='recordedAt' || old[k]===e[k])) return 'duplicate';
+      throw Error('conflicting, unlinked or revoked evidence');
+    },
+    async latest(id,grant,at) {
+      if (!handle(id,'event') || !activeGrant(grant,at)) return null;
+      const row=await db.prepare(`SELECT * FROM private_investor_evidence
+        WHERE evidenceId=? AND sourceId=? AND rightsId=? AND validFrom=? AND validUntil=?
+          AND ${notRevoked} ORDER BY revision DESC LIMIT 1`)
+        .bind(id,grant.sourceId,grant.rightsId,grant.validFrom,grant.validUntil,
+          grant.sourceId,grant.rightsId).first();
+      if (!row) return null;
+      const {validFrom,validUntil,recordedAt,...entry}=row;
+      if (!instant(recordedAt) || recordedAt<validFrom || recordedAt>at || recordedAt>=validUntil
+          || !validEvidence(entry,grant,recordedAt)) throw Error('invalid recovery record');
+      return row;
+    },
+    async revoke(sourceId,rightsId) {
+      if (!handle(sourceId,'source') || !handle(rightsId,'grant')) throw Error('invalid grant');
+      await db.prepare('INSERT INTO private_investor_revocations VALUES (?,?) ON CONFLICT DO NOTHING')
+        .bind(sourceId,rightsId).run();
+    }
+  };
+}
