@@ -273,3 +273,100 @@ class PositionTimelineTests(unittest.TestCase):
                      dict(holderId="ISSUER-2"), dict(investorId="INV000"), dict(citation="https://example.org/")]:
             with self.assertRaises(ValueError):
                 self.timeline(dict(self.a, **edit), dict(self.b, **edit))
+
+
+
+class JointAndPortfolioTests(unittest.TestCase):
+    def setUp(self):
+        self.trade = dict(accession="0000000011-26-000001", row=1, form="4",
+                          issuer="Issuer1", security="Sec1", shareClass="A",
+                          filers=["0000000011","0000000012"], date="2026-01-06",
+                          filed="2026-01-07T01:00:00Z", quantity=40, instrument="common_stock",
+                          amends=None, code="P", direction="A", ownership="I")
+        self.first = dict(self.trade, form="13F-HR", date="2025-12-31", managers=["0000000042"],
+                          scope="aggregate", units="SH", discretion="DFND", complete=True, confidential=False)
+        for field in ("code", "direction", "ownership"):
+            del self.first[field]
+        self.second = dict(self.first, accession="0000000011-26-000002", quantity=25,
+                           filed="2026-04-13T09:00:00Z", date="2026-03-31")
+
+    def compare(self, *rows, **changes):
+        from investor_research import private_filing_history
+        reviewed = {(r["accession"],r["row"]): dict(record=copy.deepcopy(r), reviewed=True,
+                    retention=True, privateReview=True, expires="2027-01-01T00:00:00Z") for r in rows}
+        for proof in reviewed.values():
+            proof.update(changes)
+        result = private_filing_history(rows=rows,reviewed=reviewed,as_of="2026-12-31T22:00:00Z")
+        self.assertEqual(result["alerts"], [])
+        return result
+
+    def test_same_day_rows_are_distinct_and_not_personal(self):
+        second = dict(self.trade, row=2)
+        third = dict(self.trade, row=3, code="S", direction="D")
+        joint = self.compare(self.trade, second, third, self.trade)["joint"]
+        self.assertEqual([r["row"] for r in joint],[1,2,3])
+        self.assertEqual([r["code"] for r in joint],["P","P","S"])
+        self.assertTrue(all(r["kind"]=="joint_report" and len(r["filers"])==2 for r in joint))
+        self.assertFalse(any("investorId" in r for r in joint))
+
+    def test_conflicts_amendments_overlap_and_unknown_roles(self):
+        alt = "0000000012-26-000003"
+        for bad in (dict(quantity=2), dict(form="4/A", accession=alt, amends=self.trade["accession"]),
+                    dict(accession=alt,filers=["0000000012","0000000013"])):
+            other = dict(self.trade, **bad)
+            for rows in ((self.trade, other),(other,self.trade)):
+                self.assertFalse(self.compare(*rows)["joint"])
+        for bad in (dict(direction="D"), dict(ownership="X"), dict(instrument="option"),
+                    dict(filers=["0000000011"]), dict(quantity=True), dict(quantity=0)):
+            self.assertFalse(self.compare(dict(self.trade,**bad))["joint"])
+
+    def test_proof_missing_expired_or_wrong(self):
+        for overrides in (dict(retention=1), dict(privateReview=False), dict(record={}),
+                          dict(expires="2026-12-31T22:00:00Z"), dict(revoked=True)):
+            self.assertFalse(self.compare(self.trade,**overrides)["joint"])
+        for bad in (dict(accession="1"),dict(row=0),dict(row=True),dict(form="4/A"),
+                    dict(filers=["0000000011","0000000011"])):
+            with self.assertRaises(ValueError):
+                self.compare(dict(self.trade,**bad))
+
+    def test_adjacent_manager_comparison_is_never_a_trade(self):
+        later = dict(self.second, filers=list(reversed(self.first["filers"])))
+        result = self.compare(later, self.first, later)
+        self.assertFalse(result["joint"])
+        change, = result["comparisons"]
+        self.assertEqual(change["difference"], -15)
+        self.assertEqual(change["kind"], "reported_share_change")
+        self.assertEqual(change["earlier"]["accession"],self.first["accession"])
+        self.assertEqual(change["later"]["row"],1)
+        self.assertNotIn("side",change)
+
+    def test_omission_confidentiality_and_thresholds_break_comparability(self):
+        for bad in (dict(complete=False),dict(confidential=True),dict(instrument="put"),dict(units="PRN"),
+                    dict(form="13D"),dict(form="13G"),dict(shareClass="B"),dict(scope="subset"),
+                    dict(filers=["0000000011"]),dict(managers=[]),dict(discretion="OTR"),
+                    dict(security="Sec2"),dict(date="2026-06-30",filed="2026-07-08T09:00:00Z")):
+            self.assertFalse(self.compare(self.first,dict(self.second,**bad))["comparisons"],bad)
+        self.assertFalse(self.compare(self.first)["comparisons"])
+
+    def test_no_bridge_across_manager_change_or_overlapping_funds(self):
+        changed = dict(self.second,managers=["0000000043"])
+        third = dict(self.second,accession="0000000011-26-000004",date="2026-06-30",filed="2026-07-08T09:00:00Z")
+        self.assertFalse(self.compare(self.first,changed,third)["comparisons"])
+        overlap = dict(self.second,accession="0000000042-26-000005",filers=["0000000042"],managers=[])
+        self.assertFalse(self.compare(self.first,self.second,overlap)["comparisons"])
+
+    def test_identity_collisions_and_portfolio_labels(self):
+        for invalid in (dict(issuer="INV023"), dict(security="INV023"), dict(issuer="Sec1"),
+                        dict(shareClass="aggregate"), dict(shareClass="A:other"), dict(shareClass="unknown")):
+            self.assertFalse(self.compare(dict(self.first,**invalid),dict(self.second,**invalid))["comparisons"])
+
+    def test_exact_type_proof(self):
+        row = dict(self.trade, quantity=1)
+        for bad in (dict(quantity=True), dict(row=True), dict(quantity=1.0)):
+            self.assertFalse(self.compare(row,record=dict(row,**bad))["joint"])
+
+    def test_explicit_options_are_separate_but_omissions_apply_to_whole_filing(self):
+        option = dict(self.second,row=2,issuer="Issuer2",security="Sec8",instrument="put")
+        self.assertEqual(len(self.compare(self.first,self.second,option)["comparisons"]),1)
+        option["confidential"] = True
+        self.assertFalse(self.compare(self.first,self.second,option)["comparisons"])

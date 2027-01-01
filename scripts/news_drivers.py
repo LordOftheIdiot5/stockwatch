@@ -80,3 +80,83 @@ def classify(item,text):
         match=re.search(expression,text,re.I)
         if match:reasons.setdefault(name,"headline phrase: "+match.group(0))
     return [{"driver":name,"basis":basis} for name,basis in sorted(reasons.items())]
+
+
+
+def private_issuer_leads(rows, grants, *, since, as_of, seen=()):
+    """Triage original issuer references across distributors. Never infer execution.
+
+    Caller supplies independently reviewed per-issuer grants, a common original
+    publication timestamp and a grant-scoped deduplication set. Discard keys
+    when rights expire. Corrections invalidate earlier queued references.
+    """
+    from datetime import datetime
+
+    def utc(value):
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", value):
+            raise ValueError("UTC timestamp required")
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+
+    def valid(value):
+        return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,159}", value)
+
+    start, now = utc(since), utc(as_of)
+    if start >= now:
+        raise ValueError("empty review window")
+    previous, blocked = set(), set()
+    for issuer, ref in seen:
+        if not (valid(issuer) and valid(ref)):
+            raise ValueError("invalid prior reference")
+        previous.add((issuer, ref))
+    groups, titles = {}, {}
+    for row in rows:
+        issuer, source, ref = (row.get(k) for k in ("issuer", "source", "reference"))
+        if not all(map(valid, (issuer, source, ref))):
+            raise ValueError("missing source, issuer or original reference")
+        grant = grants.get((issuer, source))
+        if (not isinstance(grant, dict)
+                or grant.keys() != {"reviewed", "privateReview", "retention", "validFrom", "validUntil"}
+                or any(grant[k] is not True for k in ("reviewed", "privateReview", "retention"))):
+            continue
+        published = utc(row.get("publishedAt"))
+        if not utc(grant["validFrom"]) <= published <= now < utc(grant["validUntil"]):
+            continue
+        key = issuer, ref
+        headline = row.get("headline")
+        if not isinstance(headline, str) or not 0 < len(headline.strip()) <= len(headline) <= 500:
+            raise ValueError("invalid title")
+        status, prior = row.get("status"), row.get("supersedes")
+        if status != "original" or prior is not None or re.search(
+                EVENT_PATTERNS["disclosure_correction"] +
+                r"|\b(withdrawn|retracted|cancelled|tilbaketrukket|tilbagekaldt|återkallad|amendment|revised|korrigeret|annulleret)\b", headline, re.I):
+            blocked.add(key)
+            if prior is not None:
+                if not valid(prior):
+                    raise ValueError("invalid supersession")
+                blocked.add((issuer, prior))
+            continue
+        role, lang = row.get("role"), row.get("language")
+        if (role not in ("person", "company", "fund", "associate")
+                or lang not in ("en", "nb", "nn", "no", "da", "sv")
+                or re.search(EVENT_PATTERNS["major_holding_notification"] + "|" + EVENT_PATTERNS["placement"] +
+                             r"|\b(thresholds?|flagging|flagning|flaggning|treasury|buy[ -]?backs?|own[\s-]+shares|repurchases?|egne[\s-]+(?:aksjer|aktier)|egna[\s-]+aktier|tilbakekjøp\w*|tilbagekøb\w*|återköp\w*|subscriptions?|allocations?|tildeling|tegning|tegningsret\w*|rights issue|options?|derivatives?|opsjoner|aktieoption\w*|aksjeopsjon\w*|warrants?|gifts?|gave|appointment|appointed|utnevnt)\b", headline, re.I)
+                or not re.search(r"\b(pdmrs?|primary insiders?|closely associated|primærinnsider\w*|meldepliktig handel|innsidehandel|nærstående|ledende medarbejder\w*|nærtstående|insynshandel|närstående|primärinsider)\b", headline, re.I)):
+            blocked.add(key)
+            continue
+        if titles.setdefault((key, lang), headline) != headline:
+            blocked.add(key)
+        identities = groups.setdefault(key, {})
+        identities.setdefault((row["publishedAt"], role), set()).add((source, lang))
+    leads = []
+    for key, versions in sorted(groups.items()):
+        if len(versions) != 1:
+            blocked.add(key)
+        if key in blocked or key in previous:
+            continue
+        (published, role), copies = next(iter(versions.items()))
+        if utc(published) <= start:
+            continue
+        leads.append(dict(issuer=key[0], reference=key[1], role=role, publishedAt=published,
+                          detectedAt=as_of, copies=sorted(copies), status="review_only"))
+    return dict(leads=leads, seen=sorted(previous.union(blocked, groups)),
+                invalidate=sorted(blocked), alerts=[])

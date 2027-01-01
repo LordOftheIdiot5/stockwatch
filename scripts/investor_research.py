@@ -368,3 +368,132 @@ def position_timeline(*, observations, as_of):
             timeline.append(entry)
             prior = row
     return dict(privateReviewOnly=True, publicationEligible=False, positions=timeline)
+
+
+
+def private_filing_history(*, rows, reviewed, as_of):
+    """Offline comparison of original rows with independently verified evidence.
+
+    reviewed is keyed by (accession, one-based source row). Each proof covers
+    the entire normalized row, including the other managers and classification.
+    Results are private, have no alert side effects and never aggregate filers.
+    """
+    import json
+
+    def same_record(left, right):
+        return (left == right and json.dumps(left, sort_keys=True, allow_nan=False)
+                == json.dumps(right, sort_keys=True, allow_nan=False))
+
+    def valid_subject(row):
+        labels = (row["issuer"], row["security"], row["shareClass"])
+        if not all(_reference(label) for label in labels):
+            return False
+        for label in labels:
+            if re.search(r"(?:^|[._:-])(?:INV[0-9]+|other|all|aggregate|unclassified|mixed|combined|total)(?:$|[._:-])", label, re.I):
+                return False
+        return (labels[0].casefold() != labels[1].casefold()
+                and re.fullmatch(r"[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*", labels[2]))
+
+    now = _instant(as_of)
+    evidence, held, contexts = {}, set(), {}
+    common = {"accession", "row", "form", "issuer", "security", "shareClass", "filers",
+              "date", "filed", "quantity", "instrument", "amends"}
+    kinds = {"4": {"code", "direction", "ownership"},
+             "13F-HR": {"managers", "scope", "discretion", "units", "complete", "confidential"}}
+
+    def accession(value):
+        return (isinstance(value, str) and re.fullmatch(r"[0-9]{10}-[0-9]{2}-[0-9]{6}", value)
+                and value[:10].strip("0") and value[-6:].strip("0"))
+
+    def parties(values):
+        if (not isinstance(values, list) or len(values) > 100
+                or not all(isinstance(v, str) and re.fullmatch(r"[0-9]{10}", v)
+                           and v.strip("0") for v in values) or len(set(values)) != len(values)):
+            raise ValueError("Invalid reporting party set")
+        return tuple(sorted(values))
+
+    for row in rows:
+        acc, n, form = row["accession"], row["row"], row["form"]
+        if not accession(acc) or type(n) is not int or not 1 <= n <= 10**6:
+            raise ValueError("Invalid filing locator")
+        key = (acc, n)
+        if row.get("amends") is not None:
+            if not accession(row["amends"]):
+                raise ValueError("Unresolved amendment")
+            held.add(row["amends"])
+            held.add(acc)
+            continue
+        if form.endswith("/A"):
+            raise ValueError("Missing original accession")
+        if form not in kinds:
+            held.add(acc)
+            continue
+        if row.keys() != common | kinds[form]:
+            raise ValueError("Incomplete filing row")
+        filers = parties(row["filers"])
+        moment, day = _instant(row["filed"]), _day(row["date"])
+        proof = reviewed.get(key)
+        if (not isinstance(proof, dict) or proof.keys() != {"reviewed", "retention", "privateReview", "record", "expires"}
+                or proof.get("reviewed") is not True or proof.get("retention") is not True
+                or proof.get("privateReview") is not True or not same_record(proof.get("record"), row)
+                or not moment <= now < _instant(proof["expires"]) or day > moment.date()
+                or not filers or not valid_subject(row)
+                or type(row["quantity"]) is not int or not 0 < row["quantity"] <= 10**18):
+            held.add(acc)
+            continue
+        context = (form, filers, moment, row["issuer"] if form == "4" else day)
+        if contexts.setdefault(acc, context) != context or evidence.setdefault(key, row) != row:
+            held.add(acc)
+            continue
+        if form == "4":
+            if (row["instrument"] != "common_stock" or len(filers) < 2 or row["ownership"] not in ("D", "I")
+                    or (row["code"], row["direction"]) not in (("P", "A"), ("S", "D"))):
+                held.add(acc)
+        else:
+            others = parties(row["managers"])
+            if (set(filers).intersection(others) or row["complete"] is not True
+                    or row["confidential"] is not False or row["units"] != "SH"
+                    or row["instrument"] not in ("common_stock", "put", "call")
+                    or row["discretion"] not in ("SOLE", "DFND", "OTR")
+                    or not _reference(row["scope"]) or day.strftime("%m-%d") not in ("03-31", "06-30", "09-30", "12-31")):
+                held.add(acc)
+
+    # Overlaps are ambiguous across accessions. One Form 4 can legitimately
+    # contain multiple equal same-day executions distinguished only by row.
+    by_subject = defaultdict(list)
+    for key, row in sorted(evidence.items()):
+        if row["instrument"] != "common_stock":
+            continue
+        subject = (row["form"], row["date"], row["issuer"], row["security"])
+        group = set(row["filers"]).union(row.get("managers", []))
+        for prior, reporters in by_subject[subject]:
+            if (prior[0] != key[0] or row["form"] != "4") and group & reporters:
+                held.update((prior[0], key[0]))
+        by_subject[subject].append((key, group))
+
+    joint, positions = [], defaultdict(dict)
+    for (acc, n), row in sorted(evidence.items()):
+        if acc in held or row["instrument"] != "common_stock":
+            continue
+        entry = {k: row[k] for k in ("accession", "row", "date", "filed", "issuer",
+                                     "security", "shareClass", "quantity")}
+        entry["filers"] = parties(row["filers"])
+        if row["form"] == "4":
+            entry.update(kind="joint_report", code=row["code"], ownership=row["ownership"])
+            joint.append(entry)
+            continue
+        entry.update(managers=parties(row["managers"]), scope=row["scope"],
+                     discretion=row["discretion"], units=row["units"])
+        identity = tuple(entry[k] for k in ("filers", "managers", "issuer", "security",
+                                            "shareClass", "scope", "discretion", "units"))
+        period = _day(row["date"])
+        positions[identity][period.year * 4 + period.month // 3] = entry
+
+    changes = []
+    for history in positions.values():
+        for quarter, current in sorted(history.items()):
+            previous = history.get(quarter - 1)
+            if previous and current["filed"] > previous["filed"]:
+                changes.append(dict(kind="reported_share_change", earlier=previous, later=current,
+                                    difference=current["quantity"] - previous["quantity"]))
+    return dict(joint=joint, comparisons=changes, held=sorted(held), alerts=[])
