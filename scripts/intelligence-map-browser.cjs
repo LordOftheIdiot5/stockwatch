@@ -707,7 +707,7 @@ async function checkEarlyInvestor(page) {
   console.log('PASS early map investor return and focus guards',page.viewportSize().width);
 }
 
-// Test-only rehearsal of a separately reviewed, exact 31-row projection.
+// Test-only rehearsal of a separately reviewed, exact next projection.
 // Neither the candidate nor its pin is written to a production asset.
 async function checkInvestorAppend(browser,width) {
   if(process.env.MAP_OFFLINE!=='1'||new URL(BASE).hostname!=='127.0.0.1')throw Error('loopback only');
@@ -717,40 +717,50 @@ async function checkInvestorAppend(browser,width) {
   try {
     page.setDefaultTimeout(60000);
     const data=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/investors-public-v1.json'),'utf8'));
-    data.investors.push({id:'INV031',name:'Fixture Group',country:'SE'});
-    const moduleText=fs.readFileSync(path.resolve(__dirname,'../sw2/investor-model.mjs'),'utf8');
-    const pin='e3307f044a7b377857c64a24228f6fb4f984210531236a21c1c2daf4e17defc1';
-    const approved=moduleText.replace('const projection = original;', 'const projection = "' + pin + '";');
+    const model=path.resolve(__dirname,'../sw2/investor-model.mjs');
+    const {validatePublicSnapshot,filterInvestors}=await import(require('node:url').pathToFileURL(model).href);
+    await validatePublicSnapshot(data);
+    const moduleText=fs.readFileSync(model,'utf8');
+    const digest=()=>require('node:crypto').createHash('sha256')
+      .update(JSON.stringify(data.investors.map(r=>[r.id,r.name,r.country]))).digest('hex');
+    const prev=data.investors.length===30?'original':JSON.stringify(digest());
+    const before='const projection = '+prev+';';
+    assert.equal(moduleText.split(before).length,2);
+    const investor='INV'+String(data.investors.length+1).padStart(3,'0');
+    let name='Fixture Group '+investor;
+    while(filterInvestors(data,{query:name}).length)name+='X';
+    data.investors.push({id:investor,name,country:'SE'});
+    const approved=moduleText.replace(before,'const projection = "'+digest()+'";');
     assert.notEqual(moduleText,approved);
     await page.route('**/data/investors-public-v1.json',r=>r.fulfill({json:data}));
-    const directory=BASE+'/investors.html?investor=INV031';
+    const directory=BASE+'/investors.html?investor='+investor;
     await page.goto(directory);
     await page.locator('#iv-status').filter({hasText:'unavailable'}).waitFor();
     assert.equal(await page.locator('.iv-pick').count(),0);
     await page.route('**/sw2/investor-model.mjs*',r=>r.fulfill({contentType:'text/javascript',body:approved}));
     await page.reload();
-    await page.locator('#iv-detail-title').filter({hasText:'Fixture Group'}).waitFor();
-    assert.equal(await page.locator('.iv-pick').count(),31);
+    await page.locator('#iv-detail-title').filter({hasText:name}).waitFor();
+    assert.equal(await page.locator('.iv-pick').count(),data.investors.length);
     assert.match(await page.locator('#iv-detail-state').innerText(),/No holdings/);
     await page.locator('#iv-clear').press('Enter');
-    assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),'INV031');
-    await page.locator('#iv-search').fill('Fixture Group');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),investor);
+    await page.locator('#iv-search').fill(name);
     assert.equal(await page.locator('.iv-pick').count(),1);
     const id=(await page.request.get(BASE+'/data/company-directory-v1.json').then(r=>r.json())).companies.find(c=>c.listingIds.length>1).listingIds[0];
-    await page.goto(BASE+'/company-preview.html?id='+encodeURIComponent(id)+'&investor=INV031#cp-investors',{waitUntil:'domcontentloaded'});
-    await page.locator('#cp-investor-context a').filter({hasText:'Fixture Group'}).waitFor();
+    await page.goto(BASE+'/company-preview.html?id='+encodeURIComponent(id)+'&investor='+investor+'#cp-investors',{waitUntil:'domcontentloaded'});
+    await page.locator('#cp-investor-context a').filter({hasText:name}).waitFor();
     const map=new URL(await page.locator('#cp-investor-map').evaluate(a=>a.href));
     assert.equal(map.origin,new URL(BASE).origin);
-    assert.equal(map.searchParams.get('investor'),'INV031');
+    assert.equal(map.searchParams.get('investor'),investor);
     assert.equal(map.searchParams.get('company'),id);
     await page.goto(map.href);
     await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
     const link=page.locator('#investorStatus a');
-    await link.filter({hasText:'Fixture Group'}).waitFor();
+    await link.filter({hasText:name}).waitFor();
     assert.match(await page.locator('#investorStatus').innerText(),/Holdings unpublished/);
-    assert.equal(new URL(await page.locator('#investorCoverage').evaluate(a=>a.href)).searchParams.get('investor'),'INV031');
+    assert.equal(new URL(await page.locator('#investorCoverage').evaluate(a=>a.href)).searchParams.get('investor'),investor);
     await link.press('Enter');
-    await page.frameLocator('#iv-overlay iframe').locator('#iv-detail-title').filter({hasText:'Fixture Group'}).waitFor();
+    await page.frameLocator('#iv-overlay iframe').locator('#iv-detail-title').filter({hasText:name}).waitFor();
     await page.locator('#iv-overlay button').press('Escape');
     await page.locator('#iv-overlay').waitFor({state:'detached'});
     assert.ok(await link.evaluate(el=>el===document.activeElement));

@@ -411,9 +411,16 @@ def investor_directory(browser, width):
     assert page.locator('[data-id="INV030"]').evaluate("el=>el===document.activeElement")
     page.locator("#iv-country").select_option("NO")
     assert page.locator(".iv-pick").count() == sum(r["country"] == "NO" for r in roster)
+    # A later group can share a family name. Check all results, then open the exact ID.
+    import unicodedata
+    def fold(name):
+        text = unicodedata.normalize("NFD", name.lower()).replace("ø", "o").replace("æ", "ae")
+        return "".join(c for c in text if not unicodedata.category(c).startswith("M"))
     page.locator("#iv-search").fill("Rokke")
-    assert page.locator(".iv-pick").count() == 1
-    page.locator(".iv-pick").press("Enter")
+    expected = [r["id"] for r in roster if r["country"] == "NO" and "rokke" in fold(r["name"])]
+    actual = page.locator(".iv-pick").evaluate_all("items => items.map(el => el.dataset.id)")
+    assert sorted(actual) == sorted(expected) and "INV004" in actual
+    page.locator('.iv-pick[data-id="INV004"]').press("Enter")
     assert title.evaluate("el=>el===document.activeElement && el.getBoundingClientRect().bottom <= innerHeight+1")
     assert "INV004" in page.url and "Røkke" in title.inner_text()
     page.locator("#iv-chart button[value='SE']").click()
@@ -453,6 +460,7 @@ def investor_profile(browser, width):
     errors = []
     page.on("pageerror",lambda exc: errors.append(str(exc)))
     directory_data = page.request.get(ROOT+"data/company-directory-v1.json").json()
+    roster = page.request.get(ROOT+"data/investors-public-v1.json").json()["investors"]
     classes = next(c["listingIds"] for c in directory_data["companies"] if len(c["listingIds"]) > 1)
     def visit(key,params):
         page.goto(ROOT+"company-preview.html?id="+quote(key)+params+"#cp-investors",wait_until="domcontentloaded")
@@ -482,7 +490,7 @@ def investor_profile(browser, width):
                  back.top >= 0 && back.bottom <= innerHeight && frame.scrollWidth <= frame.clientWidth+1;
         }""")
         directory.locator("#iv-country").select_option("NO")
-        assert directory.locator(".iv-pick").count() == 13
+        assert directory.locator(".iv-pick").count() == sum(r["country"] == "NO" for r in roster)
         standalone = page.locator("#iv-overlay > a")
         assert standalone.is_visible() and standalone.get_attribute("href") == link.get_attribute("href")
         assert standalone.get_attribute("rel") == "noopener noreferrer"
@@ -492,7 +500,7 @@ def investor_profile(browser, width):
             page.locator("#iv-overlay button").press("Enter")
         page.wait_for_function("!document.querySelector('#iv-overlay')")
         assert page.url == original and link.evaluate("el=>el===document.activeElement")
-    size = len(page.request.get(ROOT+"data/investors-public-v1.json").json()["investors"])
+    size = len(roster)
     for params in (f"&investor=INV{size+1:03d}","&investor=Norges","&investor=INV030&investor=INV030",
                    "&id="+quote(classes[1])+"&investor=INV030"):
         visit(classes[0],params)
