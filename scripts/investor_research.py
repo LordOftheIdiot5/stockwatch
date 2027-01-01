@@ -145,10 +145,15 @@ _PROOF_KEYS = {"record", "reviewed", "privateReviewAllowed", "validFrom", "valid
 _SIDES = {("P", "A"): "buy", ("S", "D"): "sale"}
 
 
+_PLACEHOLDER = re.compile(
+    r"(?:^|[\W_])(?:n[./ -]?a|none|null|unknown|pending|tbd|missing|unspecified|unverified|"
+    r"not[ _-]+(?:known|available|applicable|reported)|placeholder|dummy|unresolved)(?:$|[\W_])", re.I)
+
+
 def _reference(value):
-    return (_text(value, 120) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]*", value)
-            and value.lower() not in {"na", "n.a.", "none", "null", "unknown", "pending", "tbd"}
-            and any(c not in "0.-_:" for c in value))
+    return (_text(value, 120) and re.fullmatch(r"[A-Za-z0-9]+(?:[._:-][A-Za-z0-9]+)*", value)
+            and not _PLACEHOLDER.search(value)
+            and all(piece.strip("0") for piece in re.split(r"[._:-]", value)))
 
 
 def _instant(value):
@@ -170,8 +175,11 @@ def _trade_hold(row, proofs, start, now):
     if row.keys() != _TRADE_KEYS or not all(_reference(row[k]) for k in
                                             ("holderId", "issuerId", "securityId")):
         return "identity"
-    if (row["role"] != "direct_holder" or row["holderId"] == row["issuerId"]
-            or not _text(row["securityTitle"], 150)):
+    if (row["role"] != "direct_holder" or row["holderId"].casefold() == row["issuerId"].casefold()
+            or any(re.search(r"(?:^|[._:-])INV[0-9]+(?:$|[._:-])", row[k], re.I)
+                   for k in ("holderId", "issuerId"))
+            or not _text(row["securityTitle"], 150) or _PLACEHOLDER.search(row["securityTitle"])
+            or not any(ch.isalpha() for ch in row["securityTitle"])):
         return "holder_or_security"
     if (row["form"] != "4" or row["amendment"] is not False or row["status"] != "original"
             or row["table"] != "NONDERIV_TRANS"):
@@ -239,13 +247,16 @@ def review_disclosures(*, records, proofs, seen, since, as_of):
             continue
         key = row["transactionId"]
         grouped[key].append(row)
+        correction = (row.get("amendment") is True or row.get("form") == "4/A"
+                      or row.get("status") in ("correction", "withdrawn", "superseded"))
         try:
             location = _locator(row)
         except ValueError:
+            if correction:
+                raise ValueError("Correction without a valid replay locator")
             continue  # A malformed conflicting row must still block this key.
         owners[location].add(key)
-        if (row.get("amendment") is True or row.get("form") == "4/A"
-                or row.get("status") in ("correction", "withdrawn", "superseded")):
+        if correction:
             # Fence a later replay even if the amendment arrived first.
             if key not in previous or location not in locations:
                 history.append({field: row[field] for field in sorted(_RECEIPT_KEYS)})

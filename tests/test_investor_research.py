@@ -148,13 +148,17 @@ class DisclosureTests(unittest.TestCase):
 
     def test_no_implied_transactions_or_ambiguous_actors_even_if_reviewed(self):
         for key, values in {
-            "transactionId": ["", None, "unknown"], "holderId": ["na", "issuer-1"],
+            "transactionId": ["", None, "unknown"],
+            "holderId": ["na", "issuer-1", "INV001", "vehicle:inv007", "held:pending"],
+            "issuerId": ["inv999", "pending:1", "id:0000", "id.N.A."],
+            "securityId": ["class:unknown", "pending:1", "id:unverified", "other_NA"],
             "role": ["indirect", "manager", "joint", "reporting_person", None],
             "form": ["4/A", "13F", "13F-HR"], "status": ["correction", "withdrawn", "backfill"],
             "table": ["DERIV_TRANS", "position_delta"], "amendment": [True, 0],
             "code": ["G", "M", "S", None, []], "direction": ["D", "gift"],
             "reportedShares": ["0.00", "-7", "1e3", True, None],
-            "sourceRowKey": [""], "securityTitle": [" "], "filingUrl": ["http://example.org/report"],
+            "sourceRowKey": [""], "securityTitle": [" ", "unknown", "?", "N/A", "Class pending"],
+            "filingUrl": ["http://example.org/report"],
         }.items():
             for value in values:
                 row = dict(self.row, **{key: value})
@@ -204,3 +208,10 @@ class DisclosureTests(unittest.TestCase):
         for settings in (dict(seen=[{}]), dict(proofs=[{}]), dict(since="2026-03-04T00:00:00Z")):
             with self.assertRaises(ValueError):
                 self.run_review(self.row, **settings)
+
+    def test_correction_with_unusable_locator_stops_batch(self):
+        for change in (dict(form="4/A", filingUrl="http://example.org/new"),
+                       dict(status="withdrawn", sourceRowKey="unknown"),
+                       dict(amendment=True, filingUrl=None)):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "Correction"):
+                self.run_review(self.row, dict(self.row, **change))
