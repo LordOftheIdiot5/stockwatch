@@ -80,6 +80,7 @@ async function mapPage(browser,options) {
         await checkRoles(page);
         await checkNetwork(page);
         await checkInvestorContext(page);
+        await checkEarlyInvestor(page);
         assert.deepEqual(errors,[]);
         await page.close();
       }
@@ -165,6 +166,7 @@ async function mapPage(browser,options) {
       await checkDisclosureRoles(map,BASE);
       await checkIssuerFocus(map, BASE);
       await checkInvestorContext(map);
+      await checkEarlyInvestor(map);
       await checkOperations(map);
       await checkRoles(map);
       await checkNetwork(map);
@@ -578,6 +580,59 @@ async function checkReviewedPairs(page,root) {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
   console.log('MAP19 reviewed pairs',page.viewportSize().width,'passed');
+}
+
+// Activity arrives after map.js, allowing the disclosure rerender to run
+// while the user is already in the investor directory.
+async function checkEarlyInvestor(page) {
+  let resume;
+  const delayed=new Promise(resolve=>{ resume=resolve; });
+  const pattern='**/intelligence-map/activity-data.js*';
+  const pause=async route=>{await delayed; await route.continue();};
+  const url=BASE+'/intelligence-map/?company=registry%3AXOSL%3ABBG006FCV2Q6&disclosure=aker-solutions-to-equinor-2026-12-28&investor=INV030';
+  const link=page.locator('#investorStatus a'), dialog=page.locator('#iv-overlay');
+  await page.route(pattern,pause);
+  try {
+    await page.goto(url,{waitUntil:'domcontentloaded'});
+    await link.scrollIntoViewIfNeeded();
+    await link.press('Enter');
+    await page.frameLocator('#iv-overlay iframe').locator('#iv-detail-title').filter({hasText:'Norges Bank'}).waitFor();
+    assert.equal(await page.evaluate(()=>!!window.NORDL_MAP_READY),false);
+    const context=()=>page.evaluate(()=>[location.href,selectedDisclosure,state.selected,state.role,state.family,
+      state.sector,$('edgeDirection')?.value||'all',byId.get(state.selected).listing,
+      graphEdges(byId.get(state.selected)).find(e=>e.disclosureId===selectedDisclosure)?.url]);
+    const before=await context();
+    assert.equal(before[1],'aker-solutions-to-equinor-2026-12-28');
+    assert.ok(before.at(-1),'selected disclosure must have a source');
+    resume();
+    await page.waitForFunction(()=>window.NORDL_MAP_READY);
+    await dialog.locator('button').press('Escape');
+    await dialog.waitFor({state:'detached'});
+    assert.ok(await link.evaluate(el=>el===document.activeElement));
+    assert.deepEqual(await context(),before);
+    // A later explicit focus action wins over the queued close callback.
+    await link.press('Enter');
+    await dialog.waitFor();
+    await page.evaluate(()=>{
+      document.querySelector('#iv-overlay').close();
+      document.querySelector('#search').focus({preventScroll:true});
+    });
+    await dialog.waitFor({state:'detached'});
+    assert.ok(await page.locator('#search').evaluate(el=>el===document.activeElement));
+    // A changed selection never inherits the previous investor's focus.
+    await link.press('Enter');
+    await dialog.waitFor();
+    await page.evaluate(()=>select('listing:XNAS:NVDA'));
+    await dialog.locator('button').press('Escape');
+    await dialog.waitFor({state:'detached'});
+    await link.waitFor();
+    assert.doesNotMatch(page.url(),/investor=|disclosure=/);
+    assert.ok(await link.evaluate(el=>el!==document.activeElement));
+  } finally {
+    resume();
+    await page.unroute(pattern,pause);
+  }
+  console.log('PASS early map investor return and focus guards',page.viewportSize().width);
 }
 
 async function checkInvestorContext(page) {
