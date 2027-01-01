@@ -7,9 +7,6 @@
     "deferred": 42
   },
   "rotation": [
-    "helsing",
-    "monumental",
-    "iceye",
     "china-merchants-heavy-industry-jiangsu",
     "byd-energy-storage",
     "everllence",
@@ -51,9 +48,12 @@
     "1x",
     "robco",
     "lovable",
-    "mistral"
+    "mistral",
+    "helsing",
+    "monumental",
+    "iceye"
   ],
-  "attemptedAt": "2027-01-01T22:27:26.278253+00:00",
+  "attemptedAt": "2027-01-01T23:25:50.462177+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -2162,7 +2162,7 @@
     },
     "robco": {
       "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "named_references_observed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
@@ -2172,7 +2172,7 @@
     },
     "lovable": {
       "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "named_references_observed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
@@ -2182,15 +2182,9 @@
     },
     "mistral": {
       "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "named_references_observed",
-      "freshNamedReferences": 5,
-      "freshReferenceIds": [
-        "web-a83692e8f0a3d29d700c43a05d30a6cb4b3b2244ec5bb769541aa6e5448f11f2",
-        "web-4ccd39a7801375e2abb0efb4d7c0acc7e9c137abc72c3c26fb76becc85c47a91",
-        "web-5bf9262a843ae77a797c9cb60c736af83b51141df3a2f1b2bbb28a9fdb6e5446",
-        "web-aa0c9b450dc460d0ab11768111e6ed50ddb4162c39c1f59332806cd681babdf4",
-        "web-e49f4e8abf7074c10b6a5c1a0c3a737cf1b11571c30f985a027d756f2082c460"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 15,
       "lastAttempt": "2027-01-01T22:27:26.278253+00:00",
       "lastOutcome": "named_references_observed",
@@ -2198,33 +2192,39 @@
     },
     "helsing": {
       "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2027-01-01T13:07:32.263168+00:00",
+      "lastAttempt": "2027-01-01T23:25:50.462177+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T13:07:32.263168+00:00"
+      "lastSuccess": "2027-01-01T23:25:50.462177+00:00"
     },
     "monumental": {
       "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2027-01-01T13:57:08.221567+00:00",
+      "lastAttempt": "2027-01-01T23:25:50.462177+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T13:57:08.221567+00:00"
+      "lastSuccess": "2027-01-01T23:25:50.462177+00:00"
     },
     "iceye": {
       "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
+      "freshReferenceIds": [
+        "web-e6f5d1252f94a01f2abee25257e0ab6653f44b11926a2f8349cdb4e4712b3ee2",
+        "web-bae4972522b720848dd5feffac21b35cf5cf26cf5ef911e1101065d62b771514",
+        "web-75a8b5ac8922365997bb02e31bef850ce9d2b9685c73ab50acbf8ebe556e7c3a",
+        "web-56c3c9f4a036de19148837e302a58315e5a18afee563156ab3826608880854bb",
+        "web-7c93b17c21253717f382108502d639880420c9d0dfecad66a5f11256f0eb06bb"
+      ],
       "retainedReferences": 15,
-      "lastAttempt": "2027-01-01T13:57:08.221567+00:00",
+      "lastAttempt": "2027-01-01T23:25:50.462177+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T13:57:08.221567+00:00"
+      "lastSuccess": "2027-01-01T23:25:50.462177+00:00"
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
