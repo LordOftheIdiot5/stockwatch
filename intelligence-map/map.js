@@ -633,6 +633,31 @@ function companyNetwork(r){
    same?.focus({preventScroll:true});
  }
 }
+// Replaced only in memory by the intercepted loopback test. No public
+// parameters, globals, storage or data requests can enable this preview.
+const investorMapFixture = null;
+async function previewInvestorEvidence(links,selected,context) {
+ if(!investorMapFixture || location.hostname!=='127.0.0.1')return;
+ const {reviewInvestorMapFixture}=await import('../sw2/investor-model.mjs?fixture=map23');
+ if(!links.isConnected || byId.get(state.selected)!==selected || links.investorContext!==context
+    || missingCompany || !hasSelection || HOME)return;
+ const data=reviewInvestorMapFixture(selected,investorMapFixture);
+ if(!data)return;
+ const card=document.createElement('details'), title=document.createElement('summary');
+ card.id='investorEvidencePreview';
+ card.style.cssText='box-sizing:border-box;width:100%;margin:8px 0;padding:0 12px;border:1px solid currentColor;border-radius:8px;overflow-wrap:anywhere';
+ title.style.cssText='cursor:pointer;min-height:44px;padding:11px 0;box-sizing:border-box';
+ title.textContent='Synthetic evidence · Class '+data.shareClass+' · '+data.asOf;
+ const role=document.createElement('p'), citation=document.createElement('p');
+ role.textContent=(data.role==='reporting_manager'?'Reporting manager':'Registered holder')+
+   ' · '+data.holder+'. No beneficial ownership or trade inferred.';
+ const filed=document.createElement('time');
+ filed.dateTime=data.filedOn;
+ filed.textContent=data.filedOn;
+ citation.append('Source · '+data.source+', p. '+data.page+' · Filed ',filed);
+ card.append(title,role,citation);
+ links.append(card);
+}
 function render(){
  drawMap();
  companyNetwork(byId.get(state.selected));
@@ -674,6 +699,7 @@ function render(){
      status.style.cssText='width:100%;overflow-wrap:anywhere';
      status.textContent='Holdings unpublished.';
      links.append(investors,status);
+     if(investorMapFixture)previewInvestorEvidence(links,selected,context).catch(()=>{});
      import('../sw2/investors-v1.mjs?v=invest4').then(({showInvestorDirectory}) =>
        showInvestorDirectory(status,'company',[selected.id,selected.listing],id=>{
          const target=new URL(investors.href);

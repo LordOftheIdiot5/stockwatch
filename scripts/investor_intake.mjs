@@ -51,6 +51,151 @@ export async function prepareInvestorIntake(registry, additions) {
     status:"review_required",publicationAllowed:false,collectionAllowed:false};
 }
 
+
+// Offline planner only. No CLI, network, notification or task registration.
+// A checkpoint records simulated attempts, never successful collection.
+const time = value => {
+  if (typeof value!=="string" || !/^[1-9]\d{3}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value)
+      || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString()!==value.slice(0,-1)+".000Z")
+    throw Error("invalid_review_time");
+  return Date.parse(value);
+};
+const slot = v => Number.isSafeInteger(v) && v>=1 && v<=100;
+const groupId = v => typeof v==="string" && /^INV(?!000)\d{3}$/.test(v);
+const providerId = v => typeof v==="string" && /^source-[1-9]\d{0,12}$/.test(v);
+const routePattern = /^INV(?!000)\d{3}\/holder-[1-9]\d{0,12}\/(issuer-[1-9]\d{0,12}|holder-feed)\/source-[1-9]\d{0,12}\/(trade|filing)$/;
+const validRoute = id => routePattern.test(id) && (!id.includes("/holder-feed/") || id.endsWith("/trade"));
+const bindingOf = id => id.slice(id.indexOf("/")+1);
+const reviewKeys = ["investorId","holderId","issuerId","sourceId","channel","reviewed",
+  "privateReview","validFrom","validUntil","firstDue","retryAt"];
+const providerKeys = ["sourceId","approved","pausedUntil","perMinute","tradeSeconds","filingSeconds"];
+
+/** Supply roster IDs only, independently approved route bindings and trusted source policies.
+ * firstDue is the earliest publication check. Rights use [validFrom,validUntil).
+ * Pass the returned checkpoint to the next poll. A null checkpoint explicitly starts
+ * a new simulation. A clock reversal or stale checkpoint requires reconciliation.
+ * Budgets are rolling UTC minutes. No route runs twice in a minute, so the latest
+ * attempt per route also accounts for spent slots when a route leaves the plan.
+ * An explicitly reviewed "holder-feed" in the issuer slot plans a trade
+ * disclosure check for that holder only. No issuer, security or transaction
+ * is inferred. Each downstream candidate still needs separate exact evidence.
+ */
+export function planInvestorReviews({investorIds,sources,reviews,at,checkpoint,limit}) {
+  const now=time(at);
+  if (!Array.isArray(investorIds) || !investorIds.length || !investorIds.every(groupId)
+      || new Set(investorIds).size!==investorIds.length || !Array.isArray(sources)
+      || !Array.isArray(reviews) || !slot(limit)) throw Error("invalid_review_plan");
+  const due=[],held=[],upcoming=[],attempts=new Map(),pauses=new Map(),retries=new Map();
+  const priorRoutes=new Map();
+  const policies=new Map(), spent=new Map(), lastGroup=new Map();
+  let used=0;
+  if (checkpoint!==null) {
+    if (!exact(checkpoint,["at","attempts","pauses","retries"])) throw Error("invalid_checkpoint");
+    const previous=time(checkpoint.at);
+    if (previous>now || now-previous>86400000) throw Error("stale_checkpoint");
+    for (const [name,map] of [["attempts",attempts],["pauses",pauses],["retries",retries]]) {
+      const entries=checkpoint[name];
+      if (!Array.isArray(entries)) throw Error("invalid_checkpoint");
+      for (const pair of entries) {
+        if (!Array.isArray(pair) || pair.length!==2) throw Error("invalid_checkpoint");
+        const [id,stamp]=pair;
+        if (typeof id!=="string" || map.has(id) || !(map===pauses?providerId(id):validRoute(id)))
+          throw Error("invalid_checkpoint");
+        if (map!==pauses) {
+          const binding=bindingOf(id);
+          if (priorRoutes.has(binding) && priorRoutes.get(binding)!==id) throw Error("ambiguous_checkpoint");
+          priorRoutes.set(binding,id);
+        }
+        const ms=time(stamp);
+        if (map===attempts) {
+          if (ms>previous) throw Error("invalid_checkpoint");
+          const [group,,,source]=id.split("/");
+          lastGroup.set(group,Math.max(lastGroup.get(group)??-Infinity,ms));
+          if (now-ms<60000) {used++;spent.set(source,(spent.get(source)??0)+1);}
+        }
+        if (map===attempts || ms>now) map.set(id,stamp);
+      }
+    }
+  }
+  function defer(map,id,stamp) {
+    if (stamp!==null && time(stamp)>now && stamp>(map.get(id)??"")) map.set(id,stamp);
+  }
+  for (const s of sources) {
+    if (!exact(s,providerKeys) || !providerId(s.sourceId) || policies.has(s.sourceId) || !slot(s.perMinute)
+        || !Number.isInteger(s.tradeSeconds) || s.tradeSeconds<60 || s.tradeSeconds>86400
+        || !Number.isInteger(s.filingSeconds) || s.filingSeconds<86400 || s.filingSeconds>366*86400)
+      throw Error("invalid_source_policy");
+    policies.set(s.sourceId,s);
+    defer(pauses,s.sourceId,s.pausedUntil);
+  }
+  const remaining=new Set(investorIds), routes=new Set(), candidates=[];
+  for (const row of reviews) {
+    if (!exact(row,reviewKeys) || !investorIds.includes(row.investorId)) throw Error("invalid_review_binding");
+    const {investorId,holderId,issuerId,sourceId,channel}=row;
+    remaining.delete(investorId);
+    const parts=[investorId,holderId,issuerId,sourceId,channel];
+    if (!parts.every(x=>typeof x==="string") || !validRoute(parts.join("/"))) {
+      held.push({investorId,reason:"unresolved_identity"});
+      continue;
+    }
+    const id=parts.join("/"), binding=bindingOf(id);
+    if (routes.has(binding)) throw Error("ambiguous_review_binding");
+    routes.add(binding);
+    // The review group may change. Quotas, cadence and retry floors belong
+    // to the legal vehicle and route, never to the group label.
+    const prior=priorRoutes.get(binding);
+    if (prior && prior!==id) {
+      for (const map of [attempts,retries]) {
+        if (map.has(prior)) {
+          map.set(id,map.get(prior));
+          map.delete(prior);
+        }
+      }
+    }
+    defer(retries,id,row.retryAt);
+    const policy=policies.get(sourceId);
+    const start=time(row.validFrom), end=time(row.validUntil), first=time(row.firstDue);
+    let reason;
+    if (policy?.approved!==true) reason="source_not_approved";
+    else if (row.reviewed!==true || row.privateReview!==true) reason="unreviewed_or_no_rights";
+    else if (start>end || now<start || now>=end) reason="outside_rights";
+    else if (pauses.has(sourceId)) reason="provider_paused";
+    if (reason) {
+      held.push({investorId,id,reason});
+      continue;
+    }
+    const last=attempts.has(id)?time(attempts.get(id)):-Infinity;
+    const cadence=channel==="trade"?policy.tradeSeconds:policy.filingSeconds;
+    const retry=retries.has(id)?time(retries.get(id)):-Infinity;
+    const next=Math.max(start,first,retry,last+cadence*1000);
+    if (next>=end) held.push({investorId,id,reason:"next_outside_rights"});
+    else if (next>now) upcoming.push({investorId,id,at:new Date(next).toISOString().replace(".000Z","Z")});
+    else candidates.push({investorId,id,sourceId,channel,last});
+  }
+  for (const investorId of remaining) held.push({investorId,reason:"no_reviewed_binding"});
+
+  // One turn per eligible group per rolling minute. A faster repeat trade feed cannot
+  // displace an unserved filing forever. Trade wins only on an equal history.
+  const age=c=>lastGroup.get(c.investorId)??-Infinity;
+  candidates.sort((a,b)=>age(a)-age(b) || a.last-b.last || Number(a.channel==="filing")-
+    Number(b.channel==="filing") || a.id.localeCompare(b.id));
+  const served=new Set([...lastGroup].filter(([,ms])=>now-ms<60000).map(([group])=>group));
+  for (const {investorId,id,sourceId,channel} of candidates) {
+    const count=spent.get(sourceId)??0;
+    if (used>=limit || count>=policies.get(sourceId).perMinute || served.has(investorId)) {
+      held.push({investorId,id,reason:served.has(investorId)?"group_turn":"budget"});
+      continue;
+    }
+    due.push({investorId,id,sourceId,channel});
+    served.add(investorId);
+    attempts.set(id,at);
+    spent.set(sourceId,count+1);
+    used++;
+  }
+  return {due,held,upcoming,checkpoint:{at,attempts:[...attempts],pauses:[...pauses],retries:[...retries]},
+    collectionAllowed:false,publicationAllowed:false,notificationsAllowed:false};
+}
+
 // Emit a proposed two-file patch only. Never apply it or trust a caller's
 // pin, other destination, registry-only field, or observation.
 async function proposalDiff(result) {

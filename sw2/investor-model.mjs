@@ -115,3 +115,39 @@ export function reviewInvestorIdentity(row, evidence, reviewDay) {
   }
   return {status:"matched",reason:"synthetic-identities-only",publicationAllowed:false};
 }
+
+// Isolated MAP23 rehearsal. One synthetic claim, one independent review and
+// one explicit fixture-only grant. Never consume or alter the public roster.
+export function reviewInvestorMapFixture(selected, packet) {
+  const identity=["investorId","holderId","role",...security];
+  const facts=[...identity,"asOf","filedOn","source","page"];
+  if (!exact(packet,["day","claims","reviews","grants"]) || !isoDay(packet.day) ||
+      !["claims","reviews","grants"].every(k=>Array.isArray(packet[k]) && packet[k].length===1)) return null;
+  const [claim]=packet.claims, [review]=packet.reviews, [grant]=packet.grants;
+  if (!exact(claim,[...facts,"status"]) || claim.status!=="original" ||
+      !exact(review,[...facts,"status","validFrom","validUntil","verifiedOn"]) ||
+      review.status!=="reviewed" || !facts.every(k=>claim[k]===review[k]) ||
+      !exact(grant,["source","previewAllowed","validFrom","validUntil","status"]) ||
+      grant.source!==claim.source || grant.previewAllowed!==true || grant.status!=="active") return null;
+
+  const handle=(value,prefix)=>typeof value==="string" && new RegExp("^fixture:"+prefix+"-[1-9][0-9]{0,6}$").test(value);
+  if (!handle(claim.investorId,"group") || !handle(claim.holderId,"holder") ||
+      !handle(claim.companyId,"issuer") || !handle(claim.mapId,"map") || !handle(claim.source,"document") ||
+      !["direct_registered","reporting_manager"].includes(claim.role) ||
+      !Number.isInteger(claim.page) || claim.page<1 || claim.page>999 ||
+      !["A","B"].includes(claim.shareClass) || claim.mic!=="XOSL" ||
+      claim.listingId!=="listing:"+claim.mic+":FIXTURE"+claim.shareClass ||
+      typeof claim.isin!=="string" || !/^XX[0-9]{10}$/.test(claim.isin) || /^XX0+$/.test(claim.isin)) return null;
+
+  if (!selected || selected.kind!=="listed" || selected.id!==claim.mapId ||
+      selected.company!==claim.companyId || selected.listing!==claim.listingId ||
+      !["shareClass","isin","mic"].every(k=>selected[k]===claim[k])) return null;
+  if (![claim.asOf,claim.filedOn,review.verifiedOn,review.validFrom,review.validUntil,
+        grant.validFrom,grant.validUntil].every(d=>isoDay(d) && !d.startsWith("0000")) ||
+      !(review.validFrom<=claim.asOf && claim.asOf<=claim.filedOn && claim.filedOn<=review.verifiedOn &&
+        review.verifiedOn<=packet.day && packet.day<review.validUntil &&
+        grant.validFrom<=claim.filedOn && packet.day<grant.validUntil)) return null;
+  return {role:claim.role,holder:claim.holderId.slice(8),shareClass:claim.shareClass,
+    asOf:claim.asOf,filedOn:claim.filedOn,source:claim.source.slice(8),page:claim.page,
+    publicationAllowed:false};
+}

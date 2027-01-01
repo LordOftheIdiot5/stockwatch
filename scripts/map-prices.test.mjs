@@ -332,3 +332,62 @@ test("shared issuers require two unique historical holders with comparable capit
   assert.equal(held.length,2);
   assert.ok(held.every(e=>!e.sharedCapitalIds));
 });
+
+// The hub also runs these price tests without the Stockwatch investor model.
+const model=new URL("../sw2/investor-model.mjs",import.meta.url);
+if (fs.existsSync(model)) {
+  const {reviewInvestorMapFixture:preview,validatePublicSnapshot}=await import(model.href);
+  const selected={id:"fixture:map-1",company:"fixture:issuer-1",listing:"listing:XOSL:FIXTUREA",
+    shareClass:"A",mic:"XOSL",isin:"XX0000000010",kind:"listed"};
+  function sample(role="direct_registered") {
+    const facts={investorId:"fixture:group-1",holderId:"fixture:holder-1",role,
+      companyId:selected.company,listingId:selected.listing,mapId:selected.id,shareClass:selected.shareClass,
+      isin:selected.isin,mic:selected.mic,asOf:"2026-03-31",filedOn:"2026-04-03",source:"fixture:document-7",page:3};
+    const range={validFrom:"2026-01-01",validUntil:"2026-07-01"};
+    return {day:"2026-04-10",claims:[{...facts,status:"original"}],
+      reviews:[{...facts,...range,status:"reviewed",verifiedOn:"2026-04-08"}],
+      grants:[{...range,source:facts.source,status:"active",previewAllowed:true}]};
+  }
+  test("isolated map rehearsal keeps registered holders and reporting managers distinct",async()=>{
+    for(const role of ["direct_registered","reporting_manager"]){
+      const packet=sample(role);
+      assert.deepEqual(preview(selected,packet),{role,holder:"holder-1",shareClass:"A",asOf:"2026-03-31",
+        filedOn:"2026-04-03",source:"document-7",page:3,publicationAllowed:false});
+      const directory=JSON.parse(fs.readFileSync(new URL("../data/investors-public-v1.json",import.meta.url)));
+      assert.equal((await validatePublicSnapshot(directory)).observations.length,0);
+      await assert.rejects(validatePublicSnapshot({...directory,observations:packet.claims}));
+    }
+  });
+  test("map preview rejects sibling classes, reassignment and mismatched reviewed facts",()=>{
+    for(const key of Object.keys(selected)) assert.equal(preview({...selected,[key]:"other"},sample()),null);
+    for(const key of Object.keys(sample().claims[0])){
+      const packet=sample();
+      packet.claims[0][key]="other";
+      assert.equal(preview(selected,packet),null,key);
+    }
+    for(const change of [{holderId:"INV001"},{investorId:"INV030"},{holderId:"fixture:holder-unknown"},
+        {role:"owner"},{source:"https://example.org/report"},{page:0},{filedOn:"2026-02-29"},
+        {filedOn:"2026-03-30"},{filedOn:"2026-04-09"},{asOf:"2025-12-31"}]){
+      const packet=sample();
+      Object.assign(packet.claims[0],change);
+      Object.assign(packet.reviews[0],change);
+      assert.equal(preview(selected,packet),null);
+    }
+  });
+  test("missing, conflicting, superseded, revoked and expired evidence always hides the panel",()=>{
+    for(const field of ["claims","reviews","grants"]){
+      for(const changes of [[],[...sample()[field],{...sample()[field][0],status:"withdrawn"}],
+          ...["withdrawn","superseded","revoked"].map(status=>[{...sample()[field][0],status}])]){
+        assert.equal(preview(selected,{...sample(),[field]:changes}),null);
+      }
+    }
+    for(const field of ["reviews","grants"]){
+      for(const patch of [{validFrom:"2026-04-04"},{validUntil:"2026-04-10"},
+                           {verifiedOn:"2026-04-11"},{source:"fixture:document-9"},{previewAllowed:1}]){
+        const packet=sample();
+        Object.assign(packet[field][0],patch);
+        assert.equal(preview(selected,packet),null);
+      }
+    }
+  });
+}

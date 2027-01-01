@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from investor_research import review
+from investor_research import review, review_disclosures
 
 
 class InvestorResearchTests(unittest.TestCase):
@@ -97,3 +97,129 @@ class InvestorResearchTests(unittest.TestCase):
             self.source["url"] = url
             with self.subTest(url=url), self.assertRaises(ValueError):
                 self.check()
+
+
+class DisclosureTests(unittest.TestCase):
+    def setUp(self):
+        self.row = dict(transactionId="event-101", holderId="holder-7", issuerId="issuer-1",
+                        securityId="issuer-1.class-A", securityTitle="Class A", role="direct_holder",
+                        form="4", table="NONDERIV_TRANS", code="P", direction="A",
+                        amendment=False, status="original", transactionDate="2026-03-02",
+                        publishedAt="2026-03-03T23:58:59Z", reportedShares="12.5",
+                        filingUrl="https://example.org/record-1#page=3", sourceRowKey="1")
+
+    def proof(self, row):
+        return dict(record=copy.deepcopy(row), reviewed=True, privateReviewAllowed=True,
+                    validFrom="2026-03-01T00:00:00Z", validUntil="2026-04-01T00:00:00Z")
+
+    def run_review(self, *rows, **settings):
+        args = dict(records=list(rows), proofs=[self.proof(self.row)], seen=[],
+                    since="2026-03-03T00:00:00Z", as_of="2026-03-04T00:00:00Z")
+        return review_disclosures(**{**args, **settings})
+
+    def test_two_explicit_sides_and_delay(self):
+        sale = dict(self.row, transactionId="event-102", sourceRowKey="2", direction="D", code="S")
+        before = copy.deepcopy(self.row)
+        result = self.run_review(sale, self.row, proofs=[self.proof(self.row), self.proof(sale)])
+        buy, sold = result["candidates"]
+        self.assertEqual((buy["side"], sold["side"]), ("buy", "sale"))
+        self.assertEqual((buy["reportedShares"], buy["disclosureLagDays"], buy["detectionDelaySeconds"]),
+                         ("12.5", 1, 61))
+        self.assertNotIn("firstPurchase", buy)
+        self.assertTrue(result["privateReviewOnly"])
+        self.assertFalse(result["publicationEligible"])
+        self.assertEqual(result["suppressed"], {})
+        self.assertEqual(before, self.row)
+
+    def test_exact_independent_review_and_rights(self):
+        for change in (dict(holderId="holder-2"), dict(issuerId="issuer-3"), dict(securityId="class-B"),
+                       dict(securityTitle="Class B"), dict(sourceRowKey="2"), dict(reportedShares="13"),
+                       dict(transactionId="event-2"), dict(filingUrl="https://example.org/other"),
+                       dict(code="S", direction="D"), dict(transactionDate="2026-03-01")):
+            with self.subTest(change=change):
+                self.assertFalse(self.run_review(dict(self.row, **change))["candidates"])
+        proof = self.proof(self.row)
+        for bindings in ([], [proof, proof], [dict(proof, reviewed=1)], [dict(proof, privateReviewAllowed=False)],
+                         [dict(proof, validUntil="2026-03-04T00:00:00Z")],
+                         [dict(proof, validFrom="2026-03-04T00:00:00Z")],
+                         [dict(proof, revoked=True)]):
+            with self.subTest(bindings=bindings):
+                self.assertFalse(self.run_review(self.row, proofs=bindings)["candidates"])
+
+    def test_no_implied_transactions_or_ambiguous_actors_even_if_reviewed(self):
+        for key, values in {
+            "transactionId": ["", None, "unknown"],
+            "holderId": ["na", "issuer-1", "INV001", "vehicle:inv007", "held:pending"],
+            "issuerId": ["inv999", "pending:1", "id:0000", "id.N.A."],
+            "securityId": ["class:unknown", "pending:1", "id:unverified", "other_NA"],
+            "role": ["indirect", "manager", "joint", "reporting_person", None],
+            "form": ["4/A", "13F", "13F-HR"], "status": ["correction", "withdrawn", "backfill"],
+            "table": ["DERIV_TRANS", "position_delta"], "amendment": [True, 0],
+            "code": ["G", "M", "S", None, []], "direction": ["D", "gift"],
+            "reportedShares": ["0.00", "-7", "1e3", True, None],
+            "sourceRowKey": [""], "securityTitle": [" ", "unknown", "?", "N/A", "Class pending"],
+            "filingUrl": ["http://example.org/report"],
+        }.items():
+            for value in values:
+                row = dict(self.row, **{key: value})
+                proofs = [] if key == "transactionId" else [self.proof(row)]
+                with self.subTest(field=key, value=value):
+                    self.assertFalse(self.run_review(row, proofs=proofs)["candidates"])
+        self.assertFalse(self.run_review(dict(issuerId="issuer-1", reportedShares="3"),
+                                         dict(issuerId="issuer-1", reportedShares="4"))["candidates"])
+
+    def test_freshness_and_strict_dates(self):
+        for change in (dict(transactionDate="2026-02-24"), dict(transactionDate="2026-02-29"),
+                       dict(transactionDate="2026-03-04"), dict(publishedAt="2026-03-04T00:00:01Z"),
+                       dict(publishedAt="2026-03-03T00:00:00Z"), dict(publishedAt="2026-03-03"),
+                       dict(publishedAt="2026-03-03T11:05:00")):
+            row = dict(self.row, **change)
+            with self.subTest(change=change):
+                self.assertFalse(self.run_review(row, proofs=[self.proof(row)])["candidates"])
+        prior = dict(self.row, publishedAt="2026-03-02T23:59:59Z")
+        self.assertFalse(self.run_review(prior, since="2026-03-01T00:00:00Z",
+                                         proofs=[self.proof(prior)])["candidates"])
+
+    def test_duplicate_replay_and_correction_in_both_orders(self):
+        result = self.run_review(self.row, self.row.copy())
+        self.assertEqual(len(result["candidates"]), 1)
+        self.assertEqual(result["suppressed"], {"duplicate": 1})
+        for change in ({}, dict(sourceRowKey="9"),
+                       dict(transactionId="alias", filingUrl="https://example.org/record-1#page=8")):
+            row = dict(self.row, **change)
+            repeated = self.run_review(row, proofs=[self.proof(row)], seen=result["seen"])
+            self.assertFalse(repeated["candidates"])
+            self.assertEqual(repeated["suppressed"], {"replay_or_correction": 1})
+        for change in (dict(transactionId="alias"), dict(reportedShares="14"),
+                       dict(form="4/A", amendment=True, filingUrl="https://example.org/amendment")):
+            revised = dict(self.row, **change)
+            for rows in ((revised, self.row), (self.row, revised)):
+                self.assertEqual(self.run_review(*rows)["suppressed"], {"conflict": 2})
+
+    def test_amendment_before_original_remains_suppressed(self):
+        amendment = dict(self.row, form="4/A", amendment=True, filingUrl="https://example.org/update")
+        history = self.run_review(amendment)
+        self.assertFalse(history["candidates"])
+        replay = self.run_review(self.row, amendment, seen=history["seen"])
+        self.assertEqual(history["seen"], replay["seen"])
+        self.assertFalse(self.run_review(self.row, seen=replay["seen"])["candidates"])
+
+    def test_bad_history_or_unbound_evidence_stops_replay(self):
+        for settings in (dict(seen=[{}]), dict(proofs=[{}]), dict(since="2026-03-04T00:00:00Z")):
+            with self.assertRaises(ValueError):
+                self.run_review(self.row, **settings)
+
+    def test_correction_with_unusable_locator_stops_batch(self):
+        for change in (dict(form="4/A", filingUrl="http://example.org/new"),
+                       dict(status="withdrawn", sourceRowKey="unknown"),
+                       dict(amendment=True, filingUrl=None)):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "Correction"):
+                self.run_review(self.row, dict(self.row, **change))
+
+    def test_unidentified_correction_cannot_leave_original_eligible(self):
+        revised = dict(self.row, form="4/A")
+        del revised["transactionId"]
+        for correction in (revised, dict(self.row, status="withdrawn", transactionId="id:pending")):
+            for rows in ((correction, self.row), (self.row, correction)):
+                with self.assertRaisesRegex(ValueError, "Correction"):
+                    self.run_review(*rows)
