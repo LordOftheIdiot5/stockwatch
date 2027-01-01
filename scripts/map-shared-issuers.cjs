@@ -8,7 +8,30 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
   '.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 const graph=JSON.parse(fs.readFileSync(path.join(root,'data/company-relationships.json'),'utf8'));
 
+// Only the response body in this offline browser receives the fixture. Never
+// place a synthetic claim on a real map record, even during the rehearsal.
+function injectFixture(file) {
+  const base={company:'fixture:issuer-1',mic:'XOSL',kind:'listed',sector:'Unclassified',venue:'Oslo'};
+  const a={...base,id:'fixture:map-1',listing:'listing:XOSL:FIXTUREA',shareClass:'A',
+    isin:'XX0000000010',name:'Mock Lantern Alpha'};
+  const b={...base,id:'fixture:map-2',listing:'listing:XOSL:FIXTUREB',shareClass:'B',
+    isin:'XX0000000028',name:'Mock Lantern Beta'};
+  const facts={investorId:'fixture:group-1',holderId:'fixture:holder-1',role:'reporting_manager',
+    companyId:a.company,listingId:a.listing,mapId:a.id,isin:a.isin,shareClass:a.shareClass,mic:a.mic,
+    asOf:'2026-03-31',filedOn:'2026-04-03',source:'fixture:document-7',page:3};
+  const dates={validFrom:'2026-01-01',validUntil:'2026-07-01'};
+  const packet={day:'2026-04-10',claims:[{...facts,status:'original'}],
+    reviews:[{...facts,...dates,status:'reviewed',verifiedOn:'2026-04-08'}],
+    grants:[{...dates,source:facts.source,status:'active',previewAllowed:true}]};
+  const script=fs.readFileSync(file,'utf8');
+  assert.ok(script.includes('const investorMapFixture = null;'));
+  return script.replace('const investorMapFixture = null;','const investorMapFixture = '+JSON.stringify(packet)+';')
+    .replace('const directory = DATA.directory;', 'const directory = DATA.directory;'+
+      'for(const r of '+JSON.stringify([a,b])+'){records.push(r); directory.ids.set(r.listing,r.id);}');
+}
+
 async function check(browser,width){
+  let preview=false, delay=false, release;
   const page=await browser.newPage({viewport:{width,height:800},serviceWorkers:'block',reducedMotion:'reduce'});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -20,6 +43,13 @@ async function check(browser,width){
     if(!type||!/^\/(?:data|intelligence-map|sw2|kit)\/[\w./-]+$/.test(relative)||relative.includes('..'))
       return route.fulfill({status:404});
     const file=path.join(root,relative);
+    if(delay && relative==='/sw2/investor-model.mjs' && url.search==='?fixture=map23'){
+      return new Promise(resolve=>{
+        release=()=>resolve(route.fulfill({path:file,contentType:type}));
+      });
+    }
+    if(preview && relative==='/intelligence-map/map.js')
+      return route.fulfill({body:injectFixture(file),contentType:type});
     return fs.existsSync(file)?route.fulfill({path:file,contentType:type}):route.fulfill({status:404});
   });
   try{
@@ -81,6 +111,52 @@ async function check(browser,width){
     assert.equal(await shared.count(),0);
     await visit('lkab');
     assert.equal(await shared.count(),0);
+    const panel=page.locator('#investorEvidencePreview');
+    assert.equal(await panel.count(),0);
+    await page.goto(origin+'/intelligence-map/?company=registry%3AXOSL%3ABBG006FCV2Q6&investor=INV001&preview=1');
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+    await page.locator('#investorStatus').waitFor({state:'attached',timeout:5000});
+    assert.equal(await panel.count(),0);
+    preview=true;
+    await page.goto(origin+'/intelligence-map/?company=fixture:map-1');
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+    const title=panel.locator('summary');
+    await title.waitFor({timeout:5000});
+    await title.scrollIntoViewIfNeeded();
+    await title.press('Enter');
+    await visibleFocus(title);
+    assert.match(await title.innerText(),/Class A.*2026-03-31/);
+    assert.match(await panel.innerText(),/Reporting manager.*holder-1/);
+    assert.match(await panel.innerText(),/document-7, p\. 3/);
+    assert.equal(await panel.locator('time').getAttribute('datetime'),'2026-04-03');
+    assert.ok(await panel.evaluate(e=>e.clientWidth>=180&&e.scrollWidth<=e.clientWidth+1));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await title.press('Space');
+    assert.equal(await panel.getAttribute('open'),null);
+    const search=page.locator('#search');
+    await search.fill('Mock Lantern Beta');
+    await page.locator('#results button[data-select="fixture:map-2"]').press('Enter');
+    await page.waitForFunction(()=>document.querySelector('#investorCoverage')?.href.includes('FIXTUREB'));
+    assert.equal(await panel.count(),0);
+    delay=true;
+    await page.goto(origin+'/intelligence-map/?company=fixture:map-1',{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+    for(let i=0;!release&&i<100;i++)await page.waitForTimeout(30);
+    assert.ok(release,'preview module was intercepted');
+    await search.fill('Mock Lantern Beta');
+    await page.locator('#results button[data-select="fixture:map-2"]').press('Enter');
+    await page.waitForFunction(()=>document.querySelector('#investorCoverage')?.href.includes('FIXTUREB'));
+    delay=false;
+    release();
+    await page.evaluate(async()=>{
+      await import('/sw2/investor-model.mjs?fixture=map23');
+      await new Promise(requestAnimationFrame);
+    });
+    assert.equal(await panel.count(),0,'late class A evidence must stay off class B');
+    await search.fill('Mock Lantern Alpha');
+    await page.locator('#results button[data-select="fixture:map-1"]').press('Enter');
+    await title.waitFor({timeout:5000});
+    console.log('PASS isolated synthetic manager evidence, dates, keyboard and delayed sibling selection',width);
     assert.deepEqual(errors,[]);
     console.log('PASS shared issuers, dates, sources, filters and keyboard return',width);
   }finally{await page.close();}
