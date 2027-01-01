@@ -7,9 +7,6 @@
     "deferred": 42
   },
   "rotation": [
-    "lkab",
-    "sykehusbygg-hf",
-    "bane-nor-sf",
     "consto",
     "neura",
     "wayve-technologies",
@@ -51,9 +48,12 @@
     "backstrom-anlaggning",
     "f15-bergteknik",
     "audiowell",
-    "f15-anlaggning"
+    "f15-anlaggning",
+    "lkab",
+    "sykehusbygg-hf",
+    "bane-nor-sf"
   ],
-  "attemptedAt": "2027-01-01T15:49:22.320924+00:00",
+  "attemptedAt": "2027-01-01T16:06:36.317443+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1097,6 +1097,17 @@
       "title": "Alice & Bob, Quandela, and Quobly Advance to Phase 2 of France’s PROQCIMA Sovereign Quantum Computing Programme",
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOazV2M1I1Z21jTGdLRF8tVERubnctTnhQSjRXWVN6TFVqcDd0YVFKdC01YVRESUNURDJtOEJXc3dkNC1VMnR1U2xYSkRNbnRlN2hoVzZqSGZtY2pXQTA2OXJsTDgzcXozbGFCNnlkOTgwbDRSak9BczVtQ1FtalF0MmF5ME13UFl2bFhrclphSHlXZXJ4Vmh0N0Nsd0hPbkdVZW15amxScmdLZ1p1VnNSdlg2Sk1uTkJzbWhmbkJNQmVqZ3J0NGdJUjlWUy0taHhwRU1rSXFCQ0xoQdIB3wFBVV95cUxPNkVlWC1BY0JoT3ZhdW9ZckQ3YnpwMkpPanFFWWJpdVJFNm1fRDhqV2VBSXd4N3JMLVYwemdGTDBLbHNVMUM3bW9TdW40ZmxYMlNVOXg3TU5UakwteDlEdjNGN2V2aWFjV1lUZzhiMUJIZkIzVFAwNWJKZk5lTS00c0NnX2JpcW5DRi11b0lsUWJuM2RmamRMZWROWGt2em5QVGRqT3RPU21SdVVMMDd0czBUNGJyZ29UV01hVjNpNUtGM21MU19aNVpOVUlNZ1FRM0ozR09hbEFkQmtueFV3?oc=5",
       "publisher": "Quantum Computing Report",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-31cff4562908627d992a5900457c88b389c0b5a651b8236cd62b9b7cdb342f97",
+      "company": "lkab",
+      "date": "2026-12-31T07:48:07+00:00",
+      "category": "General",
+      "title": "LKAB Kiruna’s new haulage level",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUHEyQjZleTFqRnF0SUpZSnVmVXFDb2cwVFo0WC1MenlLVlNLc0pubC00cjNGQkVKdlU4RzlvdWZXUWliSjREM3VKT1pONU9TUlFycGEyR0ZJMWxLcWRwdmFkUG1yNk1BM3FJcFNTZlZMRkVSdTlyZ1V5aDdYeTJzR1hLMm5LTlJFang3bVlnZw?oc=5",
+      "publisher": "ABB",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -2195,33 +2206,35 @@
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 2,
-      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "freshReferenceIds": [
+        "web-31cff4562908627d992a5900457c88b389c0b5a651b8236cd62b9b7cdb342f97"
+      ],
+      "retainedReferences": 3,
+      "lastAttempt": "2027-01-01T16:06:36.317443+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2027-01-01T16:06:36.317443+00:00"
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
+      "lastAttempt": "2027-01-01T16:06:36.317443+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
+      "lastSuccess": "2027-01-01T16:06:36.317443+00:00"
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
+      "lastAttempt": "2027-01-01T16:06:36.317443+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
+      "lastSuccess": "2027-01-01T16:06:36.317443+00:00"
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
@@ -2345,7 +2358,7 @@
     },
     "f15-bergteknik": {
       "identity": "b5eeabfcef1057eec035dd1af22f19d638d401c49c5b30095d4f3ade31b143f9",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -2355,16 +2368,9 @@
     },
     "audiowell": {
       "identity": "eedc4fdda4ab1ade33713e8091ff53c8c89a6bf38b1455997e77972aeb8cd06e",
-      "status": "named_references_observed",
-      "freshNamedReferences": 6,
-      "freshReferenceIds": [
-        "web-4794004fb3a5b0be368a8a73c442bdf96b1f3879c3957cc7b4f4b1c403634d7c",
-        "web-62d3e259ce734963de92c80b3c1539d12e4df95967f05070e7b2a3c515ca6042",
-        "web-2589bd692e97b47352892e6dbfe7f0bb8dd91e351a0b4b71eb195914d7f8a47f",
-        "web-3a188e6e01093454431fa2b04d3da58fc54cf66746c63fb521de2bae2377b15d",
-        "web-eaec60b54428524754d4078fdb59e12c9ff13fdef422f51d793ab2c82969e871",
-        "web-30f3f4be84666b1923c3a210a5b90ecc7ffbb60f9a81d990997ec335448b8deb"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 6,
       "lastAttempt": "2027-01-01T15:49:22.320924+00:00",
       "lastOutcome": "named_references_observed",
@@ -2372,7 +2378,7 @@
     },
     "f15-anlaggning": {
       "identity": "7590a42d1b028df0586a3b797007aee7788b1fe7645da7fdd8ba690af514dc56",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
