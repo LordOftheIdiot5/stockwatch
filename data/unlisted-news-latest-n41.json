@@ -1,15 +1,12 @@
 {
   "schema": 1,
   "provider": {
-    "status": "queued",
-    "attempted": 0,
-    "succeeded": 0,
-    "deferred": 45,
-    "failures": 1
+    "status": "available",
+    "attempted": 2,
+    "succeeded": 2,
+    "deferred": 43
   },
   "rotation": [
-    "rocsys",
-    "lely",
     "reetec",
     "notech",
     "backstrom-anlaggning",
@@ -52,9 +49,11 @@
     "everllence",
     "breker-verification-systems",
     "quantum-systems",
-    "alice-bob"
+    "alice-bob",
+    "rocsys",
+    "lely"
   ],
-  "attemptedAt": "2027-01-01T14:48:25.833092+00:00",
+  "attemptedAt": "2027-01-01T14:52:07.440200+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -2144,23 +2143,23 @@
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
+      "lastAttempt": "2027-01-01T14:52:07.440200+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
+      "lastSuccess": "2027-01-01T14:52:07.440200+00:00"
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
+      "lastAttempt": "2027-01-01T14:52:07.440200+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
+      "lastSuccess": "2027-01-01T14:52:07.440200+00:00"
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
