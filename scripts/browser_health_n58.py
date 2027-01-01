@@ -213,7 +213,7 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
             pages=[("stocks-front",stock_base),("stocks-home",stock_base+"workspace.html"),("stocks-terminal",stock_base+"terminal.html?research=heatmap")]
             if not local:
                 pages.insert(0,("energy-home",energy_base))
-                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/"),("energy-renewables",energy_base+"solar-wind.html"),("leivro-detail",leivro_base+"products/detail/?id=pc%3Aofficial%3Aamd-ryzen-7-7800x3d"),("stocks-company",stock_base+"company.html?ticker=grid%3AXETR%3AENR")])
+                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/"),("energy-renewables",energy_base+"solar-wind.html?old=1"),("leivro-detail",leivro_base+"products/detail/?id=pc%3Aofficial%3Aamd-ryzen-7-7800x3d"),("stocks-company",stock_base+"company.html?ticker=grid%3AXETR%3AENR")])
             for name,page_url in pages:
                 for width in ((1440,390) if name.startswith("leivro-") or name in ("stocks-delayed","nordl-briefing","energy-renewables","stocks-company") else (1920,1440,390)):
                     page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")

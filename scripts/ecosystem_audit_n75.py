@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 OUT=Path("visual-audit/n75-system")
 PAGES={
 "hub-home":"https://nordl.dev/","hub-intelligence":"https://nordl.dev/intelligence/",
-"energy-home":"https://energy.nordl.dev/","energy-atlas":"https://energy.nordl.dev/#atlas","energy-expansion":"https://energy.nordl.dev/grid-supply.html","energy-us":"https://energy.nordl.dev/us-grid.html","energy-renewables":"https://energy.nordl.dev/solar-wind.html",
+"energy-home":"https://energy.nordl.dev/","energy-atlas":"https://energy.nordl.dev/#atlas","energy-expansion":"https://energy.nordl.dev/grid-supply.html","energy-us":"https://energy.nordl.dev/us-grid.html","energy-renewables":"https://energy.nordl.dev/solar-wind.html?old=1",
 "stocks-home":"https://stocks.nordl.dev/","stocks-screener":"https://stocks.nordl.dev/stocks.html?coverage=all","stocks-themes":"https://stocks.nordl.dev/investment-themes.html","stocks-shipping":"https://stocks.nordl.dev/shipping.html","stocks-company":"https://stocks.nordl.dev/company.html?ticker=FRO.OL","stocks-unlisted":"https://stocks.nordl.dev/unlisted.html","stocks-news":"https://stocks.nordl.dev/news.html","stocks-terminal":"https://stocks.nordl.dev/terminal.html","stocks-intelligence":"https://stocks.nordl.dev/intelligence.html","stocks-health":"https://stocks.nordl.dev/health.html",
 "leivro-home":"https://leivro.com/","leivro-pc":"https://leivro.com/hardware/budget-builder/","leivro-products":"https://leivro.com/products/","leivro-equipment":"https://leivro.com/equipment/","leivro-datasets":"https://leivro.com/datasets/"}
 MEASURE=r"""()=>{
