@@ -540,9 +540,16 @@ function render(){
    $('openFull').hidden=true;return;
  }
  $('openFull').hidden=false;
- renderDetail();
+ // A late disclosure render must preserve the dialog's exact opener. Only
+ // reuse it for this same class, issuer and URL (including disclosure).
+ const prior=$('investorStatus')?.parentElement, focused=document.activeElement;
  const selected=byId.get(state.selected);
- if(selected?.company) {
+ const context=JSON.stringify([selected?.id,selected?.company,selected?.listing,location.href]);
+ renderDetail();
+ if(prior && prior.investorContext===context){
+   $('detail').querySelector('.companytitle')?.after(prior);
+   if(prior.contains(focused) && document.activeElement===document.body)focused.focus({preventScroll:true});
+ }else if(selected?.company) {
    const profile=document.createElement('a');
    profile.href='https://stocks.nordl.dev/company-preview.html?id='+encodeURIComponent(selected.company);
    profile.textContent='Company brief, news and ownership ↗';
@@ -558,6 +565,7 @@ function render(){
      investors.href=new URL('../company-preview.html?id='+encodeURIComponent(selected.listing)+'#cp-investors',location.href);
      investors.textContent='Investor coverage';
      investors.id='investorCoverage';
+     links.investorContext=context;
      status.id='investorStatus';
      status.style.cssText='width:100%;overflow-wrap:anywhere';
      status.textContent='Holdings unpublished.';
@@ -621,8 +629,9 @@ if(!HOME&&query.has('disclosure')&&!missingCompany){
    if(!match){companyNetwork(issuer);return}
    $('cnBody').hidden=false;
    $('cnOpen').setAttribute('aria-expanded','true');
+   const autofocus=document.activeElement===document.body && !$('iv-overlay');
    render();
-   focusDisclosure();
+   if(autofocus)focusDisclosure();
  },{once:true});
 }
 

@@ -125,9 +125,14 @@ function openDirectory(event, link, parameter) {
       if (e.key === "Escape" && !e.defaultPrevented && dialog.open) dialog.close();
     });
   });
+  const openedAt = location.href;
   dialog.onclose = () => {
     dialog.remove();
-    if (link.isConnected) link.focus({preventScroll:true});
+    // Native dialog return may already have run, or the user may have
+    // chosen another control before the queued close event.
+    if (location.href === openedAt && link.isConnected && document.activeElement === document.body) {
+      link.focus({preventScroll:true});
+    }
   };
   const standalone = element("a","Open page ↗");
   standalone.href = link.href;
