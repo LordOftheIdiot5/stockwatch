@@ -1356,5 +1356,122 @@ class OfficialEvidenceTests(unittest.TestCase):
             self.assertEqual(nu.run(NOW, root, web, feeds, fetch_official=self.fail)["index"]["official"], matched)
 
 
+class SearchAliasReviewTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root / "data/news-universe").mkdir(parents=True)
+        self.lid = "ref:XSTO:ZZZ"
+        self.figi = "BBG000000001"
+        self.row = {"id": self.lid, "name": "ZZZ", "venue": "Stockholm", "mic": "XSTO",
+                    "figi": self.figi, "group": "target", "isin": None}
+        self.mapping = {"figi": self.figi, "providerName": "ZZZ AB", "providerTicker": "ZZZ",
+                        "securityType": "Common Stock", "method": "Ticker + MIC"}
+        self.ref = {"id": "XSTO:ZZZ", "symbol": "ZZZ", "name": "ZZZ", "mic": "XSTO",
+                    "currentCandidate": self.mapping, "mappingStatus": "candidate", "lastChecked": NOW.isoformat()}
+        self.instrument = {"name": "ZZZ AB", "ticker": "ZZZ", "mic": "XSTO", "venue": "Stockholm",
+                           "figi": self.figi, "securityType": "Common Stock"}
+        self.query = {"identity": nu.hashlib.sha256(json.dumps(["ZZZ", "Stockholm"]).encode()).hexdigest(),
+                      "status": "needs_search_alias"}
+        self.index = {"queries": {self.lid: self.query, "done": {"status": "complete"}},
+                      "webResumeAfter": "2026-12-08T12:00:00Z", "rotation": ["done", self.lid]}
+        self.docs = {"news-universe/index": self.index, "listing-coverage-v1": {"records": [self.row]},
+                     "research-coverage": {"records": [self.ref]}, "instrument-directory": {"records": [self.instrument]}}
+
+    def check(self, reason):
+        for name, doc in self.docs.items():
+            doc.setdefault("generated", NOW.isoformat())
+            (self.root / ("data/" + name + ".json")).write_text(json.dumps(doc), encoding="utf-8")
+        result, = nu.review_search_aliases(NOW, self.root)
+        self.assertEqual(result["listingId"], self.lid)
+        self.assertEqual(result["reason"], reason)
+        self.assertIs(result["verified"], False)
+        if reason != "manual_review_required":
+            self.assertEqual(result["status"], "held")
+            self.assertNotIn("name", result)
+        return result
+
+    def test_review_keeps_suffix_without_activating_search(self):
+        result = self.check("manual_review_required")
+        self.assertEqual((result["name"], result["status"]), ("ZZZ AB", "candidate"))
+        before = {p: p.read_bytes() for p in self.root.rglob("*.json")}
+        nu.review_search_aliases(NOW, self.root)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*.json")})
+        outcomes, plan = {}, {"share": 2, "seen": []}
+        self.assertEqual(nu.web_news([self.row], self.fail, NOW, outcomes=outcomes, plan=plan), [])
+        self.assertEqual(outcomes, {self.lid: "needs_search_alias"})
+        self.assertEqual(plan, {"share": 2, "seen": []})
+
+    def test_no_match_by_name_or_old_mapping(self):
+        self.ref.update(lastCandidate=self.mapping, currentCandidate=None)
+        for status in ("ambiguous", "unresolved", "candidate"):
+            self.ref["mappingStatus"] = status
+            self.check("missing_current_mapping" if status == "candidate" else status)
+
+    def test_london_preserves_exchange_symbol_and_ambiguity(self):
+        self.lid = "ref:XLON:Z/"
+        self.row.update(id=self.lid, venue="London", mic="XLON")
+        self.ref.update(id="XLON:Z/", symbol="Z/", mic="XLON", mappingStatus="ambiguous")
+        self.query["identity"] = nu.hashlib.sha256(json.dumps(["ZZZ", "London"]).encode()).hexdigest()
+        self.index["queries"] = {self.lid: self.query}
+        self.check("ambiguous")
+
+    def test_unsafe_and_ambiguous_names_never_returned(self):
+        for alias in ("Z", "ZZZ", "ZZZ AB\n", "ZZZ / XX", "AB AG", None):
+            self.instrument["name"] = self.mapping["providerName"] = alias
+            self.check("unsafe_name")
+
+    def test_stale_and_future_records(self):
+        self.index["generated"] = "2026-12-06T08:59:59Z"
+        self.check("stale_snapshot")
+        self.index["generated"] = NOW.isoformat()
+        for stamp in ("2026-12-07T09:00:01Z", "2026-12-02T09:00:00Z", "bad", None):
+            self.ref["lastChecked"] = stamp
+            self.check("stale_mapping")
+
+    def test_exact_venue_and_identity(self):
+        for obj, key, value, reason in [
+                (self.row, "venue", "Oslo", "listing_changed"),
+                (self.ref, "symbol", "ZZ", "listing_changed"),
+                (self.ref, "id", "XOSL:ZZZ", "missing_or_duplicate_reference"),
+                (self.query, "identity", "other", "listing_changed"),
+                (self.row, "figi", None, "identifier_conflict"),
+                (self.mapping, "providerTicker", "ZZ", "identifier_conflict"),
+                (self.mapping, "figi", "BBG000000002", "identifier_conflict"),
+                (self.instrument, "mic", "XOSL", "instrument_conflict"),
+                (self.instrument, "figi", "BBG000000002", "instrument_conflict"),
+                (self.instrument, "name", "Another issuer", "instrument_conflict"),
+                (self.instrument, "securityType", "Bond", "instrument_conflict")]:
+            with self.subTest(key=key):
+                old, obj[key] = obj[key], value
+                self.check(reason)
+                obj[key] = old
+
+    def test_isin_must_agree_where_present(self):
+        self.row["isin"] = "SE0000000001"
+        self.mapping["method"] = "ISIN + MIC"
+        self.check("identifier_conflict")
+        self.ref["isin"] = self.row["isin"]
+        self.check("manual_review_required")
+        self.instrument["isin"] = "SE0000000002"
+        self.check("instrument_conflict")
+
+    def test_collision_or_duplicate_does_not_pick_first(self):
+        for key, reason in [("listing-coverage-v1", "missing_or_duplicate_reference"),
+                            ("research-coverage", "missing_or_duplicate_reference"),
+                            ("instrument-directory", "instrument_conflict")]:
+            rows = self.docs[key]["records"]
+            rows.append(rows[0].copy())
+            self.check(reason)
+            rows.pop()
+        self.docs["listing-coverage-v1"]["records"].append({"id": "other", "name": "ZZZ Plc"})
+        self.check("identity_collision")
+
+    def test_directory_is_independent_required_evidence(self):
+        self.docs["instrument-directory"]["records"].clear()
+        self.check("missing_instrument")
+
+
 if __name__ == "__main__":
     unittest.main()

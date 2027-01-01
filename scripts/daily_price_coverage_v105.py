@@ -285,6 +285,7 @@ if (!a || d.context.generated !== a.scannedAt) throw Error('Inconsistent directo
 // A successful retrieval can mix several trade dates. Use the selected
 // observation's date, never the file generation, receipt or batch session.
 const sourceDates = {};
+const sessions = process.argv[1]==='review-sessions' ? [] : null;
 // Use the same retirement and venue policy as the legacy queue, without
 // treating its missing-price population as the full post-fallback gap.
 const policy=sourceQueue.build(d.listing);
@@ -334,6 +335,15 @@ for (const row of universe(d)) {
     if (row.c && row.c.sessionComplete === false) intradaySelected++;
     const source = row.c ? 'Scan' : quote.src || 'Other end-of-day';
     const observation={id,issuer,date:quote.date,source};
+    if (sessions) {
+        const security = quote.inventoryIsin || quote.isin;
+        if (!Number.isFinite(quote.close) || quote.close<=0 || (quote.mic && quote.mic!==mic) ||
+            (security && row.isin && security!==row.isin) ||
+            (row.c ? quote.ticker : quote.listingId)!==id)
+            throw Error('Selected quote identity differs');
+        sessions.push({...observation, mic, isin:row.isin||null, currency:quote.currency,
+            retained:quote.priceStatus==='retained', incomplete:quote.sessionComplete===false});
+    }
     if(quote.priceStatus==='retained')recovery.retained.push(observation);
     if(scanned&&!row.c)recovery.scannerFallbacks.push(observation);
     const counts = sourceDates[source] ??= {};
@@ -402,6 +412,7 @@ let gapReview;
 try { gapReview=reviewGaps(); }
 catch { gapReview={status:'unavailable'}; }
 console.log(JSON.stringify({
+    ...(sessions ? {sessions, venueCalendar:d.signals.venueCalendar} : {}),
     gapReview, recovery, generation:a.generation, scannedAt:a.scannedAt, baseline:a.baseline,
     gridAdded:a.gridAdded, onboarded:a.onboarded, scanned:a.scanned,
     companies:a.companies, listed:a.listed, unlisted:a.unlisted,
@@ -414,14 +425,19 @@ console.log(JSON.stringify({
 """
 
 
-def directory_audit(score, queue=None):
+def directory_audit(score, queue=None, *, _sessions=None):
     """Separate display coverage from the reviewed baseline and strict daily quality."""
     try:
-        raw = subprocess.run(["node", "--input-type=module", "-e", _DIRECTORY_JS],
+        mode = ["review-sessions"] if _sessions is not None else []
+        raw = subprocess.run(["node", "--input-type=module", "-e", _DIRECTORY_JS, *mode],
                              cwd=ROOT, capture_output=True, check=True, timeout=30)
         a = json.loads(raw.stdout)
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
         raise ValueError("Cannot verify complete price directory") from exc
+    if _sessions is not None:
+        if a.pop("venueCalendar", None) != score.get("calendarVersion"):
+            raise ValueError("Calendar does not match the signed scan")
+        _sessions.extend(a.pop("sessions"))
     pop = score["populations"]
     expected = {
         "scannedAt": score["generated"], "baseline": score["summary"]["listings"],
@@ -482,6 +498,117 @@ def directory_audit(score, queue=None):
             scannedAt=a["scannedAt"], listings=a["listings"], dated=a["dated"],
             notice="Listing gaps after fallback. Exclusions are retired. History reflects the baseline inventory only. No collection or display rights granted.")
     return a
+
+
+# Calendar evidence for the year-end break only. These overrides are private,
+# expire before the next opening and never affect published calendar replays.
+# https://kind.krx.co.kr/external/2026/12/17/000119/20261216003059/99303.htm
+# https://zse.hr/en/non-trading-days/110
+# https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+# https://www.tsx.com/en/news?id=1201&year=2026
+# https://english.sse.com.cn/news/newsrelease/c/c_20261231_10842936.shtml
+# https://www.twse.com.tw/en/announcement/announcement/detail.html?9FCECE8DFAC711F19A80005056BE3760=
+# https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKSCC/2026/ce_HKSCC_CLR_047_2026.pdf
+_BREAK_DATES = {
+    **dict.fromkeys(("XKRX", "XZAG", "XTKS"), "2026-12-30"),
+    **dict.fromkeys(("XTSE", "XTSX", "XSHG", "XTAI", "XHKG"), "2026-12-31"),
+}
+_CASH_VENUES = {
+    "XSTO": "Stockholm", "FNSE": "Stockholm", "XOSL": "Oslo", "XCSE": "Copenhagen",
+    "XHEL": "Helsinki", "XETR": "XETRA", "XMIL": "Milan", "XSWX": "Swiss",
+    "XLON": "LSE", "XAMS": "Amsterdam", "XPAR": "Paris", "XBRU": "Brussels",
+    "XLIS": "Lisbon", "XMAD": "MCE", "XDUB": "Irish", "XPRA": "Prague",
+    "XNAS": "NasdaqGS", "XNYS": "NYSE", "XNSE": "NSE",
+}
+
+
+def _review_date(mic, at, version):
+    if version != freshness.CALENDAR_VERSION:
+        return None
+    if mic in _BREAK_DATES and date(2027, 1, 1) <= at.date() <= date(2027, 1, 3):
+        return _BREAK_DATES[mic]
+    venue = _CASH_VENUES.get(mic)
+    if not venue or not date(2026, 12, 2) <= at.date() <= date(2027, 1, 31):
+        return None
+    return freshness.venue_completed_date(venue, at, calendar=version)
+
+
+def _late_review(row, cache, at):
+    source, mic, lid = row["source"], row["mic"], row["id"]
+    if source == "Scan":
+        # docs/BLUELAKE-CURRENCY-MAINTENANCE.md. Never transfer an NGM
+        # listing to Stockholm, infer a provider code or convert its price.
+        return "verify_ngm_identity_currency" if lid == "BLUE.ST" else "check_scanner_receipt"
+    if source != "Cboe Europe":
+        return "check_source_receipt"
+    if mic not in ("XCSE", "XSTO", "XHEL"):
+        return "review_primary_source"
+    import nordic_closes as nordic
+    targets = nordic.targets({lid: row}, {}, set())
+    if not targets:
+        return "verify_nordic_identity"
+    symbol = cache.get(lid)
+    if not nordic._cache_ok(symbol, targets[0], None, at.date()):
+        return "verify_nordic_mapping"
+    if sum(1 for r in cache.values() if r.get("code") == symbol["code"]) != 1:
+        return "verify_nordic_mapping"
+    return "check_existing_nordic_rotation"
+
+
+def _session_review(row, at, version, cache):
+    observed, source = row["date"], row["source"]
+    if not date_value(observed) or observed > at.date().isoformat():
+        raise ValueError("Invalid observation date")
+    target = _review_date(row["mic"], at, version)
+    if source == "Share class":
+        status, action = "pair_only", "verify_individual_listing"
+    elif not target:
+        status, action = "unknown_calendar", "check_venue_calendar"
+    elif row["incomplete"] or observed > target:
+        status, action = "incomplete", "wait_for_completed_session"
+    elif observed < target:
+        status, action = "older", _late_review(row, cache, at)
+    elif row["retained"]:
+        status, action = "retained_on_date", "preserve_retained_status"
+    else:
+        status, action = "on_date", "none"
+    return {k: row[k] for k in ("id", "issuer", "mic", "source", "date", "retained")} | {
+        "session": target, "status": status, "action": action}
+
+
+def review_listing_sessions(score):
+    """Offline action queue only. Date agreement cannot certify a close or trading rights."""
+    selected, queue = [], {"generated": score["generated"], "totalListings": score["summary"]["listings"]}
+    directory = directory_audit(score, queue, _sessions=selected)
+    recovery = queue["directoryRecovery"]
+    if "directory" in score and score["directory"] != directory:
+        raise ValueError("Private review differs from supplied directory snapshot")
+    at = datetime.fromisoformat(directory["scannedAt"])
+    if at.tzinfo is None:
+        raise ValueError("Expected timestamp with offset")
+    at = at.astimezone(timezone.utc)
+    cache = json.loads((ROOT / "data/eodhd-symbols-v1.json").read_text(encoding="utf-8"))["symbols"]
+    version = score.get("calendarVersion")
+    rows = [_session_review(r, at, version, cache) for r in selected]
+    for status, gaps in (("missing", recovery["missing"]), ("retired", recovery["excluded"])):
+        for r in gaps:
+            action = "retired" if status == "retired" else r.get("review", {}).get("action", "conflict")
+            rows.append(dict(id=r["id"], issuer=r["issuer"], mic=r["mic"], date=None, source=None,
+                             retained=False, session=None, status=status, action=action))
+    history = recovery["history"]
+    ids = distinct([r["id"] for r in rows])
+    if (ids != set(history["connected"] + history["missing"] + history["unknown"])
+            or Counter(r["source"] for r in selected) != directory["sources"]
+            or Counter(r["date"] for r in selected) != directory["dates"]
+            or sum(r["retained"] for r in selected) != directory["retained"]):
+        raise ValueError("Session evidence differs from directory")
+    by_source = defaultdict(Counter)
+    for r in rows:
+        by_source[r["source"] or "No observation"][r["action"]] += 1
+    return dict(generation=directory["generation"], scannedAt=directory["scannedAt"],
+                actionsBySource={name: dict(actions) for name, actions in by_source.items()},
+                counts=dict(Counter(r["status"] for r in rows)), rows=rows,
+                scannerFallbacks=recovery["scannerFallbacks"], publicPublication=False)
 
 
 _GAP_CHECKS = {
