@@ -1,14 +1,16 @@
 {
   "schema": 1,
   "provider": {
-    "status": "available",
-    "attempted": 3,
-    "succeeded": 3,
-    "deferred": 42
+    "status": "partial",
+    "attempted": 2,
+    "succeeded": 1,
+    "deferred": 43,
+    "pauseOrigin": "unlisted",
+    "httpStatus": 429,
+    "resumeAfter": "2027-01-01T14:45:03.185162+00:00",
+    "failures": 1
   },
   "rotation": [
-    "quantum-systems",
-    "alice-bob",
     "rocsys",
     "lely",
     "reetec",
@@ -51,9 +53,11 @@
     "china-merchants-heavy-industry-jiangsu",
     "byd-energy-storage",
     "everllence",
-    "breker-verification-systems"
+    "breker-verification-systems",
+    "quantum-systems",
+    "alice-bob"
   ],
-  "attemptedAt": "2027-01-01T14:07:53.698841+00:00",
+  "attemptedAt": "2027-01-01T14:30:00.260601+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1973,462 +1977,542 @@
   "coverage": {
     "neura": {
       "identity": "416f12e5c96be810f2f7b310b53ebf68b7825652ac27d3d87ef53e55062ee5d5",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00",
+      "httpStatus": 429
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 4,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T15:07:58.869143+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T15:07:58.869143+00:00"
+      "lastSuccess": "2026-12-31T15:07:58.869143+00:00",
+      "httpStatus": 429
     },
     "sitegeist": {
       "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T16:06:59.952595+00:00"
+      "lastSuccess": "2026-12-31T16:06:59.952595+00:00",
+      "httpStatus": 429
     },
     "sit": {
       "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T16:06:59.952595+00:00"
+      "lastSuccess": "2026-12-31T16:06:59.952595+00:00",
+      "httpStatus": 429
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T21:18:21.210636+00:00"
+      "lastSuccess": "2026-12-31T21:18:21.210636+00:00",
+      "httpStatus": 429
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 13,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
+      "lastSuccess": "2026-12-31T22:26:56.875583+00:00",
+      "httpStatus": 429
     },
     "saga": {
       "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T09:07:56.490998+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T09:07:56.490998+00:00"
+      "lastSuccess": "2027-01-01T09:07:56.490998+00:00",
+      "httpStatus": 429
     },
     "wandercraft": {
       "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T10:07:07.705676+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T10:07:07.705676+00:00"
+      "lastSuccess": "2027-01-01T10:07:07.705676+00:00",
+      "httpStatus": 429
     },
     "1x": {
       "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T10:07:07.705676+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T10:07:07.705676+00:00"
+      "lastSuccess": "2027-01-01T10:07:07.705676+00:00",
+      "httpStatus": 429
     },
     "robco": {
       "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T11:06:59.082168+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T11:06:59.082168+00:00"
+      "lastSuccess": "2027-01-01T11:06:59.082168+00:00",
+      "httpStatus": 429
     },
     "lovable": {
       "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T11:06:59.082168+00:00",
       "lastOutcome": "provider_http_error",
-      "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
+      "lastSuccess": "2026-12-31T10:49:02.756161+00:00",
+      "httpStatus": 429
     },
     "mistral": {
       "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T13:07:32.263168+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T13:07:32.263168+00:00"
+      "lastSuccess": "2027-01-01T13:07:32.263168+00:00",
+      "httpStatus": 429
     },
     "helsing": {
       "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T13:07:32.263168+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T13:07:32.263168+00:00"
+      "lastSuccess": "2027-01-01T13:07:32.263168+00:00",
+      "httpStatus": 429
     },
     "monumental": {
       "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T13:57:08.221567+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T13:57:08.221567+00:00"
+      "lastSuccess": "2027-01-01T13:57:08.221567+00:00",
+      "httpStatus": 429
     },
     "iceye": {
       "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T13:57:08.221567+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T13:57:08.221567+00:00"
+      "lastSuccess": "2027-01-01T13:57:08.221567+00:00",
+      "httpStatus": 429
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "freshReferenceIds": [
+        "web-20bac763e72fbbd6b60437990c21857827c10b559198ce558a0bb3163281a8ff",
+        "web-2868125cb8d89433832ae7d2cd6d2a5ab6cba705f1ae3d0d494390a47dab4eeb"
+      ],
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
+      "lastAttempt": "2027-01-01T14:30:00.260601+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
+      "lastSuccess": "2027-01-01T14:30:00.260601+00:00"
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "queued",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
+      "lastAttempt": "2027-01-01T14:30:00.260601+00:00",
+      "lastOutcome": "provider_http_error",
+      "lastSuccess": "2026-12-31T11:47:37.989374+00:00",
+      "httpStatus": 429
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
+      "lastSuccess": "2026-12-31T11:47:37.989374+00:00",
+      "httpStatus": 429
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00",
+      "httpStatus": 429
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00",
+      "httpStatus": 429
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00",
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00",
+      "httpStatus": 429
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00",
+      "httpStatus": 429
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00",
+      "httpStatus": 429
     },
     "wayve-technologies": {
       "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T15:07:58.869143+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T15:07:58.869143+00:00"
+      "lastSuccess": "2026-12-31T15:07:58.869143+00:00",
+      "httpStatus": 429
     },
     "fiizk": {
       "identity": "f60826677fe143edf3eda7d2e9fa05ef63fd9687fcb1cc2fcb1a8c5ba4d42f21",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
+      "lastSuccess": "2026-12-31T17:07:43.332434+00:00",
+      "httpStatus": 429
     },
     "deltamarin": {
       "identity": "18a9bd634b79c4a0382a284cec3d01f8786b047e491db6bd6587043478c77083",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
+      "lastSuccess": "2026-12-31T17:07:43.332434+00:00",
+      "httpStatus": 429
     },
     "dnv": {
       "identity": "267bbb482c2b07e0c91abf4266ba4e1a91d1f3c425404fd1e234f41e82199d9c",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
+      "lastSuccess": "2026-12-31T17:07:43.332434+00:00",
+      "httpStatus": 429
     },
     "kistefos": {
       "identity": "ba89e36bf04ad6007c050b030e78813a7def1205ecce3c698ed44b14189d86bb",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 3,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T21:18:21.210636+00:00"
+      "lastSuccess": "2026-12-31T21:18:21.210636+00:00",
+      "httpStatus": 429
     },
     "china-merchants-heavy-industry-jiangsu": {
       "identity": "d9f80803da659f30069ea3bee69571b74bc2fce516378e3dbd24f4f6764e8031",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T13:57:08.221567+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T13:57:08.221567+00:00"
+      "lastSuccess": "2027-01-01T13:57:08.221567+00:00",
+      "httpStatus": 429
     },
     "byd-energy-storage": {
       "identity": "f09c4e6e65471d3b2b3b998903e7fe2cd1119e8cbfd66ff0d8086f7be1f1af8a",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T14:07:53.698841+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T14:07:53.698841+00:00"
+      "lastSuccess": "2027-01-01T14:07:53.698841+00:00",
+      "httpStatus": 429
     },
     "everllence": {
       "identity": "bc10f09217a4dfc8d3dcc3670f570e4ff226dbf3d9b45f77d534401674d54cb4",
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "freshReferenceIds": [
-        "web-3df5aa0dbdb729fd5141b3aedee394c9aa47b46f4c6b5551055da38ed318f6ba",
-        "web-6117acec654deafab2d38e8e6d7a088fd1a57f9b00dd51cfe4a5bd6ce028071c",
-        "web-3d79e3d2f0b11859c5e5ff576a568c9a5d88c21e8d8b7ce16e26f6530e1a5240",
-        "web-a9596861913df14912fbd3675397a5dc51e353483f063d8fd89a9e9e8696a658",
-        "web-ee8532927bdd9649cfa08d66a7b8c0e4a28b7cb8e25974d88f8496bd1187a6ba",
-        "web-617b3b72c0a732e5a0643aa852904fe0d4e81a36db3694cee30c2d62cca3a0f9",
-        "web-8c7727a97940be263e5defda7529a38836eeb365c2f5793cdb863fa2bd20b79f",
-        "web-e32ea12c47b9ac1c8a138d046e877478751830fd32246fcff11d543945509e53",
-        "web-5be5a7d02db5a64a4ba3f55aa7806460a03228e26a1373b2430f688ea7d559c6"
-      ],
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 10,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T14:07:53.698841+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T14:07:53.698841+00:00"
+      "lastSuccess": "2027-01-01T14:07:53.698841+00:00",
+      "httpStatus": 429
     },
     "breker-verification-systems": {
       "identity": "19c288a7942366752ceb59847da4f31b04cd5581fa8ca372e4771ccd827a4c31",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T14:07:53.698841+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T14:07:53.698841+00:00"
+      "lastSuccess": "2027-01-01T14:07:53.698841+00:00",
+      "httpStatus": 429
     },
     "notech": {
       "identity": "b91162dfcbedf212c06af9e4cc8ead08b05c565007a170bc41ec340f5f863717",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00",
+      "httpStatus": 429
     },
     "backstrom-anlaggning": {
       "identity": "5620466bf403850cf7f1246c0b9de65811d678fc908bd62ab6fffdadcd06b58c",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
+      "lastSuccess": "2026-12-31T13:10:20.728231+00:00",
+      "httpStatus": 429
     },
     "f15-bergteknik": {
       "identity": "b5eeabfcef1057eec035dd1af22f19d638d401c49c5b30095d4f3ade31b143f9",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
+      "lastSuccess": "2026-12-31T13:10:20.728231+00:00",
+      "httpStatus": 429
     },
     "audiowell": {
       "identity": "eedc4fdda4ab1ade33713e8091ff53c8c89a6bf38b1455997e77972aeb8cd06e",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
+      "lastSuccess": "2026-12-31T13:10:20.728231+00:00",
+      "httpStatus": 429
     },
     "f15-anlaggning": {
       "identity": "7590a42d1b028df0586a3b797007aee7788b1fe7645da7fdd8ba690af514dc56",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00",
+      "httpStatus": 429
     },
     "deca-cables": {
       "identity": "2dff4ea67fa0e9badb95904b9432f7ef0bbcc9d4adf6216dc9d4fbd34ebe3570",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
+      "lastSuccess": "2026-12-31T22:26:56.875583+00:00",
+      "httpStatus": 429
     },
     "nct-offshore-a-s": {
       "identity": "000dd21b19a2f6c2bcec719e3418ec18ac4acde88f4cec01cd06574f596d1601",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 9,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
+      "lastSuccess": "2026-12-31T22:26:56.875583+00:00",
+      "httpStatus": 429
     },
     "decathlon": {
       "identity": "5c88622f540ce7afcc4993e81898970e37012ed42d67a08f0776bc53c48c652d",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 11,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T02:55:54.939141+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T02:55:54.939141+00:00"
+      "lastSuccess": "2027-01-01T02:55:54.939141+00:00",
+      "httpStatus": 429
     },
     "taqa-bratani": {
       "identity": "ce88904868e068fd3e59ceec8053b9d32e6b6b72e5b6bb1926f346892192c27a",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T02:55:54.939141+00:00",
-      "lastOutcome": "provider_http_error"
+      "lastOutcome": "provider_http_error",
+      "httpStatus": 429
     },
     "resonac": {
       "identity": "d953d7927c6987bdf2e12e58859c71fb7b87374afc43522abfc98be6e193735b",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 10,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T07:07:29.658514+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T07:07:29.658514+00:00"
+      "lastSuccess": "2027-01-01T07:07:29.658514+00:00",
+      "httpStatus": 429
     },
     "cooperatieve-rabobank-u-a": {
       "identity": "496dc58b45c1b5c91295e8acd9ad1c65397c0bb219a397278e021cad1d21d4f5",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 10,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T07:07:29.658514+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T07:07:29.658514+00:00"
+      "lastSuccess": "2027-01-01T07:07:29.658514+00:00",
+      "httpStatus": 429
     },
     "vard": {
       "identity": "b61c5b4c83239a796c5838518c0a6310c27ff48e4a97323967e67586d630c4c8",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2027-01-01T09:07:56.490998+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T09:07:56.490998+00:00"
+      "lastSuccess": "2027-01-01T09:07:56.490998+00:00",
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
