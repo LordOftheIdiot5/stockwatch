@@ -72,10 +72,15 @@ async function mapPage(browser,options) {
   const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? {executablePath: process.env.PLAYWRIGHT_CHROMIUM} : {});
   const out = [];
   try {
+    if(process.env.MAP_OFFLINE==='1' && process.env.INVEST7_ONLY==='1'){
+      for(const width of [1440,390])await checkInvestorAppend(browser,width);
+      return;
+    }
     if(process.env.MAP_OFFLINE==='1' && process.env.MAP20_ONLY==='1'){
       for(const width of [1440,390]){
         const page=await mapPage(browser,{viewport:{width,height:900}}),errors=[];
         page.on('pageerror',err=>errors.push(err.message));
+        await checkHistoricalCapital(page);
         await checkDisclosureRoles(page,BASE);
         await checkRoles(page);
         await checkNetwork(page);
@@ -163,6 +168,7 @@ async function mapPage(browser,options) {
       assert.ok(await frame.locator('body').evaluate(()=>!performance.getEntriesByType('resource').some(e=>e.name.includes('company-economic-segments'))));
       await checkVertiv(map, BASE);
       await checkReviewedPairs(map, BASE);
+      await checkHistoricalCapital(map);
       await checkDisclosureRoles(map,BASE);
       await checkIssuerFocus(map, BASE);
       await checkInvestorContext(map);
@@ -380,6 +386,72 @@ async function checkVertiv(page, root) {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     }
   }
+}
+
+
+async function checkHistoricalCapital(page){
+  const width=page.viewportSize().width;
+  const root=page.locator('#cnBody .cn-stakes');
+  async function visit(company){
+    await page.goto(BASE+'/intelligence-map/?company=graph:'+company);
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+    await page.locator('#cnOpen').press('Enter');
+    await page.locator('#cnTitle').waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  const pattern='**/intelligence-map/activity-data.js*';
+  let resume;
+  const delayed=new Promise(resolve=>{resume=resolve});
+  const pause=async route=>{await delayed;await route.continue()};
+  await page.route(pattern,pause);
+  try{
+    await page.goto(BASE+'/intelligence-map/?company=graph:ericsson&disclosure=investor-to-ericsson-2026-10-16',
+      {waitUntil:'domcontentloaded'});
+    await page.locator('#cnOpen').press('Enter');
+    const focused=root.locator('[data-stake="investor-to-ericsson-2026-10-16"] .cn-evidence');
+    await focused.focus();
+    assert.equal(await page.evaluate(()=>!!window.NORDL_MAP_READY),false);
+    resume();
+    await page.waitForFunction(()=>window.NORDL_MAP_READY);
+    assert.ok(await focused.evaluate(a=>a===document.activeElement));
+  }finally{
+    resume();
+    await page.unroute(pattern,pause);
+  }
+  await visit('ericsson');
+  assert.equal(await root.locator('time').textContent(),'2026-09-30');
+  assert.equal(await root.locator('li').count(),2);
+  const holder=root.locator('li').filter({hasText:'Investor AB'});
+  assert.equal(await holder.locator('strong').innerText(),'9.9%');
+  assert.equal(await root.locator('li').filter({hasText:'Industrivärden'}).locator('strong').innerText(),'2.6%');
+  assert.doesNotMatch(await root.innerText(),/12\.5%/);
+  assert.match(await holder.innerText(),/Published 2026-10-16/);
+  const source=await holder.locator('.cn-report').getAttribute('href');
+  const link=holder.locator('.cn-evidence');
+  assert.equal(new URL(await link.evaluate(a=>a.href)).searchParams.get('disclosure'),'investor-to-ericsson-2026-10-16');
+  await link.press('Enter');
+  const active=page.locator('#cnBody .cn-edge[aria-current="true"]');
+  await active.waitFor();
+  assert.equal(await active.locator('.cn-source').getAttribute('href'),source);
+  await page.selectOption('#cnDirection','outgoing');
+  assert.equal(await root.count(),0);
+  await page.locator('#cnReset').press('Enter');
+  assert.equal(await root.locator('li').count(),2);
+  await page.selectOption('#cnRole','suppliers');
+  assert.equal(await root.count(),0);
+  await page.locator('#cnReset').press('Enter');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'cnOpen');
+  await visit('husqvarna');
+  assert.deepEqual(await root.locator('time').allTextContents(),['2026-11-23','2026-09-30']);
+  assert.match(await root.innerText(),/different dates/);
+  await visit('investor');
+  assert.ok(await root.locator('li').count()>=13);
+  assert.match(await root.innerText(),/Reported investments/);
+  await visit('lkab');
+  assert.equal(await root.locator('strong').count(),0);
+  assert.match(await root.innerText(),/lack a unique dated capital figure/);
+  console.log('MAP21 historical capital, source, mixed dates and filters',width,'passed');
 }
 
 async function checkDisclosureRoles(page,root) {
@@ -633,6 +705,69 @@ async function checkEarlyInvestor(page) {
     await page.unroute(pattern,pause);
   }
   console.log('PASS early map investor return and focus guards',page.viewportSize().width);
+}
+
+// Test-only rehearsal of a separately reviewed, exact next projection.
+// Neither the candidate nor its pin is written to a production asset.
+async function checkInvestorAppend(browser,width) {
+  if(process.env.MAP_OFFLINE!=='1'||new URL(BASE).hostname!=='127.0.0.1')throw Error('loopback only');
+  const page=await mapPage(browser,{viewport:{width,height:900}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  try {
+    page.setDefaultTimeout(60000);
+    const data=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/investors-public-v1.json'),'utf8'));
+    const model=path.resolve(__dirname,'../sw2/investor-model.mjs');
+    const {validatePublicSnapshot,filterInvestors}=await import(require('node:url').pathToFileURL(model).href);
+    await validatePublicSnapshot(data);
+    const moduleText=fs.readFileSync(model,'utf8');
+    const digest=()=>require('node:crypto').createHash('sha256')
+      .update(JSON.stringify(data.investors.map(r=>[r.id,r.name,r.country]))).digest('hex');
+    const prev=data.investors.length===30?'original':JSON.stringify(digest());
+    const before='const projection = '+prev+';';
+    assert.equal(moduleText.split(before).length,2);
+    const investor='INV'+String(data.investors.length+1).padStart(3,'0');
+    let name='Fixture Group '+investor;
+    while(filterInvestors(data,{query:name}).length)name+='X';
+    data.investors.push({id:investor,name,country:'SE'});
+    const approved=moduleText.replace(before,'const projection = "'+digest()+'";');
+    assert.notEqual(moduleText,approved);
+    await page.route('**/data/investors-public-v1.json',r=>r.fulfill({json:data}));
+    const directory=BASE+'/investors.html?investor='+investor;
+    await page.goto(directory);
+    await page.locator('#iv-status').filter({hasText:'unavailable'}).waitFor();
+    assert.equal(await page.locator('.iv-pick').count(),0);
+    await page.route('**/sw2/investor-model.mjs*',r=>r.fulfill({contentType:'text/javascript',body:approved}));
+    await page.reload();
+    await page.locator('#iv-detail-title').filter({hasText:name}).waitFor();
+    assert.equal(await page.locator('.iv-pick').count(),data.investors.length);
+    assert.match(await page.locator('#iv-detail-state').innerText(),/No holdings/);
+    await page.locator('#iv-clear').press('Enter');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),investor);
+    await page.locator('#iv-search').fill(name);
+    assert.equal(await page.locator('.iv-pick').count(),1);
+    const id=(await page.request.get(BASE+'/data/company-directory-v1.json').then(r=>r.json())).companies.find(c=>c.listingIds.length>1).listingIds[0];
+    await page.goto(BASE+'/company-preview.html?id='+encodeURIComponent(id)+'&investor='+investor+'#cp-investors',{waitUntil:'domcontentloaded'});
+    await page.locator('#cp-investor-context a').filter({hasText:name}).waitFor();
+    const map=new URL(await page.locator('#cp-investor-map').evaluate(a=>a.href));
+    assert.equal(map.origin,new URL(BASE).origin);
+    assert.equal(map.searchParams.get('investor'),investor);
+    assert.equal(map.searchParams.get('company'),id);
+    await page.goto(map.href);
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+    const link=page.locator('#investorStatus a');
+    await link.filter({hasText:name}).waitFor();
+    assert.match(await page.locator('#investorStatus').innerText(),/Holdings unpublished/);
+    assert.equal(new URL(await page.locator('#investorCoverage').evaluate(a=>a.href)).searchParams.get('investor'),investor);
+    await link.press('Enter');
+    await page.frameLocator('#iv-overlay iframe').locator('#iv-detail-title').filter({hasText:name}).waitFor();
+    await page.locator('#iv-overlay button').press('Escape');
+    await page.locator('#iv-overlay').waitFor({state:'detached'});
+    assert.ok(await link.evaluate(el=>el===document.activeElement));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert.deepEqual(errors,[]);
+    console.log('PASS INVEST7 reviewed addition and navigation',width);
+  } finally {await page.close();}
 }
 
 async function checkInvestorContext(page) {

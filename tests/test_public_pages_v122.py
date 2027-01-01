@@ -231,17 +231,77 @@ class InvestorDirectoryTest(unittest.TestCase):
     files = ["investors.html", "sw2/investor-model.mjs", "sw2/investors-v1.mjs",
              "sw2/investors-v1.css", "data/investors-public-v1.json"]
 
-    def test_directory_projection_only(self):
+    original_pin = "51f55d5947ff44d199f7aa53697b121108fe767eadee3f3be97b61fc98cd8cd9"
+
+    @staticmethod
+    def roster_pin(rows):
         import hashlib
+        triples = [[r["id"], r["name"], r["country"]] for r in rows]
+        raw = json.dumps(triples, ensure_ascii=False, separators=(",", ":")).encode()
+        return hashlib.sha256(raw).hexdigest()
+
+    def assert_projection(self, data, approved):
+        import unicodedata
+        self.assertEqual(set(data), {"schemaVersion", "generatedAt", "observations", "investors"})
+        self.assertIs(type(data["schemaVersion"]), int)
+        self.assertEqual(data["schemaVersion"], 1)
+        self.assertIsNone(data["generatedAt"])
+        self.assertEqual(data["observations"], [])
+        rows = data["investors"]
+        self.assertIsInstance(rows, list)
+        self.assertTrue(30 <= len(rows) <= 999)
+        names = set()
+        for i, row in enumerate(rows, 1):
+            self.assertEqual(set(row), {"id", "name", "country"})
+            self.assertEqual(row["id"], f"INV{i:03d}")
+            self.assertIn(row["country"], ("NO", "SE", "DK", "US", "CA"))
+            name = row["name"]
+            self.assertIsInstance(name, str)
+            self.assertTrue(name == name.strip() and name.isprintable() and len(name) <= 120)
+            folded = unicodedata.normalize("NFKD", name.casefold()).replace("ø", "o").replace("æ", "ae")
+            key = "".join(c for c in folded if c.isalnum())
+            self.assertTrue(key and key not in names)
+            names.add(key)
+        # No newly approved suffix can change the original identities or order.
+        self.assertEqual(self.roster_pin(rows[:30]), self.original_pin)
+        self.assertEqual(self.roster_pin(rows), approved)
+
+    def test_directory_projection_only(self):
+        import re
         files = json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]
         self.assertEqual(sorted(p for p in files if "investor" in p.lower()), sorted(self.files))
         data = json.loads((ROOT/self.files[-1]).read_text(encoding="utf-8"))
-        self.assertIsNone(data["generatedAt"])
-        self.assertEqual(data["observations"], [])
-        rows = [[r["id"], r["name"], r["country"]] for r in data["investors"]]
-        self.assertEqual([r[0] for r in rows], [f"INV{i:03d}" for i in range(1,31)])
-        payload = json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()
-        self.assertEqual(hashlib.sha256(payload).hexdigest(), "51f55d5947ff44d199f7aa53697b121108fe767eadee3f3be97b61fc98cd8cd9")
+        # The isolated gate below executes the actual validator. Independently
+        # compare the same full pin from its reviewed source, never the payload.
+        model = (ROOT/"sw2/investor-model.mjs").read_text(encoding="utf-8")
+        pins = re.findall(r'^const projection = (original|"[0-9a-f]{64}");$', model, re.M)
+        self.assertEqual(len(pins), 1)
+        approved = self.original_pin if pins[0] == "original" else json.loads(pins[0])
+        self.assert_projection(data, approved)
+
+    def test_append_requires_separate_review(self):
+        data = json.loads((ROOT/self.files[-1]).read_text(encoding="utf-8"))
+        original = data["investors"][:30]
+        self.assert_projection(dict(data, investors=original), self.original_pin)
+        row = {"id": "INV031", "name": "Fixture Group", "country": "SE"}
+        extra = dict(row, id="INV032", name="Example Two")
+        expanded = [*original, row]
+        pin = "e3307f044a7b377857c64a24228f6fb4f984210531236a21c1c2daf4e17defc1"
+        self.assert_projection(dict(data, investors=expanded), pin)
+        next_rows = [*expanded, extra]
+        with self.assertRaises(AssertionError):
+            self.assert_projection(dict(data, investors=expanded), self.original_pin)
+        with self.assertRaises(AssertionError):
+            self.assert_projection(dict(data, investors=next_rows), pin)
+        self.assert_projection(dict(data, investors=next_rows), self.roster_pin(next_rows))
+        for change in [dict(investors=[dict(original[0], name="Changed"), *expanded[1:]]),
+                       dict(investors=[*original, dict(row, id="INV030")]),
+                       dict(investors=[*original, dict(row, name="NORGES-BANK")]),
+                       dict(investors=[*original, dict(row, vehicle_candidates=[])]),
+                       dict(observations=[{"investorId":"INV031"}]), dict(projectionDigest=pin)]:
+            altered = dict(data, investors=expanded) | change
+            with self.subTest(fields=list(change)), self.assertRaises(AssertionError):
+                self.assert_projection(altered, self.roster_pin(altered["investors"]))
 
     def test_isolated_directory_gate(self):
         import subprocess
@@ -253,8 +313,9 @@ class InvestorDirectoryTest(unittest.TestCase):
                                       capture_output=True, text=True)
             first = gate()
             self.assertEqual(first.returncode, 0, first.stderr)
-            self.assertIn("30 groups, 0 published observations", first.stdout)
-            for forbidden in ["data/investor-registry.json","investor-report.csv","worker/investors/test.js"]:
+            count = len(json.loads((ROOT/self.files[-1]).read_text(encoding="utf-8"))["investors"])
+            self.assertIn(f"{count} groups, 0 published observations", first.stdout)
+            for forbidden in ["data/investor-registry.json","investor-report.csv","worker/investors/test.js","scripts/investor_intake.mjs"]:
                 with self.subTest(extra=forbidden):
                     path = public/forbidden
                     path.parent.mkdir(parents=True,exist_ok=True)
@@ -290,6 +351,40 @@ class InvestorDirectoryTest(unittest.TestCase):
         """
         subprocess.run(["node","--input-type=module","-e",test],check=True,cwd=ROOT)
 
+
+    def test_private_evidence_review(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            public = Path(tmp)/"public"
+            inputs = ["data/company-relationships.json","data/company-directory-v1.json"]
+            build(ROOT,public,{"files":self.files+inputs,"patterns":[]})
+            gate = ["node",str(ROOT/"scripts/check_investor_publication.mjs"),str(public)]
+            normal = subprocess.check_output(gate,text=True)
+            self.assertNotIn("documentReview",normal)
+            review = subprocess.check_output(gate+["--evidence-review"],text=True)
+            self.assertTrue(review.startswith(normal))
+            report = json.loads(review.splitlines()[-1])
+            roster = json.loads((public/"data/investors-public-v1.json").read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(roster["investors"]), 30)
+            self.assertEqual(report["groups"], len(roster["investors"]))
+            self.assertFalse(report["publicationAllowed"])
+            self.assertEqual(report["publishedPositions"],0)
+            graph = json.loads((public/inputs[0]).read_text(encoding="utf-8"))
+            equity = {r["id"] for r in graph["relationships"] if r["type"]=="equity_investment"}
+            self.assertEqual(report["equityLinks"],len(equity))
+            self.assertEqual(sum(report["routes"].values()),len(equity))
+            rows = report["documentReview"] + report["blocked"]
+            self.assertEqual({r["id"] for r in rows},equity)
+            self.assertEqual(len(rows),len(equity))
+            self.assertNotIn("investorId",review)
+            self.assertNotIn("https://",review)
+            self.assertTrue(report["documentReview"])
+            modes = {r["id"]:r["reasons"] for r in report["blocked"]}
+            self.assertIn("ambiguous-class",modes["lundbergs-to-husqvarna-2026-11-24"])
+            self.assertIn("lundbergs-to-alleima-2026-11-24",{r["id"] for r in report["documentReview"]})
+            self.assertEqual(subprocess.check_output(gate,text=True),normal)
+            (public/inputs[0]).write_text("{}",encoding="utf-8")
+            self.assertNotEqual(subprocess.run(gate+["--evidence-review"],capture_output=True).returncode,0)
 
     def test_synthetic_manager_vehicle_security_review(self):
         import subprocess
@@ -349,8 +444,45 @@ class InvestorDirectoryTest(unittest.TestCase):
           hold({},{managers:[{...evidence.managers[0],legalName:"Similar alias"}]},"managers-mismatch");
           hold({},{vehicles:[{...evidence.vehicles[0],managerId:"different"}]},"vehicles-mismatch");
           hold({},{securities:[{...listing,isin:"ZZ0000000002"}]},"securities-mismatch");
+          const {reviewPosition} = await import("./scripts/check_investor_publication.mjs");
+          const position = {holderId:row.holderId,holderName:"Example vehicle",role:row.role,
+            amendment:"original",verified:true,verifiedOn:"2026-04-05",shares:20,
+            source:evidence.filings[0].source,accession:row.accession,rowId:"line-7",policy:"demo"};
+          const source = {policy:position.policy,source:position.source,accession:position.accession,
+            validFrom:"2026-04-06",validUntil:"2026-04-30",redistribution:true,withdrawn:false};
+          const rights = {source,row:{...source,...row,rowId:"line-7",shares:20,holderName:position.holderName}};
+          const check = (p=position,g=rights,r=row,e=evidence)=>reviewPosition(r,e,p,g,"2026-04-30");
+          assert.deepEqual(check(),{status:"review-only",reason:"synthetic-checks-only",publicationAllowed:false});
+          assert.equal(check(position,null).status,"held");
+          assert.equal(check(position,{...rights,revoked:true}).status,"held");
+          // Check temporal precedence independently. INVEST3 rejects a future
+          // binding verified before its start date, so it must also stay held.
+          const future = {...evidence.filings[0],validFrom:"2026-05-01",source:"fixture:next"};
+          const futureFirst = {...evidence,filings:[future,...evidence.filings]};
+          assert.equal(check(position,rights,row,futureFirst).status,"held");
+          const old = {...evidence.filings[0],validUntil:"2026-03-30",verifiedOn:"2026-03-01",source:"fixture:old"};
+          const oldFirst = {...evidence,filings:[old,...evidence.filings]};
+          assert.equal(check(position,rights,row,oldFirst).status,"review-only");
+          for(const kind of ["row","source"]){
+            for(const change of [{redistribution:false},{withdrawn:true},{revoked:true},{validFrom:"2026-05-01"},
+                {validUntil:"2026-04-29"},{source:"other"},{policy:"other"},{accession:"other"}]){
+              assert.equal(check(position,{...rights,[kind]:{...rights[kind],...change}}).status,"held");
+            }
+          }
+          for(const change of [{holderName:"Other"},{holderId:"other"},{role:"nominee"},{shares:21},
+                {rowId:"line-8"},{amendment:"corrected"},{verified:false},{verifiedOn:"2026-05-02"}]){
+            assert.equal(check({...position,...change}).status,"held");
+          }
+          assert.equal(check(position,rights,{...row,amendment:"restated"}).status,"held");
+          assert.equal(check(position,rights,row,{...evidence,groups:[]}).status,"held");
+          assert.equal(check(position,{source,row:{...rights.row,shareClass:"B"}}).status,"held");
+          assert.equal(check(position,rights,row,{...evidence,securities:[listing,{...listing,shareClass:"B"}]}).status,"held");
         """
-        subprocess.run(["node","--input-type=module","-e",test],check=True,cwd=ROOT)
+        with tempfile.TemporaryDirectory() as tmp:
+            public = Path(tmp)/"public"
+            build(ROOT,public,{"files":self.files,"patterns":[]})
+            subprocess.run(["node","--input-type=module","-e",test,"investor-review",str(public)],
+                           check=True,cwd=ROOT)
 
 
 if __name__=="__main__":

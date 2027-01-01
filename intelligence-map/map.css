@@ -228,3 +228,18 @@ body.intel.nordl-simple .mapwrap.globe-mode{height:clamp(420px,55vh,700px)}
 .intel :is(.cn-edge,.lens-story,.edgecard,.trace-row){overflow-wrap:anywhere}
 .intel :is(.cn-edge,.lens-story,.edgecard,.trace-row) a{min-height:44px;align-items:center;display:inline-flex}
 .intel .cn-edge .edge-context{width:100%}
+
+/* Same-date comparisons use the direction and filters of their source cards. */
+.cn-stakes{margin-block:12px 16px;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);overflow-wrap:anywhere}
+.cn-stakes h4{font-size:16px;line-height:1.35;margin:0}
+.cn-stakes p,.cn-stakes small{display:block;margin-top:7px;color:var(--muted);font-size:13px}
+.cn-stakes .cn-periods{color:var(--gold)}
+.cn-period h5{margin:14px 0 0;padding:6px 9px;border-left:3px solid var(--cyan);background:var(--panel2);font-size:13px;font-variant-numeric:tabular-nums}
+.cn-period ul{list-style:none;padding:0;margin:0}
+.cn-period li{padding-top:10px}
+.cn-period li+li{border-top:1px solid var(--line)}
+.cn-period li>div{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:0 10px}
+.cn-period b{font-weight:600;font-size:14px}
+.cn-period strong{font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums}
+.cn-period a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--cyan);text-underline-offset:3px}
+.cn-lane:last-child .cn-period h5{border-left-color:var(--gold)}

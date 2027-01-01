@@ -274,3 +274,32 @@ test("private, unreviewed and invalid evidence never enters the public dataset",
   for(const bad of [{to:"absent"},{type:"unknown"},{status:"unknown"},{status:"rejected"},{id:"bad id"},{candidate:true},{reviewRequired:true},{private:true},{pending:true},{sourceUrl:"javascript:void(0)"},{reviewedOn:"2026-02-31"},{evidenceStatus:"lead"}])
     assert.equal((await read(bad)).compiled,undefined);
 });
+
+test("compare only independently dated issuer capital with exact unambiguous evidence", async()=>{
+  const graph=await run(example([])), entities=Object.values(graph.entities);
+  const edge={id:"a",from:"nvidia",to:"tsmc",type:"equity_investment",status:"historical_holding",
+    subject:"9.9% of share capital on 2026-09-30",ownershipPercent:9.9,eventOn:"2026-09-30",
+    evidenceStatus:"issuer_disclosed",actualCashFlow:false,sourceLocator:"Capital column",
+    sourceUrl:"https://example.org/disclosure",disclosedOn:"2026-10-16",reviewedOn:"2026-12-01"};
+  const read=async(...relationships)=>(await run(example([],{"company-relationships.json":{
+    schemaVersion:1,compiledOn:"2026-12-01",entities,relationships}}))).edges;
+  assert.equal((await read(edge))[0].capitalPct,9.9);
+  const second={...edge,id:"second",eventOn:"2026-09-29",ownershipPercent:100,
+    subject:"100% of share capital on 2026-09-29",ownershipBasis:"share_capital"};
+  assert.deepEqual(Array.from(await read(second,edge),e=>e.capitalPct),[100,9.9]);
+  for(const change of [{eventOn:null},{ownershipPercent:"9.9"},{ownershipPercent:null},{ownershipBasis:"votes"},
+      {shareClass:"A"},{stakeBasis:"voting_rights"},{asOf:"2026-09-29"},
+      {subject:"9.9% of votes on 2026-09-30"},{eventOn:"2026-09-29"},{ownershipPercent:19.9},
+      {ownershipPercent:101,subject:"101% of share capital on 2026-09-30"},
+      {ownershipPercent:-1,subject:"-1% of share capital on 2026-09-30"},
+      {ownershipPercent:0,subject:"0% of share capital on 2026-09-30"}]){
+    const [held]=await read({...edge,...change});
+    assert.equal(held.capitalPct,null);
+    assert.doesNotMatch(held.subject,/%/);
+  }
+  for(const change of [{},{ownershipBasis:"votes"},{ownershipPercent:2.6,subject:"2.6% of share capital on 2026-09-30"}]){
+    const rows=await read(edge,{...edge,...change,id:"duplicate",sourceUrl:"https://example.org/second"});
+    assert.equal(rows.length,2);
+    assert.ok(rows.every(e=>e.capitalPct===null && !e.subject.includes("%")));
+  }
+});

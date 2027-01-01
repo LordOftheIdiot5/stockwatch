@@ -266,6 +266,23 @@
       'project_supply_award','announced_collaboration','announced_extension','historical_formation',
       'reported_joint_ownership','completed','signed_syndicate','reported_ownership','completed_at_disclosure','award_announced'
     ]);
+    // One issuer-capital observation per holder, investee and day. Validate
+    // against the complete graph before a filter can hide a competing record.
+    const stakeKey = row => JSON.stringify([row.from, row.to, row.eventOn]);
+    const stakes = new Map();
+    for (const row of graph.relationships) {
+      if (row?.status !== 'historical_holding') continue;
+      const key = stakeKey(row), pct = row.ownershipPercent;
+      // Older disclosures express the basis only in this exact dated label.
+      // Never extract a number from free text, votes or a class-specific claim.
+      const valid = !stakes.has(key) && row.type === 'equity_investment' &&
+        day(row.eventOn) && row.eventOn <= row.disclosedOn && row.disclosedOn <= row.reviewedOn &&
+        row.reviewedOn <= graph.compiledOn && Number.isFinite(pct) && pct > 0 && pct <= 100 &&
+        !['shareClass','classId','stakeBasis','votingRights','asOf','basis'].some(k => k in row) &&
+        (!('ownershipBasis' in row) || row.ownershipBasis === 'share_capital') &&
+        row.subject === `${pct}% of share capital on ${row.eventOn}`;
+      stakes.set(key, valid ? pct : null);
+    }
     for (const row of graph.relationships) {
       if (!types.has(row?.type) || !statuses.has(row.status)) return;
       if (!safe(row) || row.evidenceStatus !== 'issuer_disclosed' || row.actualCashFlow !== false ||
@@ -277,11 +294,15 @@
       if (row.eventOn != null && (!day(row.eventOn) || row.eventOn > row.disclosedOn)) return;
       if (row.status === 'historical_holding' && row.type !== 'equity_investment') return;
       seen.add(row.id);
-      edges.push({id:edges.length, disclosureId:row.id, reviewedOn:row.reviewedOn, source:row.from, target:row.to, type:row.type, subject:row.subject,
+      const holding = row.status === 'historical_holding';
+      const capitalPct = holding ? stakes.get(stakeKey(row)) : null;
+      const held = holding && capitalPct === null && (row.ownershipPercent != null || row.subject.includes('%'));
+      edges.push({id:edges.length, disclosureId:row.id, reviewedOn:row.reviewedOn, source:row.from, target:row.to, type:row.type,
+        capitalPct, subject:held ? 'Capital figure unavailable. See original disclosure.' : row.subject,
         status:row.status, asOf:row.status === 'historical_holding' ? row.eventOn ?? null : null,
         eventOn:row.status === 'historical_holding' ? null : row.eventOn ?? null,
         date:row.disclosedOn, url:row.sourceUrl, locator:row.sourceLocator,
-        conditions:typeof row.conditions === 'string' ? row.conditions : ''});
+        conditions:!held && typeof row.conditions === 'string' ? row.conditions : ''});
     }
     data.edges = edges;
     data.entities = entities;

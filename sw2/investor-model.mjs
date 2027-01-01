@@ -1,28 +1,36 @@
 // INVEST2B publishes a reviewed projection of the research roster only.
 // Do not admit observations until a separate evidence and rights review.
+// Keep the older identity rehearsals bounded to their original cohort.
 export const INVESTOR_ID = /^INV(?:00[1-9]|0[12][0-9]|030)$/;
 export const countries = {NO: "Norway", SE: "Sweden", DK: "Denmark", US: "United States", CA: "Canada"};
-const projection = "51f55d5947ff44d199f7aa53697b121108fe767eadee3f3be97b61fc98cd8cd9";
+// The original roster is immutable. A separate, reviewed release must
+// approve the digest of the complete ordered projection, including additions.
+const original = "51f55d5947ff44d199f7aa53697b121108fe767eadee3f3be97b61fc98cd8cd9";
+const projection = original;
 const exact = (row, keys) => row && typeof row === "object" && !Array.isArray(row) &&
   Object.keys(row).length === keys.length && keys.every(key => Object.hasOwn(row, key));
+
+export async function rosterDigest(investors) {
+  const rows = investors.map(r => [r.id, r.name, r.country]);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(rows)));
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
 
 export async function validatePublicSnapshot(data) {
   if (!exact(data, ["schemaVersion", "generatedAt", "investors", "observations"]) ||
       data.schemaVersion !== 1 || data.generatedAt !== null ||
       !Array.isArray(data.observations) || data.observations.length !== 0 ||
-      !Array.isArray(data.investors) || data.investors.length !== 30 ||
-      !data.investors.every(r => exact(r, ["id", "name", "country"]) &&
-        typeof r.id === "string" && INVESTOR_ID.test(r.id) &&
-        typeof r.name === "string" && r.name.trim() && Object.hasOwn(countries, r.country))) {
+      !Array.isArray(data.investors) || data.investors.length < 30 || data.investors.length > 999 ||
+      !data.investors.every((r,i) => exact(r, ["id", "name", "country"]) &&
+        r.id === "INV" + String(i+1).padStart(3,"0") &&
+        typeof r.name === "string" && r.name.trim() && typeof r.country === "string" && Object.hasOwn(countries,r.country))) {
     throw new Error("Invalid directory");
   }
-  // Include accents, order and IDs in the reviewed identity check.
-  const rows = data.investors.map(r => [r.id, r.name, r.country]);
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(rows)));
-  if (Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("") !== projection) {
+  const rows = data.investors.map(({id,name,country})=>({id,name,country}));
+  if (await rosterDigest(rows.slice(0,30)) !== original || await rosterDigest(rows) !== projection) {
     throw new Error("Unreviewed roster");
   }
-  return data;
+  return {schemaVersion:1,generatedAt:null,investors:rows,observations:[]};
 }
 
 const fold = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("ø","o").replaceAll("æ","ae");

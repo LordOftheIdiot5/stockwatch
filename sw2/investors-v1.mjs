@@ -1,4 +1,4 @@
-import {countries, validatePublicSnapshot, filterInvestors, INVESTOR_ID} from "./investor-model.mjs?v=invest2";
+import {countries, validatePublicSnapshot, filterInvestors} from "./investor-model.mjs?v=invest2";
 
 const $ = id => document.getElementById(id);
 const element = (tag, label) => {
@@ -22,7 +22,7 @@ function workspace(snapshot) {
   const search = $("iv-search"), country = $("iv-country"), roster = $("iv-roster");
   const title = $("iv-detail-title"), back = $("iv-clear");
   const params = new URL(location.href).searchParams.getAll("investor");
-  let selected = params.length === 1 && INVESTOR_ID.test(params[0]) ? params[0] : "";
+  let selected = params.length === 1 && snapshot.investors.some(row => row.id === params[0]) ? params[0] : "";
   let invalid = params.length > 0 && !selected;
   function render() {
     const matches = filterInvestors(snapshot, {query:search.value, country:country.value});
@@ -160,7 +160,7 @@ export async function showInvestorDirectory(host, parameter, ids, onSelection) {
     directory ||= loadDirectory();
     const data = await directory;
     if (!status.isConnected) return;
-    const group = context && requested.length === 1 && INVESTOR_ID.test(requested[0]) &&
+    const group = context && requested.length === 1 &&
       data.investors.find(g => g.id === requested[0]);
     status.textContent = group ? "Directory selection only. " :
       requested.length ? "Investor link unavailable. " : "";
