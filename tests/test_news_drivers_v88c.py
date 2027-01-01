@@ -112,3 +112,69 @@ class Drivers(unittest.TestCase):
         ])
         self.assertEqual(rows[0]["eventTypes"], [])
         self.assertEqual(rows[1]["eventTypes"], [])
+
+
+class IssuerLeads(unittest.TestCase):
+    def setUp(self):
+        self.row = dict(source="issuer-ir", issuer="issuer-1", reference="N1",
+                        publishedAt="2026-01-03T10:00:00Z", role="company",
+                        language="nb", status="original", headline="Nærstående kjøpte aksjer")
+        self.grant = dict(reviewed=True, privateReview=True, retention=True,
+                          validFrom="2026-01-01T00:00:00Z", validUntil="2026-02-01T00:00:00Z")
+        self.routes = {("issuer-1", s): self.grant for s in ("issuer-ir", "wire")}
+
+    def review(self, *rows, seen=()):
+        from news_drivers import private_issuer_leads
+        return private_issuer_leads(rows, self.routes, seen=seen,
+                                    since="2026-01-02T00:00:00Z", as_of="2026-01-03T12:00:00Z")
+
+    def test_translation_and_replay(self):
+        copy = dict(self.row, source="wire", language="da", headline="Nærtstående købte aktier")
+        out = self.review(self.row, copy, self.row)
+        lead, = out["leads"]
+        self.assertEqual(lead["copies"], [("issuer-ir", "nb"), ("wire", "da")])
+        self.assertEqual(lead["role"], "company")
+        self.assertEqual(lead["reference"], "N1")
+        self.assertEqual(lead["publishedAt"], self.row["publishedAt"])
+        self.assertEqual(lead["detectedAt"], "2026-01-03T12:00:00Z")
+        self.assertEqual(lead["status"], "review_only")
+        self.assertNotIn("headline", lead)
+        self.assertNotIn("side", lead)
+        self.assertEqual(out["alerts"], [])
+        self.assertEqual(self.review(copy, seen=out["seen"])["leads"], [])
+
+    def test_correction_before_after_or_previous_batch(self):
+        for status in ("withdrawn", "amended", "superseded"):
+            change = dict(self.row, reference="N2", source="wire", status=status, supersedes="N1")
+            self.assertFalse(self.review(self.row, change)["leads"])
+            self.assertFalse(self.review(change, self.row)["leads"])
+            self.assertFalse(self.review(self.row, seen=self.review(change)["seen"])["leads"])
+            self.assertIn(("issuer-1","N1"),self.review(change,seen=self.review(self.row)["seen"])["invalidate"])
+        for field in (dict(role="person"), dict(headline="PDMR sold"), dict(headline="Rettelse PDMR"),
+                      dict(publishedAt="2026-01-03T10:00:01Z")):
+            self.assertFalse(self.review(self.row, dict(self.row, **field))["leads"])
+
+    def test_exact_binding_rights_and_dates(self):
+        for key in ("privateReview", "reviewed", "retention"):
+            self.grant[key] = 1
+            self.assertEqual(self.review(self.row)["seen"], [])
+            self.grant[key] = True
+        for bad in (dict(source="Issuer-ir"), dict(issuer="issuer-2"), dict(language=""),
+                    dict(role="joint"), dict(publishedAt="2026-01-03T12:00:01Z"),
+                    dict(publishedAt="2026-01-02T00:00:00Z")):
+            self.assertFalse(self.review(dict(self.row, **bad))["leads"])
+        with self.assertRaises(ValueError):
+            self.review(dict(self.row, publishedAt="2026-02-31T12:00:00Z"))
+        self.grant["validUntil"] = "2026-01-03T12:00:00Z"
+        self.assertEqual(self.review(self.row)["seen"], [])
+
+    def test_hold_unrelated_and_exclusions(self):
+        for text in ("Results", "PDMR threshold", "PDMR major holdings", "PDMR treasury shares",
+                     "PDMR buy-back", "Nærstående egne aksjer", "PDMR egne aktier", "PDMR allocation", "PDMR share repurchases",
+                     "PDMR egne  aksjer", "PDMR tilbakekjøpsprogram",
+                     "PDMR private placement", "PDMR options", "PDMR flaggningsmeddelande"):
+            self.assertFalse(self.review(dict(self.row, headline=text))["leads"], text)
+
+    def test_revoke_overrides_grant(self):
+        self.grant["revoked"] = True
+        self.assertEqual(self.review(self.row)["leads"], [])
