@@ -1108,6 +1108,184 @@ def holding_review_report(companies, notices, funds, evidence, as_of, *, listing
     return dict(asOf=as_of, publicPublication=False, records=accepted, issuers=summary, unassigned=unassigned)
 
 
+_CHANGE_IDENTITY = (
+    "investorId", "holderId", "holderName", "role", "memberIds", "managerId",
+    "issuerId", "listingId", "shareClass", "isin", "mic", "basis", "denominator",
+)
+_CHANGE_PROOF = {"filedOn", "asOf", "reviewedOn", "reviewed", "rights", "source", "locator",
+                 "sha256", "withdrawn", "amendment", "corporateAction", "ambiguous"}
+
+
+_CHANGE_UNKNOWN = {
+    "unknown", "na", "none", "null", "missing", "unverified", "pending", "tba", "tbd", "tbc",
+    "unavailable", "notavailable", "notapplicable", "notreported", "placeholder", "unresolved",
+    "unspecified", "undisclosed", "undefined", "ambiguous", "unconfirmed", "todo",
+}
+
+
+def _change_key(value):
+    return "".join(c for c in value.casefold() if c.isalnum())
+
+
+def _change_token(value):
+    return (isinstance(value, str) and len(value) <= 120
+            and all(re.fullmatch(r"[A-Za-z0-9]+(?:[_.-][A-Za-z0-9]+)*", part)
+                    and _change_key(part) not in _CHANGE_UNKNOWN for part in value.split(":")))
+
+
+def _entity_token(value):
+    # A tracked group ID cannot identify a legal holder, issuer or manager.
+    return (_change_token(value)
+            and not any(re.fullmatch(r"inv[0-9]+", _change_key(part)) for part in value.split(":")))
+
+
+def _change_class(value):
+    if not _entity_token(value):
+        return False
+    key = _change_key(value)
+    if key.startswith("class"):
+        key = key.removeprefix("classes").removeprefix("class")
+    if (":" in value or not key or key in _CHANGE_UNKNOWN
+            or key in ("unclassified", "consolidated", "various", "aandb")
+            or re.fullmatch(r"[A-Za-z][_.-][A-Za-z]", value)):
+        return False
+    return not re.fullmatch(
+        r"(all|combined|aggregate|aggregated|total|mixed|multiple)(shares|classes|shareclasses)?", key)
+
+
+def _change_listing(listing, mic):
+    # Keep the paired-evidence token grammar. No ticker repairs or inferred MIC.
+    if (not _entity_token(listing) or not isinstance(mic, str)
+            or not re.fullmatch("[A-Z0-9]{4}", mic) or mic in ("XXXX", "0000")):
+        return False
+    parts = listing.split(":")
+    if parts[0].casefold() in ("ref", "registry"):
+        return len(parts) == 3 and parts[1] == mic
+    return len(parts) == 1
+
+
+def _change_text(value):
+    if not isinstance(value, str) or not value.isprintable() or value.strip() != value or len(value) > 240:
+        return False
+    token = _change_key(value)
+    return len(token) >= 2 and token not in _CHANGE_UNKNOWN
+
+
+def _change_source(source):
+    from urllib.parse import unquote
+    if (not isinstance(source, str) or len(source) > 2048 or not safe_url(source)
+            or not unquote(source).isprintable() or "\\" in unquote(source)
+            or re.search(r"\s|%(?![a-fA-F0-9]{2})", source)):
+        return None
+    p = urlsplit(source)
+    try:
+        if (p.username is not None or p.port not in (443, None) or not p.path.strip("/")
+                or not re.fullmatch(r"(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,63}", p.hostname)
+                or (p.query and not re.fullmatch(r"(?i:versionid)=[a-zA-Z0-9_.~%+=/-]{1,256}", p.query))
+                or (p.fragment and not re.fullmatch(r"page=[1-9][0-9]{0,5}", p.fragment))):
+            return None
+    except ValueError:
+        return None
+    # Two different pages or query parameters cannot establish two reports.
+    return p.hostname.rstrip("."), unquote(p.path).rstrip("/")
+
+
+def _position_issue(row, cutoff):
+    if not isinstance(row, dict):
+        return "record"
+    shares = row.get("basis") == "shares"
+    measure = "shares" if shares else "percent"
+    if row.keys() != set(_CHANGE_IDENTITY) | _CHANGE_PROOF | {measure}:
+        return "fields"
+    if row["reviewed"] is not True or row["rights"] != "private_review":
+        return "review_or_rights"
+    if (row["withdrawn"] is not False or row["ambiguous"] is not False
+            or row["amendment"] != "original" or row["corporateAction"] != "none"):
+        return "review_interrupted"
+    if (not all(day(row[k]) for k in ("asOf", "filedOn", "reviewedOn"))
+            or not row["asOf"] <= row["filedOn"] <= row["reviewedOn"] <= cutoff):
+        return "chronology"
+    if (not _change_source(row["source"]) or not _change_text(row["locator"])
+            or not isinstance(row["sha256"], str) or not re.fullmatch("[a-f0-9]{64}", row["sha256"])):
+        return "citation"
+    if (not _change_token(row["investorId"]) or not _entity_token(row["issuerId"])
+            or not re.fullmatch("INV(?!0+$)[0-9]{3,7}", row["investorId"])
+            or not _entity_token(row["holderId"]) or not _change_text(row["holderName"])
+            or re.fullmatch(r"inv[0-9]+", _change_key(row["holderName"]))
+            or row["holderId"] in (row["issuerId"], row["investorId"])
+            or row["role"] not in ("registered", "family_group", "managed")):
+        return "identity"
+    members, manager = row["memberIds"], row["managerId"]
+    if row["role"] == "family_group":
+        if (not isinstance(members, list) or not 2 <= len(members) <= 100
+                or not all(_entity_token(k) for k in members)
+                or len(set(members)) != len(members) or row["holderId"] in members):
+            return "group_scope"
+    elif members != []:
+        return "group_scope"
+    if row["role"] == "managed":
+        if not _entity_token(manager) or manager == row["holderId"]:
+            return "manager"
+    elif manager is not None:
+        return "manager"
+
+    if shares:
+        if (row["denominator"] != "class_shares" or not _change_class(row["shareClass"])
+                or not _isin(row["isin"]) or not _change_listing(row["listingId"], row["mic"])):
+            return "share_class"
+        if not isinstance(row["shares"], str) or not re.fullmatch(r"0|[1-9][0-9]{0,19}", row["shares"]):
+            return "quantity"
+    else:
+        # Issuer-wide percentages do not belong to an individual class.
+        if (row["shareClass"] != "all" or any(row[k] is not None for k in ("listingId", "isin", "mic"))
+                or (row["basis"], row["denominator"]) not in (
+                    ("share_capital", "total_issued_shares"), ("voting_rights", "votes_excluding_treasury"))):
+            return "denominator"
+        from decimal import Decimal
+        value = row["percent"]
+        if (not isinstance(value, str) or not re.fullmatch(r"(?:0|[1-9][0-9]{0,2})(?:\.[0-9]{1,12})?", value)
+                or Decimal(value) > 100):
+            return "percentage"
+    return None
+
+
+def review_position_change(first, second, *, as_of):
+    """Privately compare two separately reviewed original disclosures on one basis.
+
+    Supply explicit review decisions including group membership, competing
+    filings and intervening corporate actions. Never infer missing quantities,
+    transactions, personal ownership or the cause of a reported difference.
+    """
+    from decimal import Decimal, localcontext
+
+    def hold(reason):
+        return dict(status="held", reason=reason, publicPublication=False)
+
+    if not day(as_of):
+        return hold("cutoff")
+    for row in (first, second):
+        issue = _position_issue(row, as_of)
+        if issue:
+            return hold(issue)
+    if any(first[k] != second[k] for k in _CHANGE_IDENTITY):
+        return hold("scope_or_basis_changed")
+    if first["asOf"] >= second["asOf"] or first["filedOn"] >= second["filedOn"]:
+        return hold("conflicting_periods")
+    if (first["sha256"] == second["sha256"]
+            or _change_source(first["source"]) == _change_source(second["source"])):
+        return hold("duplicate_document")
+    shares = first["basis"] == "shares"
+    key = "shares" if shares else "percent"
+    with localcontext() as ctx:
+        ctx.prec = 32
+        delta = Decimal(second[key]) - Decimal(first[key])
+    receipts = [{k:r[k] for k in ("asOf", "filedOn", "source", "locator", "sha256", key)}
+                for r in (first, second)]
+    return dict(status="compared", publicPublication=False, reviewRequired=True,
+                identity={k:first[k] for k in _CHANGE_IDENTITY}, disclosures=receipts,
+                delta=format(delta, "f"), unit="shares" if shares else "percentage_points")
+
+
 def reconcile_reports(graph, candidates, items):
     """Keep provenance on each report. Only collapse exact syndication of a dated announcement."""
     by_id, conflicts = {}, set()

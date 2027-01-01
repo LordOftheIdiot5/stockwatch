@@ -303,3 +303,32 @@ test("compare only independently dated issuer capital with exact unambiguous evi
     assert.ok(rows.every(e=>e.capitalPct===null && !e.subject.includes("%")));
   }
 });
+
+test("shared issuers require two unique historical holders with comparable capital evidence", async()=>{
+  const graph=await run(example([])), entities=Object.values(graph.entities);
+  const a={id:"a",from:"nvidia",to:"tsmc",type:"equity_investment",status:"historical_holding",
+    subject:"9.9% of share capital on 2026-09-30",ownershipPercent:9.9,eventOn:"2026-09-30",
+    evidenceStatus:"issuer_disclosed",actualCashFlow:false,sourceLocator:"Capital column",
+    sourceUrl:"https://example.org/one",disclosedOn:"2026-10-16",reviewedOn:"2026-12-01"};
+  const b={...a,id:"b",from:"coreweave",sourceUrl:"https://example.org/two",
+    subject:"2.6% of share capital on 2026-09-30",ownershipPercent:2.6};
+  const older={...b,id:"older",eventOn:"2026-06-30",subject:"2.6% of share capital on 2026-06-30"};
+  const read=async(relationships,companies=entities)=>(await run(example([],{"company-relationships.json":{
+    schemaVersion:1,compiledOn:"2026-12-01",entities:companies,relationships}}))).edges;
+  for(const partner of [b,older]){
+    const rows=await read([partner,a]);
+    assert.equal(rows.length,2);
+    for(const row of rows)assert.deepEqual(Array.from(row.sharedCapitalIds),[0,1]);
+  }
+  for(const others of [[{...b,eventOn:null}],[{...b,ownershipBasis:"votes"}],[{...b,shareClass:"A"}],
+      [{...b,from:a.from}],[{...b,to:"openai"}],[{...b,status:"reported_investment"}],
+      [b,{...b,id:"other",ownershipPercent:12}],[b,older],[b,{...b,id:"undated",eventOn:null}]]){
+    const rows=await read([a,...others]);
+    assert.equal(rows.length,others.length+1);
+    assert.ok(rows.every(e=>!e.sharedCapitalIds));
+  }
+  const duplicateName=entities.map(r=>r.id===b.from?{...r,name:graph.entities[a.from].name.toUpperCase()}:r);
+  const held=await read([a,b],duplicateName);
+  assert.equal(held.length,2);
+  assert.ok(held.every(e=>!e.sharedCapitalIds));
+});

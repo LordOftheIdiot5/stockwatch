@@ -438,6 +438,33 @@ function capitalComparison(items,r,incoming){
  </section>`;
 }
 
+// Only the selected holder's visible outgoing links can open a comparison.
+// Other holders are cited as context, outside the selected link counts.
+let sharedReturn=null;
+function sharedIssuers(r,list,open){
+ if(!DATA.compiled)return '';
+ const items=list.filter(e=>e.source===r.graph&&e.sharedCapitalIds)
+   .sort((a,b)=>name(a.target).localeCompare(name(b.target)));
+ if(!items.length)return '';
+ function observation(e){
+   return `<li><div><b>${esc(name(e.source))}</b><strong>${e.capitalPct}%</strong></div>
+     <div><span>As of <time datetime="${e.asOf}">${e.asOf}</time></span>
+     <a data-shared-source="${esc(e.disclosureId)}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer"
+       aria-label="${esc(name(e.source))} disclosure for ${esc(name(e.target))}, published ${e.date}">Published ${e.date} ↗</a></div></li>`;
+ }
+ function card(e){
+   const others=e.sharedCapitalIds.filter(id=>id!==e.id).map(id=>edges[id]);
+   const same=others.every(other=>other.asOf===e.asOf);
+   return `<article><h4><button type="button" data-shared-issuer="${esc(entities[e.target].key)}">${esc(name(e.target))} <span aria-hidden="true">→</span></button></h4>
+     <span class="cn-timing${same?'':' mixed'}">${same?'Same reporting date':'Different reporting dates'}</span>
+     <ul>${[e,...others].map(observation).join('')}</ul></article>`;
+ }
+ return `<details class="cn-shared" data-holder="${esc(r.id)}" ${open?'open':''}>
+   <summary>Shared issuers · ${items.length}</summary>
+   <p>Historical share of capital reported by each holder. Dates can differ. Current stakes are unknown.</p>
+   <div>${items.map(card).join('')}</div></details>`;
+}
+
 function companyNetwork(r){
  if(HOME)return;
  let host=$('companyNetwork');
@@ -461,6 +488,20 @@ function companyNetwork(r){
          document.dispatchEvent(new Event('nordl-network-return'));
          host.scrollIntoView({block:'start'});
        }
+     }else if(button.hasAttribute('data-shared-issuer')){
+       const issuer=button.dataset.sharedIssuer;
+       sharedReturn={holder:state.selected,issuer};
+       select(issuer,{recenter:true});
+       showControl($('cnHolderBack'));
+     }else if(button.id==='cnHolderBack'){
+       const {holder,issuer}=sharedReturn;
+       sharedReturn=null;
+       select(holder,{recenter:true});
+       const opener=[...host.querySelectorAll('[data-shared-issuer]')].find(b=>b.dataset.sharedIssuer===issuer);
+       if(opener){
+         opener.closest('details').open=true;
+         showControl(opener);
+       }else focusNetwork();
      }else if(button.hasAttribute('data-peer')){
        select(button.dataset.peer,{recenter:true});
        focusNetwork();
@@ -484,8 +525,16 @@ function companyNetwork(r){
      $('cnDirection').focus({preventScroll:true});
    });
    host.addEventListener('keydown',event=>{
-     if(event.key==='Escape'&&!$('cnBody').hidden)$('cnOpen').click();
+     if(event.key!=='Escape'||$('cnBody').hidden)return;
+     const shared=event.target.closest('.cn-shared[open]');
+     if(shared){shared.open=false;showControl(shared.querySelector('summary'));}
+     else if(event.target.id==='cnHolderBack')event.target.click();
+     else $('cnOpen').click();
    });
+ }
+ function showControl(el){
+   el.focus({preventScroll:true});
+   el.scrollIntoView({block:'center',behavior:'instant'});
  }
  function focusNetwork(){
    $('cnTitle').focus({preventScroll:true});
@@ -493,6 +542,7 @@ function companyNetwork(r){
  }
  host.hidden=missingCompany||!r;
  const body=$('cnBody');
+ if(host.hidden||body.hidden||sharedReturn?.issuer!==r.id)sharedReturn=null;
  if(host.hidden){if(missingCompany)lastNetworkCompany='';body.replaceChildren();$('cnSummary').textContent='';return}
  syncNetworkCompany(r);
  const list=selectedEdges(r),total=graphEdges(r).length;
@@ -546,8 +596,14 @@ function companyNetwork(r){
  const focused=body.contains(document.activeElement)&&document.activeElement.closest('.cn-stakes a');
  const stake=focused&&focused.closest('[data-company]')?.dataset.company===r.id
    &&focused.closest('[data-stake]')?.dataset.stake;
- body.innerHTML=`<div class="cn-grid" data-company="${esc(r.id)}">
+ const previous=body.querySelector('.cn-shared');
+ const reopen=previous?.open&&previous.dataset.holder===r.id;
+ const active=document.activeElement;
+ const restore=reopen&&previous.contains(active);
+ const back=sharedReturn&&active.id==='cnHolderBack';
+ body.innerHTML=sharedIssuers(r,list,reopen)+`<div class="cn-grid" data-company="${esc(r.id)}">
    <div class="cn-core">
+     ${sharedReturn?`<button type="button" id="cnHolderBack">← Back to ${esc(byId.get(sharedReturn.holder).name)}</button>`:''}
      <span class="label">Selected company</span>
      <h2 tabindex="-1" id="cnTitle">${esc(r.name)}</h2>
      <p>${count(list.length,'reported link')} · ${count(sources.size,'source')}</p>
@@ -564,6 +620,13 @@ function companyNetwork(r){
    ${lane(true)}${lane(false)}
  </div>`;
  $('cnDirection').value=$('edgeDirection')?.value||'all';
+ if(back)$('cnHolderBack').focus({preventScroll:true});
+ if(restore){
+   const same=[...body.querySelectorAll('.cn-shared summary,.cn-shared a,.cn-shared button')].find(el=>
+     el.tagName===active.tagName&&el.dataset.sharedIssuer===active.dataset.sharedIssuer&&
+     el.dataset.sharedSource===active.dataset.sharedSource&&el.href===active.href);
+   same?.focus({preventScroll:true});
+ }
  if(stake&&document.activeElement===document.body){
    const same=[...body.querySelectorAll('.cn-stakes a')].find(a=>
      a.closest('[data-stake]').dataset.stake===stake&&a.href===focused.href);

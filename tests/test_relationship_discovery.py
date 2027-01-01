@@ -889,4 +889,143 @@ class DatedHoldingTests(unittest.TestCase):
             self.assertFalse(self.check(*rows, notices=[self.notice,other]))
 
 
+class PositionChangeTests(unittest.TestCase):
+    def setUp(self):
+        self.first = dict(investorId="INV001", holderId="entity:1", holderName="Synthetic Holder",
+                          role="registered", memberIds=[], managerId=None, issuerId="issuer:1",
+                          listingId="ref:XSTO:TEST", shareClass="B", isin="SE0000108656", mic="XSTO",
+                          basis="shares", denominator="class_shares", shares="22",
+                          asOf="2024-12-31", filedOn="2025-03-01", reviewedOn="2026-06-01",
+                          reviewed=True, rights="private_review", amendment="original", withdrawn=False,
+                          ambiguous=False, corporateAction="none", source="https://example.org/a.pdf#page=7",
+                          locator="p. 7 table 1", sha256="a"*64)
+        self.last = dict(self.first, asOf="2025-12-31", filedOn="2026-03-01", sha256="b"*64,
+                         source="https://example.org/b.pdf", locator="p. 9 table 2", shares="0")
+
+    def compare(self, **changes):
+        return d.review_position_change(self.first, dict(self.last, **changes), as_of="2026-06-02")
+
+    def held(self, **changes):
+        result = self.compare(**changes)
+        self.assertEqual(result["status"], "held")
+        self.assertFalse(result["publicPublication"])
+        self.assertNotIn("delta", result)
+
+    def test_exact_quantity_zero_and_no_transaction_inference(self):
+        result = self.compare()
+        self.assertEqual((result["delta"], result["unit"]), ("-22", "shares"))
+        self.assertEqual([x["locator"] for x in result["disclosures"]], ["p. 7 table 1", "p. 9 table 2"])
+        self.assertEqual(self.compare(shares="22")["delta"], "0")
+        self.assertEqual(self.compare(shares="99000000000000000001")["delta"], "98999999999999999979")
+        self.assertFalse(result["publicPublication"])
+        for key in ("trade", "purchases", "sales", "personalHoldings"):
+            self.assertNotIn(key, result)
+        for raw in ("", None, False, "1.0", "-1", "1E5", 13.5):
+            self.held(shares=raw)
+        self.last.pop("shares")
+        self.held()
+
+    def test_class_and_holder_are_not_substitutable(self):
+        for key,value in dict(investorId="INV002", holderId="entity:2", holderName="Proxy",
+                              issuerId="issuer:2", listingId="ref:XSTO:TEST-A", shareClass="A",
+                              mic="XHEL", isin="NL0000334118", role="nominee", managerId="entity:4").items():
+            with self.subTest(key=key):
+                self.held(**{key:value})
+        for key, value in (("shareClass", "all"), ("shareClass", "unknown"), ("shareClass", "A/B"),
+                           ("isin", "SE0000108655"), ("mic", "XHEL"), ("holderId", "INV001")):
+            first = dict(self.first, **{key:value})
+            last = dict(self.last, **{key:value})
+            self.assertEqual(d.review_position_change(first, last, as_of="2026-06-02")["status"], "held")
+
+    def test_identical_malformed_identity_is_not_corroboration(self):
+        examples = {
+            "listingId": ("ref", "registry", "registry:XSTO", "REF:XSTO:", "ref::TEST",
+                          "REF:XNAS:TEST", "Registry:XNAS:TEST", "ref:XSTO:---", "ref:XSTO:T:",
+                          "ref:XSTO:pending", "ref:XSTO:N_A", "ref:XSTO:ABC-", "ref:XSTO:HM B",
+                          "INV002", "pending", "ref:XSTO:TEST:EXTRA"),
+            "issuerId": ("INV001", "iNv002", "issuer:pending", "inv-003", "unknown"),
+            "holderId": ("holder:NA", "unverified", "T.B.D", "holder:"),
+            "shareClass": ("pending", "TBA", "not_available", "unknown", "Class-pending", "A-B",
+                           "aggregate", "All_Classes", "total", "combined", "aLL", "mixed"),
+            "holderName": ("Pending", "Not available", "INV001", "inv-002", "TBA"),
+        }
+        for key, values in examples.items():
+            for value in values:
+                with self.subTest(key=key, value=value):
+                    result = d.review_position_change(dict(self.first, **{key:value}),
+                                                       dict(self.last, **{key:value}), as_of="2026-06-02")
+                    self.assertEqual(result["status"], "held")
+                    self.assertFalse(result["publicPublication"])
+                    self.assertNotIn("delta", result)
+
+    def test_complete_symbols_stay_literal_and_case_changes_do_not_rebind(self):
+        for listing in ("ref:XSTO:TEST-B", "ReF:XSTO:TEST_B", "REGISTRY:XSTO:BBG000000000",
+                        "TEST.ST", "TEST-B", "0123", "ALL"):
+            with self.subTest(listing=listing):
+                result = d.review_position_change(dict(self.first, listingId=listing),
+                                                   dict(self.last, listingId=listing), as_of="2026-06-02")
+                self.assertEqual(result["delta"], "-22")
+                self.assertEqual(result["identity"]["listingId"], listing)
+        self.held(listingId="REF:XSTO:TEST")
+
+    def test_roster_keys_cannot_bind_legal_entities(self):
+        for fields in (dict(investorId="INV000"), dict(holderId="INV002"),
+                       dict(holderId="inv002"), dict(managerId="InV012", role="managed"),
+                       dict(role="family_group", memberIds=["legal:first", "INV999"])):
+            with self.subTest(fields=fields):
+                result = d.review_position_change(dict(self.first, **fields), dict(self.last, **fields),
+                                                  as_of="2026-06-02")
+                self.assertEqual(result["status"], "held")
+                self.assertNotIn("delta", result)
+
+    def test_managed_positions_require_same_fund_and_manager(self):
+        for row in (self.first, self.last):
+            row.update(role="managed", managerId="manager:1")
+        self.assertEqual(self.compare()["identity"]["role"], "managed")
+        self.held(managerId="manager:2")
+        self.held(managerId=None)
+        self.held(managerId="entity:1")
+        self.held(role="registered", managerId=None)
+
+    def test_reported_totals_and_votes_have_distinct_denominators(self):
+        for row in (self.first, self.last):
+            row.pop("shares")
+            row.update(role="family_group", memberIds=["vehicle:1","family:1"], basis="share_capital",
+                       denominator="total_issued_shares", shareClass="all", listingId=None, isin=None,
+                       mic=None, percent="6.987654321234")
+        result = self.compare(percent="7.100000000001")
+        self.assertEqual((result["delta"], result["unit"]), ("0.112345678767", "percentage_points"))
+        self.assertEqual(result["identity"]["role"], "family_group")
+        self.held(memberIds=["vehicle:1","family:2"])
+        self.held(memberIds=[])
+        self.held(basis="voting_rights", denominator="votes_excluding_treasury")
+        self.held(denominator="votes_excluding_treasury")
+        self.held(shares="4")
+        for row in (self.first, self.last):
+            row.update(basis="voting_rights", denominator="votes_excluding_treasury")
+        self.assertEqual(self.compare(percent="0")["delta"], "-6.987654321234")
+        for raw in ("100.1", "12e-1", -1, False, "NaN", "Infinity"):
+            self.held(percent=raw)
+
+    def test_deny_unsafe_review_conditions_on_either_date(self):
+        for key, value in dict(rights=None, withdrawn=True, ambiguous=True, corporateAction="split",
+                               reviewed=1, amendment="amended", reviewedOn="2027-01-01", locator="N/A",
+                               source="https://user@example.org/1", sha256="abc").items():
+            with self.subTest(key=key):
+                self.held(**{key:value})
+                changed = dict(self.first, **{key:value})
+                self.assertEqual(d.review_position_change(changed, self.last, as_of="2026-06-02")["status"], "held")
+        self.last.pop("rights")
+        self.held()
+
+    def test_temporal_conflicts_and_duplicate_sources(self):
+        self.held(asOf="2024-12-31")
+        self.held(asOf="2026-02-29")
+        self.held(asOf="2026-03-02")
+        self.held(filedOn="2025-01-01")
+        self.held(source="https://example.org/a.pdf#page=91")
+        self.held(sha256=self.first["sha256"])
+        self.assertEqual(d.review_position_change(self.last, self.first, as_of="2026-06-02")["status"], "held")
+
+
 if __name__=="__main__":unittest.main()
