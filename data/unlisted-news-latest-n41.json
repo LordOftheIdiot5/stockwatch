@@ -2,13 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 3,
-    "succeeded": 3,
-    "deferred": 42
+    "attempted": 2,
+    "succeeded": 2,
+    "deferred": 43
   },
   "rotation": [
-    "exotec",
-    "deca-cables",
     "nct-offshore-a-s",
     "decathlon",
     "taqa-bratani",
@@ -51,9 +49,11 @@
     "deltamarin",
     "dnv",
     "kistefos",
-    "anybotics"
+    "anybotics",
+    "exotec",
+    "deca-cables"
   ],
-  "attemptedAt": "2027-01-01T17:07:42.415777+00:00",
+  "attemptedAt": "2027-01-01T20:04:22.015327+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -2046,11 +2046,9 @@
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "freshReferenceIds": [
-        "web-22997cb7ca8ef250d9e1ed0dd8a856b7e4a576a0fc4c7e37bdf8c489ba2346b6"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 2,
       "lastAttempt": "2027-01-01T17:07:42.415777+00:00",
       "lastOutcome": "named_references_observed",
@@ -2058,13 +2056,16 @@
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "freshReferenceIds": [
+        "web-44d8bbe35535257a8163e1a750603611e9d1e140e52bf40195d49b9467b348cd",
+        "web-6750b51e20ea6390331e9abcf546889c538ffb3bec266af80c5a216a35dc9898"
+      ],
       "retainedReferences": 13,
-      "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
+      "lastAttempt": "2027-01-01T20:04:22.015327+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
+      "lastSuccess": "2027-01-01T20:04:22.015327+00:00"
     },
     "saga": {
       "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
@@ -2278,7 +2279,7 @@
     },
     "dnv": {
       "identity": "267bbb482c2b07e0c91abf4266ba4e1a91d1f3c425404fd1e234f41e82199d9c",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -2288,13 +2289,9 @@
     },
     "kistefos": {
       "identity": "ba89e36bf04ad6007c050b030e78813a7def1205ecce3c698ed44b14189d86bb",
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
-      "freshReferenceIds": [
-        "web-4c32ebac5ba87f350677f9dc9112df621a2fb08f502b9c53c1bc7c31a6e1597c",
-        "web-e47053264642ecc6ff00f07909da6fe06a41f6b1b40b25f11202537b0e2da08f",
-        "web-48149d10d8c67ec20b6822c68e8bdc75d067e45065b1b96ac3c5961692304c8f"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 3,
       "lastAttempt": "2027-01-01T17:07:42.415777+00:00",
       "lastOutcome": "named_references_observed",
@@ -2392,13 +2389,13 @@
     },
     "deca-cables": {
       "identity": "2dff4ea67fa0e9badb95904b9432f7ef0bbcc9d4adf6216dc9d4fbd34ebe3570",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
+      "lastAttempt": "2027-01-01T20:04:22.015327+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2027-01-01T20:04:22.015327+00:00"
     },
     "nct-offshore-a-s": {
       "identity": "000dd21b19a2f6c2bcec719e3418ec18ac4acde88f4cec01cd06574f596d1601",

@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T17:08:10Z",
+  "generated": "2027-01-01T20:04:47Z",
   "items": [
     {
       "id": "sec:0000050863:INTC:0000050863-26-000199",
@@ -177,6 +177,31 @@
       "match": "unverified",
       "relevance": "review",
       "identityReviewReason": "no issuer-specific headline reference",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "P911.DE:273ed061637d2a61074309bf48f5d5357bf9e866d8751b0fefbada11eadbf2ce",
+      "ticker": "P911.DE",
+      "name": "Porsche",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "Stian Rustad kjøpte sjelden Porsche: – Hadde ikke kjøpt hvis jeg var ved mine fulle fem",
+      "english": null,
+      "publisher": "Finansavisen",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZWQyUmxDMlpCdFNxQnZPb1hPVS1HQjI3WTlwUU44OWp4UkI2SVVsUkpJcjdZVGJsWHBKb1pCZnBkR1poVmVXOWZ3MHNjN0daNHVPWHcxV2RweXhqaEVud2IycmprU0VjemhvaGcyaE9RMzN3Mkxfc2tsQ28tODRGUGl5VlZGekRmQkNpS0xjOEhoWjBlQmRFMmpobW5ScktFeHo4aDUwRTBCRkstUk8xLW13R29xSXpXNDhWSVVac3dQRHE3bDJOZ043dmhaNTlSeXBoc3V3?oc=5",
+      "published": "2026-12-31T08:31:59Z",
+      "lang": "no",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Porsche brand mention lacks correct legal issuer",
       "identityTier": "review_candidate",
       "category": "General",
       "driverVersion": 1,
@@ -2584,47 +2609,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "AFISH.OL:c22262fcc4b9ff528bb9218ea8d2254ce6df0edbe40dfb1f15215cce866edc00",
-      "ticker": "AFISH.OL",
-      "name": "Arctic Fish",
-      "sector": "Aquaculture",
-      "type": "news",
-      "headline": "Mowi-datter: Fryktet lånebrudd – sikret milliardavtale",
-      "english": null,
-      "publisher": "Finansavisen",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQX3hUaUd2VWEzWEFJY3dSS1ZUUlhONVVBWXlodXZ3TXVtX1FDdW02VUh6cDBjRVNqVHVCVjRzNWtIRmo4SjN6NDJTbzkyWmhKX1FacDAtQ3NBLVVpUnZBcWk1Z0ExUWV0Qm83LW5CWm85RVFLMFpBWGlDWWhJWEh5VXdRbnlSTE1jbXZOZzlBRlFFOFpmRE13ZVk5QllDcHFIUFl1WFdhR1I?oc=5",
-      "published": "2026-12-29T07:35:06Z",
-      "lang": "no",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 7350,
+  "totalStored": 7351,
   "limit": 100,
   "quality": {
-    "total": 7350,
+    "total": 7351,
     "relevant": 4669,
-    "review": 2359,
+    "review": 2360,
     "duplicates": 406,
     "issuerLinked": 578,
     "namedReferences": 4413,
-    "withheldFromIssuerEvents": 2359,
+    "withheldFromIssuerEvents": 2360,
     "identityTiers": {
       "issuer_verified": 578,
       "named_reference": 4413,
-      "review_candidate": 2359
+      "review_candidate": 2360
     },
     "driverClassification": {
       "version": 1,
@@ -2646,7 +2646,7 @@
       "Contracts": 806,
       "Capital & ownership": 31,
       "Management": 293,
-      "General": 5142
+      "General": 5143
     }
   }
 }

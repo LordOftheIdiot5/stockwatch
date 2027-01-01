@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T17:08:10Z",
-  "latestScan": "2027-01-01T17:07:14+00:00",
+  "generated": "2027-01-01T20:04:47Z",
+  "latestScan": "2027-01-01T20:03:41+00:00",
   "scanAgeHours": 0.02,
   "contextAgeHours": 0.02,
   "priceFreshness": {
@@ -329,8 +329,8 @@
         "name": "NSE",
         "tracked": 1,
         "priced": 1,
-        "reported": 1,
-        "retained": 0,
+        "reported": 0,
+        "retained": 1,
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
@@ -348,7 +348,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 1
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 1,
         "providerCurrencyMismatch": 0
       },
       {
@@ -747,10 +747,11 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-31",
     "outcomes": {
-      "reported": 174,
+      "reported": 173,
       "partial_same_session": 3,
       "currency_mismatch": 1,
-      "no_usable_chart": 6
+      "no_usable_chart": 6,
+      "provider_older_session": 1
     },
     "byExchange": {
       "Amsterdam": {
@@ -787,7 +788,7 @@
         "reported": 7
       },
       "NSE": {
-        "reported": 1
+        "provider_older_session": 1
       },
       "NYSE": {
         "reported": 3
@@ -844,15 +845,15 @@
       "counts": {
         "chartUnavailable": 6,
         "barBeforeTarget": 143,
-        "barOnTarget": 34,
-        "barAfterTarget": 1,
+        "barOnTarget": 35,
+        "barAfterTarget": 0,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
         "localDateBeforeTarget": 143,
-        "localDateOnTarget": 34,
-        "localDateAfterTarget": 1,
+        "localDateOnTarget": 35,
+        "localDateAfterTarget": 0,
         "unknownExchangeTimezone": 0,
-        "barOlderThanRetained": 0,
+        "barOlderThanRetained": 1,
         "retainedTargetDateDespiteOlderBar": 0,
         "sameProviderRecovery": 0,
         "currencyMismatch": 1
@@ -1103,20 +1104,20 @@
         {
           "name": "NSE India",
           "tracked": 1,
-          "providerUtcEarliest": "2027-01-01",
-          "providerUtcLatest": "2027-01-01",
+          "providerUtcEarliest": "2026-12-31",
+          "providerUtcLatest": "2026-12-31",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 0,
-            "barAfterTarget": 1,
+            "barOnTarget": 1,
+            "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 0,
-            "localDateAfterTarget": 1,
+            "localDateOnTarget": 1,
+            "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
+            "barOlderThanRetained": 1,
             "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
@@ -1654,7 +1655,7 @@
       "missing": 1
     }
   ],
-  "storedStories": 0,
+  "storedStories": 1,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
@@ -1668,62 +1669,62 @@
       "requests": 184,
       "succeeded": 178,
       "failed": 6,
-      "avgLatencyMs": 72.9,
+      "avgLatencyMs": 116.6,
       "errorTypes": {
         "HTTPError": 6
       },
-      "lastSuccessAt": "2027-01-01T17:07:28+00:00",
-      "lastFailureAt": "2027-01-01T17:07:27+00:00"
+      "lastSuccessAt": "2027-01-01T20:04:03+00:00",
+      "lastFailureAt": "2027-01-01T20:04:02+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 491.8,
+      "avgLatencyMs": 479.2,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T17:07:30+00:00",
+      "lastSuccessAt": "2027-01-01T20:04:05+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 763.4,
+      "avgLatencyMs": 940.4,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T17:07:30+00:00",
+      "lastSuccessAt": "2027-01-01T20:04:06+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 4,
       "succeeded": 4,
       "failed": 0,
-      "avgLatencyMs": 293.8,
+      "avgLatencyMs": 495.3,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T17:07:36+00:00",
+      "lastSuccessAt": "2027-01-01T20:04:12+00:00",
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1335.6,
+      "avgLatencyMs": 1703.7,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T17:07:29+00:00",
+      "lastSuccessAt": "2027-01-01T20:04:05+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 7350,
+    "total": 7351,
     "relevant": 4669,
-    "review": 2359,
+    "review": 2360,
     "duplicates": 406,
     "issuerLinked": 578,
     "namedReferences": 4413,
-    "withheldFromIssuerEvents": 2359,
+    "withheldFromIssuerEvents": 2360,
     "identityTiers": {
       "issuer_verified": 578,
       "named_reference": 4413,
-      "review_candidate": 2359
+      "review_candidate": 2360
     },
     "driverClassification": {
       "version": 1,
@@ -1745,7 +1746,7 @@
       "Contracts": 806,
       "Capital & ownership": 31,
       "Management": 293,
-      "General": 5142
+      "General": 5143
     }
   },
   "secFilings": {
