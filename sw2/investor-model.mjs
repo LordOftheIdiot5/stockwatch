@@ -1,0 +1,55 @@
+// INVEST2B publishes a reviewed projection of the research roster only.
+// Do not admit observations until a separate evidence and rights review.
+export const INVESTOR_ID = /^INV(?:00[1-9]|0[12][0-9]|030)$/;
+export const countries = {NO: "Norway", SE: "Sweden", DK: "Denmark", US: "United States", CA: "Canada"};
+const projection = "51f55d5947ff44d199f7aa53697b121108fe767eadee3f3be97b61fc98cd8cd9";
+const exact = (row, keys) => row && typeof row === "object" && !Array.isArray(row) &&
+  Object.keys(row).length === keys.length && keys.every(key => Object.hasOwn(row, key));
+
+export async function validatePublicSnapshot(data) {
+  if (!exact(data, ["schemaVersion", "generatedAt", "investors", "observations"]) ||
+      data.schemaVersion !== 1 || data.generatedAt !== null ||
+      !Array.isArray(data.observations) || data.observations.length !== 0 ||
+      !Array.isArray(data.investors) || data.investors.length !== 30 ||
+      !data.investors.every(r => exact(r, ["id", "name", "country"]) &&
+        typeof r.id === "string" && INVESTOR_ID.test(r.id) &&
+        typeof r.name === "string" && r.name.trim() && Object.hasOwn(countries, r.country))) {
+    throw new Error("Invalid directory");
+  }
+  // Include accents, order and IDs in the reviewed identity check.
+  const rows = data.investors.map(r => [r.id, r.name, r.country]);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(rows)));
+  if (Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("") !== projection) {
+    throw new Error("Unreviewed roster");
+  }
+  return data;
+}
+
+const fold = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("ø","o").replaceAll("æ","ae");
+export function filterInvestors(snapshot, {query="", country=""} = {}) {
+  const q = fold(query.trim());
+  return snapshot.investors.filter(r => (!country || r.country === country) &&
+    (!q || fold(r.name).includes(q) || fold(r.id).includes(q)));
+}
+
+// Offline crosswalk rehearsal only. There is no route from this helper to
+// the directory renderer or an authorization to publish a position.
+const isoDay = day => typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+  Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10) === day;
+
+export function matchInvestorKeys(row, bindings, asOf) {
+  const keys = ["investorId","holderId","companyId","listingId","shareClass","mapId","role"];
+  if (!exact(row, [...keys, "asOf"]) || !isoDay(asOf) || !isoDay(row.asOf) || row.asOf > asOf ||
+      !Array.isArray(bindings) || !INVESTOR_ID.test(row.investorId) ||
+      !["beneficial_owner","direct_registered"].includes(row.role) ||
+      !keys.every(k => typeof row[k] === "string" && /^[A-Za-z0-9_.:-]{1,120}$/.test(row[k]))) return false;
+  // A second mapping for the same holder and instrument, even if it
+  // points to another issuer or class, requires independent review.
+  const matches = bindings.filter(b => b?.holderId === row.holderId &&
+    (b.listingId === row.listingId || b.mapId === row.mapId));
+  if (matches.length !== 1) return false;
+  const binding = matches[0];
+  return exact(binding,[...keys,"validFrom","validUntil"]) && keys.every(k => row[k] === binding[k]) &&
+    isoDay(binding.validFrom) && isoDay(binding.validUntil) &&
+    binding.validFrom <= row.asOf && asOf <= binding.validUntil;
+}

@@ -45,13 +45,15 @@ def search_alias(company):
     return clean if len(clean) >= 5 and len(clean.split()) >= 2 else alias
 
 
-def candidate(company, raw, now):
+def candidate(company, raw, now, *, retained=False):
     title = raw.get("title")
     url = raw.get("url")
     publisher = raw.get("publisher")
     if not all(isinstance(x, str) and x.strip() for x in (title, url, publisher)):
         return None
     if raw.get("junk") or len(title)>500 or len(url)>4096 or len(publisher)>150:
+        return None
+    if any("\ud800" <= ch <= "\udfff" for ch in title + url + publisher):
         return None
     if not relevant_name(company, title):
         return None
@@ -60,7 +62,16 @@ def candidate(company, raw, now):
         if (u.scheme != "https" or u.netloc != "news.google.com"
                 or not u.path.startswith("/rss/articles/")):
             return None
-        date = parsedate_to_datetime(raw.get("published", ""))
+        if retained:
+            if (raw.get("dateType") != "reported publication time"
+                    or raw.keys() - {"id", "company", "date", "category", "title", "url",
+                                     "publisher", "tier", "dateType"}):
+                return None
+            date = datetime.fromisoformat(raw.get("date"))
+        else:
+            if not isinstance(raw.get("published"), str):
+                return None
+            date = parsedate_to_datetime(raw["published"])
         if date.tzinfo is None:
             return None
         date = date.astimezone(timezone.utc)
@@ -68,7 +79,10 @@ def candidate(company, raw, now):
         return None
     if date > now or date < now-timedelta(days=DAYS):
         return None
-    return {"id": "web-"+hashlib.sha256((company["id"]+"\n"+url).encode()).hexdigest(),
+    ident = "web-"+hashlib.sha256((company["id"]+"\n"+url).encode()).hexdigest()
+    if retained and raw.get("id") != ident:
+        return None
+    return {"id": ident,
             "company": company["id"], "date": date.isoformat(), "category": topic(title),
             "title": title, "url": url, "publisher": publisher,
             "tier": "named reference", "dateType": "reported publication time"}
@@ -104,9 +118,11 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
     submitted = []
     reserved = set()
     by_company = {}
-    for item in prior.get("items", []):
-        if item.get("tier") == "named reference":
-            by_company.setdefault(item.get("company"), []).append(item)
+    prior_items = prior.get("items")
+    for item in prior_items if isinstance(prior_items, list) else []:
+        if (isinstance(item, dict) and item.get("tier") == "named reference"
+                and isinstance(item.get("company"), str) and isinstance(item.get("title"), str)):
+            by_company.setdefault(item["company"], []).append(item)
     for ident in order:
         company = companies[ident]
         identity = news_identity(company)
@@ -155,26 +171,24 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
         seen, seen_ids = set(), set()
         # Track the version that actually survives date ordering and deduplication.
         fresh_ids = []
-        candidates = [(row, True) for row in rows] + [(row, False) for row in old]
-        for item, fresh in sorted(candidates, key=lambda pair: pair[0]["date"], reverse=True):
-            try:
-                stamp=datetime.fromisoformat(item["date"])
-                if stamp.tzinfo is None or not now-timedelta(days=DAYS)<=stamp<=now:
-                    continue
-                if not isinstance(item.get("title"), str) or not relevant_name(company, item["title"]):
-                    continue
-                key=norm(item["title"])
-                if not key or key in seen or item["id"] in seen_ids:
-                    continue
-                seen.add(key)
-                seen_ids.add(item["id"])
-                items.append(item)
-                if fresh:
-                    fresh_ids.append(item["id"])
-                if len(seen)>=LIMIT:
-                    break
-            except (KeyError, ValueError, TypeError):
+        # Validate before ordering: a broken retained row must not lose a
+        # throttle just observed. Stable ordering favours fresh evidence on a tie.
+        candidates = [(row, True) for row in rows]
+        for item in old:
+            retained = candidate(company, item, now, retained=True)
+            if retained:
+                candidates.append((retained, False))
+        for item, fresh in sorted(candidates, key=lambda pair: datetime.fromisoformat(pair[0]["date"]), reverse=True):
+            key = norm(item["title"])
+            if not key or key in seen or item["id"] in seen_ids:
                 continue
+            seen.add(key)
+            seen_ids.add(item["id"])
+            items.append(item)
+            if fresh:
+                fresh_ids.append(item["id"])
+            if len(seen) >= LIMIT:
+                break
         status[ident]={"identity":identity,"status":state,"freshNamedReferences":len(fresh_ids),
                        "freshReferenceIds":fresh_ids,
                        "retainedReferences":len(seen)}

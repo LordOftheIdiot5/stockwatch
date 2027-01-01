@@ -378,6 +378,72 @@ def move_evidence(browser, width=390):
     print("PASS relative move sample, verified disclosure, archive retry and toggle")
 
 
+
+def investor_directory(browser, width):
+    page = browser.new_page(viewport={"width":width,"height":850}, reduced_motion="reduce",
+                            has_touch=width < 760, is_mobile=width < 760)
+    page.set_default_timeout(15000)
+    errors = []
+    page.on("pageerror",lambda exc: errors.append(str(exc)))
+    page.goto(ROOT+"investors.html?investor=INV030",wait_until="domcontentloaded")
+    title = page.locator("#iv-detail-title")
+    title.wait_for()
+    assert title.inner_text() == "Norges Bank"
+    assert page.locator(".iv-pick").count() == 30
+    assert "zero ownership" in page.inner_text("#iv-detail-state")
+    for theme in ("dark","light"):
+        if theme == "light":
+            page.locator(".market-mode").click()
+        assert page.locator("html").get_attribute("data-theme") == theme
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        toggle = page.locator(".sw2-menu")
+        toggle.press("Enter")
+        drawer = page.locator("#sw2-drawer")
+        assert drawer.locator("a").count() == 34
+        assert page.locator(".market-investors[aria-current]").is_visible()
+        drawer.get_by_role("searchbox").fill("macro")
+        assert drawer.locator("a:visible").count() == 1
+        page.keyboard.press("Escape")
+        page.keyboard.press("Escape")
+        assert drawer.is_hidden() and toggle.evaluate("el=>el===document.activeElement")
+    page.locator("#iv-clear").click()
+    assert page.locator('[data-id="INV030"]').evaluate("el=>el===document.activeElement")
+    page.locator("#iv-country").select_option("NO")
+    assert page.locator(".iv-pick").count() == 13
+    page.locator("#iv-search").fill("Rokke")
+    assert page.locator(".iv-pick").count() == 1
+    page.locator(".iv-pick").press("Enter")
+    assert title.evaluate("el=>el===document.activeElement && el.getBoundingClientRect().bottom <= innerHeight+1")
+    assert "INV004" in page.url and "Røkke" in title.inner_text()
+    page.locator("#iv-chart button[value='SE']").click()
+    assert "investor=" not in page.url and page.locator(".iv-pick").count() == 7
+    assert title.inner_text() == "30 groups across 5 countries"
+    assert not errors, errors
+    print("PASS investor directory",width)
+    page.close()
+
+
+def investor_unavailable(browser):
+    page = browser.new_page(viewport={"width":375,"height":820})
+    page.set_default_timeout(12000)
+    url = ROOT + "investors.html?investor=INV001&investor=INV002"
+    page.goto(url,wait_until="domcontentloaded")
+    page.locator("#iv-detail-title").wait_for()
+    assert "unavailable" in page.inner_text("#iv-detail-title")
+    initial = page.request.get(ROOT+"data/investors-public-v1.json").json()
+    snapshot = {}
+    page.route("**/data/investors-public-v1.json",lambda r:r.fulfill(json=snapshot) if snapshot else r.fulfill(status=503))
+    for change in [None, dict(generatedAt="2026-12-31T00:00:00Z"), dict(observations=[{"investorId":"INV001"}]),
+                   dict(investors=[dict(initial["investors"][0],name="Renamed"),*initial["investors"][1:]]),
+                   dict(investors=initial["investors"][:-1]), dict(private=True)]:
+        snapshot = {**initial,**change} if change else {}
+        page.reload(wait_until="domcontentloaded")
+        page.locator("#iv-status").filter(has_text="unavailable").wait_for()
+        assert page.locator("#iv-content").is_hidden() and not page.locator(".iv-pick").count()
+        assert page.locator(".sw2-menu").is_visible()
+    print("PASS investor unavailable, altered and restricted inputs")
+    page.close()
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(args=["--enable-unsafe-swiftshader"])
@@ -392,4 +458,7 @@ if __name__ == "__main__":
             supply_spotlight(browser,width)
         for width in (320,390,1440):
             move_evidence(browser,width)
+        for width in (320,390,1024,1440):
+            investor_directory(browser,width)
+        investor_unavailable(browser)
         browser.close()

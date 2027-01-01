@@ -129,6 +129,18 @@
     else if(MENU.some(function(g){return g[1].some(function(l){return l[1]===page;});}))current=page;
     globalSearch();
     researchHeader();
+    // Keep the 34 tools stable. Investors is a separate destination next
+    // to Search, still reachable when the primary strip hides on phones.
+    const search = document.querySelector(".sw2-top .sw2-global-search");
+    if (search && document.body.classList.contains("market-home")) {
+      const investor = document.createElement("a");
+      investor.href = "investors.html";
+      investor.textContent = "Investors";
+      investor.className = "market-investors";
+      investor.style.cssText = "display:inline-flex;align-items:center;min-height:44px;padding-inline:5px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--nk-accent)";
+      if (page === "investors.html") investor.setAttribute("aria-current","page");
+      search.append(investor);
+    }
     const mode = document.querySelector(".market-mode");
     if (mode) {
       function theme(light) {

@@ -226,5 +226,69 @@ class PublicPagesTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(root,root/"out",m)
 
+
+class InvestorDirectoryTest(unittest.TestCase):
+    files = ["investors.html", "sw2/investor-model.mjs", "sw2/investors-v1.mjs",
+             "sw2/investors-v1.css", "data/investors-public-v1.json"]
+
+    def test_directory_projection_only(self):
+        import hashlib
+        files = json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]
+        self.assertEqual(sorted(p for p in files if "investor" in p.lower()), sorted(self.files))
+        data = json.loads((ROOT/self.files[-1]).read_text(encoding="utf-8"))
+        self.assertIsNone(data["generatedAt"])
+        self.assertEqual(data["observations"], [])
+        rows = [[r["id"], r["name"], r["country"]] for r in data["investors"]]
+        self.assertEqual([r[0] for r in rows], [f"INV{i:03d}" for i in range(1,31)])
+        payload = json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()
+        self.assertEqual(hashlib.sha256(payload).hexdigest(), "51f55d5947ff44d199f7aa53697b121108fe767eadee3f3be97b61fc98cd8cd9")
+
+    def test_isolated_directory_gate(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            public = Path(tmp)/"public"
+            build(ROOT,public,{"files":self.files,"patterns":[]})
+            def gate():
+                return subprocess.run(["node", str(ROOT/"scripts/check_investor_publication.mjs"), str(public)],
+                                      capture_output=True, text=True)
+            first = gate()
+            self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertIn("30 groups, 0 published observations", first.stdout)
+            for forbidden in ["data/investor-registry.json","investor-report.csv","worker/investors/test.js"]:
+                with self.subTest(extra=forbidden):
+                    path = public/forbidden
+                    path.parent.mkdir(parents=True,exist_ok=True)
+                    path.write_text("synthetic",encoding="utf-8")
+                    self.assertNotEqual(gate().returncode, 0)
+                    path.unlink()
+            # Check altered output independently of the prohibited directory.
+            (public/"worker/investors").rmdir()
+            self.assertEqual(gate().returncode, 0)
+            path = public/self.files[-1]
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data["observations"] = [{"investorId":"INV001"}]
+            path.write_text(json.dumps(data),encoding="utf-8")
+            self.assertNotEqual(gate().returncode, 0)
+
+    def test_offline_crosswalk_only(self):
+        import subprocess
+        test = r"""
+          import {matchInvestorKeys} from "./sw2/investor-model.mjs";
+          import assert from "node:assert/strict";
+          const keys = {investorId:"INV001",holderId:"holder-1",companyId:"issuer-1",
+              listingId:"stock-A",shareClass:"A",mapId:"ref:XOSL:DEMO",role:"direct_registered"};
+          const binding = {...keys,validFrom:"2026-01-01",validUntil:"2026-12-31"};
+          const row = {...keys,asOf:"2026-05-12"};
+          const match = (r,b) => matchInvestorKeys(r,b,"2026-06-01");
+          assert.equal(match(row,[binding]),true);
+          for(const key of Object.keys(keys)) assert.equal(match({...row,[key]:key==="role"?"beneficial_owner":"other"},[binding]),false);
+          assert.equal(match(row,[]),false);
+          assert.equal(match(row,[binding,{...binding,shareClass:"B"}]),false);
+          assert.equal(match(row,[{...binding,validUntil:"2026-05-24"}]),false);
+          assert.equal(match({...row,asOf:"2026-06-02"},[binding]),false);
+          assert.equal(match(row,[{...binding,restricted:true}]),false);
+        """
+        subprocess.run(["node","--input-type=module","-e",test],check=True,cwd=ROOT)
+
 if __name__=="__main__":
     unittest.main()
