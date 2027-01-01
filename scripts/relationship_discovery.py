@@ -1116,21 +1116,59 @@ _CHANGE_PROOF = {"filedOn", "asOf", "reviewedOn", "reviewed", "rights", "source"
                  "sha256", "withdrawn", "amendment", "corporateAction", "ambiguous"}
 
 
+_CHANGE_UNKNOWN = {
+    "unknown", "na", "none", "null", "missing", "unverified", "pending", "tba", "tbd", "tbc",
+    "unavailable", "notavailable", "notapplicable", "notreported", "placeholder", "unresolved",
+    "unspecified", "undisclosed", "undefined", "ambiguous", "unconfirmed", "todo",
+}
+
+
+def _change_key(value):
+    return "".join(c for c in value.casefold() if c.isalnum())
+
+
 def _change_token(value):
-    return (isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}", value)
-            and value.casefold() not in {"unknown", "na", "none", "null", "missing", "unverified"})
+    return (isinstance(value, str) and len(value) <= 120
+            and all(re.fullmatch(r"[A-Za-z0-9]+(?:[_.-][A-Za-z0-9]+)*", part)
+                    and _change_key(part) not in _CHANGE_UNKNOWN for part in value.split(":")))
 
 
 def _entity_token(value):
-    # A tracked group ID cannot identify a legal holder or a manager.
-    return _change_token(value) and not re.fullmatch("INV[0-9]+", value, re.IGNORECASE)
+    # A tracked group ID cannot identify a legal holder, issuer or manager.
+    return (_change_token(value)
+            and not any(re.fullmatch(r"inv[0-9]+", _change_key(part)) for part in value.split(":")))
+
+
+def _change_class(value):
+    if not _entity_token(value):
+        return False
+    key = _change_key(value)
+    if key.startswith("class"):
+        key = key.removeprefix("classes").removeprefix("class")
+    if (":" in value or not key or key in _CHANGE_UNKNOWN
+            or key in ("unclassified", "consolidated", "various", "aandb")
+            or re.fullmatch(r"[A-Za-z][_.-][A-Za-z]", value)):
+        return False
+    return not re.fullmatch(
+        r"(all|combined|aggregate|aggregated|total|mixed|multiple)(shares|classes|shareclasses)?", key)
+
+
+def _change_listing(listing, mic):
+    # Keep the paired-evidence token grammar. No ticker repairs or inferred MIC.
+    if (not _entity_token(listing) or not isinstance(mic, str)
+            or not re.fullmatch("[A-Z0-9]{4}", mic) or mic in ("XXXX", "0000")):
+        return False
+    parts = listing.split(":")
+    if parts[0].casefold() in ("ref", "registry"):
+        return len(parts) == 3 and parts[1] == mic
+    return len(parts) == 1
 
 
 def _change_text(value):
     if not isinstance(value, str) or not value.isprintable() or value.strip() != value or len(value) > 240:
         return False
-    token = "".join(c for c in value.casefold() if c.isalnum())
-    return len(token) >= 2 and token not in {"unknown", "na", "none", "null", "missing", "unverified", "pending"}
+    token = _change_key(value)
+    return len(token) >= 2 and token not in _CHANGE_UNKNOWN
 
 
 def _change_source(source):
@@ -1170,9 +1208,10 @@ def _position_issue(row, cutoff):
     if (not _change_source(row["source"]) or not _change_text(row["locator"])
             or not isinstance(row["sha256"], str) or not re.fullmatch("[a-f0-9]{64}", row["sha256"])):
         return "citation"
-    if (not all(_change_token(row[k]) for k in ("holderId", "issuerId", "investorId"))
+    if (not _change_token(row["investorId"]) or not _entity_token(row["issuerId"])
             or not re.fullmatch("INV(?!0+$)[0-9]{3,7}", row["investorId"])
             or not _entity_token(row["holderId"]) or not _change_text(row["holderName"])
+            or re.fullmatch(r"inv[0-9]+", _change_key(row["holderName"]))
             or row["holderId"] in (row["issuerId"], row["investorId"])
             or row["role"] not in ("registered", "family_group", "managed")):
         return "identity"
@@ -1191,12 +1230,8 @@ def _position_issue(row, cutoff):
         return "manager"
 
     if shares:
-        if (row["denominator"] != "class_shares" or not _change_token(row["listingId"])
-                or not _change_token(row["shareClass"]) or row["shareClass"].casefold() in ("all", "combined", "aggregate")
-                or not _isin(row["isin"]) or not isinstance(row["mic"], str)
-                or not re.fullmatch("[A-Z0-9]{4}", row["mic"])
-                or (row["listingId"].startswith(("ref:", "registry:"))
-                    and row["listingId"].split(":")[1] != row["mic"])):
+        if (row["denominator"] != "class_shares" or not _change_class(row["shareClass"])
+                or not _isin(row["isin"]) or not _change_listing(row["listingId"], row["mic"])):
             return "share_class"
         if not isinstance(row["shares"], str) or not re.fullmatch(r"0|[1-9][0-9]{0,19}", row["shares"]):
             return "quantity"

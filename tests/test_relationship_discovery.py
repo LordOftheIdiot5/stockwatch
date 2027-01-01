@@ -937,6 +937,37 @@ class PositionChangeTests(unittest.TestCase):
             last = dict(self.last, **{key:value})
             self.assertEqual(d.review_position_change(first, last, as_of="2026-06-02")["status"], "held")
 
+    def test_identical_malformed_identity_is_not_corroboration(self):
+        examples = {
+            "listingId": ("ref", "registry", "registry:XSTO", "REF:XSTO:", "ref::TEST",
+                          "REF:XNAS:TEST", "Registry:XNAS:TEST", "ref:XSTO:---", "ref:XSTO:T:",
+                          "ref:XSTO:pending", "ref:XSTO:N_A", "ref:XSTO:ABC-", "ref:XSTO:HM B",
+                          "INV002", "pending", "ref:XSTO:TEST:EXTRA"),
+            "issuerId": ("INV001", "iNv002", "issuer:pending", "inv-003", "unknown"),
+            "holderId": ("holder:NA", "unverified", "T.B.D", "holder:"),
+            "shareClass": ("pending", "TBA", "not_available", "unknown", "Class-pending", "A-B",
+                           "aggregate", "All_Classes", "total", "combined", "aLL", "mixed"),
+            "holderName": ("Pending", "Not available", "INV001", "inv-002", "TBA"),
+        }
+        for key, values in examples.items():
+            for value in values:
+                with self.subTest(key=key, value=value):
+                    result = d.review_position_change(dict(self.first, **{key:value}),
+                                                       dict(self.last, **{key:value}), as_of="2026-06-02")
+                    self.assertEqual(result["status"], "held")
+                    self.assertFalse(result["publicPublication"])
+                    self.assertNotIn("delta", result)
+
+    def test_complete_symbols_stay_literal_and_case_changes_do_not_rebind(self):
+        for listing in ("ref:XSTO:TEST-B", "ReF:XSTO:TEST_B", "REGISTRY:XSTO:BBG000000000",
+                        "TEST.ST", "TEST-B", "0123", "ALL"):
+            with self.subTest(listing=listing):
+                result = d.review_position_change(dict(self.first, listingId=listing),
+                                                   dict(self.last, listingId=listing), as_of="2026-06-02")
+                self.assertEqual(result["delta"], "-22")
+                self.assertEqual(result["identity"]["listingId"], listing)
+        self.held(listingId="REF:XSTO:TEST")
+
     def test_roster_keys_cannot_bind_legal_entities(self):
         for fields in (dict(investorId="INV000"), dict(holderId="INV002"),
                        dict(holderId="inv002"), dict(managerId="InV012", role="managed"),

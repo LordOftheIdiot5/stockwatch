@@ -123,6 +123,42 @@ test('grants cannot transfer between sources, policies, filings or rows',()=>{
   }
 });
 
+// Bad values can be repeated across the original, grants and crosswalk.
+// Deliberately change all copies so a mismatch alone cannot pass this test.
+function unanimous(patch) {
+  const p=packet();
+  for (const record of [p.claim,...Object.values(p.evidence).flat()]) {
+    for (const [k,v] of Object.entries(patch)) if (Object.hasOwn(record,k)) record[k]=v;
+  }
+  return p;
+}
+
+test('reject shared placeholders, aggregate classes and investor group identifiers',()=>{
+  for (const patch of [
+    ...['all','ALL_CLASSES','All-Shares','combined','aggregate','mixed','multi.class',
+      'Unknown','N.A.','pending','class:unverified','---'].map(shareClass=>({shareClass})),
+    {issuerName:'N/A'},{holderName:'Unknown'},{holderId:'missing'},{issuerId:'issuer:pending'},
+    {holderId:'INV002'},{issuerId:'inV001'},{holderName:'INV001'},{issuerName:'INV-002'},
+    {locator:'unknown'},{rowId:'NA'},{accession:'TBD'},{listingId:'none'},{mic:'NONE'}
+  ]) hold(unanimous(patch),'claim');
+  hold(unanimous({policy:'pending'}),'source-grant');
+});
+
+test('a shared listing must include a matching venue and complete reserved identifier',()=>{
+  for (const listingId of ['registry:XOSL:123','ref:XNAS:TEST','REF:XNAS:TEST','RegIstry:XOSL:SYM',
+    'registry:XSTO','ref:XSTO:','registry:XSTO:--','registry:XSTO:unknown','ref:XSTO:A:B',
+    'ref::BBG','registry','ref:xsto:ABC','REF:XSTO:ABC']) {
+    hold(unanimous({listingId,mic:'XSTO'}),'claim');
+  }
+  for (const shareClass of ['A','B','ordinary','preferred','Series-A','class:B','Class_A']) {
+    for (const listingId of ['ref:XSTO:AA-B','registry:XSTO:BBG000000001','listing:2']) {
+      const out=check(unanimous({listingId,shareClass,mic:'XSTO'}));
+      assert.equal(out.status,'corroborated');
+      assert.equal(out.publicationAllowed,false);
+    }
+  }
+});
+
 test('the retained public graph and directory cannot establish a direct investor position',()=>{
   const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
   const graph=read('company-relationships'),snapshot=read('investors-public-v1');

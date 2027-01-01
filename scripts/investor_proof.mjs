@@ -9,8 +9,26 @@ const result = reason => ({
 const exact = (value,keys) => value && typeof value==='object' && !Array.isArray(value)
   && Object.keys(value).length===keys.length && keys.every(key=>Object.hasOwn(value,key));
 const same = (record,claim,keys) => keys.every(k=>record[k]===claim[k]);
-const id = v => typeof v==='string' && /^[A-Za-z0-9_.:-]{1,128}$/.test(v);
-const text = v => typeof v==='string' && v.trim()===v && v.length>0 && v.length<=240 && !/\p{C}/u.test(v);
+// Agreement across five copies of a placeholder is not independent evidence.
+// Normalize only for rejection. Actual claim/proof equality remains exact.
+const token = v => v.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const missing = new Set(['','na','none','null','unknown','missing','unverified','unresolved',
+  'pending','tba','tbd','unspecified','undefined','notavailable','notapplicable','notreported']);
+const present = s => !missing.has(token(s));
+const id = v => typeof v==='string' && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v)
+  && v.split(':').every(present);
+const text = v => typeof v==='string' && v.trim()===v && v.length<=240 && !/\p{C}/u.test(v) && present(v);
+const groupId = v => /^inv\d+$/.test(token(v));
+const aggregate = /^(?:all|total|combined|aggregate|aggregated|mixed|multiple|multi)(?:shares?|class(?:es)?|shareclass(?:es)?)?$/;
+function exactClass(value) {
+  return value.split(':').every(part=>!aggregate.test(token(part)));
+}
+function listingMatches(listing,mic) {
+  if (!/^(?:ref|registry)(?:$|:)/i.test(listing)) return true;
+  const parts=listing.split(':');
+  return parts.length===3 && ['ref','registry'].includes(parts[0]) && parts[1]===mic
+    && /^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(parts[2]);
+}
 const date = v => typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
   Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v;
 
@@ -54,9 +72,11 @@ export function reviewDirectHolding(claim, evidence, reviewDay) {
   if (!exact(claim,fields) || !date(reviewDay) || !date(claim.asOf) || !date(claim.filedOn)
       || claim.asOf>claim.filedOn || claim.filedOn>reviewDay
       || !['holderId','issuerId','listingId','shareClass','accession','rowId'].every(k=>id(claim[k]))
-      || /^INV\d+$/i.test(claim.holderId) || claim.holderId===claim.issuerId || !text(claim.holderName) || !text(claim.issuerName)
+      || claim.holderId===claim.issuerId || !text(claim.holderName) || !text(claim.issuerName)
+      || [claim.holderId,claim.issuerId,claim.holderName,claim.issuerName].some(groupId)
+      || !exactClass(claim.shareClass) || !listingMatches(claim.listingId,claim.mic)
       || claim.role!=='direct_registered' || !isin(claim.isin)
-      || typeof claim.mic!=='string' || !/^[A-Z0-9]{4}$/.test(claim.mic)
+      || typeof claim.mic!=='string' || !/^[A-Z0-9]{4}$/.test(claim.mic) || !present(claim.mic)
       || !Number.isSafeInteger(claim.shares) || claim.shares<=0
       || !citation(claim.source) || !text(claim.locator)
       || typeof claim.sha256!=='string' || !/^[a-f0-9]{64}$/.test(claim.sha256)) return result('claim');
