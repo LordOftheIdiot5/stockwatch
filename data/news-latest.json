@@ -1,6 +1,34 @@
 {
-  "generated": "2026-12-31T22:27:23Z",
+  "generated": "2027-01-01T02:57:21Z",
   "items": [
+    {
+      "id": "sec:0000050863:INTC:0000050863-26-000199",
+      "ticker": "INTC",
+      "name": "Intel",
+      "sector": "Tech & space",
+      "type": "disclosure",
+      "headline": "Current report (8-K)",
+      "english": null,
+      "lang": "en",
+      "publisher": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/0000050863-26-000199-index.htm",
+      "published": "2026-12-31T21:07:53Z",
+      "filingDate": "2026-12-31",
+      "form": "8-K",
+      "sourceFeed": "sec_edgar",
+      "sourceIssuer": "0000050863",
+      "sourceAccession": "0000050863-26-000199",
+      "match": "issuer_code",
+      "regulatory": true,
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "www.sec.gov",
+      "priority": "normal"
+    },
     {
       "id": "VOE.VI:b991df5b79941c8085c72051bbe519f1f78e9949f54ebc90fe9d97a713093625",
       "ticker": "VOE.VI",
@@ -2581,45 +2609,20 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "SIE.DE:70acb58e10921a9e3db025c7c0ce698ad1025a7a1da75a7aa99dbb272ec254ce",
-      "ticker": "SIE.DE",
-      "name": "Siemens",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "ELL orders 30 Vectron X Dual Mode light locomotives, with options for 30 more",
-      "english": null,
-      "publisher": "RAILMARKET.com",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQM0VaVW10U0V3QnNjUFQzMDE2R3J5ZjZReUhid0ZSQWR4RTF4Zkh3RF9jNVpyRHNmYks2SnVwRzMyV3pmS0xvRkdnNzN4MGU4c0xOdTJVYkNHRXFYRU1RTkhyY1JnY3NtRmFheXpZWHQwV2g1SjhEQzZOcDBnd1JCQmswV0ZJZktRSUpTY05heE5hSF9wVnBNMTZ1X2lwY0Z0ZE5lTmMzemVadFhEVk9hUDJaUDdzSVByLWctNUI0LWY4Zw?oc=5",
-      "published": "2026-12-29T07:11:00Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 7348,
+  "totalStored": 7349,
   "limit": 100,
   "quality": {
-    "total": 7348,
-    "relevant": 4668,
+    "total": 7349,
+    "relevant": 4669,
     "review": 2358,
     "duplicates": 406,
-    "issuerLinked": 577,
+    "issuerLinked": 578,
     "namedReferences": 4413,
     "withheldFromIssuerEvents": 2358,
     "identityTiers": {
-      "issuer_verified": 577,
+      "issuer_verified": 578,
       "named_reference": 4413,
       "review_candidate": 2358
     },
@@ -2643,7 +2646,7 @@
       "Contracts": 806,
       "Capital & ownership": 31,
       "Management": 293,
-      "General": 5140
+      "General": 5141
     }
   }
 }

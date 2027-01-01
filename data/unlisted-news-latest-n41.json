@@ -1,14 +1,16 @@
 {
   "schema": 1,
   "provider": {
-    "status": "available",
-    "attempted": 3,
-    "succeeded": 3,
-    "deferred": 42
+    "status": "partial",
+    "attempted": 2,
+    "succeeded": 1,
+    "deferred": 43,
+    "pauseOrigin": "unlisted",
+    "httpStatus": 429,
+    "resumeAfter": "2027-01-01T03:10:58.009052+00:00",
+    "failures": 1
   },
   "rotation": [
-    "decathlon",
-    "taqa-bratani",
     "resonac",
     "cooperatieve-rabobank-u-a",
     "vard",
@@ -51,9 +53,11 @@
     "anybotics",
     "exotec",
     "deca-cables",
-    "nct-offshore-a-s"
+    "nct-offshore-a-s",
+    "decathlon",
+    "taqa-bratani"
   ],
-  "attemptedAt": "2026-12-31T22:26:56.875583+00:00",
+  "attemptedAt": "2027-01-01T02:55:54.939141+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -162,17 +166,6 @@
       "title": "AVENTOS Group secures a deal with Agile Robots SE for 13,000 square metres in Fürstenfeldbruck",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQWZxSG8zQTB5S0RCb1RCVDRZdjBUcFJrcm5WQTE1c0VHM1pEQlFUMmRPY0xLcEY4Y3h1QmpjYmt0dDVkRjQxT1JqaEdGSmdmZldSMU0xQnJUTk1YQkZzcW9WUlNWRFNIWkJNNnVXWG1BZUtQUlNMUmFaeEVPZG9IVE1LQlVrUnJJSlY0UGxVWUJDSW5nd19JY19JMF9qZ3ZEQVh1bC1aYlk5OUc3M3pBbG5PMHZxaWlfSVE?oc=5",
       "publisher": "ASSETPHYSICS",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-44d44c249ce42850c1674cd54383df5c8c01961c15bcd34356c840fbb83ac9f9",
-      "company": "agile",
-      "date": "2026-12-02T01:16:59+00:00",
-      "category": "General",
-      "title": "Bharat Forge and Germany's Agile Robots ink MoU to advance AI-driven industrial automation",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZWNIZ0t5ZXFxbldJRHFFOGdKc1FfUlEzS1laRDNMa1FmQVVsYVpBcDhOclYzdFRPei1YSjlkN2w0SXVDS2NaeUxlNDZZeWI0WXZDRk82YURpODNBSzlhV1JFV3ZsRUtlOWVCUTFHQnVQWmxHb0FlWDVqdG1YeVVQQ3hrSzRuTlNqTnhVdElzYXdfcXlxTzFCc1dZc0IxMllfRHhHZVdpWndka2tDanVmQ3dyU2FQbGFUMnY1RFh6SElobjIzRFE?oc=5",
-      "publisher": "Projects Today",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1550,461 +1543,668 @@
       "publisher": "Marine Link",
       "tier": "named reference",
       "dateType": "reported publication time"
+    },
+    {
+      "id": "web-dde396e65ee3bdbe99768d0b8b812b1b1ea5d72b27a4361db03bed179cc8c67f",
+      "company": "decathlon",
+      "date": "2026-12-31T14:04:00+00:00",
+      "category": "General",
+      "title": "\"From 2028, Paul Seixas looks set to ride for Visma Lease a Bike\": Bruyneel and Beppe Conti link the Frenchman with Vingegaard and rule out UAE and Decathlon",
+      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPYVptTXpDakcxSjhmNkJNb1BMN3NDWWpzZmd4c2Z0eFFXVXFibUF1R0ticzZ1WXptcVBiUU1iMlVPcnlfbm9sN0FwQ3RUcWJsT3pkdmtDaDV0UGpVd1MyME9UcnB0WGhqYktfWWlzTVJuTjZyc1c2cktVNWlPZjhoS0pXMEdRNVVqdkQyaGdYdmZmVTFzUFUzVndjbWtvcFRPREhhaWJrUTVFYkxLMS0xLWpGYVFhRTBrNEFpdG4xMU1XRDB0OHJMLVFYSWZRazNOdzA5UWlqZ0c3SmpUYTVabDdNZnRISVV4N1hZNTEydTZaQUtrN2syTmRIenQzLW5wZHBMUWZjNXlZU1cyZkE?oc=5",
+      "publisher": "Brujulabike.com",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-d39d610899216af6abdb549965c9c63b8ebfcd7123b6478d1e8cc70a9b8b289f",
+      "company": "decathlon",
+      "date": "2026-12-31T10:03:57+00:00",
+      "category": "General",
+      "title": "Inside Insight: Interview with Timea Balazs of Decathlon Hungary",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSXI4SmF1SEFRX21ZU3dQcEVtdjF3UEhONktZWnBzTzdTMXRLVWl3UnVYenhkb2dVSVJ4VDNmZkk3c3pzSldqY29HdHBiRkN2a0JJMF9oejFPY2xnX0VUdmxyaGVRRm54al93eUpFNmtYc21pZFItVldDWkxwQk9ydjNRRmpHUDluLTVLa3pqWnRfX3ZNVWNMc3ZZdWs5YjJkZzNhc1BvM01GZHU2Zk1hZmFTWFVDQTQ?oc=5",
+      "publisher": "CEE Legal Matters",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-6692ed27318fdc4c29173f6ca0ee0dc78a1341652c98d0644e71d5ad189451c0",
+      "company": "decathlon",
+      "date": "2026-12-29T09:12:00+00:00",
+      "category": "General",
+      "title": "Lenny Martinez will reportedly ride for Decathlon in 2028",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPOG1ZR1AzaHg0aEo2a1ZaTllhVzNYaXp2Yk9PSldNWEVzYmdaV3ZiS2Z3a2FKOTkwRTF6Ry1rVHRUNnRMenBfNE5DdC1uYXdJN0pCSlBaMk5BbDlQRVdyem8yeDRRME5KaHBWVm5oVkE1eXNvVTVEUDVWWUktOVlRWm84X2NoY1N4aWI5Wm9wcnhZallwZ2ZQVHE1dw?oc=5",
+      "publisher": "IDLprocycling.com",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-b55adf49f4446d89197635013c4105169570582280a3ed7ab79de0b7dfa52fd0",
+      "company": "decathlon",
+      "date": "2026-12-29T06:25:11+00:00",
+      "category": "General",
+      "title": "Vusion and Exotec deployments and Ikea tie up see Decathlon added to RTIH's Retailers of the Year series",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQY2wzdERxaGtWeEhKZF83Z1pEMUR2TlJVWjNyZ3NtdmxCSHRlS3J3OFdHZjNjSERsUW5Qc1FOMndURU9zVTI3dDRjQVhZTTBNZDFKbkFrd0RsZDIzb0Q2TmpSNGUwTXZTcEZPTVA0MFdYRk44cXZ5bnlKR2h3aTRWSGdXMHc1WUlTa2JtNFVkTVRrQ0NySkdFOUFja09zN1ROM0NVWWw0NTBtcXVPeEFXc2ZFeUxWY2w5QnhoN3ZxR2c1amtnUnNDVVlIeThINWhtX2M2X3hUUVp2djRKbllnRURVdlRCeGU1TFBn?oc=5",
+      "publisher": "Retail Technology Innovation Hub",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-1d539e398162411a4a86099da34f4ab8c83c831d32861a4a94120ef78ad885d3",
+      "company": "decathlon",
+      "date": "2026-12-28T19:19:18+00:00",
+      "category": "General",
+      "title": "Lenny Martinez will reportedly join Decathlon-CMA CGM in 2028",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRGFRbF9sN0t4dWdtQkE1VjJ2dnVuN0dBQ0xmbXpzWktkX1VtbnE0UU91bjZ3Si0wSnR4bDR2QWlnNzNaYTAtdzlPNkZsMHpHUUtaRmJIQkFFVFQ1QXhLQmhFRE5GOHF3cXFHNW5ZZjlnMWRLTWZ1dVUtb2hZMEFsTW9NdmViYzBQX3o0dkk1VDFLUUk2M2c?oc=5",
+      "publisher": "Escape Collective",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-7f8b52d08adaf54c263efe86a58a85276e6aab3947b24442ba771e2a1b9c1a77",
+      "company": "decathlon",
+      "date": "2026-12-28T08:50:00+00:00",
+      "category": "General",
+      "title": "Paul Seixas might leave Decathlon in 2027 - But French team reportedly strikes deal with fellow French climbing talent",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOWDdudGptRkt5M0Q3UUlGS2Rrajd4QmpuS2xrenJacllNR19nYlg4VVJFbXpYVUltU2Q3dEhzOVZreVpLTTZoT2hLMWpjVGxzd2UwZ1VjSUNQTk5sNE1lSU1rUmpRUlloZlhlaFloMHAwcm90cGRoUDVZVTNLQjlHRUQ1MXNVZW41UzZzS3ZHQ1NfM2dlNFZlX3MtekNDWFYzOFdtSnpOOEloR0wxd2dJWDFQZ2M0cVFQVnVYc0hiQVJFMXY1SEJ1Wl9oa0xKOWsydUpHcnNXR2pLUUtuVXhldXpyTHZJQ28?oc=5",
+      "publisher": "CyclingUpToDate.com",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-915d59aab8f5c675259f9cf44a5a72791ae4cb59ff25d3a759f5bba482ae9781",
+      "company": "decathlon",
+      "date": "2026-12-27T20:23:28+00:00",
+      "category": "General",
+      "title": "Decathlon Long Jump Related Videos: Live Athletics Updates",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSGRiSWhsSXduVVcxNG1ESHU0NjlvRlc4VDdyZ3pQNElSTS02M1kyeHlFOHRBMzhDa0hLdDI4SzlVUkV1cHoycEtaejl5Ymt5M0JBY2M2UXRuT0R5Nk0zTXJwTkpobklDdGw5a3I1aGs5bDdaRU5xX2JNS3EtRjIwalNHVURHOFlfbDhRdTZOeXJ2ZEVXTmg5Z2dvZkpmU1F4X0lKcDIzRFlDYTJzcm1vd2V4WXREb2cyaDFkQTl0VVdGejJlcUloTFRVcVNSeHpSMGVYTTJEZ25oZEE?oc=5",
+      "publisher": "TNT Sports",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-fe4f8c35bcf21a0977fe9ca78d007f6700ffb0c46e497ee1aacd93185abd8362",
+      "company": "decathlon",
+      "date": "2026-12-22T13:00:00+00:00",
+      "category": "General",
+      "title": "Decathlon's specialist mountaineering brand is giving Arc'teryx, The North Face, Norrøna and Mammut more reasons to worry with a new collection of mountain gear that includes a 900-fill-power down jacket designed for temperatures as low as -30°C",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQY3RRa2J3MngwUnlOcGJocElEQV9SaDlTX1pQYlBoVEltSENlWDlsS19mSnljVWh6RTlQamFEUV8xRFBqdlRpWDduajdjekFKaXF2WUFjRUNtYmR4SzJ4aFNDMEZhcGxpN1NFVEFvOUtvZ0lFckNybnlQRnFqUGhtQl9YNEVUZWVYN0tKc1RXM1ZiOUU?oc=5",
+      "publisher": "T3",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-96dfa193bb5771a1b6ca19b462a63a7bf08807733c8753ce79fab10ddcca11ad",
+      "company": "decathlon",
+      "date": "2026-12-10T04:01:43+00:00",
+      "category": "General",
+      "title": "Decathlon launches new branding and campaign",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTEpMS25DZDAydzJOU1RrbmJjWDJXdU1SazUwQ3JDNzFIcE05NWtpbWNuaHRuQUo3XzNNckstbk5VWTlELTdXaEptSHcwd3o3RFYycnlnX1NQTUhOVVliVW9wQ1E4eEJBSndlRFlBeEFlaDlybEI4YTRoSE1pOEtNR2xFQ0NJUUVmbDRWQk1JMmVQamFlMmxlZWlsV2VoWFBRQ1lkUkVxTU12UDh6bDNtMVg3TENpeHNFNEdSVU9fT09kb2ZQSG5UM1pn?oc=5",
+      "publisher": "Creative Review",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-da699cc35bba9483500f7f7a550984ef2fb27c704c5985a174f926ee40e6544b",
+      "company": "decathlon",
+      "date": "2026-12-07T08:00:00+00:00",
+      "category": "General",
+      "title": "Decathlon CMA CGM launch women's team for 2027 with 13 riders on board",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTUlwVTJjaEo4dk8yVC1EUU0xTE5YejRXbjNmSjZTdm1hYlBaYVlBbm8xRU95b29nV29MajhRU1JhaU5oQXVFblg4LU1FSG1URW9xY1ZuLWNSRldDLVNPZnZtd0xvaE80YV9TcVZtaXFUNXN3TUpzd3NKeHpMbzA1M3lEQVpBTHRCdVlzUVVYbk9mY051aldaa2d3M0oyU25Mbjh0NS15OUtzcVVIbEN6Z1NFYVBHc0FYSDJRcjIxdWY1OFE?oc=5",
+      "publisher": "Cyclingnews",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-48f0934955206b01f863425b9837adc1bbab4d16e8edf486cd6f54000bb0190b",
+      "company": "decathlon",
+      "date": "2026-12-03T08:00:00+00:00",
+      "category": "General",
+      "title": "Decathlon Italia ‘The Restored Collection’ by TBWA\\Italia",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObktaMlNVX0QtS2ZMY0toUDlDNmgzXzhzdzBGZ2ZTRVNUODBDOUt4aU4xV29vQ1JIM0FfbXk0SWFvSzRodmd4SDQxTkk2eDRSc05CVGdfMDB0U2t4ZTRVd01WY192YW1BeHpsa2RRRGRNelc4bXM1TW5qWWp5RUxjbG1qRVlHMzhneHFVTFRGU25UZW4td2JneUdR?oc=5",
+      "publisher": "The Drum",
+      "tier": "named reference",
+      "dateType": "reported publication time"
     }
   ],
   "coverage": {
     "neura": {
       "identity": "416f12e5c96be810f2f7b310b53ebf68b7825652ac27d3d87ef53e55062ee5d5",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00",
+      "httpStatus": 429
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 6,
-      "lastAttempt": "2026-12-31T15:07:58.869143+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T15:07:58.869143+00:00"
-    },
-    "sitegeist": {
-      "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T16:06:59.952595+00:00"
-    },
-    "sit": {
-      "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T16:06:59.952595+00:00"
-    },
-    "anybotics": {
-      "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 3,
-      "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T21:18:21.210636+00:00"
-    },
-    "exotec": {
-      "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "freshReferenceIds": [
-        "web-44d8bbe35535257a8163e1a750603611e9d1e140e52bf40195d49b9467b348cd",
-        "web-6750b51e20ea6390331e9abcf546889c538ffb3bec266af80c5a216a35dc9898"
-      ],
-      "retainedReferences": 13,
-      "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
-    },
-    "saga": {
-      "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 3,
-      "lastAttempt": "2026-12-31T10:04:25.060622+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T10:04:25.060622+00:00"
-    },
-    "wandercraft": {
-      "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
-      "lastAttempt": "2026-12-31T10:04:25.060622+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T10:04:25.060622+00:00"
-    },
-    "1x": {
-      "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 1,
-      "lastAttempt": "2026-12-31T10:12:20.266567+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T10:12:20.266567+00:00"
-    },
-    "robco": {
-      "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 1,
-      "lastAttempt": "2026-12-31T10:12:20.266567+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T10:12:20.266567+00:00"
-    },
-    "lovable": {
-      "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 2,
-      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
-    },
-    "mistral": {
-      "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 15,
-      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
-    },
-    "helsing": {
-      "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T10:49:02.756161+00:00"
-    },
-    "monumental": {
-      "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T11:04:55.092168+00:00"
-    },
-    "iceye": {
-      "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 15,
-      "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T11:04:55.092168+00:00"
-    },
-    "quantum-systems": {
-      "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 15,
-      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
-    },
-    "alice-bob": {
-      "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 15,
-      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
-    },
-    "rocsys": {
-      "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
-    },
-    "lely": {
-      "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
-    },
-    "reetec": {
-      "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
-    },
-    "lkab": {
-      "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 2,
-      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
-    },
-    "sykehusbygg-hf": {
-      "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
-    },
-    "bane-nor-sf": {
-      "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
-    },
-    "consto": {
-      "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 1,
-      "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
-      "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T14:15:50.617800+00:00"
-    },
-    "wayve-technologies": {
-      "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T15:07:58.869143+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T15:07:58.869143+00:00"
-    },
-    "fiizk": {
-      "identity": "f60826677fe143edf3eda7d2e9fa05ef63fd9687fcb1cc2fcb1a8c5ba4d42f21",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 2,
-      "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
+      "lastSuccess": "2026-12-31T15:07:58.869143+00:00",
+      "httpStatus": 429
     },
-    "deltamarin": {
-      "identity": "18a9bd634b79c4a0382a284cec3d01f8786b047e491db6bd6587043478c77083",
-      "status": "queued",
+    "sitegeist": {
+      "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
+      "lastSuccess": "2026-12-31T16:06:59.952595+00:00",
+      "httpStatus": 429
     },
-    "dnv": {
-      "identity": "267bbb482c2b07e0c91abf4266ba4e1a91d1f3c425404fd1e234f41e82199d9c",
-      "status": "queued",
+    "sit": {
+      "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
+      "lastSuccess": "2026-12-31T16:06:59.952595+00:00",
+      "httpStatus": 429
     },
-    "kistefos": {
-      "identity": "ba89e36bf04ad6007c050b030e78813a7def1205ecce3c698ed44b14189d86bb",
-      "status": "queued",
+    "anybotics": {
+      "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 3,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T21:18:21.210636+00:00"
+      "lastSuccess": "2026-12-31T21:18:21.210636+00:00",
+      "httpStatus": 429
     },
-    "china-merchants-heavy-industry-jiangsu": {
-      "identity": "d9f80803da659f30069ea3bee69571b74bc2fce516378e3dbd24f4f6764e8031",
-      "status": "queued",
+    "exotec": {
+      "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T11:04:55.092168+00:00"
-    },
-    "byd-energy-storage": {
-      "identity": "f09c4e6e65471d3b2b3b998903e7fe2cd1119e8cbfd66ff0d8086f7be1f1af8a",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T11:12:14.616565+00:00"
-    },
-    "everllence": {
-      "identity": "bc10f09217a4dfc8d3dcc3670f570e4ff226dbf3d9b45f77d534401674d54cb4",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 9,
-      "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
+      "retainedReferences": 13,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T11:12:14.616565+00:00"
+      "lastSuccess": "2026-12-31T22:26:56.875583+00:00",
+      "httpStatus": 429
     },
-    "breker-verification-systems": {
-      "identity": "19c288a7942366752ceb59847da4f31b04cd5581fa8ca372e4771ccd827a4c31",
-      "status": "queued",
+    "saga": {
+      "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T11:12:14.616565+00:00"
+      "retainedReferences": 3,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T10:04:25.060622+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T10:04:25.060622+00:00",
+      "httpStatus": 429
     },
-    "notech": {
-      "identity": "b91162dfcbedf212c06af9e4cc8ead08b05c565007a170bc41ec340f5f863717",
-      "status": "queued",
+    "wandercraft": {
+      "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T12:08:51.567526+00:00"
+      "retainedReferences": 5,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T10:04:25.060622+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T10:04:25.060622+00:00",
+      "httpStatus": 429
     },
-    "backstrom-anlaggning": {
-      "identity": "5620466bf403850cf7f1246c0b9de65811d678fc908bd62ab6fffdadcd06b58c",
-      "status": "queued",
+    "1x": {
+      "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T10:12:20.266567+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T10:12:20.266567+00:00",
+      "httpStatus": 429
+    },
+    "robco": {
+      "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 1,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T10:12:20.266567+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T10:12:20.266567+00:00",
+      "httpStatus": 429
+    },
+    "lovable": {
+      "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 2,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T10:49:02.756161+00:00",
+      "httpStatus": 429
+    },
+    "mistral": {
+      "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 15,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T10:49:02.756161+00:00",
+      "httpStatus": 429
+    },
+    "helsing": {
+      "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T10:49:02.756161+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T10:49:02.756161+00:00",
+      "httpStatus": 429
+    },
+    "monumental": {
+      "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T11:04:55.092168+00:00",
+      "httpStatus": 429
+    },
+    "iceye": {
+      "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 15,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T11:04:55.092168+00:00",
+      "httpStatus": 429
+    },
+    "quantum-systems": {
+      "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 15,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T11:47:37.989374+00:00",
+      "httpStatus": 429
+    },
+    "alice-bob": {
+      "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 15,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T11:47:37.989374+00:00",
+      "httpStatus": 429
+    },
+    "rocsys": {
+      "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:47:37.989374+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T11:47:37.989374+00:00",
+      "httpStatus": 429
+    },
+    "lely": {
+      "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00",
+      "httpStatus": 429
+    },
+    "reetec": {
+      "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00",
+      "httpStatus": 429
+    },
+    "lkab": {
+      "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 2,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00",
+      "httpStatus": 429
+    },
+    "sykehusbygg-hf": {
+      "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00",
+      "httpStatus": 429
+    },
+    "bane-nor-sf": {
+      "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00",
+      "httpStatus": 429
+    },
+    "consto": {
+      "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 1,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T14:15:50.617800+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T14:15:50.617800+00:00",
+      "httpStatus": 429
+    },
+    "wayve-technologies": {
+      "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T15:07:58.869143+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T15:07:58.869143+00:00",
+      "httpStatus": 429
+    },
+    "fiizk": {
+      "identity": "f60826677fe143edf3eda7d2e9fa05ef63fd9687fcb1cc2fcb1a8c5ba4d42f21",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 2,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T17:07:43.332434+00:00",
+      "httpStatus": 429
+    },
+    "deltamarin": {
+      "identity": "18a9bd634b79c4a0382a284cec3d01f8786b047e491db6bd6587043478c77083",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T17:07:43.332434+00:00",
+      "httpStatus": 429
+    },
+    "dnv": {
+      "identity": "267bbb482c2b07e0c91abf4266ba4e1a91d1f3c425404fd1e234f41e82199d9c",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T17:07:43.332434+00:00",
+      "httpStatus": 429
+    },
+    "kistefos": {
+      "identity": "ba89e36bf04ad6007c050b030e78813a7def1205ecce3c698ed44b14189d86bb",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 3,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T21:18:21.210636+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T21:18:21.210636+00:00",
+      "httpStatus": 429
+    },
+    "china-merchants-heavy-industry-jiangsu": {
+      "identity": "d9f80803da659f30069ea3bee69571b74bc2fce516378e3dbd24f4f6764e8031",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:04:55.092168+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T11:04:55.092168+00:00",
+      "httpStatus": 429
+    },
+    "byd-energy-storage": {
+      "identity": "f09c4e6e65471d3b2b3b998903e7fe2cd1119e8cbfd66ff0d8086f7be1f1af8a",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T11:12:14.616565+00:00",
+      "httpStatus": 429
+    },
+    "everllence": {
+      "identity": "bc10f09217a4dfc8d3dcc3670f570e4ff226dbf3d9b45f77d534401674d54cb4",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 9,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2026-12-31T11:12:14.616565+00:00",
+      "httpStatus": 429
+    },
+    "breker-verification-systems": {
+      "identity": "19c288a7942366752ceb59847da4f31b04cd5581fa8ca372e4771ccd827a4c31",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T11:12:14.616565+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T11:12:14.616565+00:00",
+      "httpStatus": 429
+    },
+    "notech": {
+      "identity": "b91162dfcbedf212c06af9e4cc8ead08b05c565007a170bc41ec340f5f863717",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "lastAttempt": "2026-12-31T12:08:51.567526+00:00",
+      "lastOutcome": "no_usable_results_or_unconfirmed",
+      "lastSuccess": "2026-12-31T12:08:51.567526+00:00",
+      "httpStatus": 429
+    },
+    "backstrom-anlaggning": {
+      "identity": "5620466bf403850cf7f1246c0b9de65811d678fc908bd62ab6fffdadcd06b58c",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
+      "retainedReferences": 1,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
+      "lastSuccess": "2026-12-31T13:10:20.728231+00:00",
+      "httpStatus": 429
     },
     "f15-bergteknik": {
       "identity": "b5eeabfcef1057eec035dd1af22f19d638d401c49c5b30095d4f3ade31b143f9",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
+      "lastSuccess": "2026-12-31T13:10:20.728231+00:00",
+      "httpStatus": 429
     },
     "audiowell": {
       "identity": "eedc4fdda4ab1ade33713e8091ff53c8c89a6bf38b1455997e77972aeb8cd06e",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 6,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T13:10:20.728231+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T13:10:20.728231+00:00"
+      "lastSuccess": "2026-12-31T13:10:20.728231+00:00",
+      "httpStatus": 429
     },
     "f15-anlaggning": {
       "identity": "7590a42d1b028df0586a3b797007aee7788b1fe7645da7fdd8ba690af514dc56",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T14:07:26.683716+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T14:07:26.683716+00:00"
+      "lastSuccess": "2026-12-31T14:07:26.683716+00:00",
+      "httpStatus": 429
     },
     "deca-cables": {
       "identity": "2dff4ea67fa0e9badb95904b9432f7ef0bbcc9d4adf6216dc9d4fbd34ebe3570",
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "freshReferenceIds": [
-        "web-b483ccc99c63aeb122a0d3a7376bcc1d1a6c91e916acb66f005fe2629aaee23e",
-        "web-14b2fa92ad8f8c588991c8b94924112b554f6bac009e0bcf52ba67f5d779fdfd",
-        "web-56fcadcb8acfe5fac869f4a9304ec62192ef1974f05de86cb1a39b0100ada63c",
-        "web-64f0efd8f32d46c78ef31458fe9ccab4ddd4f277efa75545dcdbc69dad1ede44"
-      ],
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 4,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
+      "lastSuccess": "2026-12-31T22:26:56.875583+00:00",
+      "httpStatus": 429
     },
     "nct-offshore-a-s": {
       "identity": "000dd21b19a2f6c2bcec719e3418ec18ac4acde88f4cec01cd06574f596d1601",
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "freshReferenceIds": [
-        "web-85af90c87381715b9161dd58aff817eaa06dd0cfeb9513b83c2804f8621d241f",
-        "web-9d1432d547f93f23661c8cdb0e473f4ee8375946675e742cc0247cdc5050b3ac",
-        "web-c274a6d3f0c2d4be859c8d2f25997169cf62d1aa1ded4e89d99d5382600b07d6",
-        "web-22fb9a69dc13d741eb0fab0f0e5d4d1b1d67d55dfb8ec6380505cba0fc8e67ff",
-        "web-606413586fdd04d7443bf86545f5317c31bc2c52cdfd7a3fd6be035b25b1c023",
-        "web-a8c3b815afc200ab9eba59c2b4ff0bd8e986f18d3c8790cedc0678a141351213",
-        "web-795b7fcca865b19c5502781f84a6024a7b99986ec857f4131103aa583f4ac530",
-        "web-15fd35e2fee475f22d1eeb9b82594bfd3e32e019ad9875c0a127503dacda4d5c",
-        "web-010143f0554ef9a5a485a7880fba5c0cc98ea2d6c0f1058199ec099e4ce097ce"
-      ],
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 9,
+      "deferredReason": "provider_cooldown",
       "lastAttempt": "2026-12-31T22:26:56.875583+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T22:26:56.875583+00:00"
+      "lastSuccess": "2026-12-31T22:26:56.875583+00:00",
+      "httpStatus": 429
     },
     "decathlon": {
       "identity": "5c88622f540ce7afcc4993e81898970e37012ed42d67a08f0776bc53c48c652d",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
-      "retainedReferences": 0
+      "status": "named_references_observed",
+      "freshNamedReferences": 11,
+      "freshReferenceIds": [
+        "web-dde396e65ee3bdbe99768d0b8b812b1b1ea5d72b27a4361db03bed179cc8c67f",
+        "web-d39d610899216af6abdb549965c9c63b8ebfcd7123b6478d1e8cc70a9b8b289f",
+        "web-6692ed27318fdc4c29173f6ca0ee0dc78a1341652c98d0644e71d5ad189451c0",
+        "web-b55adf49f4446d89197635013c4105169570582280a3ed7ab79de0b7dfa52fd0",
+        "web-1d539e398162411a4a86099da34f4ab8c83c831d32861a4a94120ef78ad885d3",
+        "web-7f8b52d08adaf54c263efe86a58a85276e6aab3947b24442ba771e2a1b9c1a77",
+        "web-915d59aab8f5c675259f9cf44a5a72791ae4cb59ff25d3a759f5bba482ae9781",
+        "web-fe4f8c35bcf21a0977fe9ca78d007f6700ffb0c46e497ee1aacd93185abd8362",
+        "web-96dfa193bb5771a1b6ca19b462a63a7bf08807733c8753ce79fab10ddcca11ad",
+        "web-da699cc35bba9483500f7f7a550984ef2fb27c704c5985a174f926ee40e6544b",
+        "web-48f0934955206b01f863425b9837adc1bbab4d16e8edf486cd6f54000bb0190b"
+      ],
+      "retainedReferences": 11,
+      "lastAttempt": "2027-01-01T02:55:54.939141+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2027-01-01T02:55:54.939141+00:00"
     },
     "taqa-bratani": {
       "identity": "ce88904868e068fd3e59ceec8053b9d32e6b6b72e5b6bb1926f346892192c27a",
-      "status": "queued",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "lastAttempt": "2027-01-01T02:55:54.939141+00:00",
+      "lastOutcome": "provider_http_error",
+      "httpStatus": 429
     },
     "resonac": {
       "identity": "d953d7927c6987bdf2e12e58859c71fb7b87374afc43522abfc98be6e193735b",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "httpStatus": 429
     },
     "cooperatieve-rabobank-u-a": {
       "identity": "496dc58b45c1b5c91295e8acd9ad1c65397c0bb219a397278e021cad1d21d4f5",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "httpStatus": 429
     },
     "vard": {
       "identity": "b61c5b4c83239a796c5838518c0a6310c27ff48e4a97323967e67586d630c4c8",
-      "status": "queued",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "deferredReason": "provider_cooldown",
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."

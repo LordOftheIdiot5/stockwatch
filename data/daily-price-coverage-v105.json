@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-31T22:26:28+00:00",
+  "generated": "2027-01-01T02:55:02+00:00",
   "comparisonDate": "2026-12-30",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -10,7 +10,7 @@
     "scanner": 184,
     "scannerInBaseline": 139,
     "onboardingExcluded": 45,
-    "scannerRetained": 5,
+    "scannerRetained": 25,
     "scannerUnavailable": 6,
     "gridAdditions": 21,
     "expandedDirectory": 566
@@ -383,7 +383,7 @@
       }
     },
     "generation": 78,
-    "scannedAt": "2026-12-31T22:26:28+00:00",
+    "scannedAt": "2027-01-01T02:55:02+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 45,
@@ -396,13 +396,13 @@
     "listings": 566,
     "dated": 553,
     "missing": 13,
-    "retained": 43,
+    "retained": 68,
     "intradaySelected": 0,
     "scanMissing": 6,
     "scanSelected": 178,
-    "scanRetained": 5,
+    "scanRetained": 25,
     "otherSelected": 375,
-    "otherRetained": 38,
+    "otherRetained": 43,
     "filledElsewhere": 2,
     "sources": {
       "Scan": 178,
@@ -417,8 +417,8 @@
       "Euronext": 9
     },
     "dates": {
-      "2026-12-30": 492,
-      "2026-12-31": 40,
+      "2026-12-30": 485,
+      "2026-12-31": 47,
       "2026-11-19": 1,
       "2026-12-23": 3,
       "2026-12-29": 15,
@@ -445,7 +445,7 @@
         "2026-12-31": 1
       },
       "Tiingo": {
-        "2026-12-30": 7
+        "2026-12-31": 7
       },
       "NSE": {
         "2026-12-31": 1
