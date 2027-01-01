@@ -1,16 +1,16 @@
 {
-  "generated": "2027-01-01T06:08:00Z",
-  "latestScan": "2027-01-01T06:07:13+00:00",
-  "scanAgeHours": 0.01,
-  "contextAgeHours": 0.01,
+  "generated": "2027-01-01T07:07:57Z",
+  "latestScan": "2027-01-01T07:06:41+00:00",
+  "scanAgeHours": 0.02,
+  "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-30",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 138,
+      "comparable": 136,
       "older": 1,
       "no_volume": 1,
-      "unconfirmed": 38,
+      "unconfirmed": 40,
       "unavailable": 6
     },
     "total": 184,
@@ -433,13 +433,13 @@
         "name": "Oslo",
         "tracked": 47,
         "priced": 47,
-        "reported": 47,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 46,
+        "retained": 1,
+        "retainedTargetDate": 1,
         "micProvided": 5,
         "quality": {
-          "comparable": 47,
-          "unconfirmed": 0,
+          "comparable": 46,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -511,13 +511,13 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 42,
-        "retained": 1,
-        "retainedTargetDate": 0,
+        "reported": 41,
+        "retained": 2,
+        "retainedTargetDate": 1,
         "micProvided": 4,
         "quality": {
-          "comparable": 42,
-          "unconfirmed": 0,
+          "comparable": 41,
+          "unconfirmed": 1,
           "older": 1,
           "no_volume": 0,
           "unavailable": 0
@@ -747,9 +747,10 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-31",
     "outcomes": {
-      "reported": 153,
+      "reported": 151,
       "provider_older_session": 21,
       "partial_same_session": 3,
+      "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 6
     },
@@ -800,7 +801,8 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 47
+        "reported": 46,
+        "insufficient_history": 1
       },
       "Paris": {
         "provider_older_session": 10
@@ -809,7 +811,8 @@
         "reported": 2
       },
       "Stockholm": {
-        "reported": 42,
+        "reported": 41,
+        "insufficient_history": 1,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -1661,7 +1664,7 @@
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "not_observed",
+    "Google News": "requests_ok",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1669,47 +1672,47 @@
       "requests": 184,
       "succeeded": 178,
       "failed": 6,
-      "avgLatencyMs": 81.3,
+      "avgLatencyMs": 144.5,
       "errorTypes": {
         "HTTPError": 6
       },
-      "lastSuccessAt": "2027-01-01T06:07:29+00:00",
-      "lastFailureAt": "2027-01-01T06:07:28+00:00"
+      "lastSuccessAt": "2027-01-01T07:07:09+00:00",
+      "lastFailureAt": "2027-01-01T07:07:08+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 349.6,
+      "avgLatencyMs": 504.3,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T06:07:31+00:00",
+      "lastSuccessAt": "2027-01-01T07:07:11+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 773.2,
+      "avgLatencyMs": 1165.8,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T06:07:31+00:00",
+      "lastSuccessAt": "2027-01-01T07:07:12+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 0,
-      "succeeded": 0,
+      "requests": 4,
+      "succeeded": 4,
       "failed": 0,
-      "avgLatencyMs": null,
+      "avgLatencyMs": 246.9,
       "errorTypes": {},
-      "lastSuccessAt": null,
+      "lastSuccessAt": "2027-01-01T07:07:17+00:00",
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1495.8,
+      "avgLatencyMs": 2262.9,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T06:07:30+00:00",
+      "lastSuccessAt": "2027-01-01T07:07:11+00:00",
       "lastFailureAt": null
     }
   },
