@@ -2,14 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 2,
-    "succeeded": 2,
-    "deferred": 43
+    "attempted": 3,
+    "succeeded": 3,
+    "deferred": 42
   },
   "rotation": [
-    "sit",
-    "fiizk",
-    "deltamarin",
     "dnv",
     "kistefos",
     "anybotics",
@@ -51,9 +48,12 @@
     "neura",
     "wayve-technologies",
     "agile",
-    "sitegeist"
+    "sitegeist",
+    "sit",
+    "fiizk",
+    "deltamarin"
   ],
-  "attemptedAt": "2027-01-01T16:50:44.747977+00:00",
+  "attemptedAt": "2027-01-01T17:03:42.121256+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -2016,7 +2016,7 @@
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 4,
@@ -2026,7 +2026,7 @@
     },
     "sitegeist": {
       "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -2036,13 +2036,13 @@
     },
     "sit": {
       "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T16:06:59.952595+00:00",
+      "lastAttempt": "2027-01-01T17:03:42.121256+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T16:06:59.952595+00:00"
+      "lastSuccess": "2027-01-01T17:03:42.121256+00:00"
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
@@ -2256,23 +2256,26 @@
     },
     "fiizk": {
       "identity": "f60826677fe143edf3eda7d2e9fa05ef63fd9687fcb1cc2fcb1a8c5ba4d42f21",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "freshReferenceIds": [
+        "web-2b4f19d3790d0b37dc132d823b74e905e0f970ba9ee20a4679133abf716aa247",
+        "web-6d50e7dc62080a0f47dfa090c07557b3b2168222f0cb60de3b71a9bf8b5238bb"
+      ],
       "retainedReferences": 2,
-      "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
+      "lastAttempt": "2027-01-01T17:03:42.121256+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
+      "lastSuccess": "2027-01-01T17:03:42.121256+00:00"
     },
     "deltamarin": {
       "identity": "18a9bd634b79c4a0382a284cec3d01f8786b047e491db6bd6587043478c77083",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-31T17:07:43.332434+00:00",
+      "lastAttempt": "2027-01-01T17:03:42.121256+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-31T17:07:43.332434+00:00"
+      "lastSuccess": "2027-01-01T17:03:42.121256+00:00"
     },
     "dnv": {
       "identity": "267bbb482c2b07e0c91abf4266ba4e1a91d1f3c425404fd1e234f41e82199d9c",
