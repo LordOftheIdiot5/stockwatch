@@ -389,7 +389,8 @@ def investor_directory(browser, width):
     title = page.locator("#iv-detail-title")
     title.wait_for()
     assert title.inner_text() == "Norges Bank"
-    assert page.locator(".iv-pick").count() == 30
+    roster = page.request.get(ROOT+"data/investors-public-v1.json").json()["investors"]
+    assert len(roster) >= 30 and page.locator(".iv-pick").count() == len(roster)
     assert "zero ownership" in page.inner_text("#iv-detail-state")
     for theme in ("dark","light"):
         if theme == "light":
@@ -409,15 +410,15 @@ def investor_directory(browser, width):
     page.locator("#iv-clear").click()
     assert page.locator('[data-id="INV030"]').evaluate("el=>el===document.activeElement")
     page.locator("#iv-country").select_option("NO")
-    assert page.locator(".iv-pick").count() == 13
+    assert page.locator(".iv-pick").count() == sum(r["country"] == "NO" for r in roster)
     page.locator("#iv-search").fill("Rokke")
     assert page.locator(".iv-pick").count() == 1
     page.locator(".iv-pick").press("Enter")
     assert title.evaluate("el=>el===document.activeElement && el.getBoundingClientRect().bottom <= innerHeight+1")
     assert "INV004" in page.url and "Røkke" in title.inner_text()
     page.locator("#iv-chart button[value='SE']").click()
-    assert "investor=" not in page.url and page.locator(".iv-pick").count() == 7
-    assert title.inner_text() == "30 groups across 5 countries"
+    assert "investor=" not in page.url and page.locator(".iv-pick").count() == sum(r["country"] == "SE" for r in roster)
+    assert title.inner_text() == f"{len(roster)} groups across {len({r['country'] for r in roster})} countries"
     assert not errors, errors
     print("PASS investor directory",width)
     page.close()
@@ -491,7 +492,8 @@ def investor_profile(browser, width):
             page.locator("#iv-overlay button").press("Enter")
         page.wait_for_function("!document.querySelector('#iv-overlay')")
         assert page.url == original and link.evaluate("el=>el===document.activeElement")
-    for params in ("&investor=INV031","&investor=Norges","&investor=INV030&investor=INV030",
+    size = len(page.request.get(ROOT+"data/investors-public-v1.json").json()["investors"])
+    for params in (f"&investor=INV{size+1:03d}","&investor=Norges","&investor=INV030&investor=INV030",
                    "&id="+quote(classes[1])+"&investor=INV030"):
         visit(classes[0],params)
         link.wait_for()

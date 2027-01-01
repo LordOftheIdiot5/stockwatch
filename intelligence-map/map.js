@@ -408,6 +408,36 @@ function renderFeed(){const r=byId.get(state.selected),es=selectedEdges(r);
    <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.locator||'Read disclosure')} ↗</a></article>`).join('')||'<p class="muted">No reported links in this view.</p>'}
 // Explore the same filtered, immediate links as the inspector. Keep group
 // disclosures separate. A counterparty can be selected without a listing.
+// Use the same filtered links as the source cards. Different dates are
+// separate observations, including when the reports were released together.
+function capitalComparison(items,r,incoming){
+ const holdings=items.filter(e=>e.status==='historical_holding'&&e.disclosureId);
+ if(!holdings.length||!DATA.compiled)return '';
+ const groups=new Map();
+ for(const e of holdings){
+   if(e.capitalPct==null)continue;
+   if(!groups.has(e.asOf))groups.set(e.asOf,[]);
+   groups.get(e.asOf).push(e);
+ }
+ const dates=[...groups.keys()].sort().reverse();
+ const missing=holdings.some(e=>e.capitalPct==null);
+ const heading=incoming?'Reported holders':'Reported investments';
+ const name=e=>entities[incoming?e.source:e.target].name;
+ return `<section class="cn-stakes" aria-label="${heading}">
+    <h4>${heading}</h4>
+    ${dates.length?'<p>Historical share of issuer capital. This view excludes voting rights. Current stakes may differ.</p>':''}
+    ${dates.length>1?'<p class="cn-periods">These observations have different dates.</p>':''}
+    ${dates.map(date=>`<section class="cn-period"><h5>As of <time datetime="${date}">${date}</time></h5>
+       <ul>${groups.get(date).sort((a,b)=>name(a).localeCompare(name(b))).map(e=>`
+         <li data-stake="${esc(e.disclosureId)}"><div><b>${esc(name(e))}</b><strong>${e.capitalPct}%</strong></div>
+         <div><a class="cn-report" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer"
+           aria-label="${esc(name(e))} source published ${e.date}">Published ${e.date} ↗</a>
+         <a class="cn-evidence" href="${esc(evidenceQuery(r.id,e.disclosureId))}"
+           aria-label="View ${esc(name(e))} disclosure for ${date}">Disclosure</a></div></li>`).join('')}</ul></section>`).join('')}
+    ${missing?'<small>Some disclosures lack a unique dated capital figure. See the original sources below.</small>':''}
+ </section>`;
+}
+
 function companyNetwork(r){
  if(HOME)return;
  let host=$('companyNetwork');
@@ -501,6 +531,7 @@ function companyNetwork(r){
  function lane(incoming){
    const items=list.filter(e=>(e.target===r.graph)===incoming);
    return `<div class="cn-lane"><h3>${incoming?'Incoming →':'Outgoing →'} ${items.length}</h3>
+     ${capitalComparison(items,r,incoming)}
      ${items.map(e=>card(e,incoming)).join('')||'<p class="muted">No links in this view.</p>'}</div>`;
  }
  const groups=DATA.groupEvidence?.get(r.id)||[];
@@ -510,7 +541,12 @@ function companyNetwork(r){
     <a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(x.locator)} ↗</a>
     <a href="${esc(x.registry)}" target="_blank" rel="noopener noreferrer">Register · ${esc(x.org)} ↗</a>
  </article>`).join('');
- body.innerHTML=`<div class="cn-grid">
+ // A delayed map layer may redraw the open network. Return keyboard
+ // focus only to the same disclosure and destination for this issuer.
+ const focused=body.contains(document.activeElement)&&document.activeElement.closest('.cn-stakes a');
+ const stake=focused&&focused.closest('[data-company]')?.dataset.company===r.id
+   &&focused.closest('[data-stake]')?.dataset.stake;
+ body.innerHTML=`<div class="cn-grid" data-company="${esc(r.id)}">
    <div class="cn-core">
      <span class="label">Selected company</span>
      <h2 tabindex="-1" id="cnTitle">${esc(r.name)}</h2>
@@ -528,6 +564,11 @@ function companyNetwork(r){
    ${lane(true)}${lane(false)}
  </div>`;
  $('cnDirection').value=$('edgeDirection')?.value||'all';
+ if(stake&&document.activeElement===document.body){
+   const same=[...body.querySelectorAll('.cn-stakes a')].find(a=>
+     a.closest('[data-stake]').dataset.stake===stake&&a.href===focused.href);
+   same?.focus({preventScroll:true});
+ }
 }
 function render(){
  drawMap();

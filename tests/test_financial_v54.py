@@ -594,3 +594,98 @@ class EuropeanStatementReviewTests(unittest.TestCase):
         for case in result["cases"]:
             self.assertTrue(all((r["published"] is None) == (case["basis"] == "availability_only")
                                 for r in case["receipts"]))
+
+
+class TrackedStatementReviewTests(unittest.TestCase):
+    def setUp(self):
+        from financial_history import review_tracked_statements
+        self.check = review_tracked_statements
+        fixture = EuropeanStatementReviewTests()
+        fixture.setUp()
+        fixture.facts["cash"] = "2"
+        self.row = fixture.row
+        listing = fixture.row["listingIds"][0]
+        self.company = dict(id=listing, listingIds=[listing], isin="NL0000334118", mic="XAMS", kind="listed")
+        self.cover = dict(id=listing, mic="XAMS", isin=self.company["isin"], figi="BBG000000000")
+        self.ref = dict(listingId=listing, registryMic="XAMS", isin=self.company["isin"], lei=fixture.lei,
+                        status="verified", currency="EUR", checkedAt="2026-04-01", figi=self.cover["figi"])
+        self.inputs = dict(as_of="2026-06-01", statements=[self.row], directory=[self.company],
+                           registry=[self.ref], coverage=[self.cover])
+        self.pin = dict(listingId=listing, isin=self.ref["isin"], mic="XAMS", lei=fixture.lei,
+                        verified=True, periodStart="2025-01-01", periodEnd="2025-12-31", currency="EUR")
+        doc = dict(self.pin, scope="consolidated", sha256="a"*64, url="https://example.org/annual.pdf",
+                   published="2026-03-13", observed="2026-04-01", kind="annual_report")
+        stored = {k: doc[k] for k in ("isin", "periodStart", "periodEnd", "currency", "sha256", "url", "published")}
+        amounts = dict(assets="12.25", liabilities="14.25", equity="-2", operatingCashFlow="-11",
+                       netIncome="-2.50", revenue="50", cash="2")
+        identity = {k: doc[k] for k in ("listingId", "isin", "mic", "lei", "scope", "sha256")}
+        lines = [dict(identity, metric=k, unit="EUR", reported=v, scale=0, decimals=len(v.partition(".")[2]),
+                      start=self.pin["periodStart"] if k in ("revenue", "operatingCashFlow", "netIncome") else None,
+                      end=self.pin["periodEnd"], locator="page 42 line "+str(i), basis="reported_total", verified=True)
+                 for i,(k,v) in enumerate(amounts.items(), 1)]
+        self.proof = dict(pin=self.pin, document=doc, stored=dict(stored, amounts=amounts), lines=lines)
+
+    def test_single_proof_only_and_private_output(self):
+        self.assertEqual(self.check(**self.inputs)["counts"], {"need_statement_proof": 1})
+        result = self.check(**self.inputs, proofs=[self.proof])
+        self.assertEqual(result["counts"], {"matched_for_review": 1})
+        self.assertTrue(result["privateReviewOnly"])
+        self.assertFalse(result["publicationEligible"] or result["backtestEligible"])
+        self.assertNotIn("12.25", json.dumps(result))
+        self.assertNotIn("annual.pdf", json.dumps(result))
+        for proofs in ([self.proof]*2, [dict(self.proof, lines=self.proof["lines"][:-1])]):
+            self.assertNotIn("matched_for_review", self.check(**self.inputs, proofs=proofs)["counts"])
+
+    def test_wrong_class_or_identity(self):
+        for field, value in (("directory", [self.company]*2), ("directory", [dict(self.company, id="other")]),
+                             ("registry", [dict(self.ref, checkedAt="2026-07-01")]),
+                             ("coverage", [dict(self.cover, figi="OTHER")])):
+            result = self.check(**dict(self.inputs, **{field:value}), proofs=[self.proof])
+            self.assertEqual(result["counts"], {"verify_primary_identity": 1})
+
+    def test_malformed_or_conflicting_evidence(self):
+        from copy import deepcopy
+        for section, k, v in (("pin", "listingId", "ref:XAMS:OTHER"), ("pin", "verified", 1),
+                              ("document", "published", "2026-03-14"), ("document", "scope", "parent_only"),
+                              ("document", "observed", "2026-07-01"), ("stored", "currency", "USD"),
+                              ("stored", "sha256", "b"*64), ("line", "end", "2024-12-31"),
+                              ("line", "verified", False), ("line", "locator", "unknown"),
+                              ("line", "scale", 3), ("line", "decimals", 0)):
+            proof = deepcopy(self.proof)
+            target = proof["lines"][0] if section == "line" else proof[section]
+            target[k] = v
+            with self.subTest(field=k):
+                self.assertNotIn("matched_for_review", self.check(**self.inputs, proofs=[proof])["counts"])
+        self.proof["document"]["url"] = self.proof["stored"]["url"] = self.row["filings"][0]["url"]
+        self.assertEqual(self.check(**self.inputs, proofs=[self.proof])["counts"], {"verify_source_or_identity": 1})
+
+    def test_tagged_lines_must_match_directly(self):
+        self.row["metrics"]["netIncome"] = "10"
+        self.assertEqual(self.check(**self.inputs, proofs=[self.proof])["counts"], {"different_reported_amount": 1})
+        self.row["metrics"].pop("cash")
+        self.assertEqual(self.check(**self.inputs, proofs=[self.proof])["cases"][0]["missing"], ["cash"])
+
+    def test_no_cross_filing_or_reconstructed_statement(self):
+        self.row["filings"].append(dict(self.row["filings"][0], url=self.row["filings"][0]["url"][:-1]+"1"))
+        self.assertEqual(self.check(**self.inputs, proofs=[self.proof])["counts"], {"resolve_filing_versions": 1})
+        self.row["filings"].pop()
+        self.row["metrics"]["assets"] = "12.26"
+        self.assertEqual(self.check(**self.inputs, proofs=[self.proof])["counts"], {"verify_balance": 1})
+        self.row["metrics"].pop("liabilities")
+        self.row["metrics"].pop("netIncome")
+        self.assertNotIn("matched_for_review", self.check(**self.inputs, proofs=[self.proof])["counts"])
+
+    def test_one_conflict_blocks_remaining_lines_and_unknown_periods(self):
+        self.proof["lines"].append(dict(self.proof["lines"][0], reported="12.24", locator="page 43 line 1"))
+        self.assertNotIn("matched_for_review", self.check(**self.inputs, proofs=[self.proof])["counts"])
+        self.proof["pin"] = dict(self.pin, periodEnd="2024-12-31")
+        with self.assertRaises(ValueError):
+            self.check(**self.inputs, proofs=[self.proof])
+
+    def test_prioritize_complete_candidates_before_incomplete_ones(self):
+        row = dict(self.row, periodStart="2024-01-01", periodEnd="2024-12-31",
+                   metrics={k:v for k,v in self.row["metrics"].items() if k != "cash"},
+                   filings=[dict(f, url=f["url"].replace("2025", "2024")) for f in self.row["filings"]])
+        result = self.check(**dict(self.inputs, statements=[row, self.row]))
+        self.assertEqual([c["reason"] for c in result["cases"]],
+                         ["need_statement_proof", "missing_reported_lines"])

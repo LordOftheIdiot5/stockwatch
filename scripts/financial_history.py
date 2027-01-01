@@ -1367,6 +1367,121 @@ def review_reported_lines(*, as_of, pin, document, stored, lines):
     return result
 
 
+def _tracked_line_review(row, pin, proofs, sources, as_of):
+    """Cross-check independently reviewed group evidence, never synthesize it."""
+    from urllib.parse import urlsplit
+
+    if not proofs:
+        return "need_statement_proof"
+    if len(proofs) != 1:
+        return "ambiguous_proof"
+    proof, = proofs
+    try:
+        doc = proof["document"]
+        url = urlsplit(doc["url"])
+        if (proof.keys() != {"pin", "document", "stored", "lines"} or proof["pin"] != pin
+                or doc["published"] != row["receipts"][0]["published"]
+                or url.scheme != "https" or url.username is not None or not url.hostname
+                or url.port not in (None, 443) or not url.path.strip("/")
+                or url.hostname.rstrip(".").split(".")[-3:] == ["filings", "xbrl", "org"]
+                or sources[doc["url"]] != 1 or sources[doc["sha256"]] != 1):
+            return "verify_source_or_identity"
+        result = review_reported_lines(as_of=as_of, **proof)["issuers"][0]
+        if not result["complete"]:
+            return "incomplete_or_conflicting_proof"
+        for tag in _INTAKE_METRICS:
+            if Decimal(proof["stored"]["amounts"][tag]) != Decimal(row["reported"][tag]):
+                return "different_reported_amount"
+    except (KeyError, TypeError, ValueError, AttributeError, InvalidOperation):
+        return "invalid_statement_proof"
+    return "matched_for_review"
+
+
+def review_tracked_statements(*, as_of, statements, coverage, registry, directory, proofs=()):
+    """Join DATA39 to operator-reviewed DATA36 inputs privately, without contacting sources.
+
+    Supply independent, verified annual extracts and retained base-unit observations
+    as review_reported_lines arguments, never from the tagged values being checked.
+    A match is a research comparison only. No amounts or untrusted URLs are exported.
+    """
+    from collections import Counter
+    from exchange_identity import valid_isin
+    from gleif_isin_lei import valid_lei
+
+    coverage, registry = list(coverage), list(registry)
+    review = review_european_statements(as_of=as_of, statements=statements,
+                                         coverage=coverage, registry=registry)
+    matches = dict(_registry_matches(coverage, registry, as_of))
+    owners, primary, grouped = defaultdict(list), defaultdict(list), defaultdict(list)
+    for company in directory:
+        if not isinstance(company, dict) or not isinstance(company.get("listingIds"), list):
+            raise ValueError("Invalid company directory")
+        for key in company["listingIds"]:
+            owners[key].append(company)
+        primary[company.get("id")].append(company)
+    sources = Counter()
+    for proof in proofs:
+        if not isinstance(proof, dict) or not isinstance(proof.get("pin"), dict):
+            raise ValueError("Missing independent statement pin")
+        pin = proof["pin"]
+        key = pin.get("lei"), pin.get("periodEnd")
+        if not _text(key[0]) or not day(key[1]):
+            raise ValueError("Unknown statement proof target")
+        grouped[key].append(proof)
+        doc = proof.get("document")
+        if isinstance(doc, dict):
+            sources.update(doc.get(k) for k in ("url", "sha256") if _text(doc.get(k)))
+
+    cases = [dict(r, listingId=None) for r in review["held"]]
+    for row in review["cases"]:
+        lei, end, ids = row["issuerLei"], row["periodEnd"], row["listingIds"]
+        missing = sorted(_INTAKE_METRICS - row["reported"].keys())
+        key = None
+        if missing:
+            reason = "missing_reported_lines"
+        elif "balance" in row["holds"]:
+            reason = "verify_balance"
+        elif row["basis"] != "dated":
+            reason = "need_publication_date"
+        elif len(row["receipts"]) != 1:
+            reason = "resolve_filing_versions"
+        else:
+            reason = "verify_primary_identity"
+            candidates = [k for k in ids if primary[k]]
+            if len(candidates) == 1:
+                listing, = candidates
+                ref = matches.get(listing)
+                company = primary[listing][0]
+                if (ref and len(primary[listing]) == 1 and company.get("kind") == "listed"
+                        and all(owners[k] == [company] for k in ids)
+                        and company.get("isin") == ref["isin"] and valid_isin(ref["isin"])
+                        and company.get("mic") == ref["registryMic"]
+                        and ref["lei"] == lei and valid_lei(lei)
+                        and (not listing.startswith("registry:") or listing.endswith(":" + ref["figi"]))):
+                    key = listing
+                    pin = dict(listingId=key, isin=ref["isin"], mic=ref["registryMic"], lei=lei,
+                               periodStart=row["periodStart"], periodEnd=end,
+                               currency=row["currency"], verified=True)
+                    reason = _tracked_line_review(row, pin, grouped[lei, end], sources, as_of)
+        cases.append(dict(issuerLei=lei, periodEnd=end, listingId=key,
+                          reason=reason, missing=missing))
+    known = {(r["issuerLei"], r["periodEnd"]) for r in cases}
+    if grouped.keys() - known:
+        raise ValueError("Unmatched statement proof")
+    # Prioritize fully identified cases, then first resolve identity and
+    # filing conflicts before seeking additional lines. No amounts drive rank.
+    def priority(case):
+        if case["reason"] == "matched_for_review":
+            return 0
+        if case["listingId"]:
+            return 1 if case["reason"] == "need_statement_proof" else 2
+        return 4 if case.get("missing") else 3
+
+    cases.sort(key=lambda r: (priority(r), len(r.get("missing", [])), r["issuerLei"], r["periodEnd"]))
+    return dict(asOf=as_of, cases=cases, counts=dict(Counter(r["reason"] for r in cases)),
+                privateReviewOnly=True, publicationEligible=False, backtestEligible=False)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--private-db",required=True);p.add_argument("--reviewed-filings")
     a=p.parse_args();batch=json.loads(Path(a.reviewed_filings).read_text(encoding="utf8")) if a.reviewed_filings else []
