@@ -1,16 +1,16 @@
 {
-  "generated": "2027-01-01T08:08:09Z",
-  "latestScan": "2027-01-01T08:07:19+00:00",
-  "scanAgeHours": 0.01,
-  "contextAgeHours": 0.01,
+  "generated": "2027-01-01T09:08:24Z",
+  "latestScan": "2027-01-01T09:07:18+00:00",
+  "scanAgeHours": 0.02,
+  "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-30",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 138,
+      "comparable": 136,
       "older": 1,
       "no_volume": 1,
-      "unconfirmed": 38,
+      "unconfirmed": 40,
       "unavailable": 6
     },
     "total": 184,
@@ -43,8 +43,8 @@
         "name": "Amsterdam",
         "tracked": 2,
         "priced": 2,
-        "reported": 0,
-        "retained": 2,
+        "reported": 2,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
@@ -62,15 +62,15 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 2
         },
-        "providerOlderSession": 2,
+        "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
       },
       {
         "name": "Brussels",
         "tracked": 2,
         "priced": 2,
-        "reported": 0,
-        "retained": 2,
+        "reported": 2,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 0,
         "quality": {
@@ -88,7 +88,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 2
         },
-        "providerOlderSession": 2,
+        "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
       },
       {
@@ -199,8 +199,8 @@
         "name": "Irish",
         "tracked": 1,
         "priced": 1,
-        "reported": 0,
-        "retained": 1,
+        "reported": 1,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 0,
         "quality": {
@@ -218,7 +218,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 1
         },
-        "providerOlderSession": 1,
+        "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
       },
       {
@@ -251,8 +251,8 @@
         "name": "LSE",
         "tracked": 3,
         "priced": 3,
-        "reported": 0,
-        "retained": 3,
+        "reported": 3,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 3,
         "quality": {
@@ -270,15 +270,15 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 3
         },
-        "providerOlderSession": 3,
+        "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
       },
       {
         "name": "MCE",
         "tracked": 3,
         "priced": 3,
-        "reported": 0,
-        "retained": 3,
+        "reported": 3,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
@@ -296,7 +296,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 3
         },
-        "providerOlderSession": 3,
+        "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
       },
       {
@@ -433,13 +433,13 @@
         "name": "Oslo",
         "tracked": 47,
         "priced": 47,
-        "reported": 47,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 46,
+        "retained": 1,
+        "retainedTargetDate": 1,
         "micProvided": 5,
         "quality": {
-          "comparable": 47,
-          "unconfirmed": 0,
+          "comparable": 46,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -459,8 +459,8 @@
         "name": "Paris",
         "tracked": 10,
         "priced": 10,
-        "reported": 0,
-        "retained": 10,
+        "reported": 10,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
@@ -478,7 +478,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 10
         },
-        "providerOlderSession": 10,
+        "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
       },
       {
@@ -511,13 +511,13 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 42,
-        "retained": 1,
-        "retainedTargetDate": 0,
+        "reported": 41,
+        "retained": 2,
+        "retainedTargetDate": 1,
         "micProvided": 4,
         "quality": {
-          "comparable": 42,
-          "unconfirmed": 0,
+          "comparable": 41,
+          "unconfirmed": 1,
           "older": 1,
           "no_volume": 0,
           "unavailable": 0
@@ -747,18 +747,18 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-31",
     "outcomes": {
-      "reported": 153,
-      "provider_older_session": 21,
+      "reported": 172,
       "partial_same_session": 3,
+      "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 6
     },
     "byExchange": {
       "Amsterdam": {
-        "provider_older_session": 2
+        "reported": 2
       },
       "Brussels": {
-        "provider_older_session": 2
+        "reported": 2
       },
       "Copenhagen": {
         "reported": 11
@@ -773,16 +773,16 @@
         "reported": 2
       },
       "Irish": {
-        "provider_older_session": 1
+        "reported": 1
       },
       "KSE": {
         "reported": 3
       },
       "LSE": {
-        "provider_older_session": 3
+        "reported": 3
       },
       "MCE": {
-        "provider_older_session": 3
+        "reported": 3
       },
       "Milan": {
         "reported": 7
@@ -800,16 +800,18 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 47
+        "reported": 46,
+        "insufficient_history": 1
       },
       "Paris": {
-        "provider_older_session": 10
+        "reported": 10
       },
       "Prague": {
         "reported": 2
       },
       "Stockholm": {
-        "reported": 42,
+        "reported": 41,
+        "insufficient_history": 1,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -837,24 +839,24 @@
         "no_usable_chart": 1
       }
     },
-    "retainedTargetDateObservedAfterCutoff": 21,
+    "retainedTargetDateObservedAfterCutoff": 0,
     "notice": "Diagnostic counts only; retained observations remain excluded from fresh-price alerts. Cutoff is a conservative UTC heuristic, not exchange certification.",
     "venueSessionProbe": {
       "comparisonDate": "2026-12-31",
       "tracked": 184,
       "counts": {
         "chartUnavailable": 6,
-        "barBeforeTarget": 164,
-        "barOnTarget": 13,
+        "barBeforeTarget": 143,
+        "barOnTarget": 34,
         "barAfterTarget": 1,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
-        "localDateBeforeTarget": 164,
-        "localDateOnTarget": 13,
+        "localDateBeforeTarget": 143,
+        "localDateOnTarget": 34,
         "localDateAfterTarget": 1,
         "unknownExchangeTimezone": 0,
-        "barOlderThanRetained": 21,
-        "retainedTargetDateDespiteOlderBar": 21,
+        "barOlderThanRetained": 0,
+        "retainedTargetDateDespiteOlderBar": 0,
         "sameProviderRecovery": 0,
         "currencyMismatch": 1
       },
@@ -862,21 +864,21 @@
         {
           "name": "Amsterdam",
           "tracked": 2,
-          "providerUtcEarliest": "2026-12-30",
-          "providerUtcLatest": "2026-12-30",
+          "providerUtcEarliest": "2026-12-31",
+          "providerUtcLatest": "2026-12-31",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 2,
-            "barOnTarget": 0,
+            "barBeforeTarget": 0,
+            "barOnTarget": 2,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 2,
-            "localDateOnTarget": 0,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 2,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 2,
-            "retainedTargetDateDespiteOlderBar": 2,
+            "barOlderThanRetained": 0,
+            "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -884,21 +886,21 @@
         {
           "name": "Brussels",
           "tracked": 2,
-          "providerUtcEarliest": "2026-12-30",
-          "providerUtcLatest": "2026-12-30",
+          "providerUtcEarliest": "2026-12-31",
+          "providerUtcLatest": "2026-12-31",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 2,
-            "barOnTarget": 0,
+            "barBeforeTarget": 0,
+            "barOnTarget": 2,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 2,
-            "localDateOnTarget": 0,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 2,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 2,
-            "retainedTargetDateDespiteOlderBar": 2,
+            "barOlderThanRetained": 0,
+            "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -928,21 +930,21 @@
         {
           "name": "Dublin",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-30",
-          "providerUtcLatest": "2026-12-30",
+          "providerUtcEarliest": "2026-12-31",
+          "providerUtcLatest": "2026-12-31",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 1,
-            "barOnTarget": 0,
+            "barBeforeTarget": 0,
+            "barOnTarget": 1,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 1,
-            "localDateOnTarget": 0,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 1,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 1,
-            "retainedTargetDateDespiteOlderBar": 1,
+            "barOlderThanRetained": 0,
+            "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1038,21 +1040,21 @@
         {
           "name": "London",
           "tracked": 3,
-          "providerUtcEarliest": "2026-12-30",
-          "providerUtcLatest": "2026-12-30",
+          "providerUtcEarliest": "2026-12-31",
+          "providerUtcLatest": "2026-12-31",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 3,
-            "barOnTarget": 0,
+            "barBeforeTarget": 0,
+            "barOnTarget": 3,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 3,
-            "localDateOnTarget": 0,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 3,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 3,
-            "retainedTargetDateDespiteOlderBar": 3,
+            "barOlderThanRetained": 0,
+            "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1060,21 +1062,21 @@
         {
           "name": "MCE",
           "tracked": 3,
-          "providerUtcEarliest": "2026-12-30",
-          "providerUtcLatest": "2026-12-30",
+          "providerUtcEarliest": "2026-12-31",
+          "providerUtcLatest": "2026-12-31",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 3,
-            "barOnTarget": 0,
+            "barBeforeTarget": 0,
+            "barOnTarget": 3,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 3,
-            "localDateOnTarget": 0,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 3,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 3,
-            "retainedTargetDateDespiteOlderBar": 3,
+            "barOlderThanRetained": 0,
+            "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1214,21 +1216,21 @@
         {
           "name": "Paris",
           "tracked": 10,
-          "providerUtcEarliest": "2026-12-30",
-          "providerUtcLatest": "2026-12-30",
+          "providerUtcEarliest": "2026-12-31",
+          "providerUtcLatest": "2026-12-31",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 10,
-            "barOnTarget": 0,
+            "barBeforeTarget": 0,
+            "barOnTarget": 10,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 10,
-            "localDateOnTarget": 0,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 10,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 10,
-            "retainedTargetDateDespiteOlderBar": 10,
+            "barOlderThanRetained": 0,
+            "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1661,7 +1663,7 @@
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "requests_failed",
+    "Google News": "not_observed",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1669,49 +1671,47 @@
       "requests": 184,
       "succeeded": 178,
       "failed": 6,
-      "avgLatencyMs": 67.6,
+      "avgLatencyMs": 122.7,
       "errorTypes": {
         "HTTPError": 6
       },
-      "lastSuccessAt": "2027-01-01T08:07:32+00:00",
-      "lastFailureAt": "2027-01-01T08:07:31+00:00"
+      "lastSuccessAt": "2027-01-01T09:07:42+00:00",
+      "lastFailureAt": "2027-01-01T09:07:41+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 477.2,
+      "avgLatencyMs": 590.7,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T08:07:34+00:00",
+      "lastSuccessAt": "2027-01-01T09:07:45+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 784.4,
+      "avgLatencyMs": 1167.9,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T08:07:35+00:00",
+      "lastSuccessAt": "2027-01-01T09:07:46+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 1,
+      "requests": 0,
       "succeeded": 0,
-      "failed": 1,
-      "avgLatencyMs": 9901.5,
-      "errorTypes": {
-        "HTTPError": 1
-      },
+      "failed": 0,
+      "avgLatencyMs": null,
+      "errorTypes": {},
       "lastSuccessAt": null,
-      "lastFailureAt": "2027-01-01T08:07:46+00:00"
+      "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1672.8,
+      "avgLatencyMs": 2057.5,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T08:07:33+00:00",
+      "lastSuccessAt": "2027-01-01T09:07:44+00:00",
       "lastFailureAt": null
     }
   },

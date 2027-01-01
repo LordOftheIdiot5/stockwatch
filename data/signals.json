@@ -1,25 +1,25 @@
 {
- "generated": "2027-01-01T08:07:19+00:00",
+ "generated": "2027-01-01T09:07:18+00:00",
  "tickers": 184,
  "marketPct": -0.17,
- "marketSampleSize": 138,
+ "marketSampleSize": 136,
  "venueCalendar": "cash-dec2026-jan2027-v3",
  "marketComparisonDate": "2026-12-30",
  "priceDiagnostics": {
   "comparisonDate": "2026-12-31",
   "outcomes": {
-   "reported": 153,
-   "provider_older_session": 21,
+   "reported": 172,
    "partial_same_session": 3,
+   "insufficient_history": 2,
    "currency_mismatch": 1,
    "no_usable_chart": 6
   },
   "byExchange": {
    "Amsterdam": {
-    "provider_older_session": 2
+    "reported": 2
    },
    "Brussels": {
-    "provider_older_session": 2
+    "reported": 2
    },
    "Copenhagen": {
     "reported": 11
@@ -34,16 +34,16 @@
     "reported": 2
    },
    "Irish": {
-    "provider_older_session": 1
+    "reported": 1
    },
    "KSE": {
     "reported": 3
    },
    "LSE": {
-    "provider_older_session": 3
+    "reported": 3
    },
    "MCE": {
-    "provider_older_session": 3
+    "reported": 3
    },
    "Milan": {
     "reported": 7
@@ -61,16 +61,18 @@
     "no_usable_chart": 1
    },
    "Oslo": {
-    "reported": 47
+    "reported": 46,
+    "insufficient_history": 1
    },
    "Paris": {
-    "provider_older_session": 10
+    "reported": 10
    },
    "Prague": {
     "reported": 2
    },
    "Stockholm": {
-    "reported": 42,
+    "reported": 41,
+    "insufficient_history": 1,
     "currency_mismatch": 1
    },
    "Swiss": {
@@ -98,24 +100,24 @@
     "no_usable_chart": 1
    }
   },
-  "retainedTargetDateObservedAfterCutoff": 21,
+  "retainedTargetDateObservedAfterCutoff": 0,
   "notice": "Diagnostic counts only; retained observations remain excluded from fresh-price alerts. Cutoff is a conservative UTC heuristic, not exchange certification.",
   "venueSessionProbe": {
    "comparisonDate": "2026-12-31",
    "tracked": 184,
    "counts": {
     "chartUnavailable": 6,
-    "barBeforeTarget": 164,
-    "barOnTarget": 13,
+    "barBeforeTarget": 143,
+    "barOnTarget": 34,
     "barAfterTarget": 1,
     "invalidTimestamp": 0,
     "localDateDiffersUtc": 0,
-    "localDateBeforeTarget": 164,
-    "localDateOnTarget": 13,
+    "localDateBeforeTarget": 143,
+    "localDateOnTarget": 34,
     "localDateAfterTarget": 1,
     "unknownExchangeTimezone": 0,
-    "barOlderThanRetained": 21,
-    "retainedTargetDateDespiteOlderBar": 21,
+    "barOlderThanRetained": 0,
+    "retainedTargetDateDespiteOlderBar": 0,
     "sameProviderRecovery": 0,
     "currencyMismatch": 1
    },
@@ -123,21 +125,21 @@
     {
      "name": "Amsterdam",
      "tracked": 2,
-     "providerUtcEarliest": "2026-12-30",
-     "providerUtcLatest": "2026-12-30",
+     "providerUtcEarliest": "2026-12-31",
+     "providerUtcLatest": "2026-12-31",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 2,
-      "barOnTarget": 0,
+      "barBeforeTarget": 0,
+      "barOnTarget": 2,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 2,
-      "localDateOnTarget": 0,
+      "localDateBeforeTarget": 0,
+      "localDateOnTarget": 2,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 2,
-      "retainedTargetDateDespiteOlderBar": 2,
+      "barOlderThanRetained": 0,
+      "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -145,21 +147,21 @@
     {
      "name": "Brussels",
      "tracked": 2,
-     "providerUtcEarliest": "2026-12-30",
-     "providerUtcLatest": "2026-12-30",
+     "providerUtcEarliest": "2026-12-31",
+     "providerUtcLatest": "2026-12-31",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 2,
-      "barOnTarget": 0,
+      "barBeforeTarget": 0,
+      "barOnTarget": 2,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 2,
-      "localDateOnTarget": 0,
+      "localDateBeforeTarget": 0,
+      "localDateOnTarget": 2,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 2,
-      "retainedTargetDateDespiteOlderBar": 2,
+      "barOlderThanRetained": 0,
+      "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -189,21 +191,21 @@
     {
      "name": "Dublin",
      "tracked": 1,
-     "providerUtcEarliest": "2026-12-30",
-     "providerUtcLatest": "2026-12-30",
+     "providerUtcEarliest": "2026-12-31",
+     "providerUtcLatest": "2026-12-31",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 1,
-      "barOnTarget": 0,
+      "barBeforeTarget": 0,
+      "barOnTarget": 1,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 1,
-      "localDateOnTarget": 0,
+      "localDateBeforeTarget": 0,
+      "localDateOnTarget": 1,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 1,
-      "retainedTargetDateDespiteOlderBar": 1,
+      "barOlderThanRetained": 0,
+      "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -299,21 +301,21 @@
     {
      "name": "London",
      "tracked": 3,
-     "providerUtcEarliest": "2026-12-30",
-     "providerUtcLatest": "2026-12-30",
+     "providerUtcEarliest": "2026-12-31",
+     "providerUtcLatest": "2026-12-31",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 3,
-      "barOnTarget": 0,
+      "barBeforeTarget": 0,
+      "barOnTarget": 3,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 3,
-      "localDateOnTarget": 0,
+      "localDateBeforeTarget": 0,
+      "localDateOnTarget": 3,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 3,
-      "retainedTargetDateDespiteOlderBar": 3,
+      "barOlderThanRetained": 0,
+      "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -321,21 +323,21 @@
     {
      "name": "MCE",
      "tracked": 3,
-     "providerUtcEarliest": "2026-12-30",
-     "providerUtcLatest": "2026-12-30",
+     "providerUtcEarliest": "2026-12-31",
+     "providerUtcLatest": "2026-12-31",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 3,
-      "barOnTarget": 0,
+      "barBeforeTarget": 0,
+      "barOnTarget": 3,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 3,
-      "localDateOnTarget": 0,
+      "localDateBeforeTarget": 0,
+      "localDateOnTarget": 3,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 3,
-      "retainedTargetDateDespiteOlderBar": 3,
+      "barOlderThanRetained": 0,
+      "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -475,21 +477,21 @@
     {
      "name": "Paris",
      "tracked": 10,
-     "providerUtcEarliest": "2026-12-30",
-     "providerUtcLatest": "2026-12-30",
+     "providerUtcEarliest": "2026-12-31",
+     "providerUtcLatest": "2026-12-31",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 10,
-      "barOnTarget": 0,
+      "barBeforeTarget": 0,
+      "barOnTarget": 10,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 10,
-      "localDateOnTarget": 0,
+      "localDateBeforeTarget": 0,
+      "localDateOnTarget": 10,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 10,
-      "retainedTargetDateDespiteOlderBar": 10,
+      "barOlderThanRetained": 0,
+      "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -785,7 +787,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -844,7 +846,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -903,7 +905,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -962,7 +964,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1021,7 +1023,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1080,7 +1082,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1139,7 +1141,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1198,7 +1200,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -1265,7 +1267,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -1332,7 +1334,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1391,7 +1393,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1450,7 +1452,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1509,7 +1511,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1568,7 +1570,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1627,7 +1629,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1686,7 +1688,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1745,7 +1747,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1804,7 +1806,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1863,7 +1865,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1922,7 +1924,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1981,7 +1983,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2040,7 +2042,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2099,7 +2101,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2158,7 +2160,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2217,7 +2219,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2294,7 +2296,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2353,7 +2355,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2363,16 +2365,8 @@
    "name": "Glenveagh Properties",
    "sector": "Construction",
    "exchange": "Irish",
-   "annualVolPct": 23.1,
-   "medianVolume": 838978,
-   "date": "2026-12-31",
-   "close": 2.4600000381469727,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 2.4000000953674316
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     2.33,
     2.305,
@@ -2405,13 +2399,22 @@
     2.4,
     2.46
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 2.4600000381469727,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 2.4000000953674316
+   },
    "changePct": 2.5,
    "sigma": 1.56,
    "volume": 890590,
+   "medianVolume": 838978,
    "rvol": 1.06,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2470,7 +2473,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -2537,7 +2540,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2596,7 +2599,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2655,7 +2658,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2714,7 +2717,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2773,7 +2776,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2834,7 +2837,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2895,7 +2898,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2905,17 +2908,8 @@
    "name": "Balfour Beatty",
    "sector": "Construction",
    "exchange": "LSE",
-   "mic": "XLON",
-   "isin": "GB0000961622",
-   "onboarding": "listing:XLON:BBY",
-   "date": "2026-12-31",
-   "close": 972.5,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 973.5
-   },
-   "sessionComplete": true,
    "currency": "GBp",
+   "thin": false,
    "spark": [
     875.0,
     865.5,
@@ -2948,14 +2942,24 @@
     973.5,
     972.5
    ],
+   "stories": [],
+   "isin": "GB0000961622",
+   "mic": "XLON",
+   "date": "2026-12-31",
+   "close": 972.5,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 973.5
+   },
    "changePct": -0.1,
    "sigma": -0.1,
-   "volume": 371553,
+   "volume": 371555,
    "medianVolume": 1150550,
    "rvol": 0.32,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2965,17 +2969,8 @@
    "name": "Morgan Sindall",
    "sector": "Construction",
    "exchange": "LSE",
-   "mic": "XLON",
-   "isin": "GB0008085614",
-   "onboarding": "listing:XLON:MGNS",
-   "date": "2026-12-31",
-   "close": 4414.0,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 4440.0
-   },
-   "sessionComplete": true,
    "currency": "GBp",
+   "thin": false,
    "spark": [
     4394.0,
     4334.0,
@@ -3008,14 +3003,24 @@
     4440.0,
     4414.0
    ],
+   "stories": [],
+   "isin": "GB0008085614",
+   "mic": "XLON",
+   "date": "2026-12-31",
+   "close": 4414.0,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 4440.0
+   },
    "changePct": -0.59,
    "sigma": -0.59,
-   "volume": 10040,
+   "volume": 10046,
    "medianVolume": 77164,
    "rvol": 0.13,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3025,17 +3030,8 @@
    "name": "Elecnor",
    "sector": "Construction",
    "exchange": "MCE",
-   "mic": "XMAD",
-   "isin": "ES0129743318",
-   "onboarding": "listing:XMAD:ENO",
-   "date": "2026-12-31",
-   "close": 32.25,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 32.0
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     31.05,
     30.3,
@@ -3068,14 +3064,24 @@
     32.0,
     32.25
    ],
+   "stories": [],
+   "isin": "ES0129743318",
+   "mic": "XMAD",
+   "date": "2026-12-31",
+   "close": 32.25,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 32.0
+   },
    "changePct": 0.78,
    "sigma": 0.24,
    "volume": 83937,
    "medianVolume": 139160,
    "rvol": 0.6,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3085,17 +3091,8 @@
    "name": "Bouygues",
    "sector": "Construction",
    "exchange": "Paris",
-   "mic": "XPAR",
-   "isin": "FR0000120503",
-   "onboarding": "listing:XPAR:EN",
-   "date": "2026-12-31",
-   "close": 47.849998474121094,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 48.279998779296875
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     42.9,
     42.5,
@@ -3128,14 +3125,24 @@
     48.28,
     47.85
    ],
+   "stories": [],
+   "isin": "FR0000120503",
+   "mic": "XPAR",
+   "date": "2026-12-31",
+   "close": 47.849998474121094,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 48.279998779296875
+   },
    "changePct": -0.89,
    "sigma": -0.98,
    "volume": 212259,
    "medianVolume": 652257,
    "rvol": 0.33,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3196,7 +3203,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3206,8 +3213,17 @@
    "name": "Linjemontage i Grästorp",
    "sector": "Construction",
    "exchange": "Stockholm",
+   "mic": "XSTO",
+   "isin": "SE0030361606",
+   "onboarding": "listing:XSTO:LMGAB",
+   "date": "2026-12-30",
+   "close": 66.05000305175781,
+   "previous": {
+    "date": "2026-12-29",
+    "close": 67.9000015258789
+   },
+   "sessionComplete": true,
    "currency": "SEK",
-   "thin": false,
    "spark": [
     47.26,
     46.78,
@@ -3240,23 +3256,13 @@
     67.9,
     66.05
    ],
-   "stories": [],
-   "isin": "SE0030361606",
-   "mic": "XSTO",
-   "date": "2026-12-30",
-   "close": 66.05000305175781,
-   "previous": {
-    "date": "2026-12-29",
-    "close": 67.9000015258789
-   },
    "changePct": -2.72,
    "sigma": -0.86,
    "volume": 57424,
    "medianVolume": 79130,
    "rvol": 0.73,
-   "sessionComplete": true,
-   "comparisonEligible": true,
-   "priceStatus": "reported",
+   "stories": [],
+   "priceStatus": "retained",
    "priceObservedAt": "2027-01-01T08:07:19+00:00",
    "marketPct": null,
    "excessPct": null,
@@ -3267,17 +3273,8 @@
    "name": "Kistos",
    "sector": "Energy producers",
    "exchange": "LSE",
-   "mic": "XLON",
-   "isin": "GB00BP7NQJ77",
-   "onboarding": "listing:XLON:KIST",
-   "date": "2026-12-31",
-   "close": 266.0,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 265.0
-   },
-   "sessionComplete": true,
    "currency": "GBp",
+   "thin": false,
    "spark": [
     256.0,
     250.0,
@@ -3310,14 +3307,24 @@
     265.0,
     266.0
    ],
+   "stories": [],
+   "isin": "GB00BP7NQJ77",
+   "mic": "XLON",
+   "date": "2026-12-31",
+   "close": 266.0,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 265.0
+   },
    "changePct": 0.38,
    "sigma": 0.15,
    "volume": 104207,
    "medianVolume": 79995,
    "rvol": 1.3,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3394,7 +3401,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3453,7 +3460,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3512,7 +3519,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3571,7 +3578,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3581,16 +3588,8 @@
    "name": "Elia Group",
    "sector": "Grid & energy",
    "exchange": "Brussels",
-   "annualVolPct": 27.1,
-   "medianVolume": 101637,
-   "date": "2026-12-31",
-   "close": 144.89999389648438,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 144.8000030517578
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     127.2,
     126.3,
@@ -3623,13 +3622,22 @@
     144.8,
     144.9
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 144.89999389648438,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 144.8000030517578
+   },
    "changePct": 0.07,
    "sigma": 0.07,
    "volume": 48966,
+   "medianVolume": 101637,
    "rvol": 0.48,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3639,20 +3647,8 @@
    "name": "Gerard Perrier Industrie",
    "sector": "Grid & energy",
    "exchange": "Paris",
-   "annualVolPct": 15.2,
-   "medianVolume": 1639,
-   "thin": true,
-   "isin": "FR0000061459",
-   "priorTicker": "PERR.PA",
-   "identityEvidence": "https://live.euronext.com/fr/product/equities/FR0000061459-XPAR",
-   "date": "2026-12-31",
-   "close": 80.5999984741211,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 78.5999984741211
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": true,
    "spark": [
     71.0,
     71.8,
@@ -3685,13 +3681,23 @@
     78.6,
     80.6
    ],
+   "stories": [],
+   "isin": "FR0000061459",
+   "date": "2026-12-31",
+   "close": 80.5999984741211,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 78.5999984741211
+   },
    "changePct": 2.54,
    "sigma": 1.92,
    "volume": 2245,
+   "medianVolume": 1639,
    "rvol": 1.37,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3750,7 +3756,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3760,16 +3766,8 @@
    "name": "Nexans",
    "sector": "Grid & energy",
    "exchange": "Paris",
-   "annualVolPct": 37.9,
-   "medianVolume": 214119,
-   "date": "2026-12-31",
-   "close": 103.19999694824219,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 102.69999694824219
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     126.0,
     120.0,
@@ -3802,13 +3800,22 @@
     102.7,
     103.2
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 103.19999694824219,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 102.69999694824219
+   },
    "changePct": 0.49,
    "sigma": 0.1,
    "volume": 40897,
+   "medianVolume": 214119,
    "rvol": 0.19,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3867,7 +3874,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3926,7 +3933,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3985,7 +3992,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4044,7 +4051,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4103,7 +4110,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4162,7 +4169,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -4229,7 +4236,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4288,7 +4295,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -4355,7 +4362,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4414,7 +4421,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4475,7 +4482,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4536,7 +4543,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4578,27 +4585,27 @@
     454.0,
     426.0,
     443.25,
-    433.9
+    430.8
    ],
    "stories": [],
    "isin": "INE257A01026",
    "mic": "XNSE",
    "date": "2027-01-01",
-   "close": 433.8999938964844,
+   "close": 430.79998779296875,
    "previous": {
     "date": "2026-12-31",
     "close": 443.25
    },
-   "changePct": -2.11,
-   "sigma": -1.02,
-   "volume": 4600874,
+   "changePct": -2.81,
+   "sigma": -1.35,
+   "volume": 5721676,
    "medianVolume": 7472586,
-   "rvol": 0.62,
+   "rvol": 0.77,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-31",
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4659,7 +4666,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4720,7 +4727,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4917,7 +4924,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4927,16 +4934,8 @@
    "name": "Alstom",
    "sector": "Industry & defence",
    "exchange": "Paris",
-   "annualVolPct": 51.7,
-   "medianVolume": 2045136,
-   "date": "2026-12-31",
-   "close": 9.3100004196167,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 9.291999816894531
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     8.9,
     8.38,
@@ -4969,13 +4968,22 @@
     9.292,
     9.31
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 9.3100004196167,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 9.291999816894531
+   },
    "changePct": 0.19,
    "sigma": 0.09,
    "volume": 617349,
+   "medianVolume": 2045136,
    "rvol": 0.3,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5034,7 +5042,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5044,16 +5052,8 @@
    "name": "CAF",
    "sector": "Industry & defence",
    "exchange": "MCE",
-   "annualVolPct": 30.4,
-   "medianVolume": 18705,
-   "date": "2026-12-31",
-   "close": 74.5999984741211,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 74.19999694824219
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     64.7,
     62.3,
@@ -5086,13 +5086,22 @@
     74.2,
     74.6
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 74.5999984741211,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 74.19999694824219
+   },
    "changePct": 0.54,
    "sigma": 0.57,
    "volume": 14347,
+   "medianVolume": 18705,
    "rvol": 0.77,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5102,16 +5111,8 @@
    "name": "Dassault Aviation",
    "sector": "Industry & defence",
    "exchange": "Paris",
-   "annualVolPct": 33.2,
-   "medianVolume": 49842,
-   "date": "2026-12-31",
-   "close": 373.79998779296875,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 372.79998779296875
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     300.0,
     295.2,
@@ -5144,13 +5145,22 @@
     372.8,
     373.8
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 373.79998779296875,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 372.79998779296875
+   },
    "changePct": 0.27,
    "sigma": 0.19,
    "volume": 14019,
+   "medianVolume": 49842,
    "rvol": 0.28,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5209,7 +5219,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5268,7 +5278,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5327,7 +5337,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5386,7 +5396,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5445,7 +5455,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5504,7 +5514,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5563,7 +5573,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5622,7 +5632,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5681,7 +5691,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5742,7 +5752,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5803,7 +5813,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5813,16 +5823,8 @@
    "name": "EssilorLuxottica",
    "sector": "Luxury",
    "exchange": "Paris",
-   "annualVolPct": 32.1,
-   "medianVolume": 608093,
-   "date": "2026-12-31",
-   "close": 156.85000610351562,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 157.64999389648438
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     176.8,
     174.6,
@@ -5855,13 +5857,22 @@
     157.65,
     156.85
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 156.85000610351562,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 157.64999389648438
+   },
    "changePct": -0.51,
    "sigma": -0.41,
    "volume": 145908,
+   "medianVolume": 608093,
    "rvol": 0.24,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5920,7 +5931,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5979,7 +5990,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5989,16 +6000,8 @@
    "name": "Hermes",
    "sector": "Luxury",
    "exchange": "Paris",
-   "annualVolPct": 38.4,
-   "medianVolume": 78576,
-   "date": "2026-12-31",
-   "close": 1193.5,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 1200.5
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     1272.0,
     1225.5,
@@ -6031,13 +6034,22 @@
     1200.5,
     1193.5
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 1193.5,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 1200.5
+   },
    "changePct": -0.58,
    "sigma": -0.54,
    "volume": 33318,
+   "medianVolume": 78576,
    "rvol": 0.42,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6096,7 +6108,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6213,7 +6225,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6272,7 +6284,7 @@
    "sessionComplete": true,
    "comparisonEligible": false,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "lastValidMovement": {
     "ticker": "TISG.MI",
     "name": "The Italian Sea Group",
@@ -6401,7 +6413,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -6419,17 +6431,8 @@
    "name": "ArcelorMittal",
    "sector": "Mining & minerals",
    "exchange": "Amsterdam",
-   "mic": "XAMS",
-   "isin": "LU1598757687",
-   "onboarding": "listing:XAMS:MT",
-   "date": "2026-12-31",
-   "close": 57.52000045776367,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 57.619998931884766
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     54.84,
     51.62,
@@ -6462,14 +6465,24 @@
     57.62,
     57.52
    ],
+   "stories": [],
+   "isin": "LU1598757687",
+   "mic": "XAMS",
+   "date": "2026-12-31",
+   "close": 57.52000045776367,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 57.619998931884766
+   },
    "changePct": -0.17,
    "sigma": -0.1,
    "volume": 1150969,
    "medianVolume": 1266390,
    "rvol": 0.91,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6530,7 +6543,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6591,7 +6604,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6652,7 +6665,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6692,18 +6705,10 @@
   {
    "ticker": "ASML.AS",
    "name": "ASML",
-   "exchange": "Amsterdam",
-   "annualVolPct": 48.2,
-   "medianVolume": 715118,
    "sector": "Original ten",
-   "date": "2026-12-31",
-   "close": 1290.199951171875,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 1294.5999755859375
-   },
-   "sessionComplete": true,
+   "exchange": "Amsterdam",
    "currency": "EUR",
+   "thin": false,
    "spark": [
     1288.2,
     1168.0,
@@ -6736,13 +6741,22 @@
     1294.6,
     1290.2
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 1290.199951171875,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 1294.5999755859375
+   },
    "changePct": -0.34,
    "sigma": -0.15,
    "volume": 361001,
+   "medianVolume": 715118,
    "rvol": 0.5,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6750,18 +6764,10 @@
   {
    "ticker": "AIR.PA",
    "name": "Airbus",
-   "exchange": "Paris",
-   "annualVolPct": 33.8,
-   "medianVolume": 875314,
    "sector": "Original ten",
-   "date": "2026-12-31",
-   "close": 209.4499969482422,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 209.5500030517578
-   },
-   "sessionComplete": true,
+   "exchange": "Paris",
    "currency": "EUR",
+   "thin": false,
    "spark": [
     198.14,
     189.96,
@@ -6794,13 +6800,22 @@
     209.55,
     209.45
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 209.4499969482422,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 209.5500030517578
+   },
    "changePct": -0.05,
    "sigma": -0.04,
-   "volume": 189571,
+   "volume": 189577,
+   "medianVolume": 875314,
    "rvol": 0.22,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6859,7 +6874,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -6926,7 +6941,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6985,7 +7000,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7044,7 +7059,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7103,7 +7118,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7162,7 +7177,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7221,7 +7236,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7280,7 +7295,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -7347,7 +7362,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7406,7 +7421,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7465,7 +7480,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7524,7 +7539,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7583,7 +7598,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7642,7 +7657,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7701,7 +7716,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7760,7 +7775,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7819,7 +7834,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7878,7 +7893,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7937,7 +7952,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -8004,7 +8019,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8063,7 +8078,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8122,7 +8137,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8181,7 +8196,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8191,16 +8206,8 @@
    "name": "Ion Beam Applications",
    "sector": "Pharma & medtech",
    "exchange": "Brussels",
-   "annualVolPct": 32.7,
-   "medianVolume": 19381,
-   "date": "2026-12-31",
-   "close": 14.819999694824219,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 14.920000076293945
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     16.32,
     16.06,
@@ -8233,13 +8240,22 @@
     14.92,
     14.82
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 14.819999694824219,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 14.920000076293945
+   },
    "changePct": -0.67,
    "sigma": -0.35,
    "volume": 18672,
+   "medianVolume": 19381,
    "rvol": 0.96,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8298,7 +8314,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8359,7 +8375,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8420,7 +8436,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8479,7 +8495,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8538,7 +8554,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8548,16 +8564,8 @@
    "name": "Gecina",
    "sector": "Property",
    "exchange": "Paris",
-   "annualVolPct": 19.5,
-   "medianVolume": 307686,
-   "date": "2026-12-31",
-   "close": 66.3499984741211,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 66.55000305175781
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     62.0,
     61.85,
@@ -8590,13 +8598,22 @@
     66.55,
     66.35
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 66.3499984741211,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 66.55000305175781
+   },
    "changePct": -0.3,
    "sigma": -0.27,
-   "volume": 97559,
+   "volume": 99430,
+   "medianVolume": 307686,
    "rvol": 0.32,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8655,7 +8672,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8714,7 +8731,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8724,16 +8741,8 @@
    "name": "Merlin Properties",
    "sector": "Property",
    "exchange": "MCE",
-   "annualVolPct": 26.2,
-   "medianVolume": 1285652,
-   "date": "2026-12-31",
-   "close": 11.420000076293945,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 11.520000457763672
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     11.34,
     10.93,
@@ -8766,13 +8775,22 @@
     11.52,
     11.42
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 11.420000076293945,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 11.520000457763672
+   },
    "changePct": -0.87,
    "sigma": -0.59,
    "volume": 899907,
+   "medianVolume": 1285652,
    "rvol": 0.7,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8831,7 +8849,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8890,7 +8908,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8949,7 +8967,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9010,7 +9028,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9069,7 +9087,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9128,7 +9146,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9189,7 +9207,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9248,7 +9266,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9258,8 +9276,16 @@
    "name": "Cadeler",
    "sector": "Shipping & offshore",
    "exchange": "Oslo",
+   "annualVolPct": 40.4,
+   "medianVolume": 285491,
+   "date": "2026-12-30",
+   "close": 58.83000183105469,
+   "previous": {
+    "date": "2026-12-29",
+    "close": 56.869998931884766
+   },
+   "sessionComplete": true,
    "currency": "NOK",
-   "thin": false,
    "spark": [
     61.01,
     60.88,
@@ -9292,21 +9318,12 @@
     56.87,
     58.83
    ],
-   "stories": [],
-   "date": "2026-12-30",
-   "close": 58.83000183105469,
-   "previous": {
-    "date": "2026-12-29",
-    "close": 56.869998931884766
-   },
    "changePct": 3.45,
    "sigma": 1.28,
    "volume": 560481,
-   "medianVolume": 285491,
    "rvol": 1.96,
-   "sessionComplete": true,
-   "comparisonEligible": true,
-   "priceStatus": "reported",
+   "stories": [],
+   "priceStatus": "retained",
    "priceObservedAt": "2027-01-01T08:07:19+00:00",
    "marketPct": null,
    "excessPct": null,
@@ -9374,7 +9391,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -9441,7 +9458,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9500,7 +9517,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9559,7 +9576,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -9626,7 +9643,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9685,7 +9702,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9744,7 +9761,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9803,7 +9820,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9862,7 +9879,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -9929,7 +9946,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9988,7 +10005,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10047,7 +10064,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10108,7 +10125,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -10175,7 +10192,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10234,7 +10251,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -10301,7 +10318,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10360,7 +10377,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10419,7 +10436,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10478,7 +10495,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10537,7 +10554,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10547,16 +10564,8 @@
    "name": "Riber",
    "sector": "Tech & space",
    "exchange": "Paris",
-   "annualVolPct": 98.2,
-   "medianVolume": 59812,
-   "date": "2026-12-31",
-   "close": 8.850000381469727,
-   "previous": {
-    "date": "2026-12-30",
-    "close": 8.680000305175781
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     6.43,
     5.86,
@@ -10589,13 +10598,22 @@
     8.68,
     8.85
    ],
+   "stories": [],
+   "date": "2026-12-31",
+   "close": 8.850000381469727,
+   "previous": {
+    "date": "2026-12-30",
+    "close": 8.680000305175781
+   },
    "changePct": 1.96,
    "sigma": 0.53,
    "volume": 25566,
+   "medianVolume": 59812,
    "rvol": 0.43,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-31T22:26:28+00:00",
+   "sessionComplete": true,
+   "comparisonEligible": true,
+   "priceStatus": "reported",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10654,7 +10672,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10713,7 +10731,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10772,7 +10790,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10831,7 +10849,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10908,7 +10926,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10969,7 +10987,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11030,7 +11048,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11091,7 +11109,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11152,7 +11170,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11213,7 +11231,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11274,7 +11292,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11335,7 +11353,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11396,7 +11414,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11457,7 +11475,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11518,7 +11536,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2027-01-01T08:07:19+00:00",
+   "priceObservedAt": "2027-01-01T09:07:18+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
