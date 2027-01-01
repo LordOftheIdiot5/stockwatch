@@ -249,3 +249,34 @@ test("stale, missing, reversed and malformed checkpoints and unsafe policies fai
     assert.throws(()=>planInvestorReviews({...base,...patch}));
   }
 });
+
+test("only an explicitly reviewed holder feed can plan a check for a previously unknown issuer",()=>{
+  const feed={...route(1),issuerId:"holder-feed"};
+  const result=planInvestorReviews({...rehearsal(),reviews:[feed]});
+  assert.equal(result.due[0].id,"INV001/holder-1/holder-feed/source-1/trade");
+  assert.equal(result.collectionAllowed,false);
+  assert.equal(result.candidates,undefined);
+  for (const change of [{reviewed:false},{privateReview:false},{channel:"filing"},
+                        {issuerId:null},{issuerId:""},{issuerId:"issuer-pending"}]) {
+    assert.equal(planInvestorReviews({...rehearsal(),reviews:[{...feed,...change}]}).due.length,0);
+  }
+});
+
+test("changing investor group cannot reset a holder's cadence or retry floor",()=>{
+  for (const issuerId of ["issuer-2","holder-feed"]) {
+    const original={...route(1),issuerId};
+    const base={...rehearsal(2),sources:[{...policy,tradeSeconds:180}]};
+    const first=planInvestorReviews({...base,reviews:[original]});
+    const paused=planInvestorReviews({...base,reviews:[{...original,retryAt:stamp(5)}],
+      at:stamp(1),checkpoint:first.checkpoint});
+    const reassigned={...base,reviews:[{...original,investorId:"INV002"}],at:stamp(2)};
+    for (const [checkpoint,minute] of [[first.checkpoint,3],[paused.checkpoint,5]]) {
+      const moved=planInvestorReviews({...reassigned,checkpoint});
+      assert.equal(moved.due.length,0);
+      assert.equal(moved.upcoming[0].at,stamp(minute));
+      const resumed=planInvestorReviews({...reassigned,checkpoint:moved.checkpoint,at:stamp(minute)});
+      assert.equal(resumed.due[0].investorId,"INV002");
+      assert.equal(resumed.checkpoint.attempts.length,1);
+    }
+  }
+});

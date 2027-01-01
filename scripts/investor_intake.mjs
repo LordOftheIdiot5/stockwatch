@@ -63,7 +63,9 @@ const time = value => {
 const slot = v => Number.isSafeInteger(v) && v>=1 && v<=100;
 const groupId = v => typeof v==="string" && /^INV(?!000)\d{3}$/.test(v);
 const providerId = v => typeof v==="string" && /^source-[1-9]\d{0,12}$/.test(v);
-const routePattern = /^INV(?!000)\d{3}\/holder-[1-9]\d{0,12}\/issuer-[1-9]\d{0,12}\/source-[1-9]\d{0,12}\/(trade|filing)$/;
+const routePattern = /^INV(?!000)\d{3}\/holder-[1-9]\d{0,12}\/(issuer-[1-9]\d{0,12}|holder-feed)\/source-[1-9]\d{0,12}\/(trade|filing)$/;
+const validRoute = id => routePattern.test(id) && (!id.includes("/holder-feed/") || id.endsWith("/trade"));
+const bindingOf = id => id.slice(id.indexOf("/")+1);
 const reviewKeys = ["investorId","holderId","issuerId","sourceId","channel","reviewed",
   "privateReview","validFrom","validUntil","firstDue","retryAt"];
 const providerKeys = ["sourceId","approved","pausedUntil","perMinute","tradeSeconds","filingSeconds"];
@@ -74,6 +76,9 @@ const providerKeys = ["sourceId","approved","pausedUntil","perMinute","tradeSeco
  * a new simulation. A clock reversal or stale checkpoint requires reconciliation.
  * Budgets are rolling UTC minutes. No route runs twice in a minute, so the latest
  * attempt per route also accounts for spent slots when a route leaves the plan.
+ * An explicitly reviewed "holder-feed" in the issuer slot plans a trade
+ * disclosure check for that holder only. No issuer, security or transaction
+ * is inferred. Each downstream candidate still needs separate exact evidence.
  */
 export function planInvestorReviews({investorIds,sources,reviews,at,checkpoint,limit}) {
   const now=time(at);
@@ -81,6 +86,7 @@ export function planInvestorReviews({investorIds,sources,reviews,at,checkpoint,l
       || new Set(investorIds).size!==investorIds.length || !Array.isArray(sources)
       || !Array.isArray(reviews) || !slot(limit)) throw Error("invalid_review_plan");
   const due=[],held=[],upcoming=[],attempts=new Map(),pauses=new Map(),retries=new Map();
+  const priorRoutes=new Map();
   const policies=new Map(), spent=new Map(), lastGroup=new Map();
   let used=0;
   if (checkpoint!==null) {
@@ -93,8 +99,13 @@ export function planInvestorReviews({investorIds,sources,reviews,at,checkpoint,l
       for (const pair of entries) {
         if (!Array.isArray(pair) || pair.length!==2) throw Error("invalid_checkpoint");
         const [id,stamp]=pair;
-        if (typeof id!=="string" || map.has(id) || !(map===pauses?providerId(id):routePattern.test(id)))
+        if (typeof id!=="string" || map.has(id) || !(map===pauses?providerId(id):validRoute(id)))
           throw Error("invalid_checkpoint");
+        if (map!==pauses) {
+          const binding=bindingOf(id);
+          if (priorRoutes.has(binding) && priorRoutes.get(binding)!==id) throw Error("ambiguous_checkpoint");
+          priorRoutes.set(binding,id);
+        }
         const ms=time(stamp);
         if (map===attempts) {
           if (ms>previous) throw Error("invalid_checkpoint");
@@ -123,13 +134,24 @@ export function planInvestorReviews({investorIds,sources,reviews,at,checkpoint,l
     const {investorId,holderId,issuerId,sourceId,channel}=row;
     remaining.delete(investorId);
     const parts=[investorId,holderId,issuerId,sourceId,channel];
-    if (!parts.every(x=>typeof x==="string") || !routePattern.test(parts.join("/"))) {
+    if (!parts.every(x=>typeof x==="string") || !validRoute(parts.join("/"))) {
       held.push({investorId,reason:"unresolved_identity"});
       continue;
     }
-    const id=parts.join("/"), binding=parts.slice(1).join("/");
+    const id=parts.join("/"), binding=bindingOf(id);
     if (routes.has(binding)) throw Error("ambiguous_review_binding");
     routes.add(binding);
+    // The review group may change. Quotas, cadence and retry floors belong
+    // to the legal vehicle and route, never to the group label.
+    const prior=priorRoutes.get(binding);
+    if (prior && prior!==id) {
+      for (const map of [attempts,retries]) {
+        if (map.has(prior)) {
+          map.set(id,map.get(prior));
+          map.delete(prior);
+        }
+      }
+    }
     defer(retries,id,row.retryAt);
     const policy=policies.get(sourceId);
     const start=time(row.validFrom), end=time(row.validUntil), first=time(row.firstDue);
