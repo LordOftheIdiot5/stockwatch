@@ -3,8 +3,8 @@
 Citations are operator-supplied research leads. A candidate names a research
 subject. Its role is not evidence of a financial position or of reuse rights.
 """
-from collections import defaultdict
-from datetime import date
+from collections import Counter, defaultdict
+from datetime import date, datetime
 import re
 import unicodedata
 from urllib.parse import urlsplit, unquote
@@ -133,3 +133,152 @@ def review(*, registry, roster, sidecar, as_of):
                   citations=len(seen), withoutVehicle=sum(not c["candidates"] for c in cases),
                   dated=sum(i["date"] is not None for i in sidecar["evidence"]))
     return dict(asOf=as_of, counts=counts, cases=cases, privateReviewOnly=True, publicationEligible=False)
+
+
+# Normalized, private inputs only. The SEC reader omits owner identities and
+# publication times, so its rows can never satisfy this contract on their own.
+_TRADE_KEYS = {"transactionId", "holderId", "issuerId", "securityId", "securityTitle",
+               "role", "form", "table", "code", "direction", "amendment", "status",
+               "transactionDate", "publishedAt", "reportedShares", "filingUrl", "sourceRowKey"}
+_RECEIPT_KEYS = {"transactionId", "filingUrl", "sourceRowKey"}
+_PROOF_KEYS = {"record", "reviewed", "privateReviewAllowed", "validFrom", "validUntil"}
+_SIDES = {("P", "A"): "buy", ("S", "D"): "sale"}
+
+
+def _reference(value):
+    return (_text(value, 120) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]*", value)
+            and value.lower() not in {"na", "n.a.", "none", "null", "unknown", "pending", "tbd"}
+            and any(c not in "0.-_:" for c in value))
+
+
+def _instant(value):
+    if not _text(value, 20) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", value):
+        raise ValueError("Expected a UTC timestamp")
+    return datetime.fromisoformat(value)
+
+
+def _locator(row):
+    if not _reference(row.get("sourceRowKey")):
+        raise ValueError("Missing row identifier")
+    document = _document(row.get("filingUrl"))
+    if document[1] == "/":
+        raise ValueError("Missing filing path")
+    return document, row["sourceRowKey"]
+
+
+def _trade_hold(row, proofs, start, now):
+    if row.keys() != _TRADE_KEYS or not all(_reference(row[k]) for k in
+                                            ("holderId", "issuerId", "securityId")):
+        return "identity"
+    if (row["role"] != "direct_holder" or row["holderId"] == row["issuerId"]
+            or not _text(row["securityTitle"], 150)):
+        return "holder_or_security"
+    if (row["form"] != "4" or row["amendment"] is not False or row["status"] != "original"
+            or row["table"] != "NONDERIV_TRANS"):
+        return "not_original_nonderivative"
+    if (not _text(row["code"], 1) or not _text(row["direction"], 1)
+            or (row["code"], row["direction"]) not in _SIDES):
+        return "not_explicit_buy_or_sale"
+    quantity = row["reportedShares"]
+    if (not _text(quantity, 40) or not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", quantity)
+            or not any(c in "123456789" for c in quantity)):
+        return "quantity"
+    traded = _day(row["transactionDate"])
+    published = _instant(row["publishedAt"])
+    if traded > published.date() or published > now:
+        return "chronology"
+    if published <= start or (now - published).total_seconds() > 86400 or (now.date() - traded).days > 7:
+        return "backfill_or_stale"
+    if len(proofs) != 1:
+        return "missing_or_ambiguous_proof"
+    proof, = proofs
+    if (proof.keys() != _PROOF_KEYS or proof["record"] != row
+            or proof["record"]["amendment"] is not False or proof["reviewed"] is not True
+            or proof["privateReviewAllowed"] is not True
+            or not _instant(proof["validFrom"]) <= published <= now < _instant(proof["validUntil"])):
+        return "proof_or_rights"
+    return None
+
+
+def review_disclosures(*, records, proofs, seen, since, as_of):
+    """Classify offline, normalized Form 4 rows for private review only.
+
+    Each independent review binds the complete original record and permission
+    interval [validFrom, validUntil). The reviewer supplies one stable economic
+    transactionId across mirrors, corrections and amendments. Only a direct
+    legal holder qualifies. No inference from issuer matches or positions.
+    Publication must be in (since, as_of], within 24 hours, and the trade
+    within seven UTC calendar days. Pass the returned seen receipts back on
+    replay. They include suppression keys for corrections, never holdings.
+    A new disclosure never establishes a holder's first purchase.
+    """
+    start, now = _instant(since), _instant(as_of)
+    if start >= now or not all(isinstance(items, list) for items in (records, proofs, seen)):
+        raise ValueError("Invalid replay window or inputs")
+    previous, locations, history = set(), set(), []
+    for item in seen:
+        if not isinstance(item, dict) or item.keys() != _RECEIPT_KEYS or not _reference(item["transactionId"]):
+            raise ValueError("Invalid replay receipt")
+        previous.add(item["transactionId"])
+        locations.add(_locator(item))
+        history.append(dict(item))
+
+    bindings = defaultdict(list)
+    for proof in proofs:
+        record = proof.get("record") if isinstance(proof, dict) else None
+        if not isinstance(record, dict) or not _reference(record.get("transactionId")):
+            raise ValueError("Unbound review")
+        bindings[record["transactionId"]].append(proof)
+
+    # Preflight the full batch. A later correction or crossed locator must
+    # suppress the original regardless of input order.
+    grouped, owners, held = defaultdict(list), defaultdict(set), Counter()
+    for row in records:
+        if not isinstance(row, dict) or not _reference(row.get("transactionId")):
+            held["transaction_id"] += 1
+            continue
+        key = row["transactionId"]
+        grouped[key].append(row)
+        try:
+            location = _locator(row)
+        except ValueError:
+            continue  # A malformed conflicting row must still block this key.
+        owners[location].add(key)
+        if (row.get("amendment") is True or row.get("form") == "4/A"
+                or row.get("status") in ("correction", "withdrawn", "superseded")):
+            # Fence a later replay even if the amendment arrived first.
+            if key not in previous or location not in locations:
+                history.append({field: row[field] for field in sorted(_RECEIPT_KEYS)})
+            previous.add(key)
+            locations.add(location)
+
+    candidates = []
+    for key, group in sorted(grouped.items()):
+        row = group[0]
+        try:
+            location = _locator(row)
+            if (len(owners[location]) != 1 or any(other != row or other.get("amendment") is not False
+                                                  for other in group[1:])):
+                held["conflict"] += len(group)
+                continue
+            if key in previous or location in locations:
+                held["replay_or_correction"] += len(group)
+                continue
+            reason = _trade_hold(row, bindings[key], start, now)
+        except ValueError:
+            reason = "invalid_date_or_reference"
+        if reason:
+            held[reason] += len(group)
+            continue
+        if len(group) > 1:
+            held["duplicate"] += len(group) - 1
+        history.append({field: row[field] for field in sorted(_RECEIPT_KEYS)})
+        published = _instant(row["publishedAt"])
+        candidates.append(dict(transactionId=key, holderId=row["holderId"], issuerId=row["issuerId"],
+                               securityId=row["securityId"], side=_SIDES[row["code"], row["direction"]],
+                               reportedShares=row["reportedShares"], transactionDate=row["transactionDate"],
+                               publishedAt=row["publishedAt"], detectedAt=as_of,
+                               detectionDelaySeconds=int((now - published).total_seconds()),
+                               disclosureLagDays=(published.date() - _day(row["transactionDate"])).days))
+    return dict(privateReviewOnly=True, publicationEligible=False, candidates=candidates,
+                suppressed=dict(held), seen=history)
