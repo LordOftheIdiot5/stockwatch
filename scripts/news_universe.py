@@ -104,6 +104,109 @@ def universe(root: Path = ROOT) -> list[dict]:
     return sorted(out, key=lambda c: c["id"])
 
 
+def review_search_aliases(as_of: datetime, root: Path = ROOT) -> list[dict]:
+    """Private, offline triage only. No phrase is enrolled in web_news or the queue."""
+    if as_of.tzinfo is None or as_of.utcoffset() is None:
+        raise ValueError("An aware review time is required")
+
+    def snapshot(name):
+        doc = load(root / "data" / (name + ".json"), {})
+        return doc if isinstance(doc, dict) else {}
+
+    def records(doc):
+        rows = doc.get("records")
+        return rows if isinstance(rows, list) and all(isinstance(r, dict) for r in rows) else []
+
+    def recent(raw):
+        if not isinstance(raw, str) or "T" not in raw:
+            return False
+        try:
+            stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            return stamp.tzinfo is not None and timedelta(0) <= as_of - stamp <= timedelta(days=1)
+        except (ValueError, OverflowError):
+            return False
+
+    index = snapshot("news-universe/index")
+    listing = snapshot("listing-coverage-v1")
+    research = snapshot("research-coverage")
+    directory = snapshot("instrument-directory")
+    listings, mappings, instruments = map(records, (listing, research, directory))
+    queries = index.get("queries")
+    if not isinstance(queries, dict):
+        return []
+    current = all(recent(doc.get("generated")) for doc in (index, listing, research, directory))
+
+    def review(lid, query):
+        if not current:
+            return "stale_snapshot"
+        rows = [r for r in listings if r.get("id") == lid]
+        refs = [r for r in mappings if "ref:" + str(r.get("id")) == lid]
+        if len(rows) != 1 or len(refs) != 1:
+            return "missing_or_duplicate_reference"
+        row, ref = rows[0], refs[0]
+        name, venue, mic = row.get("name"), row.get("venue"), row.get("mic")
+        ticker = ref.get("symbol")
+        if (not all(isinstance(x, str) and x.strip() for x in (name, venue, mic, ticker))
+                or lid != f"ref:{mic}:{ticker}" or ("London" if mic == "XLON" else MIC_VENUE.get(mic)) != venue
+                or (ref.get("mic"), ref.get("name")) != (mic, name)
+                or query.get("identity") != hashlib.sha256(json.dumps([name, venue]).encode()).hexdigest()
+                or len(norm(name).replace(" ", "")) >= 4 or row.get("group") != "target"):
+            return "listing_changed"
+        if not recent(ref.get("lastChecked")):
+            return "stale_mapping"
+        status = ref.get("mappingStatus")
+        if status in ("ambiguous", "unresolved"):
+            return status
+        candidate = ref.get("currentCandidate")
+        if status != "candidate" or not isinstance(candidate, dict):
+            return "missing_current_mapping"
+        figi, isin = row.get("figi"), row.get("isin")
+        if (not isinstance(figi, str) or not re.fullmatch(r"BBG[A-Z0-9]{8}[0-9]", figi)
+                or candidate.get("mic", mic) != mic or candidate.get("isin", isin) != isin
+                or candidate.get("figi") != figi or candidate.get("providerTicker") != ticker
+                or candidate.get("securityType") != "Common Stock" or ref.get("isin") != isin
+                or (isin is not None and (not isinstance(isin, str) or not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}[0-9]", isin)))
+                or candidate.get("method") != ("ISIN + MIC" if isin else "Ticker + MIC")):
+            return "identifier_conflict"
+        matches = [r for r in instruments if r.get("figi") == figi
+                   or (r.get("mic"), r.get("ticker")) == (mic, ticker)]
+        if not matches:
+            return "missing_instrument"
+        alias = candidate.get("providerName")
+        inst = matches[0]
+        if (len(matches) != 1 or (inst.get("mic"), inst.get("ticker"), inst.get("venue")) != (mic, ticker, venue)
+                or inst.get("figi") != figi or inst.get("isin", isin) != isin
+                or inst.get("name") != alias or inst.get("securityType") != "Common Stock"):
+            return "instrument_conflict"
+        if (not isinstance(alias, str) or alias != alias.strip() or not alias.isprintable()
+                or len(alias) > 120 or any(c in alias for c in '/\\<>"')
+                or len(norm(alias).replace(" ", "")) < 4 or not strip_legal(alias)):
+            return "unsafe_name"
+        keys = {strip_legal(name), strip_legal(alias)} - {""}
+        for other in [*listings, *mappings]:
+            if other is row or other is ref:
+                continue
+            other_map = other.get("currentCandidate")
+            other_map = other_map if isinstance(other_map, dict) else {}
+            if (figi in (other.get("figi"), other_map.get("figi")) or (isin and other.get("isin") == isin)
+                    or strip_legal(other.get("name")) in keys or strip_legal(other_map.get("providerName")) in keys):
+                return "identity_collision"
+        return {"name": alias, "mic": mic, "ticker": ticker, "figi": figi, "isin": isin,
+                "checked": ref["lastChecked"]}
+
+    out = []
+    for lid, query in sorted(queries.items()):
+        if not isinstance(query, dict) or query.get("status") != "needs_search_alias":
+            continue
+        result = review(lid, query)
+        if isinstance(result, str):
+            out.append({"listingId": lid, "status": "held", "reason": result, "verified": False})
+        else:
+            out.append({"listingId": lid, "status": "candidate", "reason": "manual_review_required",
+                        "verified": False, **result})
+    return out
+
+
 def _search_time(raw):
     # Display dates in iso() are second-granularity. A shared deadline or
     # a cross-process receipt must retain its full precision.

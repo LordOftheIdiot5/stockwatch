@@ -7,7 +7,7 @@ daily rows. Only continuous-trading equity rows count (block trades are ignored)
 exchange's last price for the day. Prices are in euro (Croatia adopted the euro on 1 Jan 2023).
 
 Targets are chosen at run time: tracked XZAG listings with an ISIN and no price from another source.
-A listing whose request fails keeps its previous row for up to 30 days.
+If a request fails or regresses, retain only a valid matching observation for up to 30 days.
 
     python scripts/croatia_closes.py --write
 """
@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -54,55 +55,140 @@ def fetch(isin: str, today: date) -> dict:
     return json.loads(raw)
 
 
-def parse(doc: dict, today: date) -> list[dict]:
-    rows, seen = [], set()
-    if not isinstance(doc, dict) or doc.get("ErrMsg"):
+def _date(raw, today, limit):
+    if not isinstance(raw, str):
+        return None
+    try:
+        day = date.fromisoformat(raw)
+    except ValueError:
+        return None
+    if day.isoformat() == raw and today - timedelta(days=limit) <= day <= today:
+        return day
+    return None
+
+
+def _number(raw):
+    return type(raw) in (int, float) and 0 <= raw <= sys.float_info.max
+
+
+def _valid_prices(o, h, lo, c, volume):
+    return (all(_number(p) and p > 0 for p in (o, h, lo, c))
+            and lo <= c <= h and lo <= o <= h and (volume is None or _number(volume)))
+
+
+def _matches(raw, target):
+    # The ZSE history route is scoped by ISIN. Never accept a contradictory
+    # identifier if supplied on the response or on an individual observation.
+    return all(raw.get(k, v) == v for k, v in (
+        ("isin", target["isin"]), ("ISIN", target["isin"]), ("listingId", target["listingId"]),
+        ("mic", target["mic"]), ("currency", "EUR"), ("currency_id", "EUR")))
+
+
+def parse(doc: dict, today: date, target=None) -> list[dict]:
+    rows = {}
+    if (not isinstance(doc, dict) or doc.get("ErrMsg") or not isinstance(doc.get("rows"), list)
+            or (target and not _matches(doc, target))):
         return []
-    for b in doc.get("rows") or []:
+    for b in doc["rows"]:
         if not isinstance(b, dict) or b.get("trading_model_id") != "CT" or b.get("security_class_id") != "EQTY":
             continue
+        if target and not _matches(b, target):
+            return []
+        day = _date(b.get("date_yyyy_MM_dd"), today, 14)
         try:
-            day = date.fromisoformat(str(b["date_yyyy_MM_dd"]))
-            o, h, lo, c = (float(b[k]) for k in ("open_price_n", "high_price_n", "low_price_n", "last_price_n"))
-        except (KeyError, TypeError, ValueError):
+            prices = [b[k] for k in ("open_price_n", "high_price_n", "low_price_n", "last_price_n")]
+            if any(isinstance(p, bool) for p in prices):
+                continue
+            o, h, lo, c = map(float, prices)
+        except (KeyError, TypeError, ValueError, OverflowError):
             continue
-        if day > today or day in seen or c <= 0 or not lo <= c <= h or not lo <= o <= h:
-            continue
-        seen.add(day)
         vol = b.get("volume_n")
-        rows.append({"date": day.isoformat(), "open": o, "high": h, "low": lo, "close": c,
-                     "volume": vol if isinstance(vol, (int, float)) else None})
-    rows.sort(key=lambda r: r["date"], reverse=True)
-    return rows
+        if not day or not _valid_prices(o, h, lo, c, vol):
+            continue
+        row = {"date": day.isoformat(), "open": o, "high": h, "low": lo, "close": c, "volume": vol}
+        if day in rows and rows[day] != row:
+            return []  # no arbitrary winner on conflicting continuous-trading records
+        rows[day] = row
+    return [rows[day] for day in sorted(rows, reverse=True)]
 
 
-def collect(want: list[dict], today: date, fetcher=fetch, pause: float = 1.0) -> tuple[list[dict], list[str]]:
+def collect(want: list[dict], today: date, fetcher=fetch, pause: float = 1.0, *, reasons=None) -> tuple[list[dict], list[str]]:
     rows, failed = [], []
     for t in want:
+        got = []
         try:
-            got = parse(fetcher(t["isin"], today), today)
-        except (urllib.error.URLError, ValueError, OSError):
-            got = []
+            doc = fetcher(t["isin"], today)
+            got = parse(doc, today, t)
+            reason = "source_error" if isinstance(doc, dict) and doc.get("ErrMsg") else "no_eligible_rows"
+        except urllib.error.HTTPError:
+            reason = "http_error"
+        except (urllib.error.URLError, OSError):
+            reason = "transport_error"
+        except (ValueError, RecursionError):
+            reason = "invalid_payload"
         time.sleep(pause)
         if not got:
             failed.append(t["listingId"])
+            if reasons is not None:
+                reasons[t["listingId"]] = reason
             continue
         row = {"listingId": t["listingId"], "mic": t["mic"], "isin": t["isin"], "currency": "EUR", **got[0],
                "sourceUrl": PAGE.format(isin=t["isin"])}
         if len(got) > 1:
-            row["previous"] = {"date": got[1]["date"], "close": got[1]["close"]}
-            row["changePct"] = round((got[0]["close"] / got[1]["close"] - 1) * 100, 2)
+            change = (got[0]["close"] / got[1]["close"] - 1) * 100
+            if abs(change) < float("inf"):
+                row["previous"] = {"date": got[1]["date"], "close": got[1]["close"]}
+                row["changePct"] = round(change, 2)
         rows.append(row)
     return rows, failed
 
 
-def merge(new: list[dict], previous: dict | None, failed: list[str], today: date) -> list[dict]:
-    by = {r["listingId"]: r for r in new}
-    cutoff = (today - timedelta(days=RETAIN_DAYS)).isoformat()
-    for r in (previous or {}).get("rows", []):
-        if r["listingId"] in failed and r["listingId"] not in by and r.get("date", "") >= cutoff:
-            by[r["listingId"]] = r | {"priceStatus": "retained"}
-    return sorted(by.values(), key=lambda r: r["listingId"])
+def _eligible(row, target, today, limit):
+    if (not isinstance(row, dict) or row.get("priceStatus") not in (None, "retained")
+            or not _matches(row, target) or row.get("mic") != "XZAG" or row.get("currency") != "EUR"
+            or any(row.get(k) != target[k] for k in ("listingId", "mic", "isin"))
+            or row.get("sourceUrl") != PAGE.format(isin=target["isin"])
+            or not _date(row.get("date"), today, limit)
+            or not _valid_prices(*(row.get(k) for k in ("open", "high", "low", "close", "volume")))):
+        return None
+    clean = {k: row.get(k) for k in ("listingId", "mic", "isin", "currency", "date", "open", "high", "low",
+                                     "close", "volume", "sourceUrl")}
+    prior = row.get("previous")
+    if (isinstance(prior, dict) and _date(prior.get("date"), today, RETAIN_DAYS)
+            and _matches(prior, target) and prior["date"] < row["date"] and _number(prior.get("close")) and prior["close"] > 0):
+        change = (row["close"] / prior["close"] - 1) * 100
+        if abs(change) < float("inf"):
+            clean.update(previous={"date": prior["date"], "close": prior["close"]}, changePct=round(change, 2))
+    return clean
+
+
+def merge(new: list[dict], previous: dict | None, failed: list[str], today: date, *, want, reasons=None) -> list[dict]:
+    """Compare dated observations only after binding both batches to today's targets."""
+    old = previous.get("rows") if isinstance(previous, dict) else None
+    old = old if isinstance(old, list) else []
+
+    def single(batch, target, days):
+        matches = [r for r in batch if isinstance(r, dict) and r.get("listingId") == target["listingId"]]
+        if len(matches) != 1 or (batch is new and matches[0].get("priceStatus") == "retained"):
+            return None
+        return _eligible(matches[0], target, today, days)
+
+    rows = []
+    for target in sorted(want, key=lambda t: t["listingId"]):
+        lid = target["listingId"]
+        if (target.get("mic") != "XZAG" or not isinstance(target.get("isin"), str)
+                or not re.fullmatch(r"HR[A-Z0-9]{9}[0-9]", target["isin"])
+                or sum(r["listingId"] == lid or r.get("isin") == target["isin"] for r in want) != 1):
+            continue
+        fresh = single(new, target, 14) if lid not in failed else None
+        retained = single(old, target, RETAIN_DAYS)
+        if retained and (not fresh or fresh["date"] < retained["date"]):
+            rows.append(retained | {"priceStatus": "retained"})
+            if fresh and reasons is not None:
+                reasons[lid] = "older_batch"
+        elif fresh:
+            rows.append(fresh)
+    return rows
 
 
 def document(rows: list[dict], now: datetime) -> dict:
@@ -129,11 +215,14 @@ def main() -> None:
     from registry_isin import isin_map
     now = datetime.now(timezone.utc)
     want = targets(tracked(), isin_map(), priced_elsewhere())
-    rows, failed = collect(want, now.date())
+    reasons = {}
+    rows, failed = collect(want, now.date(), reasons=reasons)
     previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
-    doc = document(merge(rows, previous, failed, now.date()), now)
-    print("CROATIA_CLOSES " + json.dumps({"targets": len(want), "priced": len(rows), "failed": failed}), flush=True)
-    if args.write and doc["rows"]:
+    merged = merge(rows, previous, failed, now.date(), want=want, reasons=reasons)
+    doc = document(merged, now)
+    print("CROATIA_CLOSES " + json.dumps({"targets": len(want), "priced": len(merged) - doc["coverage"]["retained"],
+                                     "retained": doc["coverage"]["retained"], "failed": failed, "reasons": reasons}), flush=True)
+    if args.write and (doc["rows"] or previous):
         OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

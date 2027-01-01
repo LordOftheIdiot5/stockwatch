@@ -179,6 +179,93 @@ def plan(candidates, inventory, priced, now, *, signals, cboe, directory):
     return out
 
 
+# Two reviewed primary Paris lines only. This is not a live target allowlist.
+_PARIS_REVIEW = {
+    "ref:XPAR:BNP": ("FR0000131104", "BBG000BBXJ95"),
+    "ref:XPAR:TTE": ("FR0000120271", "BBG000C1M4K8"),
+}
+
+
+def review_paris_recovery(inventory, registry, priced, now, *, signals, cboe, directory, previous):
+    """Simulate the existing supplemental queue in memory. No URLs or orderable targets."""
+    from price_freshness import session_day, venue_completed_date
+
+    if now.tzinfo is None:
+        raise ValueError("Expected timestamp with offset")
+    now = now.astimezone(timezone.utc)
+    if not date(2026, 12, 2) <= now.date() <= date(2027, 1, 31):
+        raise ValueError("Outside reviewed cash calendar")
+    day = _day(cboe.get("session"))
+    through = venue_completed_date("Paris", now)
+    if not isinstance(cboe.get("generated"), str):
+        raise ValueError("No dated Cboe snapshot")
+    generated = datetime.fromisoformat(cboe["generated"])
+    if not isinstance(previous, dict) or previous.get("source") != "Euronext" or previous.get("schemaVersion") != 1:
+        raise ValueError("Expected Euronext snapshot")
+    if (cboe.get("source") != "Cboe Europe" or type(cboe.get("schemaVersion")) is not int
+            or cboe["schemaVersion"] != 1 or generated.tzinfo is None or generated > now
+            or not day or day > generated.date() or not session_day("Paris", day)
+            or cboe["session"] != through or venue_completed_date("Paris", generated) != through):
+        raise ValueError("Expected the latest completed Cboe session")
+    candidates = targets(inventory, registry, set())
+    base = plan(candidates, inventory, priced, now, signals=signals, cboe=cboe, directory=directory)
+    saved = previous_rows(base, previous, now.date())
+    due = [t for t in base if "through" not in t or saved.get(t["listingId"], {}).get("date", "") < t["through"]]
+    ordinary = {t["listingId"] for t in base}
+    available = {t["listingId"] for t in candidates}
+    def disputed(row):
+        return (row.get("verified", True) is not True or row.get("revoked", False) is not False
+                or row.get("active", True) is not True or row.get("held", False) is not False
+                or row.get("status", "active") not in ("active", "verified", "listed"))
+
+    held = {}
+    for lid, (isin, figi) in _PARIS_REVIEW.items():
+        if lid in ordinary:
+            held[lid] = "already_planned"
+            continue
+        item = inventory.get(lid, {})
+        issuers = [r for r in directory["companies"] if r.get("id") == lid or
+                   lid in r.get("listingIds", []) or (r.get("isin"), r.get("mic")) == (isin, "XPAR")]
+        entry = issuers[0] if len(issuers) == 1 else {}
+        alias = entry.get("aliases")
+        if (lid not in available or lid not in priced or item.get("id") != lid or
+                any(disputed(r) for r in (item, entry, registry.get(lid) or {})) or
+                item.get("identityStatus") != "isin_and_mic" or
+                item.get("figi") != figi or item.get("isin") != isin or item.get("mic") != "XPAR" or
+                sum(r.get("mic") == "XPAR" and r.get("isin") == isin for r in inventory.values()) != 1 or
+                sum(r.get("figi") == figi for r in inventory.values()) != 1 or
+                entry.get("figi", figi) != figi or entry.get("kind") != "listed" or
+                entry.get("id") != lid or entry.get("listingIds") != [lid] or
+                entry.get("mic") != "XPAR" or entry.get("isin") != isin or entry.get("currency", "EUR") != "EUR" or
+                not isinstance(alias, list) or figi not in alias or isin not in alias or
+                any(e.get("listingId") == lid and e.get("status") != "active"
+                    for issuer in directory["companies"] for e in issuer.get("listingEvents", []))):
+            held[lid] = "identity_or_status"
+            continue
+        if (any(r["ticker"] == lid for r in signals["companies"])
+                or any(r["listingId"] == lid for r in previous["rows"])):
+            held[lid] = "check_existing_source"
+            continue
+        observations = [r for r in cboe["rows"] + cboe["retained"]
+                        if r["listingId"] == lid or (r.get("mic"), r.get("inventoryIsin")) == ("XPAR", isin)]
+        row = observations[0] if len(observations) == 1 else {}
+        seen = _day(row.get("date"))
+        if (row not in cboe["retained"] or row.get("listingId") != lid or row.get("inventoryIsin") != isin
+                or row.get("isin", isin) != isin or row.get("figi", figi) != figi
+                or row.get("mic") != "XPAR" or row.get("currency") != "EUR" or not _bar(row)
+                or not seen or not date(2026, 12, 1) <= seen < day or not session_day("Paris", seen)
+                or disputed(row) or row.get("sessionComplete", True) is not True or row.get("priceStatus", "retained") != "retained"):
+            held[lid] = "no_exact_overdue_row"
+            continue
+        due.append(dict(listingId=lid, recoveryAfter=row["date"], through=through))
+    ordered = ordered_recovery(due, now.date())
+    queue = [r["listingId"] for r in ordered]
+    review = [lid for lid in _PARIS_REVIEW if lid in queue and lid not in held]
+    return {"through": through, "queue": queue, "review": review, "held": held,
+            "deferred": [lid for lid in _PARIS_REVIEW if lid not in held and lid not in queue],
+            "requests": 0, "activation": False}
+
+
 def planned_targets(inventory, registry, priced, now, select, root=ROOT):
     def read(name):
         return json.loads((root / "data" / name).read_text(encoding="utf-8"))

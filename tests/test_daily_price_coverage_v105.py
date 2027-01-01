@@ -17,6 +17,117 @@ def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
+class TestPrivateSessionReview(unittest.TestCase):
+    def setUp(self):
+        import daily_price_coverage_v105 as audit
+        self.audit = audit
+        self.at = datetime(2027, 1, 1, 16, 6, tzinfo=timezone.utc)
+        self.row = dict(id="x", issuer="issuer", mic="XSTO", date="2026-12-30",
+                        source="Scan", retained=False, incomplete=False)
+
+    def review(self, cache=None, **changes):
+        return self.audit._session_review(self.row | changes, self.at,
+                                          self.audit.freshness.CALENDAR_VERSION, cache or {})
+
+    def test_completed_sessions_are_venue_local_and_never_promote_retained(self):
+        for mic, day in (("XSTO", "2026-12-30"), ("XNSE", "2027-01-01"),
+                         ("XTSE", "2026-12-31"), ("XZAG", "2026-12-30"),
+                         ("XKRX", "2026-12-30"), ("XTAI", "2026-12-31"),
+                         ("XPAR", "2026-12-31"), ("XHKG", "2026-12-31")):
+            with self.subTest(mic=mic):
+                r = self.review(mic=mic, date=day, retained=True)
+                self.assertEqual((r["status"], r["session"]), ("retained_on_date", day))
+                self.assertTrue(r["retained"])
+        self.assertEqual(self.review()["status"], "on_date")
+        self.assertEqual(self.review(mic="XZAG", date="2026-12-23")["status"], "older")
+        self.assertEqual(self.review(source="Share class")["status"], "pair_only")
+        self.assertEqual(self.review(incomplete=True)["status"], "incomplete")
+        self.assertEqual(self.review(date="2026-12-31")["status"], "incomplete")
+
+    def test_no_guessing_outside_calendar_or_during_old_replay(self):
+        self.assertEqual(self.review(mic="XXXX")["status"], "unknown_calendar")
+        for date_string in ("2027-01-02", "2026-02-30", None):
+            with self.assertRaises(ValueError):
+                self.review(date=date_string)
+        self.assertIsNone(self.audit._review_date("XSTO", self.at, "cash-dec2026-v1"))
+        self.at = self.at.replace(day=4)
+        self.assertEqual(self.review(mic="XHKG")["status"], "unknown_calendar")
+        self.at = self.at.replace(month=2)
+        self.assertEqual(self.review()["status"], "unknown_calendar")
+
+    def test_session_changes_at_local_close_only(self):
+        self.at = self.at.replace(day=4, hour=15, minute=24)
+        self.assertEqual(self.review(mic="XOSL")["session"], "2026-12-30")
+        self.at = self.at.replace(minute=25)
+        self.assertEqual(self.review(mic="XOSL")["session"], "2027-01-04")
+        self.assertEqual(self.review(mic="XNYS")["session"], "2026-12-31")
+
+    def test_recovery_requires_exact_nordic_mapping(self):
+        data = dict(date="2026-12-29", source="Cboe Europe", currency="SEK", isin="SE0015811955")
+        entry = dict(mic="XSTO", currency="SEK", matched="2026-12-30", code="INVE-B.ST",
+                     isin=data["isin"])
+        self.assertEqual(self.review({"x": entry}, **data)["action"], "check_existing_nordic_rotation")
+        for bad in ({"mic": "XCSE"}, {"currency": "DKK"}, {"isin": "SE0000396061"},
+                    {"matched": "2027-01-02"}):
+            self.assertEqual(self.review({"x": entry | bad}, **data)["action"], "verify_nordic_mapping")
+        self.assertEqual(self.review({"x": entry, "other": entry}, **data)["action"], "verify_nordic_mapping")
+        data["isin"] = None
+        self.assertEqual(self.review({"x": entry}, **data)["action"], "verify_nordic_identity")
+        self.assertEqual(self.review(id="BLUE.ST", date="2026-11-19")["action"],
+                         "verify_ngm_identity_currency")
+
+    def test_zero_change_is_valid_but_missing_zero_and_conflicting_quote_are_not(self):
+        from unittest.mock import patch
+        score, queue = build(read("data/listing-coverage-v1.json"), read("data/signals.json"),
+                             read("data/source-health.json"), read("scripts/source_entitlements_v102.json"),
+                             grid=read("data/grid-listing-expansion-v1.json"))
+        self.audit.attach_directory(score, queue)
+        marker = "const security = quote.inventoryIsin"
+        for mutation in ("quote.changePct=0", "quote.close=0", "delete quote.close", "quote.mic='XXXX'"):
+            script = self.audit._DIRECTORY_JS.replace(marker, mutation + "; " + marker)
+            with self.subTest(mutation=mutation), patch.object(self.audit, "_DIRECTORY_JS", script):
+                if mutation == "quote.changePct=0":
+                    self.assertEqual(len(self.audit.review_listing_sessions(score)["rows"]),
+                                     score["directory"]["listings"])
+                else:
+                    with self.assertRaises(ValueError):
+                        self.audit.review_listing_sessions(score)
+
+    def test_full_directory_replays_without_mutating_files_or_snapshot(self):
+        score, queue = build(read("data/listing-coverage-v1.json"), read("data/signals.json"),
+                             read("data/source-health.json"), read("scripts/source_entitlements_v102.json"),
+                             grid=read("data/grid-listing-expansion-v1.json"))
+        self.audit.attach_directory(score, queue)
+        self.assertNotIn("sessions", queue["directoryRecovery"])
+        self.assertNotIn("sessions", score["directory"])
+        before = copy.deepcopy(score)
+        report = self.audit.review_listing_sessions(score)
+        self.assertFalse(report["publicPublication"])
+        self.assertEqual(score, before)
+        rows = {r["id"]: r for r in report["rows"]}
+        self.assertEqual(len(rows), score["directory"]["listings"])
+        self.assertEqual(sum(sum(c.values()) for c in report["actionsBySource"].values()), len(rows))
+        self.assertEqual(sum(report["counts"].values()), len(rows))
+        self.assertEqual(sum(r["retained"] for r in rows.values()), score["directory"]["retained"])
+        self.assertFalse(any("close" in r or "symbol" in r for r in rows.values()))
+        recovery = queue["directoryRecovery"]
+        for r in recovery["missing"]:
+            self.assertEqual(rows[r["id"]]["status"], "missing")
+            self.assertIsNone(rows[r["id"]]["date"])
+        for r in recovery["excluded"]:
+            self.assertEqual(rows[r["id"]]["status"], "retired")
+        for fallback in recovery["scannerFallbacks"]:
+            row = rows[fallback["id"]]
+            self.assertEqual((row["source"], row["date"]), (fallback["source"], fallback["date"]))
+        with self.assertRaises(ValueError):
+            self.audit.review_listing_sessions(score | {"generated": "2000-01-01T00:00:00Z"})
+        with self.assertRaises(ValueError):
+            self.audit.review_listing_sessions(score | {"calendarVersion": "other"})
+        score["directory"]["generation"] += 1
+        with self.assertRaises(ValueError):
+            self.audit.review_listing_sessions(score)
+
+
 class TestGapEvidence(unittest.TestCase):
     def setUp(self):
         self.recovery = dict(

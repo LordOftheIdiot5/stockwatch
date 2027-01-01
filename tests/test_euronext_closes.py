@@ -163,6 +163,98 @@ class Recovery(unittest.TestCase):
 
 
 
+class ParisReview(unittest.TestCase):
+    now = datetime(2027, 1, 1, 16, tzinfo=timezone.utc)
+
+    def setUp(self):
+        self.inventory = {}
+        self.registry = {}
+        self.signals = {"companies": []}
+        self.directory = {"companies": []}
+        self.previous = {"source": "Euronext", "schemaVersion": 1, "rows": []}
+        self.cboe = {"source": "Cboe Europe", "schemaVersion": 1, "session": "2026-12-31",
+                     "generated": "2027-01-01T12:00:00Z", "rows": [], "retained": []}
+        for lid, (isin, figi) in E._PARIS_REVIEW.items():
+            self.inventory[lid] = dict(id=lid, mic="XPAR", isin=isin, figi=figi, identityStatus="isin_and_mic")
+            self.directory["companies"].append(dict(id=lid, kind="listed", mic="XPAR", isin=isin,
+                                                    listingIds=[lid], aliases=[isin, figi]))
+            self.cboe["retained"].append(dict(listingId=lid, mic="XPAR", inventoryIsin=isin,
+                                               date="2026-12-30", open=2, high=3, low=1, close=2,
+                                               currency="EUR"))
+        self.lid = "ref:XPAR:BNP"
+
+    def preview(self):
+        return E.review_paris_recovery(self.inventory, self.registry, set(E._PARIS_REVIEW), self.now,
+                                        signals=self.signals, directory=self.directory,
+                                        cboe=self.cboe, previous=self.previous)
+
+    def test_review_only_does_not_change_live_planning(self):
+        from unittest.mock import patch
+        with patch.object(E, "fetch", side_effect=AssertionError("network not allowed")):
+            result = self.preview()
+        self.assertEqual(result["review"], ["ref:XPAR:BNP", "ref:XPAR:TTE"])
+        self.assertEqual(result["through"], "2026-12-31")
+        self.assertEqual(result["requests"], 0)
+        self.assertEqual(E.RECOVERY_BUDGET, 8)
+        self.assertFalse(result["activation"])
+        self.assertNotIn("XPAR", E.RECOVERY_VENUES)
+        self.assertEqual(E.plan(E.targets(self.inventory, self.registry, set()),
+                                self.inventory, set(E._PARIS_REVIEW), self.now,
+                                signals=self.signals, cboe=self.cboe, directory=self.directory), [])
+
+    def test_exact_primary_identity_only(self):
+        for obj, changes in [
+            (self.inventory[self.lid], {"figi": "wrong", "id": "other", "currency": "USD", "mic": "XAMS",
+                                        "verified": False, "identityStatus": "unverified"}),
+            (self.directory["companies"][0], {"kind": "unlisted", "mic": "XAMS", "isin": BYG, "revoked": True,
+                                               "listingIds": [self.lid, "secondary"],
+                                               "listingEvents": [{"listingId": self.lid, "status": "retired"}]}),
+            (self.cboe["retained"][0], {"inventoryIsin": BYG, "mic": "XAMS", "open": True,
+                                         "currency": "USD", "sessionComplete": False, "date": "2026-12-31"})]:
+            for key, value in changes.items():
+                with self.subTest(key=key, value=value):
+                    old = obj.copy()
+                    obj[key] = value
+                    self.assertNotIn(self.lid, self.preview()["review"])
+                    obj.clear()
+                    obj.update(old)
+        self.registry[self.lid] = {"isin": BYG}
+        self.assertNotIn(self.lid, self.preview()["review"])
+
+    def test_no_duplicates_missing_identity_or_existing_quotes(self):
+        for group, row in [(self.cboe["rows"], self.cboe["retained"][0]),
+                           (self.directory["companies"], self.directory["companies"][0]),
+                           (self.signals["companies"], {"ticker": self.lid}),
+                           (self.previous["rows"], {"listingId": self.lid})]:
+            group.append(row)
+            self.assertNotIn(self.lid, self.preview()["review"])
+            group.pop()
+
+    def test_stale_future_and_incomplete_dates(self):
+        for key, bad in (("session", "2026-12-30"), ("session", "2027-01-01"),
+                         ("generated", "2026-12-31T08:10:00Z"), ("generated", "2027-01-02T00:00:00Z")):
+            old = self.cboe[key]
+            self.cboe[key] = bad
+            with self.assertRaises(ValueError):
+                self.preview()
+            self.cboe[key] = old
+        for day in ("2026-12-25", "2026-12-27", "2027-01-01", "not-a-date"):
+            self.cboe["retained"][0]["date"] = day
+            self.assertNotIn(self.lid, self.preview()["review"])
+
+    def test_missing_first_and_shared_cap(self):
+        from unittest.mock import patch
+        base = [{"listingId": "missing"}] + [
+            {"listingId": f"oslo-{i}", "recoveryAfter": "2026-12-29", "through": "2026-12-30"}
+            for i in range(9)]
+        with patch.object(E, "plan", return_value=base):
+            result = self.preview()
+        self.assertEqual(result["queue"][0], "missing")
+        self.assertEqual(len(result["queue"]), 1 + E.RECOVERY_BUDGET)
+        self.assertEqual(set(result["review"] + result["deferred"]), set(E._PARIS_REVIEW))
+        self.assertGreater(len(result["deferred"]), 0)
+
+
 class LumiReview(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2026, 12, 31, 11, tzinfo=timezone.utc)
