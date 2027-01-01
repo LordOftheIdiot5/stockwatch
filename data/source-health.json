@@ -1,8 +1,8 @@
 {
-  "generated": "2027-01-01T02:57:21Z",
-  "latestScan": "2027-01-01T02:55:02+00:00",
-  "scanAgeHours": 0.04,
-  "contextAgeHours": 0.04,
+  "generated": "2027-01-01T06:08:00Z",
+  "latestScan": "2027-01-01T06:07:13+00:00",
+  "scanAgeHours": 0.01,
+  "contextAgeHours": 0.01,
   "priceFreshness": {
     "comparisonDate": "2026-12-30",
     "basis": "venue-majority-v1",
@@ -845,13 +845,13 @@
       "counts": {
         "chartUnavailable": 6,
         "barBeforeTarget": 164,
-        "barOnTarget": 14,
-        "barAfterTarget": 0,
+        "barOnTarget": 13,
+        "barAfterTarget": 1,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
         "localDateBeforeTarget": 164,
-        "localDateOnTarget": 14,
-        "localDateAfterTarget": 0,
+        "localDateOnTarget": 13,
+        "localDateAfterTarget": 1,
         "unknownExchangeTimezone": 0,
         "barOlderThanRetained": 21,
         "retainedTargetDateDespiteOlderBar": 21,
@@ -1104,18 +1104,18 @@
         {
           "name": "NSE India",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-31",
-          "providerUtcLatest": "2026-12-31",
+          "providerUtcEarliest": "2027-01-01",
+          "providerUtcLatest": "2027-01-01",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 1,
-            "barAfterTarget": 0,
+            "barOnTarget": 0,
+            "barAfterTarget": 1,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 1,
-            "localDateAfterTarget": 0,
+            "localDateOnTarget": 0,
+            "localDateAfterTarget": 1,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
@@ -1661,7 +1661,7 @@
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "requests_ok",
+    "Google News": "not_observed",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1669,47 +1669,47 @@
       "requests": 184,
       "succeeded": 178,
       "failed": 6,
-      "avgLatencyMs": 166.6,
+      "avgLatencyMs": 81.3,
       "errorTypes": {
         "HTTPError": 6
       },
-      "lastSuccessAt": "2027-01-01T02:55:33+00:00",
-      "lastFailureAt": "2027-01-01T02:55:32+00:00"
+      "lastSuccessAt": "2027-01-01T06:07:29+00:00",
+      "lastFailureAt": "2027-01-01T06:07:28+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 502.2,
+      "avgLatencyMs": 349.6,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T02:55:35+00:00",
+      "lastSuccessAt": "2027-01-01T06:07:31+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 877.7,
+      "avgLatencyMs": 773.2,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T02:55:36+00:00",
+      "lastSuccessAt": "2027-01-01T06:07:31+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 4,
-      "succeeded": 4,
+      "requests": 0,
+      "succeeded": 0,
       "failed": 0,
-      "avgLatencyMs": 346.8,
+      "avgLatencyMs": null,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T02:55:42+00:00",
+      "lastSuccessAt": null,
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1879.1,
+      "avgLatencyMs": 1495.8,
       "errorTypes": {},
-      "lastSuccessAt": "2027-01-01T02:55:35+00:00",
+      "lastSuccessAt": "2027-01-01T06:07:30+00:00",
       "lastFailureAt": null
     }
   },

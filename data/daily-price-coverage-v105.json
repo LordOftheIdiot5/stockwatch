@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2027-01-01T02:55:02+00:00",
+  "generated": "2027-01-01T06:07:13+00:00",
   "comparisonDate": "2026-12-30",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -383,7 +383,7 @@
       }
     },
     "generation": 78,
-    "scannedAt": "2027-01-01T02:55:02+00:00",
+    "scannedAt": "2027-01-01T06:07:13+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 45,
@@ -397,7 +397,7 @@
     "dated": 553,
     "missing": 13,
     "retained": 68,
-    "intradaySelected": 0,
+    "intradaySelected": 1,
     "scanMissing": 6,
     "scanSelected": 178,
     "scanRetained": 25,
@@ -418,7 +418,8 @@
     },
     "dates": {
       "2026-12-30": 485,
-      "2026-12-31": 47,
+      "2026-12-31": 46,
+      "2027-01-01": 1,
       "2026-11-19": 1,
       "2026-12-23": 3,
       "2026-12-29": 15,
@@ -428,7 +429,8 @@
     "sourceDates": {
       "Scan": {
         "2026-12-30": 142,
-        "2026-12-31": 35,
+        "2026-12-31": 34,
+        "2027-01-01": 1,
         "2026-11-19": 1
       },
       "TMX Money": {
