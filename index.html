@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v2/nordl-kit.css?v=2.1">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=design2">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=design3">
 <style>
   #classic-pages {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px;margin-bottom:16px}
   #classic-pages h2 {font-size:0.875rem;margin:0 0 6px}
@@ -99,11 +99,14 @@
           </div>
           <h1 id="sw2-headline">Nordic and European listed companies, in one view</h1>
           <p class="sw2-lede" id="sw2-lede">Prices, company news, filings, commodities and the real economy, collected from public and official sources every hour on weekdays.</p>
+          <div id="move-graphic" role="group" aria-label="Completed sessions compared"></div>
           <div id="move-update" role="status"></div>
-          <button type="button" id="move-search" aria-controls="sw2-headline sw2-lede move-update" hidden></button>
+          <button type="button" id="move-search" aria-controls="sw2-headline sw2-lede move-graphic move-update" hidden></button>
+        </div>
+        <div class="brief-rankings">
+          <section id="session-board" aria-label="Largest changes in the scan"></section>
           <div class="sw2-breadth" id="sw2-breadth"></div>
         </div>
-        <section id="session-board" aria-label="Largest changes in the scan"></section>
         <aside class="session-wire" aria-label="Company news and filings">
           <div class="wire-title"><h2>News &amp; filings</h2><a href="news-desk-v2.html">Open desk →</a></div>
           <div id="session-latest"></div>
@@ -126,6 +129,7 @@
             <button type="button" data-view="moves" aria-pressed="false">Moves by exchange</button>
             <a class="sw2-views-more" href="intelligence-map/">Full Intelligence map →</a>
           </div>
+          <div id="brief-atlas"></div>
           <div class="sw2-globe" id="sw2-globe"><iframe id="sw2-globe-frame" src="intelligence-map/globe.html" title="Stockwatch globe: companies by exchange with their latest dated close, documented supply links, mineral geography and facilities"></iframe></div>
           <div class="sw2-moves" id="sw2-moves" hidden>
           <div class="sw2-map-bar">
@@ -257,6 +261,6 @@ bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view
 })();</script>
 <script src="sw2/menu-v2.js?v=design2"></script>
 <script src="kit/v2/nordl-cards.js?v=2.1"></script>
-<script type="module" src="sw2/stockwatch-v2.js?v=brand9-news3-refresh1"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=design3"></script>
 </body>
 </html>

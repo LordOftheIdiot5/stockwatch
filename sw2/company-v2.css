@@ -46,9 +46,6 @@
 .cp-price .nk-button{align-self:flex-start;margin-top:6px}
 .cp-out{font:600 13px var(--nk-head)}
 .cp-move{margin:0;font:600 15px var(--nk-mono)}
-.cp-spark{width:100%;height:80px;display:block;margin-top:6px}
-.cp-spark .l{fill:none;stroke:var(--nk-accent);stroke-width:2;vector-effect:non-scaling-stroke}
-.cp-spark .a{fill:color-mix(in srgb,var(--nk-accent) 12%,transparent)}
 .cp-news .sw2-head .sw2-more{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .cp-newslist{grid-template-columns:1fr}
 .cp-facts{margin:0;display:flex;flex-direction:column}
@@ -144,4 +141,38 @@ html[data-theme=light] .cp-stake circle+circle{stroke:var(--nk-fresh)}
  .company-page .cp-head{padding-top:16px}
  .cp-context{font-size:11px;gap:8px}
  .company-page .cp-main{gap:14px}
+}
+
+/* The first panel is a dated reading, the second compares the same interval.
+   The independently dated company report retains its original map link. */
+.cp-opening{display:grid;gap:clamp(12px,1vw,20px);grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}
+.cp-opening>*{min-width:0;overflow-wrap:anywhere}
+.company-page .cp-opening .nk-card{padding:clamp(16px,1.5vw,26px);display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.cp-opening .cp-price{border-top:3px solid var(--nk-accent);background:linear-gradient(125deg,color-mix(in srgb,var(--nk-accent) 7%,var(--nk-surface)),var(--nk-surface))}
+.cp-opening :is(p,figure,h2){margin:0}
+.cp-opening .nk-value small{font-size:.5em;color:var(--nk-muted)}
+.cp-opening .nk-source{font-size:.86rem;line-height:1.5}
+.cp-opening .cp-price>.nk-source:last-child{margin-top:auto}
+.cp-opening .cp-spot{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.cp-opening .cp-spot>div{flex:auto}
+.cp-opening .cp-spot .nk-label{margin-bottom:10px}
+.desk .cp-opening .cp-spot h2{font-size:clamp(20px,1.55vw,30px);line-height:1.3;margin-bottom:12px}
+.cp-relative h2{font:600 clamp(19px,1.4vw,25px)/1.27 var(--nk-head);letter-spacing:-.025em}
+.cp-relative summary{display:list-item;cursor:pointer;padding:12px 0;min-height:44px;color:var(--nk-accent);font-weight:600}
+.cp-relative details{border-top:1px solid var(--nk-line);margin-top:auto}
+.cp-relative .cp-peers li{align-items:center;min-height:44px}
+.cp-relative .cp-peers span{font-size:.875rem;color:var(--nk-text)}
+.cp-opening :is(a,summary):focus-visible{outline:2px solid var(--nk-accent);outline-offset:3px}
+.cp-pair>div,.cp-bar{display:grid;grid-template-columns:6.8rem minmax(32px,1fr) 6.25rem;gap:.6rem;align-items:center;min-height:28px;font-size:.875rem;font-variant-numeric:tabular-nums}
+.cp-pair{display:grid;grid-template-columns:auto minmax(32px,1fr) auto;column-gap:.6rem}
+.cp-pair>div{grid-column:1/-1;grid-template-columns:subgrid}
+.cp-pair figcaption{grid-column:1/-1;margin-bottom:4px}
+.cp-opening :is(.cp-pair,.cp-bar) svg{width:100%;height:12px;color:var(--nk-accent)}
+.cp-opening .cp-pair>div:first-of-type svg,.cp-opening .cp-bar+.cp-bar svg{color:var(--nk-muted)}
+.cp-opening :is(.cp-pair,.cp-bar) b{text-align:right;font-family:var(--nk-mono)}
+@media(min-width:800px) and (max-width:1300px){.cp-opening:has(.cp-relative) .cp-spot{grid-column:1/-1;flex-direction:row;align-items:center}}
+@media(max-width:560px){
+ .cp-opening .cp-bar,.cp-opening .cp-pair>div{font-size:.8125rem;gap:6px}
+ .cp-opening .cp-bar{grid-template-columns:5.4rem minmax(28px,1fr) 5.5rem}
+ .cp-opening .cp-globe{align-items:center}
 }
