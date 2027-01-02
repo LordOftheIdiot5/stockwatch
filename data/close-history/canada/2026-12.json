@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "source": "TMX Money",
+ "sourceUrl": "https://money.tmx.com/",
+ "notice": "Every end-of-day close as published for its date, not adjusted for splits or dividends. End-of-day close for the date shown, from TMX Money (source: TMX Group). Collected once a day for Toronto listings no other Stockwatch source prices. Not a live quote.",
+ "month": "2026-12",
+ "columns": ["listingId","open","high","low","close"],
+ "changed": [],
+ "listings": {
+  "AHR.XTSX": ["XTSX","CAD"],
+  "FM.XTSE": ["XTSE","CAD"],
+  "grid:XTSE:HPS.A": ["XTSE","CAD"]
+ },
+ "days": {
+  "2026-12-18": [["AHR.XTSX",0.88,0.91,0.86,0.91],["FM.XTSE",27.28,28.235,27.22,28.11],["grid:XTSE:HPS.A",178.96,186.17,178.96,182.77]],
+  "2026-12-21": [["AHR.XTSX",0.9,0.9,0.87,0.9],["FM.XTSE",28.14,28.34,27.41,28.0],["grid:XTSE:HPS.A",186.17,186.17,176.33,177.3]],
+  "2026-12-22": [["AHR.XTSX",0.87,0.9,0.87,0.9],["FM.XTSE",27.35,28.01,27.22,27.86],["grid:XTSE:HPS.A",177.68,177.68,169.95,171.17]],
+  "2026-12-23": [["AHR.XTSX",0.88,0.91,0.86,0.9],["FM.XTSE",27.88,28.36,27.54,27.99],["grid:XTSE:HPS.A",171.02,173.85,169.3,173.76]]
+ }
+}

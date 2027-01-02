@@ -8,6 +8,8 @@ on:
       - 'tests/test_nordic_missing_identities_n63.py'
       - 'scripts/cboe_eod.py'
       - 'scripts/cboe_public.py'
+      - 'scripts/keep_closes.py'
+      - 'tests/test_keep_closes.py'
       - 'scripts/cboe_uk_eod.py'
       - 'scripts/onboarded_inventory.py'
       - 'tests/test_cboe_daily_uk.py'
@@ -22,6 +24,8 @@ on:
       - 'tests/test_nordic_missing_identities_n63.py'
       - 'scripts/cboe_eod.py'
       - 'scripts/cboe_public.py'
+      - 'scripts/keep_closes.py'
+      - 'tests/test_keep_closes.py'
       - 'scripts/cboe_uk_eod.py'
       - 'scripts/onboarded_inventory.py'
       - 'tests/test_cboe_daily_uk.py'
@@ -50,6 +54,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_cboe_daily*.py' -v
       - run: python -m unittest discover -s tests -p test_nordic_missing_identities_n63.py -v
       - run: python -m unittest discover -s tests -p test_cboe_public.py -v
+      - run: python -m unittest discover -s tests -p test_keep_closes.py -v
       - name: Verify live three-source aggregate
         continue-on-error: true
         run: python scripts/live_coverage_readback_n51.py
@@ -107,11 +112,17 @@ jobs:
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
         run: python scripts/cboe_public.py
+      - name: Keep every close, all daily sources (append-only, no network)
+        id: keep
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python scripts/keep_closes.py
       - name: Commit when the closes changed
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/cboe-eod-closes-v1.json
+          git add data/cboe-eod-closes-v1.json data/close-history
           if git diff --cached --quiet; then echo "No change in published closes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -121,6 +132,9 @@ jobs:
             git pull --rebase origin main
           done
           gh workflow run pages.yml --ref main
+      - name: Fail when a close could not be kept
+        if: ${{ !cancelled() && steps.keep.outcome == 'failure' }}
+        run: exit 1
 
   london:
     if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'

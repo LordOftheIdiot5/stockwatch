@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "source": "Tiingo",
+ "sourceUrl": "https://www.tiingo.com/",
+ "notice": "Every end-of-day close as published for its date, not adjusted for splits or dividends. End-of-day close for the date shown, from Tiingo (source: Tiingo). Collected once a day for US listings no other Stockwatch source prices. Not a live quote.",
+ "month": "2026-12",
+ "columns": ["listingId","open","high","low","close"],
+ "changed": [],
+ "listings": {
+  "grid:XNAS:POWL": ["XNAS","USD"],
+  "grid:XNYS:CLF": ["XNYS","USD"],
+  "grid:XNYS:ETN": ["XNYS","USD"],
+  "grid:XNYS:GEV": ["XNYS","USD"],
+  "grid:XNYS:HUBB": ["XNYS","USD"],
+  "grid:XNYS:PWR": ["XNYS","USD"],
+  "grid:XNYS:VRT": ["XNYS","USD"]
+ },
+ "days": {
+  "2026-12-18": [["grid:XNAS:POWL",163.7,168.116,163.41,166.88],["grid:XNYS:CLF",10.86,11.92,10.86,11.91],["grid:XNYS:ETN",331.63,337.55,329.0027,335.34],["grid:XNYS:GEV",801.25,822.655,800.2,817.66],["grid:XNYS:HUBB",428.67,440.27,426.72,435.4],["grid:XNYS:PWR",650.08,664.62,649.335,658.01],["grid:XNYS:VRT",188.26,192.5,187.46,191.81]],
+  "2026-12-21": [["grid:XNAS:POWL",168.97,170.35,165.32,168.35],["grid:XNYS:CLF",11.91,12.52,11.91,12.5],["grid:XNYS:ETN",337.97,339.345,334.935,337.04],["grid:XNYS:GEV",824.9,834.35,813.52,822.17],["grid:XNYS:HUBB",437.85,441.94,437.22,440.11],["grid:XNYS:PWR",661.89,670.0457,653.11,662.64],["grid:XNYS:VRT",193.98,198.78,192.0,195.08]],
+  "2026-12-22": [["grid:XNAS:POWL",163.38,166.565,161.665,165.78],["grid:XNYS:CLF",12.4,12.975,12.205,12.92],["grid:XNYS:ETN",326.92,332.32,323.01,329.44],["grid:XNYS:GEV",791.09,803.0,787.05,799.2],["grid:XNYS:HUBB",433.15,436.425,429.76,432.31],["grid:XNYS:PWR",644.85,659.999,644.85,657.25],["grid:XNYS:VRT",184.64,186.22,179.55,181.71]],
+  "2026-12-23": [["grid:XNAS:POWL",165.88,169.4,164.73,169.16],["grid:XNYS:CLF",13.0,13.58,12.96,13.49],["grid:XNYS:ETN",330.0,335.89,327.4768,335.89],["grid:XNYS:GEV",795.96,814.77,794.1462,814.77],["grid:XNYS:HUBB",432.03,443.04,432.03,443.03],["grid:XNYS:PWR",656.19,664.85,651.71,664.85],["grid:XNYS:VRT",179.35,186.97,177.82,186.97]]
+ }
+}
