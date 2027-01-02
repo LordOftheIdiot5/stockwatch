@@ -3,7 +3,7 @@
  "source": "EODHD",
  "sourceUrl": "https://eodhd.com/",
  "notice": "End-of-day close for the date shown, from EODHD (source: EODHD). Collected once a day for Nasdaq Nordic listings with missing or overdue coverage. Not a live quote.",
- "generated": "2027-01-01T18:51:20Z",
+ "generated": "2027-01-02T00:08:50Z",
  "session": "2026-12-30",
  "rows": [
   {
@@ -83,7 +83,8 @@
     "date": "2026-12-29",
     "close": 96.0
    },
-   "changePct": 2.08
+   "changePct": 2.08,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XCSE:BBG000BQXR76",
@@ -122,7 +123,8 @@
     "date": "2026-12-29",
     "close": 0.86
    },
-   "changePct": -0.23
+   "changePct": -0.23,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XCSE:BBG000BX7097",
@@ -141,7 +143,8 @@
     "date": "2026-12-29",
     "close": 197.5
    },
-   "changePct": 0.0
+   "changePct": 0.0,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XCSE:BBG000C7VJK2",
@@ -240,7 +243,8 @@
     "date": "2026-12-29",
     "close": 0.429
    },
-   "changePct": 4.9
+   "changePct": 4.9,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XHEL:BBG007FHQVZ5",
@@ -379,7 +383,8 @@
     "date": "2026-12-29",
     "close": 0.252
    },
-   "changePct": -1.98
+   "changePct": -1.98,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XSTO:BBG000BRTH80",
@@ -418,7 +423,8 @@
     "date": "2026-12-29",
     "close": 82.5
    },
-   "changePct": -0.36
+   "changePct": -0.36,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XSTO:BBG0060MG5G1",
@@ -437,7 +443,8 @@
     "date": "2026-12-29",
     "close": 130.2
    },
-   "changePct": -0.77
+   "changePct": -0.77,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XSTO:BBG00CDXJ7Y3",
@@ -456,7 +463,8 @@
     "date": "2026-12-29",
     "close": 192.3
    },
-   "changePct": -0.57
+   "changePct": -0.57,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XSTO:BBG00D1P2JY3",
@@ -475,7 +483,8 @@
     "date": "2026-12-29",
     "close": 4.685
    },
-   "changePct": -1.49
+   "changePct": -1.49,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XSTO:BBG00MJLWLZ4",
@@ -494,7 +503,8 @@
     "date": "2026-12-29",
     "close": 12.25
    },
-   "changePct": -3.27
+   "changePct": -3.27,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XSTO:BBG00NKG5HL5",
@@ -538,6 +548,6 @@
  ],
  "coverage": {
   "listings": 27,
-  "retained": 16
+  "retained": 26
  }
 }
