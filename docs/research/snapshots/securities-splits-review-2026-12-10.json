@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_confirmed_split_evidence",
+  "reviewedDate": "2026-12-10",
+  "events": [
+    {
+      "listingId": "registry:XOSL:BBG01BYCXZY9",
+      "id": "energeia-split-20251202",
+      "mic": "MERK",
+      "predecessorIsin": "NO0012697715",
+      "successorIsin": "NO0013698431",
+      "unitsOld": 250,
+      "unitsNew": 1,
+      "firstAdjustedSession": "2025-12-02",
+      "lastOldSession": "2025-12-01",
+      "legalDate": null,
+      "recordDate": "2025-12-03",
+      "fractionalTreatment": "round-down-no-compensation",
+      "source": "https://www.mfn.se/ob/a/energeia/korreksjon-energeia-as-nokkelinformasjon-ved-spleis-av-aksjer-og-isin-endring-a47cadc2.iframe",
+      "sourceKind": "issuer-notice-syndication"
+    },
+    {
+      "listingId": "registry:XSTO:BBG00MJLWLZ4",
+      "id": "qlinea-split-20250714",
+      "mic": "XSTO",
+      "predecessorIsin": "SE0011527845",
+      "successorIsin": "SE0025420714",
+      "unitsOld": 1000,
+      "unitsNew": 1,
+      "firstAdjustedSession": "2025-07-14",
+      "lastOldSession": "2025-07-11",
+      "legalDate": null,
+      "recordDate": "2025-07-15",
+      "fractionalTreatment": "extra-shares-for-divisibility",
+      "source": "https://view.news.eu.nasdaq.com/view?id=b2e6580dcc88d7a5b20d4feed068422c5&lang=en&src=notices",
+      "sourceKind": "exchange-notice"
+    },
+    {
+      "listingId": "grid:XNAS:POWL",
+      "id": "powell-split-20260406",
+      "mic": "XNAS",
+      "predecessorIsin": "US7391281067",
+      "successorIsin": "US7391281067",
+      "unitsOld": 1,
+      "unitsNew": 3,
+      "firstAdjustedSession": "2026-04-06",
+      "lastOldSession": "2026-04-02",
+      "legalDate": "2026-04-02",
+      "recordDate": "2026-03-20",
+      "fractionalTreatment": null,
+      "source": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000107/powl-20260630.htm",
+      "sourceKind": "issuer-filing"
+    },
+    {
+      "listingId": "grid:XKRX:010120",
+      "id": "ls-electric-split-20260413",
+      "mic": "XKRX",
+      "predecessorIsin": "KR7010120004",
+      "successorIsin": "KR7010120004",
+      "unitsOld": 1,
+      "unitsNew": 5,
+      "firstAdjustedSession": "2026-04-13",
+      "lastOldSession": null,
+      "legalDate": null,
+      "issueDate": "2026-04-10",
+      "recordDate": null,
+      "fractionalTreatment": null,
+      "source": "https://kind.krx.co.kr/external/2026/04/10/000814/20260410001941/68155.htm",
+      "sourceKind": "exchange-notice"
+    }
+  ]
+}

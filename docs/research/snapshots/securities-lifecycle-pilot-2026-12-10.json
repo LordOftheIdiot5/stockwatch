@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "reviewedDate": "2026-12-10",
+  "scope": "review_only_lifecycle_pilot",
+  "events": [
+    {
+      "id": "akva-suspension-20261208",
+      "listingId": "registry:XOSL:BBG000QBN055",
+      "type": "suspension",
+      "mic": "XOSL",
+      "isin": "NO0003097503",
+      "publishedDate": "2026-12-08",
+      "eventDate": "2026-12-08",
+      "effectiveAt": "2026-12-08T08:18:00+01:00",
+      "source": "https://markets.euronext.com/en/intframe/spi-messages/past?field_spimess_message_type_target_id=24",
+      "endCondition": "until-delisting",
+      "finalDelistingDate": null
+    },
+    {
+      "id": "oma-redemption-20261009",
+      "listingId": "registry:XHEL:BBG00MNZLFQ3",
+      "type": "pending_redemption",
+      "mic": "XHEL",
+      "isin": "FI4000306733",
+      "publishedDate": "2026-11-06",
+      "eventDate": "2026-10-09",
+      "effectiveAt": null,
+      "source": "https://view.news.eu.nasdaq.com/view?id=b5420a555eb9c4c93aca447f13c363b99&lang=en&src=listed",
+      "finalDelistingDate": null
+    },
+    {
+      "id": "roche-replacement-20260317",
+      "listingId": "ref:XSWX:ROP",
+      "type": "replacement",
+      "mic": "XSWX",
+      "isin": "CH1499059983",
+      "predecessorIsin": "CH0012032048",
+      "publishedDate": "2026-03-16",
+      "eventDate": "2026-03-17",
+      "effectiveAt": "2026-03-17T09:00:00+01:00",
+      "lastPredecessorSession": "2026-03-16",
+      "source": "https://www.roche.com/investors/updates/inv-update-2026-03-16",
+      "unitsOld": 1,
+      "unitsNew": 1
+    }
+  ]
+}
