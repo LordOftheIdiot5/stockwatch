@@ -191,9 +191,9 @@ def _cache_ok(entry, target, saved, today):
     return entry.get("mic") == target["mic"] and entry.get("currency") == target["currency"]
 
 
-def review_symbol_leads(leads, as_of: date, root=ROOT):
+def review_symbol_leads(leads, as_of: date, root=ROOT, *, evidence=None):
     """Offline diagnostics only. Accept private hypotheses in memory, return no quotes or usable targets."""
-    from registry_isin import review_registry_lead
+    from registry_isin import review_registry_lead, review_dated_evidence, review_firds_evidence
 
     def unique(pairs):
         obj = dict(pairs)
@@ -212,24 +212,59 @@ def review_symbol_leads(leads, as_of: date, root=ROOT):
     cache = read("eodhd-symbols-v1.json")
     if not isinstance(leads, list) or not all(isinstance(row, dict) for row in leads):
         raise ValueError("Expected an array of private listing leads")
+    if evidence is not None:
+        if not isinstance(evidence, list) or len(evidence) != len(leads):
+            raise ValueError("Evidence must have one input per lead")
+        # A reused exchange ticker for different ISINs cannot be resolved by order.
+        claims, figis = defaultdict(set), defaultdict(set)
+        for i, proof in enumerate(evidence):
+            notice = proof.get("notice") if isinstance(proof, dict) else None
+            if isinstance(notice, dict) and isinstance(notice.get("ticker"), str):
+                claims[str(notice.get("mic")), notice["ticker"].replace(" ", "")].add(i)
+            # Cross-check the mapping response too. A FIRDS receipt may have
+            # no notice and a mapped ticker must never mask a reused FIGI.
+            lookup = proof.get("lookup") if isinstance(proof, dict) else None
+            hits = lookup.get("data") if isinstance(lookup, dict) else None
+            if isinstance(hits, list):
+                for hit in hits:
+                    if isinstance(hit, dict) and isinstance(hit.get("ticker"), str):
+                        claims[str(leads[i].get("mic")), hit["ticker"].replace(" ", "")].add(i)
+                    if isinstance(hit, dict) and isinstance(hit.get("figi"), str):
+                        figis[hit["figi"]].add(i)
+        reused = {i for group in figis.values() if len(group) > 1 for i in group}
+        ambiguous = {i for group in claims.values() if len(group) > 1 for i in group}
+
     results = []
-    for row in leads:
+    for i, row in enumerate(leads):
         lid = row.get("listingId")
-        identity = review_registry_lead(row, inventory, registry, as_of)
+        if evidence is None:
+            identity = review_registry_lead(row, inventory, registry, as_of)
+        elif i in ambiguous:
+            identity = "ambiguous_ticker"
+        elif i in reused:
+            identity = "ambiguous_leads"
+        elif isinstance(evidence[i], dict) and "firds" in evidence[i]:
+            identity = review_firds_evidence(row, inventory, registry, as_of, evidence[i])
+        else:
+            identity = review_dated_evidence(row, inventory, registry, as_of, evidence[i])
         venue = EXCHANGES.get(row.get("mic")) if isinstance(row.get("mic"), str) else None
         if not venue:
             identity = "unsupported_venue"
         elif row.get("currency") != venue[1]:
             identity = "currency_conflict"
-        elif identity != "invalid_lead" and sum(
+        elif identity not in ("invalid_lead", "ambiguous_ticker", "ambiguous_leads") and sum(
                 r.get("listingId") == lid or r.get("figi") == row["figi"] or
                 (r.get("mic"), r.get("isin")) == (row["mic"], row["isin"]) for r in leads) > 1:
             identity = "ambiguous_leads"
         symbol = "identity_required"
+        result = {"listingId": lid, "identity": identity,
+                  "collectionAllowed": False, "pricePublicationAllowed": False}
         if identity == "identity_matched":
             symbol = _review_cached_symbol(row, cache, as_of)
-        results.append({"listingId": lid, "identity": identity, "symbol": symbol,
-                        "collectionAllowed": False, "pricePublicationAllowed": False})
+        elif identity == "historical_notice":
+            # Check if the cache contains corroboration, never promote it.
+            result["historicalCacheCheck"] = _review_cached_symbol(row, cache, as_of)
+        results.append(dict(result, symbol=symbol))
     return results
 
 

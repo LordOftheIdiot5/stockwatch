@@ -7,6 +7,91 @@ import tempfile
 import unittest
 
 
+class AnnualRecovery(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
+        self.addCleanup(sys.path.pop, 0)
+        self.lei = "549300W1OGQF5LZIH349"
+        self.url = f"https://filings.xbrl.org/filing/{self.lei}-2025-12-31-ESEF-NO-0"
+        self.directory = dict(coverage=dict(listed=3), companies=[
+            dict(id="Z", kind="listed", listingIds=["Z","Z2"], mic="XOSL", isin="NO0010096985"),
+            dict(id="A", kind="listed", listingIds=["A"]),
+            dict(id="B", kind="listed", listingIds=["B","B2"]),
+            dict(id="C", kind="unlisted", listingIds=[])])
+        self.links = [dict(lei=self.lei, listingIds=["Z"], mic="XOSL", isin="NO0010096985",
+                           sourceDate="2026-02-02")]
+        self.report = dict(issuerLei=self.lei, listingIds=["Z"], currency="EUR",
+                           identityMatch="exact_isin_mic_figi_to_lei_unreviewed",
+                           periodStart="2025-01-01", periodEnd="2025-12-31",
+                           filings=[dict(url=self.url, published="2026-03-01", available="2026-03-01")],
+                           metrics=dict(assets="9999", equity="7777", netIncome="0"))
+        self.refs = {self.lei: [dict(url=self.url, period="2025-12-31", indexed="2026-03-01")]}
+
+    def audit(self, **options):
+        from company_history import annual_recovery
+        args = dict(directory=self.directory, published=[dict(listingIds=["B","B2"])],
+                    links=self.links, as_of="2026-06-30", retained=[self.report], references=self.refs)
+        return annual_recovery(**{**args, **options})
+
+    def test_issuer_totals_and_private_priority(self):
+        result = self.audit()
+        self.assertEqual([result[k] for k in ("listed","published","gaps","exactIdentity","reviewable")],
+                         [3,1,2,1,1])
+        self.assertEqual(result["routes"], {"review_stored":1, "missing_identity":1})
+        self.assertEqual(result["queue"][0]["id"], "Z")
+        self.assertTrue(result["queue"][0]["reviewRequired"])
+        self.assertEqual(result["financialFactsPublished"], 0)
+        self.assertNotIn("9999", json.dumps(result))
+
+    def test_missing_is_not_zero_and_references_are_not_reports(self):
+        for missing, route in ((dict(retained=None),"archive_unavailable"),
+                               (dict(references=None),"index_unavailable")):
+            result = self.audit(**missing)
+            self.assertIsNone(result["reviewable"])
+            self.assertEqual(result["routes"][route], 1)
+        self.assertEqual(self.audit(retained=[])["routes"]["reference_only"], 1)
+        empty = self.audit(retained=[], references={})
+        self.assertEqual(empty["reviewable"], 0)
+        self.assertEqual(empty["routes"]["report_missing"], 1)
+
+    def test_hold_siblings_conflicts_and_mistimed_links(self):
+        base = self.links[0]
+        for links in ([base,base], [dict(base, listingIds=["Z2"])], [dict(base, mic="XSTO")],
+                      [dict(base, isin="SE0000108656")], [dict(base, sourceDate="2026-07-01")],
+                      [dict(base, sourceDate=None)],
+                      [base,dict(base, listingIds=["Z2"], lei="213800VGJC18MRKMZC33")]):
+            self.assertEqual(self.audit(links=links)["routes"]["identity_conflict"], 1)
+        self.assertEqual(self.audit(links=[dict(base,listingIds=["Z","A"])])["routes"]["identity_conflict"],2)
+        self.assertEqual(self.audit(published=[dict(listingIds=["B"],issuerLei=self.lei)])["reviewable"],0)
+
+    def test_hold_incomplete_superseded_or_ambiguous_reports(self):
+        base = self.report
+        for retained in ([base,base], [base,dict(base,issuerLei="213800VGJC18MRKMZC33")],
+                         [dict(base, listingIds=["Z2"])], [dict(base, mic="XSTO")],
+                         [dict(base, metrics=dict(assets="9999",equity="7777"))],
+                         [dict(base, revoked=True)], [dict(base,filings=base["filings"]*2)]):
+            self.assertEqual(self.audit(retained=retained)["routes"]["report_hold"], 1)
+        for change in (dict(published=None), dict(status="Void"), dict(held=True), dict(superseded=True), dict(restated=True),
+                       dict(available="2026-07-02"), dict(url=self.url[:-1]+"1")):
+            row = dict(base,filings=[dict(base["filings"][0],**change)])
+            self.assertEqual(self.audit(retained=[row])["routes"]["report_hold"], 1)
+
+    def test_index_must_uniquely_confirm_the_exact_report(self):
+        ref = self.refs[self.lei][0]
+        for choices in ([], [ref,ref], [dict(ref,url=self.url[:-1]+"1")],
+                        [dict(ref,indexed="2026-03-04")], [dict(ref,period="2024-12-31")]):
+            self.assertEqual(self.audit(references={self.lei:choices})["routes"]["report_hold"],1)
+
+    def test_invalid_populations_fail_closed(self):
+        with self.assertRaises(ValueError):
+            self.audit(published=[dict(listingIds=["B"]),dict(listingIds=["B2"])])
+        with self.assertRaises(ValueError):
+            self.audit(published=[dict(listingIds=["B","Z"])])
+        self.directory["companies"][1]["listingIds"].append("Z")
+        with self.assertRaises(ValueError):
+            self.audit()
+
+
 class ReviewTests(unittest.TestCase):
     def test_retained_separate_from_index(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))

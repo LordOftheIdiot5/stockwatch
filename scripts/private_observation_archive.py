@@ -321,6 +321,41 @@ def _evidence_time(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
+def private_annual_gap_review(root, as_of, index_bytes, read_report, *, limit=5):
+    """Explicit in-memory review only. No timer, archive writes or default reader.
+
+    The caller supplies a single official annual index and a bounded reader that
+    returns (final URL, response bytes). Stop on transport errors or redirects.
+    """
+    from esef_filing_index import annual_gap_plan, annual_gap_facts
+    if type(limit) is not int or not 0 <= limit <= 5:
+        raise ValueError("Invalid report allowance")
+    plan = annual_gap_plan(root, as_of, index_bytes)
+    candidates = plan.pop("candidates")
+    attempted, held, records, stopped = 0, {}, [], False
+    for candidate in candidates[:limit]:
+        attempted += 1
+        try:
+            url, raw = read_report(candidate["jsonUrl"])
+        except (OSError, TimeoutError, TypeError, ValueError):
+            stopped = True
+            break
+        if url != candidate["jsonUrl"]:
+            stopped = True
+            break
+        try:
+            records.append(annual_gap_facts(candidate, raw, as_of))
+        except (KeyError, TypeError, AttributeError, ValueError, ArithmeticError, RecursionError) as exc:
+            reason = {"Conflicting annual facts": "conflicting_facts",
+                      "insufficient core annual facts": "missing_facts",
+                      "ambiguous annual period": "period_hold",
+                      "ambiguous or missing reporting currency": "currency_hold"}.get(str(exc), "report_hold")
+            held[reason] = held.get(reason, 0) + 1
+    return dict(**plan, attempted=attempted, held=sum(held.values()), holdReasons=held, stopped=stopped,
+                deferred=len(candidates)-attempted, records=records,
+                publicPublication=False, financialFactsPublished=0)
+
+
 def annual_history_evidence(raw, as_of):
     """Use the filing projection's cutoff even on a later archive run."""
     doc = json.loads(raw)

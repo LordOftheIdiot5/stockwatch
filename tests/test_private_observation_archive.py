@@ -647,5 +647,36 @@ class GlobalGateTests(unittest.TestCase):
             self.assertNotIn("PRIVATE",err.getvalue())
             self.assertIn("unavailable",err.getvalue())
 
+class AnnualGapAdapter(unittest.TestCase):
+    def review(self, reader, limit=5):
+        candidates = [dict(jsonUrl=f"https://filings.xbrl.org/{i}.json") for i in range(8)]
+        with patch("esef_filing_index.annual_gap_plan", return_value=dict(candidates=candidates)):
+            return archive.private_annual_gap_review(None, "2026-06-30", b"index", reader, limit=limit)
+
+    def test_five_attempts_including_malformed_reports(self):
+        calls = []
+        def invalid(url):
+            calls.append(url)
+            return url, b"{}"
+        out = self.review(invalid)
+        self.assertEqual((len(calls), out["attempted"], out["held"], out["deferred"]), (5,5,5,3))
+        self.assertFalse(out["records"] or out["stopped"])
+        for limit in (True, -1, 6, 2.0):
+            with self.assertRaises(ValueError):
+                self.review(invalid, limit)
+        self.assertEqual(self.review(invalid, 0)["deferred"], 8)
+        self.assertEqual(len(calls), 5)
+
+    def test_stop_on_transport_or_source_mismatch_without_retry(self):
+        def unavailable(url):
+            raise OSError("private error")
+        for reader in (unavailable, lambda url:("https://elsewhere.invalid", b"{}")):
+            out = self.review(reader)
+            self.assertTrue(out["stopped"])
+            self.assertEqual((out["attempted"],out["deferred"]), (1,7))
+            self.assertFalse(out["records"])
+            self.assertNotIn("private error", str(out))
+
+
 if __name__=="__main__":
     unittest.main()

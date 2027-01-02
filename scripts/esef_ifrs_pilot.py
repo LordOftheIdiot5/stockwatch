@@ -1,12 +1,12 @@
 """Bounded ESEF xBRL-JSON financial fact discovery; no production output."""
 import json,hashlib,re,time,socket,ssl
-from http.client import IncompleteRead
+from http.client import HTTPException, HTTPSConnection, IncompleteRead
 from urllib.error import HTTPError, URLError
 from collections import Counter,defaultdict
 from datetime import date,datetime,timedelta
 from decimal import Decimal,InvalidOperation
 from urllib.parse import urlsplit,unquote
-from urllib.request import Request,urlopen
+from contextlib import closing
 from esef_filing_index import ROOT,URL,SOURCE,TERMS,targets,inspect
 
 HOST="https://filings.xbrl.org"
@@ -88,47 +88,107 @@ def transient(exc):
                                IncompleteRead, ssl.SSLEOFError))
 
 
-def get(url, bound, deadline):
-    # Share a retry budget across the index and all reports. The CI job also
-    # enforces a hard wall-clock limit, including DNS and slow socket reads.
-    for attempt in range(3):
-        remaining = deadline - time.monotonic()
+class FilingClient:
+    # One connection for one diagnostic, never shared with the collector.
+    def __init__(self, deadline):
+        self.deadline = deadline
+        self.connection = None
+
+    def close(self):
+        if self.connection is not None:
+            self.connection.close()
+            self.connection = None
+
+    def timeout(self):
+        remaining = self.deadline - time.monotonic()
         if remaining <= 0:
             raise TimeoutError("filing download budget exhausted")
-        request = Request(url, headers={"User-Agent":"Nordl Stockwatch (+https://stocks.nordl.dev/)","Accept":"*/*"})
-        try:
-            with urlopen(request, timeout=min(45, remaining)) as r:
-                if r.geturl() != url:
-                    raise ValueError("unexpected redirect")
-                raw = r.read(bound + 1)
+        return min(45, remaining)
+
+    def _set_timeout(self):
+        timeout = self.timeout()
+        if self.connection.sock is not None:
+            self.connection.sock.settimeout(timeout)
+
+    def _read(self, response, bound):
+        length = response.getheader("Content-Length")
+        if length is not None:
+            if response.getheader("Transfer-Encoding") or not re.fullmatch(r"[0-9]+", length):
+                raise ValueError("ambiguous filing length")
+            length = int(length)
+            if length > bound:
+                raise ValueError("download bound")
+        raw = bytearray()
+        while True:
+            self._set_timeout()
+            chunk = response.read1(min(256 * 1024, bound + 1 - len(raw)))
+            if not chunk:
+                break
+            raw.extend(chunk)
             if len(raw) > bound:
                 raise ValueError("download bound")
-            if time.monotonic() >= deadline:
-                raise TimeoutError("filing download budget exhausted")
-            return raw
-        except (OSError, IncompleteRead) as exc:
-            delay = 2 ** attempt
-            if attempt == 2 or not transient(exc) or time.monotonic() + delay >= deadline:
-                raise
-            time.sleep(delay)
+        self.timeout()
+        # A sized read may return a short final body without raising, even
+        # if its prefix happens to be parseable JSON.
+        if length is not None and len(raw) != length:
+            raise IncompleteRead(b"", length - len(raw))
+        return bytes(raw)
+
+    def get(self, url, bound):
+        path = urlsplit(url).path
+        if json_path(path) != url:
+            raise ValueError("unexpected filing URL")
+        for attempt in range(3):
+            try:
+                if self.connection is None:
+                    self.connection = HTTPSConnection("filings.xbrl.org", timeout=self.timeout())
+                self._set_timeout()
+                self.connection.request("GET", path, headers={
+                    "User-Agent": "Nordl Stockwatch (+https://stocks.nordl.dev/)", "Accept": "*/*"})
+                self._set_timeout()
+                with self.connection.getresponse() as response:
+                    if response.status != 200:
+                        raise HTTPError(url, response.status, response.reason, response.headers, None)
+                    raw = self._read(response, bound)
+                if response.will_close:
+                    self.close()
+                return raw
+            except (OSError, HTTPException, ValueError) as exc:
+                self.close()
+                delay = 2 ** attempt
+                retry = transient(exc) or isinstance(exc, BrokenPipeError)
+                if attempt == 2 or not retry or time.monotonic() + delay >= self.deadline:
+                    raise
+                time.sleep(delay)
 
 
 def main():
-    deadline = time.monotonic() + 780
-    raw = get(URL, 64*1024**2, deadline)
+    # Share the wall-clock budget across the index, all reports and retries.
+    with closing(FilingClient(time.monotonic() + 780)) as client:
+        run(client)
+
+
+def run(client):
+    raw = client.get(URL, 64*1024**2)
     selected = cohort(json.loads(raw), targets(ROOT))
     if len(selected) != 12:
         raise ValueError("expected 12 eligible filings")
     stats=[];metrics=Counter()
     for filing in selected:
         try:
-            report=get(filing["url"],32*1024**2,deadline)
+            report=client.get(filing["url"],32*1024**2)
             found,rejected=extract(json.loads(report),filing["lei"],filing["period"])
             metrics.update(found.keys())
             stats.append({"filingId":filing["id"],"country":filing["country"],"sourceSha256":hashlib.sha256(report).hexdigest(),"metrics":sorted(found),"excluded":rejected,"status":"inspected"})
+        except (HTTPError, ssl.SSLError):
+            # Never continue to other filings after refusal, throttling or a TLS failure.
+            raise
         except (OSError,IncompleteRead,ValueError,KeyError,TypeError) as exc:
             stats.append({"filingId":filing["id"],"country":filing["country"],"status":"failed","errorType":type(exc).__name__})
+        if time.monotonic() + .5 >= client.deadline:
+            raise TimeoutError("filing download budget exhausted")
         time.sleep(.5)
+
     print("ESEF_IFRS_PILOT "+json.dumps({"indexSha256":hashlib.sha256(raw).hexdigest(),"selected":len(selected),"inspected":sum(r["status"]=="inspected" for r in stats),"metricCounts":dict(metrics),"candidateFacts":sum(metrics.values()),"financialFactsPublished":0,"retainedFacts":0,"consolidationVerified":False,"amendmentsResolved":False,"filings":stats},sort_keys=True))
     if not metrics or any(r["status"]=="failed" for r in stats):raise SystemExit(1)
 if __name__=="__main__":main()

@@ -574,6 +574,133 @@ def filing_backlog(directory, history, links, references):
     return queue
 
 
+def _annual_blocked(row):
+    flags = {"superseded", "revoked", "withdrawn", "held", "void", "voided",
+             "retracted", "duplicate", "amended", "restated", "blocked"}
+    return (any(row.get(k, False) is not False for k in flags)
+            or str(row.get("status", "")).strip().lower() in flags | {"hold"})
+
+
+def annual_recovery(directory, published, links, as_of, *, retained=None, references=None):
+    """Partition *all* listed issuers once, independently of recent issuer news.
+
+    References are clean annual index locators, never substitutes for local facts.
+    A missing archive/index is unknown, distinct from a checked empty collection.
+    """
+    from collections import Counter
+    from exchange_identity import valid_isin
+    from financial_history import _annual_receipts, _annual_facts
+    from gleif_isin_lei import valid_lei
+
+    cutoff = date.fromisoformat(as_of)
+    companies = directory["companies"]
+    issuers = {c["id"]: c for c in companies if c["kind"] == "listed"}
+    if (len({c["id"] for c in companies}) != len(companies)
+            or len(issuers) != directory["coverage"]["listed"]
+            or any(c["kind"] not in ("listed", "unlisted") for c in companies)):
+        raise ValueError("Inconsistent issuer population")
+    owners, by_issuer, by_lei = {}, defaultdict(list), defaultdict(set)
+    for key, c in issuers.items():
+        if not c["listingIds"] or c["listingIds"][0] != key:
+            raise ValueError("Missing primary listing")
+        for listing in c["listingIds"]:
+            if not listing or listing in owners:
+                raise ValueError("Ambiguous listing")
+            owners[listing] = key
+
+    def owner(ids):
+        keys = {owners.get(lid) for lid in ids}
+        if None in keys or len(keys) != 1 or len(set(ids)) != len(ids):
+            raise ValueError("Ambiguous annual set")
+        return keys.pop()
+
+    covered = set()
+    for report in published:
+        key = owner(report["listingIds"])
+        if key in covered:
+            raise ValueError("Duplicate annual set")
+        covered.add(key)
+        if report.get("issuerLei"):
+            by_lei[report["issuerLei"]].add(key)
+    for link in links:
+        for lid in link["listingIds"]:
+            key = owners.get(lid)
+            by_lei[link["lei"]].add(key)
+            if key is not None:
+                by_issuer[key].append((lid, link))
+
+    archive, claims = defaultdict(list), defaultdict(set)
+    for row in retained if retained is not None else ():
+        if not isinstance(row, dict) or not row.get("issuerLei") or not row.get("listingIds"):
+            raise ValueError("Incomplete retained report")
+        archive[row["issuerLei"]].append(row)
+        for lid in row["listingIds"]:
+            claims[owners.get(lid)].add(row["issuerLei"])
+    rows = []
+    for key in sorted(issuers.keys() - covered):
+        company = issuers[key]
+        detail = dict(id=key, route="missing_identity", reviewRequired=True)
+        rows.append(detail)
+        records = by_issuer[key]
+        if not records:
+            continue
+        detail["route"] = "identity_conflict"
+        primary = [r for lid, r in records if lid == key]
+        if len(primary) != 1 or len({lid for lid, _ in records}) != len(records):
+            continue
+        target = primary[0]
+        lei = target["lei"]
+        if (not valid_lei(lei) or by_lei[lei] != {key}
+                or not re.fullmatch("[A-Z0-9]{4}", company.get("mic") or "")
+                or not valid_isin(company.get("isin")) or company["isin"] != target["isin"]
+                or company["mic"] != target["mic"]
+                or any(r["lei"] != lei or not day(r.get("sourceDate"), cutoff) for _, r in records)):
+            continue
+        detail.update(lei=lei, evidenceDate=target["sourceDate"])
+        reports = archive[lei]
+        locators = references.get(lei, []) if references is not None else None
+        if claims[key] - {lei}:
+            detail["route"] = "report_hold"
+            continue
+        if not reports:
+            detail["route"] = ("archive_unavailable" if retained is None else
+                               "reference_only" if locators else "report_missing")
+            continue
+        detail["route"] = "report_hold"
+        if len(reports) != 1:
+            continue
+        report = reports[0]
+        # Require the primary security itself. No sibling or secondary listing substitution.
+        if (report.get("identityMatch") != "exact_isin_mic_figi_to_lei_unreviewed"
+                or report["listingIds"] != [key] or report.get("mic", target["mic"]) != target["mic"]
+                or report.get("isin", target["isin"]) != target["isin"]):
+            continue
+        receipts = _annual_receipts(report, as_of)
+        if (not receipts or len(report["filings"]) != 1 or not _annual_facts(report)
+                or any(_excluded(r) or _annual_blocked(r) for r in (report, *report["filings"]))):
+            continue
+        if locators is None:
+            detail["route"] = "index_unavailable"
+            continue
+        url = next(iter(receipts))
+        if (len(locators) != 1 or locators[0]["url"] != url
+                or locators[0]["period"] != report["periodEnd"]
+                or not day(locators[0]["indexed"], cutoff)
+                or not report["periodEnd"] <= locators[0]["indexed"] <= receipts[url][1]):
+            continue
+        detail.update(route="review_stored", filing=url, period=report["periodEnd"])
+
+    priority = ("review_stored", "index_unavailable", "reference_only", "report_hold",
+                "archive_unavailable", "report_missing", "identity_conflict", "missing_identity")
+    rows.sort(key=lambda r: (priority.index(r["route"]), r["id"]))
+    totals = Counter(r["route"] for r in rows)
+    return dict(asOf=as_of, listed=len(issuers), published=len(covered), gaps=len(rows),
+                exactIdentity=sum("lei" in r for r in rows), routes=dict(totals), queue=rows,
+                archiveChecked=retained is not None, indexChecked=references is not None,
+                reviewable=totals["review_stored"] if retained is not None and references is not None else None,
+                financialFactsPublished=0)
+
+
 def retained_filings(plan, directory, reports, as_of):
     """Attach existing provisional references separately when live coverage is incomplete."""
     cutoff = date.fromisoformat(as_of)
