@@ -1,10 +1,14 @@
 {
   "schema": 1,
   "provider": {
-    "status": "available",
-    "attempted": 3,
-    "succeeded": 3,
-    "deferred": 42
+    "status": "cooldown",
+    "attempted": 0,
+    "succeeded": 0,
+    "deferred": 45,
+    "pauseOrigin": "shared",
+    "httpStatus": null,
+    "resumeAfter": "2027-01-02T09:27:08.837462+00:00",
+    "failures": 0
   },
   "rotation": [
     "lely",
@@ -53,7 +57,7 @@
     "alice-bob",
     "rocsys"
   ],
-  "attemptedAt": "2027-01-02T02:46:24.582258+00:00",
+  "attemptedAt": "2027-01-02T09:12:14.715918+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1134,17 +1138,6 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-88130c8890fcd2ba1070117229442f0e6e0af91346c5ce1fb0ad61edda39cf1c",
-      "company": "consto",
-      "date": "2026-12-03T08:00:00+00:00",
-      "category": "General",
-      "title": "Consto AB Number of Employees 2026 | Employee Count & Headcount Data",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yYVlHRTIteS1VellneVhqbTVuc0wwTjVPSktEaXRvQk9jLUlxQ0dEb0JRNTlyMGRGNWJWX19BM3ZlNlhBNHgzSjhudnM4WU15dFhHRlVlS1NUQ0Y4ZV9KMGpWVGs0WW1i?oc=5",
-      "publisher": "Revelio Labs",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
       "id": "web-2b4f19d3790d0b37dc132d823b74e905e0f970ba9ee20a4679133abf716aa247",
       "company": "fiizk",
       "date": "2026-12-09T08:00:00+00:00",
@@ -1295,17 +1288,6 @@
       "title": "Everllence Secures Over 100 LPG-Fuelled Engine Orders in 2026",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUlVsNTZpUWlMZFl1YUVxOXNvSThobzh2M2xKNzZFTkxCb3k4cjZ0SGt5NVkxc0dMQnpSaU13UVMyUnF4V0ZUbjhUa2M1MWt0ZVMtb3ZyakdzTVMzUkhWM1kxYkJWbmpUaXJzeWtfLW1Ya3F2MEMtcFZ1VktvVFlxbXg4Ny04Uko4MDJXbGJsS1hmUTFvbmFxNFZLeTFDS0M4aFhoZWVaN3k?oc=5",
       "publisher": "Ship & Bunker",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-5be5a7d02db5a64a4ba3f55aa7806460a03228e26a1373b2430f688ea7d559c6",
-      "company": "everllence",
-      "date": "2026-12-03T08:51:38+00:00",
-      "category": "General",
-      "title": "TT-Line chooses Everllence propulsion packages for their Next-Generation Ferries",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPM0wta2ZLaDRIVE9vWmVlZTllZUFPYjFpQXEzMlBFVWtUYkVkR0xXVGVXLW4xUTBOQnpNS3FvV3FVOWlYN3pqd2tndjJpQWpxOEVDVE0tckNFa29VSU1uMTcyZVgzdTd6S3I3ZFpnSF95VjB5eE1ianFYSGhlMnprZ3VVbHo0dm9QQnNteEdCdVlZNVd1U1FTYXV1TmVkUXNhTnNWekF0ZGxiRmR6TUJWdXhoMnlCbUpj?oc=5",
-      "publisher": "Shippax",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1614,17 +1596,6 @@
       "title": "Decathlon CMA CGM launch women's team for 2027 with 13 riders on board",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTUlwVTJjaEo4dk8yVC1EUU0xTE5YejRXbjNmSjZTdm1hYlBaYVlBbm8xRU95b29nV29MajhRU1JhaU5oQXVFblg4LU1FSG1URW9xY1ZuLWNSRldDLVNPZnZtd0xvaE80YV9TcVZtaXFUNXN3TUpzd3NKeHpMbzA1M3lEQVpBTHRCdVlzUVVYbk9mY051aldaa2d3M0oyU25Mbjh0NS15OUtzcVVIbEN6Z1NFYVBHc0FYSDJRcjIxdWY1OFE?oc=5",
       "publisher": "Cyclingnews",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-48f0934955206b01f863425b9837adc1bbab4d16e8edf486cd6f54000bb0190b",
-      "company": "decathlon",
-      "date": "2026-12-03T08:00:00+00:00",
-      "category": "General",
-      "title": "Decathlon Italia ‘The Restored Collection’ by TBWA\\Italia",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObktaMlNVX0QtS2ZMY0toUDlDNmgzXzhzdzBGZ2ZTRVNUODBDOUt4aU4xV29vQ1JIM0FfbXk0SWFvSzRodmd4SDQxTkk2eDRSc05CVGdfMDB0U2t4ZTRVd01WY192YW1BeHpsa2RRRGRNelc4bXM1TW5qWWp5RUxjbG1qRVlHMzhneHFVTFRGU25UZW4td2JneUdR?oc=5",
-      "publisher": "The Drum",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -2076,6 +2047,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T16:20:59.132899+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T16:20:59.132899+00:00"
@@ -2086,6 +2058,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 4,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T16:50:44.747977+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T16:50:44.747977+00:00"
@@ -2096,6 +2069,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T16:50:44.747977+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T16:50:44.747977+00:00"
@@ -2106,6 +2080,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T17:03:42.121256+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T17:03:42.121256+00:00"
@@ -2116,6 +2091,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T17:07:42.415777+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T17:07:42.415777+00:00"
@@ -2126,6 +2102,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 13,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T20:04:22.015327+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T20:04:22.015327+00:00"
@@ -2136,6 +2113,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T21:51:59.861929+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T21:51:59.861929+00:00"
@@ -2146,6 +2124,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 5,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T21:51:59.861929+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T21:51:59.861929+00:00"
@@ -2156,6 +2135,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T21:51:59.861929+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T21:51:59.861929+00:00"
@@ -2166,6 +2146,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 1,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T22:27:26.278253+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T22:27:26.278253+00:00"
@@ -2176,6 +2157,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T22:27:26.278253+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T22:27:26.278253+00:00"
@@ -2186,6 +2168,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T22:27:26.278253+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T22:27:26.278253+00:00"
@@ -2196,6 +2179,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T23:25:50.462177+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T23:25:50.462177+00:00"
@@ -2206,6 +2190,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T23:25:50.462177+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T23:25:50.462177+00:00"
@@ -2216,45 +2201,40 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T23:25:50.462177+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T23:25:50.462177+00:00"
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "named_references_observed",
-      "freshNamedReferences": 5,
-      "freshReferenceIds": [
-        "web-8f9d1ef448e6c87bb1e3d35c4c6538d6390cb3a67912f65dabaac5db3df0045c",
-        "web-93190ade2ad334125be92e55d9b60741e6312d142cbde694384f4f1d95f98beb",
-        "web-20bac763e72fbbd6b60437990c21857827c10b559198ce558a0bb3163281a8ff",
-        "web-db27089a1011d5bcd5ce237d6e5ff651e0a3d126883f3d6c3e090065fd73fb3b",
-        "web-2868125cb8d89433832ae7d2cd6d2a5ab6cba705f1ae3d0d494390a47dab4eeb"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-02T02:46:24.582258+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-02T02:46:24.582258+00:00"
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "freshReferenceIds": [
-        "web-2de7022c313e011a2ac56087ada19f5a3f8aa8b34578959da7326df04ecb72a6",
-        "web-617089de9623ef13d7ad99a9ad9428227ef1c0312160c77593a6414fee613d16"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-02T02:46:24.582258+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-02T02:46:24.582258+00:00"
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-02T02:46:24.582258+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-02T02:46:24.582258+00:00"
@@ -2265,6 +2245,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T14:52:07.440200+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T14:52:07.440200+00:00"
@@ -2275,6 +2256,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T15:07:27.907687+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T15:07:27.907687+00:00"
@@ -2285,6 +2267,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 3,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T16:06:36.317443+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T16:06:36.317443+00:00"
@@ -2295,6 +2278,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T16:06:36.317443+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T16:06:36.317443+00:00"
@@ -2305,6 +2289,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T16:06:36.317443+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T16:06:36.317443+00:00"
@@ -2314,7 +2299,8 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 1,
+      "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T16:20:59.132899+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T16:20:59.132899+00:00"
@@ -2325,6 +2311,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T16:20:59.132899+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T16:20:59.132899+00:00"
@@ -2335,6 +2322,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T17:03:42.121256+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T17:03:42.121256+00:00"
@@ -2345,6 +2333,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T17:03:42.121256+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T17:03:42.121256+00:00"
@@ -2355,6 +2344,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T17:07:42.415777+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T17:07:42.415777+00:00"
@@ -2365,6 +2355,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 3,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T17:07:42.415777+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T17:07:42.415777+00:00"
@@ -2375,6 +2366,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-02T00:26:59.610350+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-02T00:26:59.610350+00:00"
@@ -2385,6 +2377,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-02T00:26:59.610350+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-02T00:26:59.610350+00:00"
@@ -2394,7 +2387,8 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 10,
+      "retainedReferences": 9,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-02T01:18:25.068310+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-02T01:18:25.068310+00:00"
@@ -2405,6 +2399,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-02T01:18:25.068310+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-02T01:18:25.068310+00:00"
@@ -2415,6 +2410,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T15:07:27.907687+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T15:07:27.907687+00:00"
@@ -2425,6 +2421,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 2,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T15:07:27.907687+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T15:07:27.907687+00:00"
@@ -2435,6 +2432,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T15:49:22.320924+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T15:49:22.320924+00:00"
@@ -2445,6 +2443,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 6,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T15:49:22.320924+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T15:49:22.320924+00:00"
@@ -2455,6 +2454,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T15:49:22.320924+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T15:49:22.320924+00:00"
@@ -2465,6 +2465,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T20:04:22.015327+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T20:04:22.015327+00:00"
@@ -2475,6 +2476,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 9,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T20:44:20.250800+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T20:44:20.250800+00:00"
@@ -2484,7 +2486,8 @@
       "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
-      "retainedReferences": 12,
+      "retainedReferences": 11,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T20:44:20.250800+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T20:44:20.250800+00:00"
@@ -2495,6 +2498,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T20:44:20.250800+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2027-01-01T20:44:20.250800+00:00"
@@ -2505,6 +2509,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 11,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T21:47:50.873533+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T21:47:50.873533+00:00"
@@ -2515,6 +2520,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 14,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T21:47:50.873533+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T21:47:50.873533+00:00"
@@ -2525,6 +2531,7 @@
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 15,
+      "deferredReason": "shared_cooldown",
       "lastAttempt": "2027-01-01T21:47:50.873533+00:00",
       "lastOutcome": "named_references_observed",
       "lastSuccess": "2027-01-01T21:47:50.873533+00:00"
