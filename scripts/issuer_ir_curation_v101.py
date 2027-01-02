@@ -168,6 +168,83 @@ def private_investor_queue(*, roster, routes, rows, grants, since, as_of, seen=(
                 invalidate=sorted(invalid), groups=queue, seen=sorted(consumed))
 
 
+def private_nordic_queue(*, notices, receipts, roster, routes, grants, since, as_of, seen=()):
+    """Join retained MFN copies to separately reviewed original references.
+
+    Receipts and grants come from private review, never from headline hints.
+    NewsWeb is held until automated use and retention are cleared.
+    """
+    from hashlib import sha256
+    from investor_research import _instant, _reference
+
+    if any(not isinstance(x, list) or len(x) > MAX_ROWS for x in (notices, receipts)):
+        raise ValueError("Bounded lists required")
+    now, start = _instant(as_of), _instant(since)
+    by_url = {}
+    held = Counter()
+    for receipt in receipts:
+        url = receipt["url"]
+        if not isinstance(url, str) or not url or len(url) > 1024:
+            raise ValueError("Invalid receipt URL")
+        if url in by_url and by_url[url] != receipt:
+            raise ValueError("Conflicting receipts")
+        by_url[url] = receipt
+    rows, invalid = [], set()
+    for item in notices:
+        if item.get("sourceFeed") != "mfn":
+            held["source_not_cleared"] += 1
+            continue
+        url = item.get("url")
+        receipt = by_url.get(url) if isinstance(url, str) else None
+        if not receipt:
+            held["missing_receipt"] += 1
+            continue
+        issuer, ref = receipt.get("issuer"), receipt.get("reference")
+        if not (_reference(issuer) and _reference(ref)):
+            raise ValueError("Missing review reference")
+        key = (issuer, ref)
+        grant = grants.get((issuer, "mfn"))
+        def hold(reason):
+            held[reason] += 1
+            invalid.add(key)
+        if (not isinstance(grant, dict) or any(grant.get(k) is not True for k in
+                ("reviewed", "privateReview", "retention")) or
+                not _instant(grant["validFrom"]) <= now < _instant(grant["validUntil"])):
+            hold("no_current_rights")
+            continue
+        match = re.fullmatch(r"https://mfn\.se/a/([a-z0-9]+(?:-[a-z0-9]+)*)/[\w-]+", url, re.ASCII)
+        title = item.get("headline")
+        if (not match or match[1] != receipt.get("slug") or item.get("sourceDomain") != "mfn.se"
+                or receipt.get("source") != "mfn" or receipt.get("reviewed") is not True
+                or item.get("type") != "disclosure" or item.get("match") != "source_issuer_name"
+                or item.get("identityTier") != "issuer_verified" or not _reference(receipt.get("ticker"))
+                or item.get("ticker") != receipt["ticker"] or not isinstance(title, str)
+                or not 0 < len(title) <= 500 or sha256(title.encode()).hexdigest() != receipt.get("headlineSha256")
+                or item.get("published") != receipt.get("publishedAt")
+                or item.get("lang") not in (None, receipt.get("language"))):
+            hold("copy_mismatch")
+            continue
+        published = _instant(receipt["publishedAt"])
+        if not max(start, _instant(grant["validFrom"])) <= published <= now or (now-published).total_seconds() >= 86400:
+            hold("outside_window")
+            continue
+        if receipt.get("status") != "original" or receipt.get("supersedes") is not None:
+            hold("revision")
+            if _reference(receipt.get("supersedes")):
+                invalid.add((issuer, receipt["supersedes"]))
+            continue
+        rows.append(dict({k: receipt.get(k) for k in ("issuer", "reference", "reporterId", "role",
+                    "securityId", "source", "language", "publishedAt", "status")}, headline=title))
+    eligible = [row for row in rows if (row["issuer"], row["reference"]) not in invalid]
+    out = private_investor_queue(roster=roster, routes=routes, rows=eligible,
+                                 grants=grants, since=since, as_of=as_of, seen=seen)
+    out["invalidate"] = sorted(set(out["invalidate"]) | invalid)
+    out["seen"] = sorted(set(out["seen"]) - set(out["invalidate"]))
+    matched = set(out["seen"])
+    held["unmatched_or_excluded"] = len({(r["issuer"], r["reference"]) for r in eligible} - matched)
+    out["holds"] = dict(held)
+    return out
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, required=True)

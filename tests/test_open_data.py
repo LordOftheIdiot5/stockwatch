@@ -170,5 +170,46 @@ class NorwegianMacroTests(unittest.TestCase):
         for payload in bad:
             with self.assertRaises(ValueError):o.parse_ssb_cpi(payload)
 
+class PrivateRegistryChecks(unittest.TestCase):
+    def setUp(self):
+        number = "999999999"
+        self.row = dict(organisasjonsnummer=number, navn="EXAMPLE HOLDING AS",
+                        organisasjonsform={"kode":"AS"}, konkurs=False, underAvvikling=False,
+                        underTvangsavviklingEllerTvangsopplosning=False, unrelated="DO_NOT_KEEP")
+        url = "https://data.brreg.no/enhetsregisteret/api/enheter/"+number
+        self.args = dict(
+            binding=dict(groupId="INV031", purpose="reporting_entity", identityReviewed=True,
+                         orgNumber=number, legalName=self.row["navn"], form="AS"),
+            grant=dict(reviewed=True, privateReview=True, retention=True, paused=False, source=url,
+                       validFrom="2026-01-01T00:00:00Z", validUntil="2027-01-01T00:00:00Z"),
+            source=url, observed_at="2026-12-15T11:00:00Z", as_of="2026-12-15T14:00:00Z")
+
+    def check(self, row=None, **changes):
+        out = o.review_norwegian_entity(self.row if row is None else row, **{**self.args, **changes})
+        self.assertFalse(out["ownershipVerified"] or out["alerts"] or out["publicationAllowed"] or out["collectionAllowed"])
+        self.assertNotIn("DO_NOT_KEEP", str(out))
+        return out["status"]
+
+    def test_exact_legal_record_only(self):
+        self.assertEqual(self.check(),"matched")
+        for patch in (dict(navn="EXAMPLE AS"), dict(navn="Example Holding AS"),
+                      dict(organisasjonsnummer="000000000"),dict(overordnetEnhet="999999999"),
+                      dict(organisasjonsform={"kode":"BEDR"}),dict(konkurs=True),
+                      dict(underAvvikling=None),dict(slettedato="2026-12-01")):
+            self.assertEqual(self.check(dict(self.row, **patch)), "held")
+
+    def test_scope_and_source(self):
+        for patch in (dict(orgNumber="000000000"),dict(orgNumber="123456789"),dict(form="ASA"),
+                      dict(groupId="INV000"),dict(purpose="owner"),dict(identityReviewed=1)):
+            self.assertEqual(self.check(binding=dict(self.args["binding"],**patch)), "held")
+        self.assertEqual(self.check(source=self.args["source"].replace("/enheter/", "/underenheter/")), "held")
+        for patch in (dict(retention=False),dict(paused=True),dict(validUntil=self.args["as_of"])):
+            self.assertEqual(self.check(grant=dict(self.args["grant"],**patch)),"held")
+
+    def test_timestamp_boundary(self):
+        for t in ("2026-12-14T14:00:00Z","2026-12-15T15:00:00Z","2026-12-15"):
+            self.assertEqual(self.check(observed_at=t),"held")
+
+
 if __name__=="__main__":
     unittest.main()
