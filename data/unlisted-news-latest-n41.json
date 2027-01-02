@@ -2,14 +2,11 @@
   "schema": 1,
   "provider": {
     "status": "available",
-    "attempted": 2,
-    "succeeded": 2,
-    "deferred": 43
+    "attempted": 3,
+    "succeeded": 3,
+    "deferred": 42
   },
   "rotation": [
-    "quantum-systems",
-    "alice-bob",
-    "rocsys",
     "lely",
     "reetec",
     "notech",
@@ -51,9 +48,12 @@
     "china-merchants-heavy-industry-jiangsu",
     "byd-energy-storage",
     "everllence",
-    "breker-verification-systems"
+    "breker-verification-systems",
+    "quantum-systems",
+    "alice-bob",
+    "rocsys"
   ],
-  "attemptedAt": "2027-01-02T01:18:25.068310+00:00",
+  "attemptedAt": "2027-01-02T02:46:24.582258+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -771,6 +771,28 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-8f9d1ef448e6c87bb1e3d35c4c6538d6390cb3a67912f65dabaac5db3df0045c",
+      "company": "quantum-systems",
+      "date": "2027-01-01T21:26:36+00:00",
+      "category": "General",
+      "title": "Local Lower Bound Found For Kinetic Excess In Quantum Systems",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOY3R3eEJMbFVIMjg0aFpkN2g2M2VQaTBHUjVpZnZ0eVozUDlzVzZ0ekg0YzRZLUFzNlNON0ZzcFN4dGpnNDdzQWh2TlkxUldYYk05YkRLbmk1WklHYmVpN0JTY2tYT183cHlSWE1nRGdnTV9IQ0dGVjZ5c3hjWGtoZ3dQaEY3MWdWM3NDcA?oc=5",
+      "publisher": "Quantum Zeitgeist",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-93190ade2ad334125be92e55d9b60741e6312d142cbde694384f4f1d95f98beb",
+      "company": "quantum-systems",
+      "date": "2027-01-01T16:31:46+00:00",
+      "category": "General",
+      "title": "Symmetries In Open Quantum Systems Could Speed Up Steady State Calculations",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRTdJdUxKY3htdHRqMVlQRTBodmYwbzh5UWJveldCdkFSa3NrWjR5eG8xNmpER2EwOUwtd09QVnpvbWFFVmw3cUloQVdjU3QwbmR0Z3NEM2o3eEIzaDFRTDQ3Q2t0MnZkNnVROHVuVzRtRXpMSkt2djFhc09UcGdjNEJqQi01bnBsUkZYc0Z3TnZNZTQ?oc=5",
+      "publisher": "Quantum Zeitgeist",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-20bac763e72fbbd6b60437990c21857827c10b559198ce558a0bb3163281a8ff",
       "company": "quantum-systems",
       "date": "2026-12-31T01:07:05+00:00",
@@ -789,6 +811,17 @@
       "title": "Amaravati to Export Quantum Systems to US and Europe",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNVR6Vy1wTUdxdDVJT0U5ZnNjN2gxVGN6ZTAtbklSQmNoclRfeTQ0a0RvRWl1X3RkcHFTOXBVMVg0cXRuUVFrRU02N2E4dnJfNEVQWjNURTNSekdHQlhtWmxsNklLZnJ6aUI0QUVlSS1yYUl3clRmN3JHaGZJSTdvLTFpQktscTJfYUlj?oc=5",
       "publisher": "HinduPost",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-db27089a1011d5bcd5ce237d6e5ff651e0a3d126883f3d6c3e090065fd73fb3b",
+      "company": "quantum-systems",
+      "date": "2026-12-30T08:00:00+00:00",
+      "category": "General",
+      "title": "New Method Achieves Near Perfect (0.998) Fidelity For Complex Quantum Systems",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMkk3c1QtV2lsdS1KUTVQSUtOazJTWmtXRTI0WWlaMnVINERXWU5wM2htNFFnV0FpM1VNcEthUTRXR2d4dGdYTE1EbE4yY05mSW5ia2VUek95amF0dWNQSERkcWUtVHQ2dU1aNHZEcXFHUUFFaFJZa2FOQXp0emthYg?oc=5",
+      "publisher": "Quantum Zeitgeist",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -898,39 +931,6 @@
       "category": "General",
       "title": "Singapore School Brings 60 Researchers Together On Open Quantum Systems",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONEZYUW1xWWw3RXFkeG5JaGg3ajhsR2NPd0hYYjRjWnJhVC13REhndDBmSmdRZ0hZc3l6ckR1Zkg3YUlpQmZCcGdIQXd0d1FGZDNuRThNZXIyM1VNSGw5SDdfaTVCSjA1V1RFdkFRZ0FKWW9sOWtRWHVjV2RxVkNPVldOTmQ2RVQ3R2c?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-b2dd6ca693e629f6a379d8e6c521f8a11f7f4d553ac56bf560352b1156628aa6",
-      "company": "quantum-systems",
-      "date": "2026-12-23T18:58:36+00:00",
-      "category": "General",
-      "title": "Qubits Allow A Geometry That Larger Quantum Systems Do Not",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZ3FfVllqOHRPUHI3NG45aTV5c0pPRXBOSVZSbzhMYWZHUVlUUWs1VENWRXdBYjI2U3ZXb3UyY21pcXdWbjU1VTIweWZEc1FnU1NCdkpnVVV3QkNlRzJ5d2Y5eDd5dW9xZURpX3FYenp0ektOcXFVUEwxUk9BQ0dWNWVHQVo5SlU?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-e830273fe6968c96235b2c0eff4e96f332d0a3cd8a72c9048146f5b68cbb6b68",
-      "company": "quantum-systems",
-      "date": "2026-12-23T18:58:34+00:00",
-      "category": "General",
-      "title": "Particle Theory Model Reveals When Quantum Systems Forget Their Past",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZ05XckhBUDJaZVNCQkdFMlNReVNNVGpzYjhHOW5UcXc0cWxJMWxtNXo4bFJJVTlfYWFySW15ZWxDNTE1NnBlLVAtVDZuanNYbFFiMnJidGpuM3RoM3hfSHk4TFVLSEpfZHgyZkUtM3VKb0Jxek1iUGxTeHduM3lwOG1KNA?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-f8bb51391faf5433be1c204d9944e1ae95cba04dd43c3fad3a2030f8ec51daef",
-      "company": "quantum-systems",
-      "date": "2026-12-23T18:48:34+00:00",
-      "category": "General",
-      "title": "Quantum Systems Shift From Volume To Logarithmic Entanglement",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE54NnQ1ZXNJdElpZnktbjAxVVlwNXVqaW0yOGJtM0lYNnlhQ2hJWnByNExraXZyU2V0X3pSeGFPaWt2WEZuNERqNHBlRmJtZEVPcjFjQlpWUDF2dWhjdWFKbUJxVER1c1c3VUxpRWZPenZGZnUzNlFiMDdmQV82MWM?oc=5",
       "publisher": "Quantum Zeitgeist",
       "tier": "named reference",
       "dateType": "reported publication time"
@@ -2222,33 +2222,42 @@
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
+      "freshReferenceIds": [
+        "web-8f9d1ef448e6c87bb1e3d35c4c6538d6390cb3a67912f65dabaac5db3df0045c",
+        "web-93190ade2ad334125be92e55d9b60741e6312d142cbde694384f4f1d95f98beb",
+        "web-20bac763e72fbbd6b60437990c21857827c10b559198ce558a0bb3163281a8ff",
+        "web-db27089a1011d5bcd5ce237d6e5ff651e0a3d126883f3d6c3e090065fd73fb3b",
+        "web-2868125cb8d89433832ae7d2cd6d2a5ab6cba705f1ae3d0d494390a47dab4eeb"
+      ],
       "retainedReferences": 15,
-      "lastAttempt": "2027-01-01T14:30:00.260601+00:00",
+      "lastAttempt": "2027-01-02T02:46:24.582258+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T14:30:00.260601+00:00"
+      "lastSuccess": "2027-01-02T02:46:24.582258+00:00"
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "freshReferenceIds": [
+        "web-2de7022c313e011a2ac56087ada19f5a3f8aa8b34578959da7326df04ecb72a6",
+        "web-617089de9623ef13d7ad99a9ad9428227ef1c0312160c77593a6414fee613d16"
+      ],
       "retainedReferences": 15,
-      "lastAttempt": "2027-01-01T14:30:00.260601+00:00",
-      "lastOutcome": "provider_http_error",
-      "lastSuccess": "2026-12-31T11:47:37.989374+00:00"
+      "lastAttempt": "2027-01-02T02:46:24.582258+00:00",
+      "lastOutcome": "named_references_observed",
+      "lastSuccess": "2027-01-02T02:46:24.582258+00:00"
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2027-01-01T14:52:07.440200+00:00",
+      "lastAttempt": "2027-01-02T02:46:24.582258+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T14:52:07.440200+00:00"
+      "lastSuccess": "2027-01-02T02:46:24.582258+00:00"
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
@@ -2382,19 +2391,9 @@
     },
     "everllence": {
       "identity": "bc10f09217a4dfc8d3dcc3670f570e4ff226dbf3d9b45f77d534401674d54cb4",
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "freshReferenceIds": [
-        "web-3df5aa0dbdb729fd5141b3aedee394c9aa47b46f4c6b5551055da38ed318f6ba",
-        "web-6117acec654deafab2d38e8e6d7a088fd1a57f9b00dd51cfe4a5bd6ce028071c",
-        "web-3d79e3d2f0b11859c5e5ff576a568c9a5d88c21e8d8b7ce16e26f6530e1a5240",
-        "web-a9596861913df14912fbd3675397a5dc51e353483f063d8fd89a9e9e8696a658",
-        "web-ee8532927bdd9649cfa08d66a7b8c0e4a28b7cb8e25974d88f8496bd1187a6ba",
-        "web-617b3b72c0a732e5a0643aa852904fe0d4e81a36db3694cee30c2d62cca3a0f9",
-        "web-8c7727a97940be263e5defda7529a38836eeb365c2f5793cdb863fa2bd20b79f",
-        "web-e32ea12c47b9ac1c8a138d046e877478751830fd32246fcff11d543945509e53",
-        "web-5be5a7d02db5a64a4ba3f55aa7806460a03228e26a1373b2430f688ea7d559c6"
-      ],
+      "status": "queued",
+      "freshNamedReferences": 0,
+      "freshReferenceIds": [],
       "retainedReferences": 10,
       "lastAttempt": "2027-01-02T01:18:25.068310+00:00",
       "lastOutcome": "named_references_observed",
@@ -2402,7 +2401,7 @@
     },
     "breker-verification-systems": {
       "identity": "19c288a7942366752ceb59847da4f31b04cd5581fa8ca372e4771ccd827a4c31",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
