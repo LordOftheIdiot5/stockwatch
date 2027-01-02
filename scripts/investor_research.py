@@ -497,3 +497,114 @@ def private_filing_history(*, rows, reviewed, as_of):
                 changes.append(dict(kind="reported_share_change", earlier=previous, later=current,
                                     difference=current["quantity"] - previous["quantity"]))
     return dict(joint=joint, comparisons=changes, held=sorted(held), alerts=[])
+
+
+
+def monitoring_coverage(*, roster, mandates, receipts, rows, reviewed, as_of):
+    """Reconcile reviewed routes with exact successful checks and filing evidence.
+
+    Current means current for that reviewed channel alone. Every group is
+    partial at best. No evidence here grants permission or triggers an alert.
+    """
+    now = _instant(as_of)
+    rows = list(rows)
+    history = private_filing_history(rows=rows, reviewed=reviewed, as_of=as_of)
+    groups = _index(roster["investors"], False)
+    if (type(roster.get("schemaVersion")) is not int or roster["schemaVersion"] != 1
+            or not groups or any(not key[3:].strip("0") for key in groups)):
+        raise ValueError("Invalid coverage roster")
+    expected = {"id", "group", "role", "reporter", "issuer", "security", "shareClass",
+                "source", "validFrom", "expires", "state", "reviewed"}
+    lookup, channels, covered = {}, set(), defaultdict(list)
+    for m in mandates:
+        if (m.keys() != expected or m["group"] not in groups
+                or not all(_reference(m[k]) for k in ("id","reporter","issuer","security","shareClass","source"))
+                or any(re.search(r"(?:^|[._:-])(?:INV[0-9]+|aggregate|total|combined|all|mixed|other|unclassified)(?:$|[._:-])", m[k], re.I)
+                       for k in ("reporter","issuer","security","shareClass","source"))
+                or not re.fullmatch(r"[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*", m["shareClass"])
+                or m["role"] not in ("company", "holder", "manager")
+                or m["state"] not in ("enabled", "held", "revoked", "paused")
+                or len({m[k].casefold() for k in ("reporter","issuer","security")}) != 3 or m["id"] in lookup
+                or _instant(m["validFrom"]) >= _instant(m["expires"])):
+            raise ValueError("Invalid or duplicated monitoring scope")
+        channel = tuple(m[k].casefold() for k in ("reporter","issuer","security","shareClass","source"))
+        if channel in channels:
+            raise ValueError("Overlapping reporting identity")
+        channels.add(channel)
+        lookup[m["id"]] = m
+
+    latest, corrections, observed = {}, set(), {}
+    for r in receipts:
+        if (r.keys() != {"route","checkedAt","status","scope"} or r["route"] not in lookup
+                or not isinstance(r["scope"], dict) or r["status"] not in ("checked","failed","paused","correction","incomplete")
+                or _instant(r["checkedAt"]) > now):
+            raise ValueError("Unexpected check")
+        if r["scope"].get("reviewed") is not True and r["scope"].get("reviewed") is not False:
+            raise ValueError("Unverified receipt type")
+        if observed.setdefault((r["route"],r["checkedAt"]), r) != r:
+            raise ValueError("Conflicting receipt")
+        if r["status"] == "correction":
+            corrections.add(r["route"])
+        prior = latest.get(r["route"])
+        if not prior or r["checkedAt"] > prior["checkedAt"]:
+            latest[r["route"]] = r
+
+    for key, m in sorted(lookup.items()):
+        check = latest.get(key)
+        status, action = "held", "verify_permission"
+        if m["reviewed"] is True and m["validFrom"] <= as_of < m["expires"]:
+            if m["state"] != "enabled":
+                action = "resolve_" + m["state"]
+            elif key in corrections:
+                action = "review_correction"
+            elif not check:
+                status, action = "unverified", "verify_baseline"
+            elif check["scope"] != m or check["scope"].get("reviewed") is not True or check["checkedAt"] < m["validFrom"]:
+                action = "reconcile_scope"
+            elif check["status"] != "checked":
+                action = "review_" + check["status"]
+            elif (now - _instant(check["checkedAt"])).total_seconds() >= 86400:
+                action = "review_stale"
+            else:
+                status, action = "current", "monitor"
+        elif as_of >= m["expires"]:
+            action = "expired"
+
+        # A match locates evidence for review, never assigns a joint row to an individual.
+        references = set()
+        if status == "current" and m["role"] in ("company", "manager"):
+            portfolio = m["role"] == "manager"
+            records = ([c["later"] for c in history["comparisons"] if c["earlier"]["filed"] >= m["validFrom"]]
+                       if portfolio else history["joint"])
+            for row in records:
+                if (row["accession"] in history["held"] or row["filed"] > check["checkedAt"]
+                        or row["filed"] < m["validFrom"] or m["source"] != "SEC"
+                        or not all(m[k] == row[k] for k in ("issuer", "security", "shareClass"))):
+                    continue
+                if m["reporter"] in row["filers"] or (portfolio and m["reporter"] in row["managers"]):
+                    references.add((row["accession"],row["row"]))
+        # A working feed and valid evidence are independent. Surface a
+        # filing hold even if the latest transport check succeeded.
+        if status == "current" and m["source"] == "SEC":
+            for row in rows:
+                if row["accession"] not in history["held"]:
+                    continue
+                if not all(m[k] == row.get(k) for k in ("issuer", "security", "shareClass")):
+                    continue
+                if any(isinstance(row.get(k), list) and m["reporter"] in row[k]
+                       for k in ("filers","managers")):
+                    action = "review_held_filing"
+                    break
+        covered[m["group"]].append(dict(route=key, role=m["role"], status=status, action=action,
+            expires=m["expires"], evidenceKind="portfolio" if m["role"]=="manager" else "joint" if m["role"]=="company" else "direct",
+            reviewReferences=sorted(references)))
+
+    result = []
+    for group in sorted(groups):
+        routes = covered[group]
+        current = sum(item["status"] == "current" for item in routes)
+        state = "partial" if current else "held" if any(r["status"] == "held" for r in routes) else "unverified"
+        result.append(dict(group=group, status=state, current=current, configured=len(routes), routes=routes,
+                           nextActions=sorted({r["action"] for r in routes}) or ["identify_source"]))
+    result.sort(key=lambda row: (row["current"] > 0, row["group"]))
+    return dict(asOf=as_of, groups=result, privateReviewOnly=True, alerts=[], publicationEligible=False)
