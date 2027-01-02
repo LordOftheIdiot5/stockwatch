@@ -1,14 +1,12 @@
 {
   "schema": 1,
   "provider": {
-    "status": "recovered",
+    "status": "available",
     "attempted": 2,
     "succeeded": 2,
     "deferred": 43
   },
   "rotation": [
-    "everllence",
-    "breker-verification-systems",
     "quantum-systems",
     "alice-bob",
     "rocsys",
@@ -51,9 +49,11 @@
     "monumental",
     "iceye",
     "china-merchants-heavy-industry-jiangsu",
-    "byd-energy-storage"
+    "byd-energy-storage",
+    "everllence",
+    "breker-verification-systems"
   ],
-  "attemptedAt": "2027-01-02T00:26:59.610350+00:00",
+  "attemptedAt": "2027-01-02T01:18:25.068310+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -2362,7 +2362,7 @@
     },
     "china-merchants-heavy-industry-jiangsu": {
       "identity": "d9f80803da659f30069ea3bee69571b74bc2fce516378e3dbd24f4f6764e8031",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -2372,7 +2372,7 @@
     },
     "byd-energy-storage": {
       "identity": "f09c4e6e65471d3b2b3b998903e7fe2cd1119e8cbfd66ff0d8086f7be1f1af8a",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -2382,23 +2382,33 @@
     },
     "everllence": {
       "identity": "bc10f09217a4dfc8d3dcc3670f570e4ff226dbf3d9b45f77d534401674d54cb4",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 9,
+      "freshReferenceIds": [
+        "web-3df5aa0dbdb729fd5141b3aedee394c9aa47b46f4c6b5551055da38ed318f6ba",
+        "web-6117acec654deafab2d38e8e6d7a088fd1a57f9b00dd51cfe4a5bd6ce028071c",
+        "web-3d79e3d2f0b11859c5e5ff576a568c9a5d88c21e8d8b7ce16e26f6530e1a5240",
+        "web-a9596861913df14912fbd3675397a5dc51e353483f063d8fd89a9e9e8696a658",
+        "web-ee8532927bdd9649cfa08d66a7b8c0e4a28b7cb8e25974d88f8496bd1187a6ba",
+        "web-617b3b72c0a732e5a0643aa852904fe0d4e81a36db3694cee30c2d62cca3a0f9",
+        "web-8c7727a97940be263e5defda7529a38836eeb365c2f5793cdb863fa2bd20b79f",
+        "web-e32ea12c47b9ac1c8a138d046e877478751830fd32246fcff11d543945509e53",
+        "web-5be5a7d02db5a64a4ba3f55aa7806460a03228e26a1373b2430f688ea7d559c6"
+      ],
       "retainedReferences": 10,
-      "lastAttempt": "2027-01-01T14:07:53.698841+00:00",
+      "lastAttempt": "2027-01-02T01:18:25.068310+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T14:07:53.698841+00:00"
+      "lastSuccess": "2027-01-02T01:18:25.068310+00:00"
     },
     "breker-verification-systems": {
       "identity": "19c288a7942366752ceb59847da4f31b04cd5581fa8ca372e4771ccd827a4c31",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2027-01-01T14:07:53.698841+00:00",
+      "lastAttempt": "2027-01-02T01:18:25.068310+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T14:07:53.698841+00:00"
+      "lastSuccess": "2027-01-02T01:18:25.068310+00:00"
     },
     "notech": {
       "identity": "b91162dfcbedf212c06af9e4cc8ead08b05c565007a170bc41ec340f5f863717",
