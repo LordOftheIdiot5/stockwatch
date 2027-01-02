@@ -71,5 +71,69 @@ class V101DCurationTests(unittest.TestCase):
         self.assertEqual(classify_link("https://www.auss.no/content/file.PDF"),("direct_file","pdf"))
 
 
+class PrivateDiscovery(unittest.TestCase):
+    def setUp(self):
+        self.roster = [dict(id="INV%03d" % i) for i in range(1,31)]
+        window = dict(validFrom="2026-12-01T00:00:00Z", validUntil="2027-02-01T00:00:00Z")
+        self.grant = dict(window, reviewed=True, privateReview=True, retention=True)
+        ids = dict(reporterId="REP1", role="company", issuer="ISS1", securityId="SHARE.B", source="SRC1")
+        self.route = dict(ids, **window, groupId="INV030", identityReviewed=True,
+                          securityReviewed=True, monitored=True)
+        self.row = dict(ids, status="original", publishedAt="2027-01-01T12:00:00Z",
+                        headline="Primary insider notification", language="en", reference="REF12")
+
+    def check(self, rows, routes=None, grant=None, seen=()):
+        from issuer_ir_curation_v101 import private_investor_queue
+        grants = {("ISS1", src): self.grant if grant is None else grant for src in ("SRC1","WIRE")}
+        q = private_investor_queue(roster=self.roster, routes=[self.route] if routes is None else routes,
+                    rows=rows, grants=grants, since="2026-12-20T00:00:00Z", as_of="2027-01-01T13:00:00Z", seen=seen)
+        self.assertEqual(set(q["groups"]), {g["id"] for g in self.roster})
+        self.assertFalse(q["alerts"] or q["publicationAllowed"] or q["collectionAllowed"])
+        return q
+
+    def test_shared_sources_replay_and_expansion(self):
+        copy = dict(self.row, source="WIRE", language="da", headline="Ledende medarbejder")
+        q = self.check([self.row,copy,self.row],[self.route,dict(self.route,source="WIRE")])
+        first, = q["groups"]["INV030"]
+        self.assertEqual(first["copies"],[("SRC1","en"),("WIRE","da")])
+        self.assertNotIn("headline",first)
+        self.assertFalse(self.check([self.row],seen=json.loads(json.dumps(q["seen"])))["groups"]["INV030"])
+        self.roster.append(dict(id="INV031"))
+        self.assertEqual(len(self.check([self.row],[dict(self.route,groupId="INV031")])["groups"]["INV031"]),1)
+
+    def test_strict_rights_and_scope(self):
+        for field in ("reviewed","privateReview","retention"):
+            self.assertFalse(self.check([self.row],grant=dict(self.grant,**{field:1}))["groups"]["INV030"])
+        for edit in (dict(identityReviewed=False), dict(securityReviewed=False), dict(monitored=False),
+                     dict(paused=True),dict(validUntil="2027-01-01T13:00:00Z"),dict(validFrom="2027-01-01T12:01:00Z")):
+            self.assertFalse(self.check([self.row],[dict(self.route,**edit)])["groups"]["INV030"])
+        for edit in (dict(source="SRC2"),dict(issuer="ISS2"),dict(reporterId="REP2"),dict(securityId="SHARE.A"),
+                     dict(role="person"),dict(publishedAt="2026-12-27T00:00:00Z")):
+            self.assertFalse(self.check([dict(self.row,**edit)])["groups"]["INV030"])
+
+    def test_conflicting_claims_and_supersession(self):
+        self.assertFalse(self.check([self.row,dict(self.row,securityId="SHARE.A")])["groups"]["INV030"])
+        self.assertFalse(any(self.check([self.row],[self.route,dict(self.route,groupId="INV001")])["groups"].values()))
+        fix = dict(self.row,status="correction",reference="REF13",supersedes="REF12")
+        for rows in ([fix,self.row],[self.row,fix]):
+            q = self.check(rows)
+            self.assertFalse(q["groups"]["INV030"])
+            self.assertIn(("ISS1","REF12"),q["invalidate"])
+        with self.assertRaises(ValueError):
+            self.check([self.row],[dict(self.route,groupId="INV031")])
+
+
+    def test_prior_reference_invalidated_on_conflicting_replay(self):
+        seen = self.check([self.row])["seen"]
+        for bad in (dict(self.row, reporterId="REP2"),dict(self.row,securityId="SHARE.A")):
+            for rows in ([bad,self.row],[self.row,bad],[bad]):
+                self.assertIn(("ISS1","REF12"), self.check(rows,seen=seen)["invalidate"])
+        self.assertFalse(self.check([self.row],seen=seen)["invalidate"])
+
+    def test_group_label_never_identifies_reporter_or_security(self):
+        for edit in (dict(reporterId="group:INV030"),dict(securityId="id.INV020")):
+            self.assertFalse(any(self.check([dict(self.row,**edit)],[dict(self.route,**edit)])["groups"].values()))
+
+
 if __name__=="__main__":
     unittest.main()

@@ -370,3 +370,88 @@ class JointAndPortfolioTests(unittest.TestCase):
         self.assertEqual(len(self.compare(self.first,self.second,option)["comparisons"]),1)
         option["confidential"] = True
         self.assertFalse(self.compare(self.first,self.second,option)["comparisons"])
+
+
+
+class CoverageTests(unittest.TestCase):
+    def setUp(self):
+        self.roster = dict(schemaVersion=1, investors=[
+            dict(id=f"INV{n:03}", name=f"Example {n}", country="NO") for n in range(1,31)])
+        self.route = dict(id="route1", group="INV001", role="company", reporter="0000000011",
+                          issuer="Issuer1", security="Sec1", shareClass="A", source="SEC", reviewed=True,
+                          validFrom="2026-01-01T00:00:00Z", expires="2027-01-01T00:00:00Z", state="enabled")
+        self.receipt = dict(route="route1", status="checked", checkedAt="2026-12-31T21:00:00Z",
+                            scope=copy.deepcopy(self.route))
+        self.fixtures = JointAndPortfolioTests()
+        self.fixtures.setUp()
+        self.rows = [self.fixtures.trade]
+
+    def summary(self, routes=None, receipts=None):
+        from investor_research import monitoring_coverage
+        report = monitoring_coverage(roster=self.roster, mandates=[self.route] if routes is None else routes,
+            receipts=[self.receipt] if receipts is None else receipts, rows=self.rows,
+            reviewed={(r["accession"], r["row"]):dict(reviewed=True,retention=True,privateReview=True,
+                      record=copy.deepcopy(r),expires="2027-01-01T00:00:00Z") for r in self.rows}, as_of="2026-12-31T22:00:00Z")
+        self.assertFalse(report["publicationEligible"])
+        self.assertTrue(report["privateReviewOnly"])
+        self.assertEqual(report["alerts"],[])
+        return {r["group"]:r for r in report["groups"]}
+
+    def test_coverage_expands_without_assuming_complete_monitoring(self):
+        groups = self.summary()
+        self.assertEqual(len(groups),30)
+        self.assertEqual(groups["INV001"]["status"],"partial")
+        self.assertEqual(groups["INV001"]["routes"][0]["reviewReferences"],[(self.fixtures.trade["accession"],1)])
+        self.assertEqual(sum(g["current"] for g in groups.values()),1)
+        self.roster["investors"].append(dict(id="INV031",name="Extra",country="DK"))
+        self.assertEqual(self.summary()["INV031"]["nextActions"],["identify_source"])
+        self.assertEqual(self.summary(receipts=[])["INV001"]["status"],"unverified")
+
+    def test_role_and_security_scope_must_match(self):
+        for change in (dict(role="holder"),dict(shareClass="B"),dict(security="Sec2"),dict(reporter="0000000012")):
+            self.assertEqual(self.summary(routes=[dict(self.route,**change)])["INV001"]["status"],"held")
+        self.route["role"]="holder"
+        self.receipt["scope"]=dict(self.route)
+        self.assertEqual(self.summary()["INV001"]["routes"][0]["reviewReferences"],[])
+        self.route["role"]="manager"
+        self.receipt["scope"]=dict(self.route)
+        self.assertEqual(self.summary()["INV001"]["routes"][0]["reviewReferences"],[])
+        self.rows=[self.fixtures.first,self.fixtures.second]
+        row=self.summary()["INV001"]["routes"][0]
+        self.assertEqual(row["evidenceKind"],"portfolio")
+        self.assertEqual(row["reviewReferences"],[(self.fixtures.second["accession"],1)])
+
+    def test_current_check_never_overrides_correction_or_renewal(self):
+        for change in (dict(state="revoked"), dict(reviewed=1), dict(state="paused"),
+                       dict(expires="2026-12-31T22:00:00Z")):
+            row=self.summary(routes=[dict(self.route,**change)])["INV001"]
+            self.assertEqual(row["current"],0)
+            self.assertEqual(row["routes"][0]["reviewReferences"],[])
+        earlier=dict(self.receipt, checkedAt="2026-12-31T11:00:00Z",status="correction")
+        later=dict(self.receipt, checkedAt="2026-12-31T21:30:00Z",status="failed")
+        self.assertEqual(self.summary(receipts=[self.receipt,earlier])["INV001"]["nextActions"],["review_correction"])
+        self.assertEqual(self.summary(receipts=[later,self.receipt])["INV001"]["nextActions"],["review_failed"])
+        self.assertEqual(self.summary(receipts=[dict(self.receipt,checkedAt="2026-12-30T22:00:00Z")])["INV001"]["current"],0)
+
+    def test_group_token_or_class_aggregate_is_never_a_route(self):
+        for bad in (dict(reporter="holder.INV010"),dict(shareClass="aggregate"),dict(source="alias:INV010"),
+                    dict(security="aggregate"),dict(issuer="mixed"),dict(reporter="all"),
+                    dict(shareClass="INV012"),dict(shareClass="A:B")):
+            with self.assertRaises(ValueError):
+                self.summary(routes=[dict(self.route,**bad)])
+
+    def test_conflicts_and_cross_group_attribution(self):
+        with self.assertRaises(ValueError):
+            self.summary(routes=[self.route,dict(self.route,group="INV002",id="route2")])
+        with self.assertRaises(ValueError):
+            self.summary(receipts=[self.receipt,dict(self.receipt,status="failed")])
+        with self.assertRaises(ValueError):
+            self.summary(routes=[dict(self.route,group="INV031")])
+
+    def test_held_filing_requires_review_even_on_a_current_route(self):
+        self.rows.append(dict(self.rows[0], form="4/A", accession="0000000011-26-000099",
+                              amends=self.rows[0]["accession"]))
+        row = self.summary()["INV001"]
+        self.assertEqual(row["current"], 1)
+        self.assertEqual(row["nextActions"], ["review_held_filing"])
+        self.assertFalse(row["routes"][0]["reviewReferences"])

@@ -91,6 +91,83 @@ def curate(payload, registry):
         "notice": "Curation of original link candidates only; these are not verified reports, stored document bytes or licensed financial facts."
     }
 
+def private_investor_queue(*, roster, routes, rows, grants, since, as_of, seen=()):
+    """Build a private review queue from permitted notices, never trade alerts.
+
+    Routes identify a reviewed legal reporter, role and specific share class.
+    Rebuild from the current window when grants change. Apply invalidations
+    before merging, and discard previous keys on grant expiry.
+    """
+    from investor_research import _reference, _instant
+    from news_drivers import private_issuer_leads
+
+    if any(not isinstance(a, list) or len(a) > MAX_ROWS for a in (roster, routes, rows)):
+        raise ValueError("Invalid queue inputs")
+    ids = [r["id"] for r in roster]
+    if not ids or len(set(ids)) != len(ids) or any(not re.fullmatch(r"INV(?!0+$)[0-9]{3,7}", x) for x in ids):
+        raise ValueError("Ambiguous roster")
+    fields = ("reporterId", "role", "issuer", "securityId", "source")
+
+    def key(r):
+        return tuple(r.get(k) if isinstance(r.get(k), str) else None for k in fields)
+
+    now = _instant(as_of)
+    active = defaultdict(set)
+    flags = {"identityReviewed", "securityReviewed", "monitored"}
+    for route in routes:
+        g = route["groupId"]
+        if g not in ids:
+            raise ValueError("Unknown group")
+        if route.keys() != set(fields) | flags | {"groupId", "validFrom", "validUntil"}:
+            continue
+        if any(route[k] is not True for k in flags):
+            continue
+        reporter, role, issuer, security, source = key(route)
+        if (role in ("person", "company", "fund", "associate")
+                and all(_reference(v) and not re.search(r"(?:^|[._:-])INV[0-9]+(?:$|[._:-])", v, re.I)
+                        for v in (reporter, issuer, security, source))
+                and len({v.casefold() for v in (reporter, issuer, security)}) == 3
+                and _instant(route["validFrom"]) <= now < _instant(route["validUntil"])):
+            active[key(route)].add((g, route["validFrom"]))
+
+    seen = {tuple(pair) for pair in seen}
+    if any(len(pair) != 2 or not all(_reference(field) for field in pair) for pair in seen):
+        raise ValueError("Invalid prior reference")
+    result = private_issuer_leads(rows, grants, since=since, as_of=as_of)
+    claims = defaultdict(set)
+    for row in rows:
+        if private_issuer_leads([row], grants, since=since, as_of=as_of)["leads"]:
+            claims[row["issuer"], row["reference"]].add(key(row))
+    queue = {g: [] for g in ids}
+    invalid = {tuple(pair) for pair in result["invalidate"] if all(_reference(v) for v in pair)}
+    consumed = set(seen) | invalid
+    # A replay can contradict a previously queued claim. Check every
+    # reviewed copy and current route before duplicate suppression.
+    for lead in result["leads"]:
+        ref = (lead["issuer"], lead["reference"])
+        keys = claims[ref]
+        if (not _reference(lead["reference"]) or len({k[:4] for k in keys}) != 1
+                or (now - _instant(lead["publishedAt"])).total_seconds() >= 86400):
+            if ref in seen:
+                invalid.add(ref)
+            continue
+        matches = {(g,k) for k in keys for g,start in active.get(k, ()) if start <= lead["publishedAt"]}
+        if len({g for g,k in matches}) != 1:
+            if ref in seen:
+                invalid.add(ref)
+            continue
+        if ref in seen:
+            continue
+        g,k = min(matches)
+        sources = {identity[-1] for _, identity in matches}
+        copies = [(src, lang) for src, lang in lead["copies"] if src in sources]
+        queue[g].append(dict(zip(fields,k), reference=lead["reference"], publishedAt=lead["publishedAt"],
+                             detectedAt=as_of, copies=copies, reviewOnly=True))
+        consumed.add(ref)
+    return dict(privateOnly=True, collectionAllowed=False, publicationAllowed=False, alerts=[],
+                invalidate=sorted(invalid), groups=queue, seen=sorted(consumed))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, required=True)
