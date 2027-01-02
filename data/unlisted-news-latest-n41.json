@@ -1,14 +1,12 @@
 {
   "schema": 1,
   "provider": {
-    "status": "recovered",
+    "status": "available",
     "attempted": 2,
     "succeeded": 2,
     "deferred": 43
   },
   "rotation": [
-    "notech",
-    "backstrom-anlaggning",
     "f15-bergteknik",
     "audiowell",
     "f15-anlaggning",
@@ -51,9 +49,11 @@
     "alice-bob",
     "rocsys",
     "lely",
-    "reetec"
+    "reetec",
+    "notech",
+    "backstrom-anlaggning"
   ],
-  "attemptedAt": "2027-01-02T15:12:22.256838+00:00",
+  "attemptedAt": "2027-01-02T16:06:00.532020+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -2219,7 +2219,7 @@
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -2229,7 +2229,7 @@
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "queued",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
@@ -2369,23 +2369,25 @@
     },
     "notech": {
       "identity": "b91162dfcbedf212c06af9e4cc8ead08b05c565007a170bc41ec340f5f863717",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "freshReferenceIds": [],
       "retainedReferences": 0,
-      "lastAttempt": "2027-01-01T15:07:27.907687+00:00",
+      "lastAttempt": "2027-01-02T16:06:00.532020+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2027-01-01T15:07:27.907687+00:00"
+      "lastSuccess": "2027-01-02T16:06:00.532020+00:00"
     },
     "backstrom-anlaggning": {
       "identity": "5620466bf403850cf7f1246c0b9de65811d678fc908bd62ab6fffdadcd06b58c",
-      "status": "queued",
-      "freshNamedReferences": 0,
-      "freshReferenceIds": [],
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "freshReferenceIds": [
+        "web-04215676e7b68c86822a0496e6c5444eb9e5b5ec6d0ec8db13341412da8d494e"
+      ],
       "retainedReferences": 2,
-      "lastAttempt": "2027-01-01T15:07:27.907687+00:00",
+      "lastAttempt": "2027-01-02T16:06:00.532020+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2027-01-01T15:07:27.907687+00:00"
+      "lastSuccess": "2027-01-02T16:06:00.532020+00:00"
     },
     "f15-bergteknik": {
       "identity": "b5eeabfcef1057eec035dd1af22f19d638d401c49c5b30095d4f3ade31b143f9",
