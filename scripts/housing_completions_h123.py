@@ -27,7 +27,7 @@ def select(country,metadata):
     for v in metadata["variables"]:
         code=v["code"];text=clean(v["text"]);available=dict(pairs(v))
         if v.get("time") or text in ("year","month","time"):
-            vals=[k for k in available if re.fullmatch(r"20\d\d(?:M(?:0[1-9]|1[0-2]))?",k) and 2010<=int(k[:4])<=2025]
+            vals=[k for k in available if re.fullmatch(r"20\d\d(?:M(?:0[1-9]|1[0-2]))?",k) and 2010<=int(k[:4])<=datetime.now(timezone.utc).year]
             if not vals:raise ValueError("time selection")
             found_time=True
         elif text in ("region","area","municipality") or text.startswith("region ") or code.lower() in ("region","alue","omrade"):

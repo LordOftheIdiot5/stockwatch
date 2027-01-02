@@ -1,16 +1,8 @@
 name: H125 exact dwelling completion projection
+# By hand only: it compares with the answers of 5 December 2026, whose stored copies expire on 4 January 2027.
+# The files are now renewed and checked by housing-renewal.yml.
 on:
-  pull_request:
-    paths:
-      - 'scripts/housing_completions_projection_h125.py'
-      - '.github/workflows/h125-completions-projection.yml'
-      - 'data/housing-completions-*-h125.json'
-      - 'housing-completions-h125.js'
-      - 'real-estate.html'
-      - 'housing-financing-h116.css'
-      - 'tests/browser_check_research_n77.py'
-      - 'scripts/public-pages-manifest-v122.json'
-      - 'scripts/verify_pages_release.py'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read

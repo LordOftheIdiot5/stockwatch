@@ -1,17 +1,8 @@
 name: H122 exact household affordability projection
+# By hand only: it compares with the answers of 5 December 2026, whose stored copies expire on 4 January 2027.
+# The files are now renewed and checked by housing-renewal.yml.
 on:
-  pull_request:
-    paths:
-      - 'scripts/housing_income_projection_h122.py'
-      - '.github/workflows/h122-affordability-projection.yml'
-      - 'data/housing-income-h122.json'
-      - 'data/housing-overburden-h122.json'
-      - 'housing-affordability-h122.js'
-      - 'real-estate.html'
-      - 'tests/browser_check_research_n77.py'
-      - 'housing-financing-h116.css'
-      - 'scripts/public-pages-manifest-v122.json'
-      - 'scripts/verify_pages_release.py'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
