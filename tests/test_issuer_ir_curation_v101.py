@@ -135,5 +135,56 @@ class PrivateDiscovery(unittest.TestCase):
             self.assertFalse(any(self.check([dict(self.row,**edit)],[dict(self.route,**edit)])["groups"].values()))
 
 
+class NordicNotices(unittest.TestCase):
+    def setUp(self):
+        from hashlib import sha256
+        base = PrivateDiscovery()
+        base.setUp()
+        self.row = dict(url="https://mfn.se/a/example/primary-insider", ticker="ISS.OL",
+                        published=base.row["publishedAt"], headline=base.row["headline"],
+                        match="source_issuer_name", sourceDomain="mfn.se", type="disclosure",
+                        identityTier="issuer_verified", sourceFeed="mfn", lang=None)
+        self.receipt = dict(base.row, url=self.row["url"], slug="example", ticker="ISS.OL",
+                            source="mfn", reviewed=True, headlineSha256=sha256(self.row["headline"].encode()).hexdigest())
+        self.args = dict(roster=base.roster, routes=[dict(base.route, source="mfn")],
+                         grants={("ISS1", "mfn"): base.grant}, since="2026-12-30T00:00:00Z",
+                         as_of="2027-01-01T13:00:00Z", notices=[self.row], receipts=[self.receipt])
+
+    def run_queue(self, **kw):
+        from issuer_ir_curation_v101 import private_nordic_queue
+        result = private_nordic_queue(**{**self.args, **kw})
+        self.assertFalse(result["alerts"] or result["collectionAllowed"] or result["publicationAllowed"])
+        return result
+
+    def test_review_only_and_dedupe(self):
+        q = self.run_queue(notices=[self.row]*2)
+        self.assertEqual(len(q["groups"]["INV030"]), 1)
+        self.assertFalse(any(self.run_queue(seen=q["seen"])["groups"].values()))
+        self.assertNotIn(self.row["headline"], str(q))
+
+    def test_wrong_source_or_binding(self):
+        for delta in [dict(ticker="WRONG"), dict(sourceFeed="newsweb"), dict(sourceDomain="mfn.se.example"),
+                      dict(headline="Other insider"), dict(published="2027-01-01T11:00:00Z"),
+                      dict(identityTier=None), dict(lang="da")]:
+            self.assertFalse(any(self.run_queue(notices=[dict(self.row, **delta)])["groups"].values()))
+        for delta in [dict(reporterId="REP2"),dict(securityId="B"),dict(slug="other"),
+                      dict(reviewed=False),dict(role="person")]:
+            self.assertFalse(any(self.run_queue(receipts=[dict(self.receipt, **delta)])["groups"].values()))
+        self.assertEqual(self.run_queue(receipts=[])["holds"]["missing_receipt"],1)
+        for patch in [dict(grants={}),dict(as_of="2027-01-02T12:00:00Z")]:
+            self.assertFalse(any(self.run_queue(**patch)["groups"].values()))
+
+    def test_correction_precedes_duplicate_suppression(self):
+        key = ("ISS1","REF12")
+        url = self.row["url"]+"-update"
+        update = dict(self.receipt,url=url,reference="NEW",status="correction",supersedes=key[1])
+        q = self.run_queue(notices=[self.row,dict(self.row,url=url)],receipts=[self.receipt,update],seen=[key])
+        self.assertIn(key,q["invalidate"])
+        self.assertNotIn(key,q["seen"])
+        self.assertFalse(any(q["groups"].values()))
+        with self.assertRaises(ValueError):
+            self.run_queue(receipts=[self.receipt,dict(self.receipt,role="person")])
+
+
 if __name__=="__main__":
     unittest.main()

@@ -498,6 +498,62 @@ def build(root=ROOT, mode="auto", now=None):
         len(stored),len(candidates),",".join(x["id"]+"="+x["status"]+((":"+str(x.get("httpStatus") or x.get("error"))) if x["status"]=="error" else "") for x in result["sources"])))
     return result
 
+def review_norwegian_entity(record, *, binding, grant, source, observed_at, as_of):
+    """Match one already retrieved Brreg legal entity for private discovery.
+
+    No network access. No role, beneficial owner or trade is derived here.
+    Both the independent identity review and use grant must still apply.
+    """
+    def result(reason):
+        return dict(status="matched" if reason == "exact_entity" else "held",
+                    reason=reason, privateOnly=True, collectionAllowed=False,
+                    publicationAllowed=False, ownershipVerified=False, alerts=[])
+
+    def utc(value):
+        if not isinstance(value, str) or not re.fullmatch(
+                r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", value):
+            raise ValueError("Expected UTC")
+        return datetime.fromisoformat(value)
+
+    if not all(isinstance(x, dict) for x in (record, binding, grant)):
+        return result("missing_packet")
+    org = binding.get("orgNumber")
+    if (not isinstance(org, str) or not re.fullmatch(r"[0-9]{9}", org)
+            or org == "000000000" or sum(int(n)*w for n,w in zip(org, (3,2,7,6,5,4,3,2,1))) % 11):
+        return result("invalid_number")
+    url = "https://data.brreg.no/enhetsregisteret/api/enheter/" + org
+    if (source != url or grant.get("source") != url or
+            any(grant.get(key) is not True for key in ("reviewed", "privateReview", "retention"))
+            or grant.get("paused") is not False or binding.get("identityReviewed") is not True):
+        return result("missing_permission")
+    try:
+        now, observed = utc(as_of), utc(observed_at)
+        if not utc(grant["validFrom"]) <= observed <= now < utc(grant["validUntil"]):
+            return result("outside_grant")
+        if now - observed >= timedelta(hours=24):
+            return result("stale")
+    except (ValueError, KeyError):
+        return result("unverified_time")
+    group = binding.get("groupId")
+    if (not isinstance(group, str) or not re.fullmatch(r"INV(?!0+$)[0-9]{3,7}", group)
+            or binding.get("purpose") not in ("issuer", "reporting_entity")):
+        return result("unknown_scope")
+    form = record.get("organisasjonsform")
+    if (not isinstance(form, dict) or form.get("kode") not in {"AS", "ASA"}
+            or form["kode"] != binding.get("form") or record.get("overordnetEnhet") is not None
+            or record.get("organisasjonsnummer") != org):
+        return result("entity_or_subunit")
+    name = binding.get("legalName")
+    if (not isinstance(name, str) or not 1 <= len(name) <= 200 or not name.isprintable()
+            or name.strip() != name or record.get("navn") != name):
+        return result("name_mismatch")
+    if (any(record.get(k) is not False for k in ("konkurs", "underAvvikling", "underTvangsavviklingEllerTvangsopplosning"))
+            or record.get("slettedato") is not None):
+        return result("status_unverified")
+    return dict(result("exact_entity"), groupId=group, purpose=binding["purpose"],
+                orgNumber=org, source=source, observedAt=observed_at,
+                attribution="Brønnøysundregistrene, NLOD 2.0")
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=("auto","daily","weekly"), default="auto")
