@@ -9,29 +9,34 @@ const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinit
 const valid=x=>Number.isFinite(x)&&x>=0&&x<=100;
 const link=(text,href)=>{const a=node("a",text);a.href=href;return a};
 const query=$("sh-query"),state=$("sh-state"),sort=$("sh-sort");
-let rows=[],available=false;
+let rows=[],available=false,directory=0;
 function draw(){
  const q=norm(query.value),kind=state.value,mode=sort.value;
  const matches=rows.filter(r=>norm([r.name,r.ticker,r.short.largest].join(" ")).includes(q)&&(kind==="all"||kind==="positive"&&r.short.percent>0||kind==="zero"&&r.short.percent===0||kind==="increase"&&delta(r)!==null&&delta(r)>0||kind==="decrease"&&delta(r)!==null&&delta(r)<0));
  matches.sort((a,b)=>mode==="name"?a.name.localeCompare(b.name):mode==="date"?(date(b.short.date)||"").localeCompare(date(a.short.date)||""):mode==="change"?(delta(b)??-Infinity)-(delta(a)??-Infinity):b.short.percent-a.short.percent);
  const host=$("sh-rows");host.replaceChildren();
  $("sh-matches").textContent=available?matches.length+" of "+rows.length+" records":"Source unavailable";
- for(const r of matches){const s=r.short,tr=node("tr");tr.dataset.ticker=r.ticker;const first=node("td"),a=link(r.name,companyUrl(r.ticker));first.append(a,node("small",r.ticker+" · Company research","nk-source"));tr.append(first);
+ for(const r of matches){const s=r.short,tr=node("tr");tr.dataset.ticker=r.ticker;const first=node("td"),a=link(r.name,companyUrl(r.ticker));first.append(a,node("small",(r.directory?"Directory listing":r.ticker)+" · Company research","nk-source"));tr.append(first);
  const change=delta(r),label=change===null?"—":(change>0?"+":change<0?"−":"")+nf(Math.abs(change),2)+" pp";
  for(const v of [pct(s.percent),pct(s.previous),label,Number.isInteger(s.holders)&&s.holders>=0?nf(s.holders):"—"]){tr.append(node("td",v));}
- const holder=node("td",s.largest||"—");if(valid(s.largestPercent))holder.append(node("small",pct(s.largestPercent),"nk-source"));tr.append(holder,node("td",date(s.date)||"Date unavailable"));host.append(tr);
+ const holder=node("td",s.largest||"—");if(valid(s.largestPercent))holder.append(node("small",pct(s.largestPercent)+(date(s.largestDate)?" · "+s.largestDate:""),"nk-source"));tr.append(holder,node("td",date(s.date)||"Date unavailable"));host.append(tr);
  }
  if(!matches.length){const tr=node("tr"),td=node("td",available?"No matching published disclosures.":"Published disclosure snapshot unavailable.");td.colSpan=7;tr.append(td);host.append(tr)}
 }
 async function start(){
- const d=await loadAll({signals:"data/signals.json",watchlist:"watchlist.json",health:"data/source-health.json"});
+ const d=await loadAll({signals:"data/signals.json",watchlist:"watchlist.json",health:"data/source-health.json",open:"data/open-data.json"});
  available=Array.isArray(d.signals?.companies)&&Array.isArray(d.watchlist?.tickers);
- if(available){const map=new Map(d.signals.companies.map(x=>[x.ticker,x]));rows=d.watchlist.tickers.map(w=>({...w,...map.get(w.ticker)})).filter(r=>r.short&&valid(r.short.percent)).sort((a,b)=>b.short.percent-a.short.percent);}
+ if(available){const map=new Map(d.signals.companies.map(x=>[x.ticker,x]));rows=d.watchlist.tickers.map(w=>({...w,...map.get(w.ticker)})).filter(r=>r.short&&valid(r.short.percent));
+  // Directory listings, matched by checked ISIN once a day. A company already in the hourly scan is not repeated.
+  const listed=new Set(rows.flatMap(r=>[r.ticker,r.short.isin]).filter(Boolean));
+  const extra=(d.open?.publicShorts?.matchedByVerifiedIsin||[]).filter(s=>s.listingId&&valid(s.percent)&&!listed.has(s.listingId)&&!listed.has(s.isin));
+  rows=rows.concat(extra.map(s=>({ticker:s.listingId,name:s.name,directory:true,short:s}))).sort((a,b)=>b.short.percent-a.short.percent);directory=extra.length;}
+ const checked=d.open?.sources?.find?.(s=>s.id==="finanstilsynet")?.lastSuccessAt;
  const top=rows[0],dates=rows.map(r=>date(r.short.date)).filter(Boolean).sort();
  $("sh-count").textContent=available?nf(rows.length):"—";$("sh-positive").textContent=available?nf(rows.filter(r=>r.short.percent>0).length):"—";
  $("sh-high").textContent=top?pct(top.short.percent):"—";$("sh-high-name").textContent=top?top.name+" · "+(date(top.short.date)||"undated"):"No records";
  $("sh-date").textContent=dates.at(-1)||"—";
- $("sh-status").textContent=available?"Scanner snapshot: "+(d.signals.generated||"undated")+" · "+rows.length+" monitored listing disclosures. Includes valid disclosures independently of share-price availability.":"Scanner or monitored watchlist unavailable; no positions inferred.";
+ $("sh-status").textContent=available?"Scanner snapshot: "+(d.signals.generated||"undated")+" · "+(rows.length-directory)+" followed companies, read every hour, and "+directory+" from the company directory, read once a day"+(checked?" (last "+checked.slice(0,10)+")":"")+". Includes valid disclosures independently of share-price availability.":"Scanner or monitored watchlist unavailable; no positions inferred.";
  const source=d.health?.sourceRequests?.["Finanstilsynet shorts"],status=d.health?.sourceStatus?.["Finanstilsynet shorts"];
  $("sh-source").textContent=source?"Finanstilsynet requests: "+(status||"status unavailable")+" · last success "+(source.lastSuccessAt||"unavailable")+" · last failure "+(source.lastFailureAt||"not recorded")+".":"Source request diagnostics unavailable.";
  $("pg-fresh").lastElementChild.textContent=available?"Dated public disclosures":"Source unavailable";
